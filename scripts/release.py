@@ -46,6 +46,12 @@ def _opener():
 
 
 def build():
+    # A stale build/lib/ gets copied into the wheel. The first 0.1.5 build was
+    # rejected by the snapshot gate because build/lib still held a previous
+    # _snapshot (2,447 attestations, 1,554 expired) alongside the fresh one.
+    # Packaging has to start from an empty build directory.
+    import shutil
+    shutil.rmtree(os.path.join(REPO, "build"), ignore_errors=True)
     subprocess.check_call([sys.executable, "-m", "build", "--sdist", "--wheel", "--outdir", DIST], cwd=REPO)
 
 
