@@ -1,0 +1,97 @@
+name: Weekly attestation scan
+
+# The scan used to run only as a Windows scheduled task on one laptop. It died
+# twice in a week (once killed by a battery transition, once terminated) and the
+# shipped snapshot went past its TTL, so every gate_check answered BLOCK.
+# This job is the durable host: it signs with CANARI_ATTEST_KEY_PEM, publishes
+# dataset/, rebuilds the bundled snapshot through the guarded path, and refuses
+# to finish if the result is not actually fresh.
+
+on:
+  schedule:
+    - cron: "37 4 * * 1"   # Mondays 04:37 UTC
+  workflow_dispatch:
+    inputs:
+      smoke:
+        description: "Tiny limits, do not commit (pipeline smoke test)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-attestation-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+
+      - name: Write the signing key
+        env:
+          CANARI_ATTEST_KEY_PEM: ${{ secrets.CANARI_ATTEST_KEY_PEM }}
+        run: |
+          python - <<'PY'
+          import os, pathlib
+          pem = os.environ["CANARI_ATTEST_KEY_PEM"]
+          if "PRIVATE KEY" not in pem:
+              raise SystemExit("CANARI_ATTEST_KEY_PEM is empty or not a PEM private key")
+          p = pathlib.Path("out")
+          p.mkdir(exist_ok=True)
+          (p / "private_key.pem").write_text(pem if pem.endswith("\n") else pem + "\n")
+          print("key written, %d bytes" % len(pem))
+          PY
+          chmod 600 out/private_key.pem
+
+      - name: Smoke limits
+        if: github.event_name == 'workflow_dispatch' && inputs.smoke
+        run: |
+          echo "CANARI_NPM_DEEP=3"   >> "$GITHUB_ENV"
+          echo "CANARI_PYPI_DEEP=3"  >> "$GITHUB_ENV"
+          echo "CANARI_NPM_META=50"  >> "$GITHUB_ENV"
+          echo "CANARI_PYPI_META=50" >> "$GITHUB_ENV"
+          echo "CANARI_DSH_META=50"  >> "$GITHUB_ENV"
+          echo "CANARI_MON_PROBE=1"  >> "$GITHUB_ENV"
+
+      - name: Scan
+        run: python run_weekly.py
+
+      - name: Publish dataset/ from the working store
+        run: python scripts/sync_dataset.py
+
+      - name: Rebuild the bundled snapshot (guarded)
+        run: python scripts/build_snapshot.py
+
+      - name: Commit the refreshed dataset and snapshot
+        if: github.event_name == 'schedule' || !inputs.smoke
+        run: |
+          git config user.name  "canari-scan"
+          git config user.email "scan@users.noreply.github.com"
+          git add dataset canari/_snapshot
+          if git diff --cached --quiet; then
+            echo "no data change"
+          else
+            git commit -m "data: weekly attestation scan $(date -u +%F)"
+            git push
+          fi
+
+      - name: Assert the result is actually fresh
+        run: pytest tests/test_snapshot_freshness.py -m freshness -q
+
+      - name: Report freshness
+        if: always()
+        run: |
+          python -c "import json;from canari import mcp_server;print(json.dumps(mcp_server.store_freshness('canari/_snapshot'), indent=1))"
