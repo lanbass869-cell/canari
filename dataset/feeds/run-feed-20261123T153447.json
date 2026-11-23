@@ -1,0 +1,6290 @@
+{
+ "feed_version": 2,
+ "generated_at": "2026-11-23T15:34:47Z",
+ "scenario_sha256": "d1841e2b68d6f161bd2caab0bc804c89c727b29769a1b1b182aad2eb683c73f1",
+ "total": 895,
+ "errors": 9,
+ "dead_letters": {
+  "total": 9,
+  "by_operation": {
+   "pypi_fetch": 9
+  }
+ },
+ "by_registry": {
+  "npm": 200,
+  "pypi": 631,
+  "mcp-registry": 64
+ },
+ "by_verdict": {
+  "pass": 753,
+  "pass-with-findings": 78,
+  "unsupported": 64
+ },
+ "items": [
+  {
+   "name": "@modelcontextprotocol/sdk",
+   "registry": "npm",
+   "version": "1.32.2",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_sdk_20261123T153240_8a4e53f4.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/core",
+   "registry": "npm",
+   "version": "2.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_core_20261123T153241_0114e77d.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server",
+   "registry": "npm",
+   "version": "2.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server_20261123T153241_6919d727.bundle.json"
+  },
+  {
+   "name": "@anthropic-ai/claude-agent-sdk",
+   "registry": "npm",
+   "version": "0.3.330",
+   "verdict": "pass",
+   "bundle_file": "npm_anthropic-ai_claude-agent-sdk_20261123T153241_7ad99a1d.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/client",
+   "registry": "npm",
+   "version": "2.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_client_20261123T153241_54dfeef7.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/ext-apps",
+   "registry": "npm",
+   "version": "2.0.4",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_ext-apps_20261123T153241_a462f9a3.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/node",
+   "registry": "npm",
+   "version": "2.1.2",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_node_20261123T153241_4910887e.bundle.json"
+  },
+  {
+   "name": "agent-install",
+   "registry": "npm",
+   "version": "0.0.8",
+   "verdict": "pass",
+   "bundle_file": "npm_agent-install_20261123T153242_fd0686a9.bundle.json"
+  },
+  {
+   "name": "@earendil-works/pi-mcp",
+   "registry": "npm",
+   "version": "1.6.0",
+   "verdict": "pass",
+   "bundle_file": "npm_earendil-works_pi-mcp_20261123T153242_da3ab062.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/express",
+   "registry": "npm",
+   "version": "2.0.2",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_express_20261123T153242_26082f5c.bundle.json"
+  },
+  {
+   "name": "eve",
+   "registry": "npm",
+   "version": "1.3.0",
+   "verdict": "pass",
+   "bundle_file": "npm_eve_20261123T153242_ed67a40d.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server-pdf",
+   "registry": "npm",
+   "version": "2.0.4",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server-pdf_20261123T153242_322e2946.bundle.json"
+  },
+  {
+   "name": "mcp-handler",
+   "registry": "npm",
+   "version": "2.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-handler_20261123T153242_3fffd919.bundle.json"
+  },
+  {
+   "name": "@better-auth/mcp",
+   "registry": "npm",
+   "version": "1.7.27",
+   "verdict": "pass",
+   "bundle_file": "npm_better-auth_mcp_20261123T153243_128717b0.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server-filesystem",
+   "registry": "npm",
+   "version": "2.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server-filesystem_20261123T153243_58a08570.bundle.json"
+  },
+  {
+   "name": "@wonderwhy-er/desktop-commander",
+   "registry": "npm",
+   "version": "0.3.4",
+   "verdict": "pass",
+   "bundle_file": "npm_wonderwhy-er_desktop-commander_20261123T153243_1b690f54.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/inspector",
+   "registry": "npm",
+   "version": "2.16.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_inspector_20261123T153243_f5ec2523.bundle.json"
+  },
+  {
+   "name": "@lovable.dev/mcp-js",
+   "registry": "npm",
+   "version": "3.6.0",
+   "verdict": "pass",
+   "bundle_file": "npm_lovable.dev_mcp-js_20261123T153243_e0e3a22c.bundle.json"
+  },
+  {
+   "name": "agent-device",
+   "registry": "npm",
+   "version": "0.21.42",
+   "verdict": "pass",
+   "bundle_file": "npm_agent-device_20261123T153244_555d8300.bundle.json"
+  },
+  {
+   "name": "@posthog/mcp",
+   "registry": "npm",
+   "version": "1.6.1",
+   "verdict": "pass",
+   "bundle_file": "npm_posthog_mcp_20261123T153244_855ace1f.bundle.json"
+  },
+  {
+   "name": "pi-mcp-adapter",
+   "registry": "npm",
+   "version": "7.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_pi-mcp-adapter_20261123T153244_43a78d47.bundle.json"
+  },
+  {
+   "name": "mcporter",
+   "registry": "npm",
+   "version": "0.17.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcporter_20261123T153244_ac9d40c3.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/ext-tasks",
+   "registry": "npm",
+   "version": "0.2.3",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_ext-tasks_20261123T153244_8ee26f18.bundle.json"
+  },
+  {
+   "name": "@langchain/mcp-adapters",
+   "registry": "npm",
+   "version": "2.0.3",
+   "verdict": "pass",
+   "bundle_file": "npm_langchain_mcp-adapters_20261123T153244_5932b6a8.bundle.json"
+  },
+  {
+   "name": "evmole",
+   "registry": "npm",
+   "version": "0.10.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_evmole_20261123T153244_cde1f4f5.bundle.json"
+  },
+  {
+   "name": "rea-agents",
+   "registry": "npm",
+   "version": "6.10.1",
+   "verdict": "pass",
+   "bundle_file": "npm_rea-agents_20261123T153245_0dcc4718.bundle.json"
+  },
+  {
+   "name": "add-mcp",
+   "registry": "npm",
+   "version": "2.6.1",
+   "verdict": "pass",
+   "bundle_file": "npm_add-mcp_20261123T153245_0b030b18.bundle.json"
+  },
+  {
+   "name": "@copilotkit/mcp-apps-renderer",
+   "registry": "npm",
+   "version": "1.90.0",
+   "verdict": "pass",
+   "bundle_file": "npm_copilotkit_mcp-apps-renderer_20261123T153245_e68e31fe.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server-everything",
+   "registry": "npm",
+   "version": "2.3.1",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server-everything_20261123T153245_99e266bd.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server-memory",
+   "registry": "npm",
+   "version": "2.2.1",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server-memory_20261123T153246_f0cfecd2.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server-sequential-thinking",
+   "registry": "npm",
+   "version": "2.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server-sequential-thinking_20261123T153246_a041fb20.bundle.json"
+  },
+  {
+   "name": "yahoo-finance2",
+   "registry": "npm",
+   "version": "4.0.6",
+   "verdict": "pass",
+   "bundle_file": "npm_yahoo-finance2_20261123T153246_84aa73e8.bundle.json"
+  },
+  {
+   "name": "@sentry/mcp-server",
+   "registry": "npm",
+   "version": "0.50.0",
+   "verdict": "pass",
+   "bundle_file": "npm_sentry_mcp-server_20261123T153246_be493a4f.bundle.json"
+  },
+  {
+   "name": "pi-mcp-extension",
+   "registry": "npm",
+   "version": "1.16.2",
+   "verdict": "pass",
+   "bundle_file": "npm_pi-mcp-extension_20261123T153246_4387a7c6.bundle.json"
+  },
+  {
+   "name": "@tanstack/ai-mcp",
+   "registry": "npm",
+   "version": "1.3.1",
+   "verdict": "pass",
+   "bundle_file": "npm_tanstack_ai-mcp_20261123T153247_6c71d0a1.bundle.json"
+  },
+  {
+   "name": "dsh-windows-mcp",
+   "registry": "npm",
+   "version": "0.2.12",
+   "verdict": "pass",
+   "bundle_file": "npm_dsh-windows-mcp_20261123T153247_3fcf652c.bundle.json"
+  },
+  {
+   "name": "@mcp-b/transports",
+   "registry": "npm",
+   "version": "6.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-b_transports_20261123T153247_18df99e0.bundle.json"
+  },
+  {
+   "name": "@mcp-b/webmcp-ts-sdk",
+   "registry": "npm",
+   "version": "6.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-b_webmcp-ts-sdk_20261123T153248_427f2bd1.bundle.json"
+  },
+  {
+   "name": "@mcp-b/global",
+   "registry": "npm",
+   "version": "6.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-b_global_20261123T153248_44f1af21.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/conformance",
+   "registry": "npm",
+   "version": "0.1.16",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_conformance_20261123T153248_f4cfea2b.bundle.json"
+  },
+  {
+   "name": "@zereight/mcp-gitlab",
+   "registry": "npm",
+   "version": "2.3.31",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_zereight_mcp-gitlab_20261123T153248_78ab0ba4.bundle.json"
+  },
+  {
+   "name": "@supabase/mcp-utils",
+   "registry": "npm",
+   "version": "0.11.0",
+   "verdict": "pass",
+   "bundle_file": "npm_supabase_mcp-utils_20261123T153249_14b8a8da.bundle.json"
+  },
+  {
+   "name": "@azure/mcp",
+   "registry": "npm",
+   "version": "4.0.0-beta.10",
+   "verdict": "pass",
+   "bundle_file": "npm_azure_mcp_20261123T153249_8f9316ab.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/hono",
+   "registry": "npm",
+   "version": "2.0.2",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_hono_20261123T153249_dffe912c.bundle.json"
+  },
+  {
+   "name": "@openai/mcp-extensions",
+   "registry": "npm",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "npm_openai_mcp-extensions_20261123T153249_0d080dde.bundle.json"
+  },
+  {
+   "name": "codex-multi-profile",
+   "registry": "npm",
+   "version": "2.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_codex-multi-profile_20261123T153250_1e267791.bundle.json"
+  },
+  {
+   "name": "judgeval",
+   "registry": "npm",
+   "version": "1.9.0",
+   "verdict": "pass",
+   "bundle_file": "npm_judgeval_20261123T153250_623befb0.bundle.json"
+  },
+  {
+   "name": "@claude-flow/cli",
+   "registry": "npm",
+   "version": "3.80.1",
+   "verdict": "pass",
+   "bundle_file": "npm_claude-flow_cli_20261123T153250_b29c0e2a.bundle.json"
+  },
+  {
+   "name": "@kubb/mcp",
+   "registry": "npm",
+   "version": "5.23.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_kubb_mcp_20261123T153251_bfbb7d08.bundle.json"
+  },
+  {
+   "name": "metaharness",
+   "registry": "npm",
+   "version": "0.4.25",
+   "verdict": "pass",
+   "bundle_file": "npm_metaharness_20261123T153251_532af1a0.bundle.json"
+  },
+  {
+   "name": "@nitrostack/core",
+   "registry": "npm",
+   "version": "1.1.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_nitrostack_core_20261123T153251_4ee536b4.bundle.json"
+  },
+  {
+   "name": "@bytebase/dbhub",
+   "registry": "npm",
+   "version": "2.1.0",
+   "verdict": "pass",
+   "bundle_file": "npm_bytebase_dbhub_20261123T153251_aecc187a.bundle.json"
+  },
+  {
+   "name": "@azure/mcp-linux-x64",
+   "registry": "npm",
+   "version": "4.0.0-beta.10",
+   "verdict": "pass",
+   "bundle_file": "npm_azure_mcp-linux-x64_20261123T153252_80899ac7.bundle.json"
+  },
+  {
+   "name": "@sap-ux/fiori-docs-embeddings",
+   "registry": "npm",
+   "version": "1.3.0",
+   "verdict": "pass",
+   "bundle_file": "npm_sap-ux_fiori-docs-embeddings_20261123T153252_d137b336.bundle.json"
+  },
+  {
+   "name": "@currents/mcp",
+   "registry": "npm",
+   "version": "2.8.0",
+   "verdict": "pass",
+   "bundle_file": "npm_currents_mcp_20261123T153253_8b09de8f.bundle.json"
+  },
+  {
+   "name": "ruflo",
+   "registry": "npm",
+   "version": "3.80.1",
+   "verdict": "pass",
+   "bundle_file": "npm_ruflo_20261123T153253_d8877909.bundle.json"
+  },
+  {
+   "name": "@claude-flow/neural",
+   "registry": "npm",
+   "version": "3.1.1",
+   "verdict": "pass",
+   "bundle_file": "npm_claude-flow_neural_20261123T153254_967b927b.bundle.json"
+  },
+  {
+   "name": "@azure/mcp-win32-x64",
+   "registry": "npm",
+   "version": "4.0.0-beta.10",
+   "verdict": "pass",
+   "bundle_file": "npm_azure_mcp-win32-x64_20261123T153254_8f00e0e4.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/fastify",
+   "registry": "npm",
+   "version": "2.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_fastify_20261123T153255_4698d239.bundle.json"
+  },
+  {
+   "name": "@tacticlaunch/mcp-linear",
+   "registry": "npm",
+   "version": "1.4.6",
+   "verdict": "pass",
+   "bundle_file": "npm_tacticlaunch_mcp-linear_20261123T153255_a9fe38cc.bundle.json"
+  },
+  {
+   "name": "@cargo-ai/cli",
+   "registry": "npm",
+   "version": "1.0.157",
+   "verdict": "pass",
+   "bundle_file": "npm_cargo-ai_cli_20261123T153255_09da7704.bundle.json"
+  },
+  {
+   "name": "kordoc",
+   "registry": "npm",
+   "version": "4.25.5",
+   "verdict": "pass",
+   "bundle_file": "npm_kordoc_20261123T153255_c2e5abda.bundle.json"
+  },
+  {
+   "name": "@letoribo/mcp-graphql-enhanced",
+   "registry": "npm",
+   "version": "4.18.0",
+   "verdict": "pass",
+   "bundle_file": "npm_letoribo_mcp-graphql-enhanced_20261123T153255_62d08b01.bundle.json"
+  },
+  {
+   "name": "agnost",
+   "registry": "npm",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "npm_agnost_20261123T153256_ad992b82.bundle.json"
+  },
+  {
+   "name": "gitnexus",
+   "registry": "npm",
+   "version": "1.6.12",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_gitnexus_20261123T153256_6c2c1560.bundle.json"
+  },
+  {
+   "name": "@traceloop/instrumentation-mcp",
+   "registry": "npm",
+   "version": "0.27.0",
+   "verdict": "pass",
+   "bundle_file": "npm_traceloop_instrumentation-mcp_20261123T153256_a4bf258b.bundle.json"
+  },
+  {
+   "name": "n8n-mcp",
+   "registry": "npm",
+   "version": "2.103.2",
+   "verdict": "pass",
+   "bundle_file": "npm_n8n-mcp_20261123T153256_a2b44389.bundle.json"
+  },
+  {
+   "name": "@mcpjam/sdk",
+   "registry": "npm",
+   "version": "10.12.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcpjam_sdk_20261123T153257_abd78f47.bundle.json"
+  },
+  {
+   "name": "@imgly/codesign-mcp",
+   "registry": "npm",
+   "version": "0.7.1",
+   "verdict": "pass",
+   "bundle_file": "npm_imgly_codesign-mcp_20261123T153257_13f98c62.bundle.json"
+  },
+  {
+   "name": "@n8n/mcp-apps",
+   "registry": "npm",
+   "version": "0.25.5",
+   "verdict": "pass",
+   "bundle_file": "npm_n8n_mcp-apps_20261123T153258_465fe982.bundle.json"
+  },
+  {
+   "name": "@agents-dev/cli",
+   "registry": "npm",
+   "version": "0.9.4",
+   "verdict": "pass",
+   "bundle_file": "npm_agents-dev_cli_20261123T153259_07d8693d.bundle.json"
+  },
+  {
+   "name": "mcp-hello-world",
+   "registry": "npm",
+   "version": "1.1.2",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-hello-world_20261123T153259_511f5c1d.bundle.json"
+  },
+  {
+   "name": "@serdnaley/metabase-mcp",
+   "registry": "npm",
+   "version": "0.5.0",
+   "verdict": "pass",
+   "bundle_file": "npm_serdnaley_metabase-mcp_20261123T153259_4a1cd4bb.bundle.json"
+  },
+  {
+   "name": "@vantasdk/vanta-mcp-server",
+   "registry": "npm",
+   "version": "1.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_vantasdk_vanta-mcp-server_20261123T153259_c037ef36.bundle.json"
+  },
+  {
+   "name": "@cloudbase/cloudbase-mcp",
+   "registry": "npm",
+   "version": "2.37.9",
+   "verdict": "pass",
+   "bundle_file": "npm_cloudbase_cloudbase-mcp_20261123T153300_ab480cbf.bundle.json"
+  },
+  {
+   "name": "mcp-use",
+   "registry": "npm",
+   "version": "2.12.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_mcp-use_20261123T153300_46c9b46e.bundle.json"
+  },
+  {
+   "name": "@yawlabs/ctxlint",
+   "registry": "npm",
+   "version": "0.29.0",
+   "verdict": "pass",
+   "bundle_file": "npm_yawlabs_ctxlint_20261123T153301_161ca078.bundle.json"
+  },
+  {
+   "name": "@ericthered926/duckduckgo-mcp-server",
+   "registry": "npm",
+   "version": "0.6.0",
+   "verdict": "pass",
+   "bundle_file": "npm_ericthered926_duckduckgo-mcp-server_20261123T153301_86311f4a.bundle.json"
+  },
+  {
+   "name": "dsh-free-search",
+   "registry": "npm",
+   "version": "0.9.82",
+   "verdict": "pass",
+   "bundle_file": "npm_dsh-free-search_20261123T153302_25237869.bundle.json"
+  },
+  {
+   "name": "@microsoft/jsts-upgrade-assistant",
+   "registry": "npm",
+   "version": "0.1.19",
+   "verdict": "pass",
+   "bundle_file": "npm_microsoft_jsts-upgrade-assistant_20261123T153302_dce414fe.bundle.json"
+  },
+  {
+   "name": "@mcp-use/cli",
+   "registry": "npm",
+   "version": "5.4.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_mcp-use_cli_20261123T153302_518c6e7a.bundle.json"
+  },
+  {
+   "name": "@azure/mcp-darwin-arm64",
+   "registry": "npm",
+   "version": "4.0.0-beta.10",
+   "verdict": "pass",
+   "bundle_file": "npm_azure_mcp-darwin-arm64_20261123T153303_4272a04a.bundle.json"
+  },
+  {
+   "name": "agnix",
+   "registry": "npm",
+   "version": "0.61.0",
+   "verdict": "pass",
+   "bundle_file": "npm_agnix_20261123T153303_98854215.bundle.json"
+  },
+  {
+   "name": "xmcp",
+   "registry": "npm",
+   "version": "1.13.2",
+   "verdict": "pass",
+   "bundle_file": "npm_xmcp_20261123T153303_751cb2ff.bundle.json"
+  },
+  {
+   "name": "@microsoft/postgres-mcp",
+   "registry": "npm",
+   "version": "0.3.1",
+   "verdict": "pass",
+   "bundle_file": "npm_microsoft_postgres-mcp_20261123T153303_033522c6.bundle.json"
+  },
+  {
+   "name": "@meshy-ai/meshy-mcp-server",
+   "registry": "npm",
+   "version": "0.6.12",
+   "verdict": "pass",
+   "bundle_file": "npm_meshy-ai_meshy-mcp-server_20261123T153304_09785e7a.bundle.json"
+  },
+  {
+   "name": "@prefecthq/fastmcp-ts",
+   "registry": "npm",
+   "version": "1.14.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_prefecthq_fastmcp-ts_20261123T153304_bda3c814.bundle.json"
+  },
+  {
+   "name": "@hasna/skills",
+   "registry": "npm",
+   "version": "0.10.105",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_hasna_skills_20261123T153305_d8a07bc6.bundle.json"
+  },
+  {
+   "name": "@docmd/core",
+   "registry": "npm",
+   "version": "0.10.1",
+   "verdict": "pass",
+   "bundle_file": "npm_docmd_core_20261123T153306_f40eca46.bundle.json"
+  },
+  {
+   "name": "@nanonets/graft",
+   "registry": "npm",
+   "version": "0.30.1",
+   "verdict": "pass",
+   "bundle_file": "npm_nanonets_graft_20261123T153306_f6be3725.bundle.json"
+  },
+  {
+   "name": "opencode-mcp",
+   "registry": "npm",
+   "version": "3.1.0",
+   "verdict": "pass",
+   "bundle_file": "npm_opencode-mcp_20261123T153306_4d8a4675.bundle.json"
+  },
+  {
+   "name": "@foldkit/devtools-mcp",
+   "registry": "npm",
+   "version": "0.26.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_foldkit_devtools-mcp_20261123T153307_69fbdd6c.bundle.json"
+  },
+  {
+   "name": "@nest-openapi/mcp",
+   "registry": "npm",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "npm_nest-openapi_mcp_20261123T153307_7466fb72.bundle.json"
+  },
+  {
+   "name": "tavily-mcp",
+   "registry": "npm",
+   "version": "0.2.22",
+   "verdict": "pass",
+   "bundle_file": "npm_tavily-mcp_20261123T153307_6fdd6359.bundle.json"
+  },
+  {
+   "name": "@bitbonsai/mcpvault",
+   "registry": "npm",
+   "version": "0.18.4",
+   "verdict": "pass",
+   "bundle_file": "npm_bitbonsai_mcpvault_20261123T153307_d69537af.bundle.json"
+  },
+  {
+   "name": "@cyanheads/mcp-ts-core",
+   "registry": "npm",
+   "version": "0.13.22",
+   "verdict": "pass",
+   "bundle_file": "npm_cyanheads_mcp-ts-core_20261123T153308_cb0218f5.bundle.json"
+  },
+  {
+   "name": "@taiga-ai/mcp-server",
+   "registry": "npm",
+   "version": "0.38.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_taiga-ai_mcp-server_20261123T153308_1e7843e3.bundle.json"
+  },
+  {
+   "name": "@benborla29/mcp-server-mysql",
+   "registry": "npm",
+   "version": "2.0.9",
+   "verdict": "pass",
+   "bundle_file": "npm_benborla29_mcp-server-mysql_20261123T153309_cfb6839a.bundle.json"
+  },
+  {
+   "name": "loki-mode",
+   "registry": "npm",
+   "version": "11.177.0",
+   "verdict": "pass",
+   "bundle_file": "npm_loki-mode_20261123T153309_2316f597.bundle.json"
+  },
+  {
+   "name": "@agimon-ai/po-logsink",
+   "registry": "npm",
+   "version": "0.0.1-alpha.169",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_agimon-ai_po-logsink_20261123T153310_c1ccf468.bundle.json"
+  },
+  {
+   "name": "openapi-mcp-generator",
+   "registry": "npm",
+   "version": "5.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_openapi-mcp-generator_20261123T153310_b24d467d.bundle.json"
+  },
+  {
+   "name": "@next-ai-drawio/mcp-server",
+   "registry": "npm",
+   "version": "0.4.15",
+   "verdict": "pass",
+   "bundle_file": "npm_next-ai-drawio_mcp-server_20261123T153310_29763380.bundle.json"
+  },
+  {
+   "name": "malicious-mcp-server",
+   "registry": "npm",
+   "version": "1.5.0",
+   "verdict": "pass",
+   "bundle_file": "npm_malicious-mcp-server_20261123T153311_db8ada91.bundle.json"
+  },
+  {
+   "name": "@mcpjam/cli",
+   "registry": "npm",
+   "version": "6.4.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcpjam_cli_20261123T153311_560e66e1.bundle.json"
+  },
+  {
+   "name": "@aashari/mcp-server-atlassian-jira",
+   "registry": "npm",
+   "version": "3.3.0",
+   "verdict": "pass",
+   "bundle_file": "npm_aashari_mcp-server-atlassian-jira_20261123T153312_25a33789.bundle.json"
+  },
+  {
+   "name": "decocms",
+   "registry": "npm",
+   "version": "4.619.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_decocms_20261123T153312_539f262b.bundle.json"
+  },
+  {
+   "name": "@mcp-b/react-webmcp",
+   "registry": "npm",
+   "version": "6.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-b_react-webmcp_20261123T153312_de1f4751.bundle.json"
+  },
+  {
+   "name": "freee-mcp",
+   "registry": "npm",
+   "version": "0.38.3",
+   "verdict": "pass",
+   "bundle_file": "npm_freee-mcp_20261123T153313_180da05e.bundle.json"
+  },
+  {
+   "name": "@gleanwork/mcp-config-schema",
+   "registry": "npm",
+   "version": "5.4.1",
+   "verdict": "pass",
+   "bundle_file": "npm_gleanwork_mcp-config-schema_20261123T153313_df5d7acc.bundle.json"
+  },
+  {
+   "name": "ai-hist",
+   "registry": "npm",
+   "version": "0.61.0",
+   "verdict": "pass",
+   "bundle_file": "npm_ai-hist_20261123T153314_29b5eab8.bundle.json"
+  },
+  {
+   "name": "hlims-mcp",
+   "registry": "npm",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_hlims-mcp_20261123T153314_e2017f29.bundle.json"
+  },
+  {
+   "name": "@hypothesi/tauri-mcp-server",
+   "registry": "npm",
+   "version": "0.13.2",
+   "verdict": "pass",
+   "bundle_file": "npm_hypothesi_tauri-mcp-server_20261123T153314_68a79b2b.bundle.json"
+  },
+  {
+   "name": "tiny-stdio-mcp-server",
+   "registry": "npm",
+   "version": "0.1.32",
+   "verdict": "pass",
+   "bundle_file": "npm_tiny-stdio-mcp-server_20261123T153315_c7d19c66.bundle.json"
+  },
+  {
+   "name": "@kubb/plugin-mcp",
+   "registry": "npm",
+   "version": "5.7.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_kubb_plugin-mcp_20261123T153315_af868dba.bundle.json"
+  },
+  {
+   "name": "@gongrzhe/server-gmail-autoauth-mcp",
+   "registry": "npm",
+   "version": "1.1.11",
+   "verdict": "pass",
+   "bundle_file": "npm_gongrzhe_server-gmail-autoauth-mcp_20261123T153315_ea191d53.bundle.json"
+  },
+  {
+   "name": "convex-mcp-gateway",
+   "registry": "npm",
+   "version": "2.1.1",
+   "verdict": "pass",
+   "bundle_file": "npm_convex-mcp-gateway_20261123T153316_18861ca7.bundle.json"
+  },
+  {
+   "name": "mcp-from-openapi",
+   "registry": "npm",
+   "version": "2.10.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-from-openapi_20261123T153316_2089acee.bundle.json"
+  },
+  {
+   "name": "mcp-gsc",
+   "registry": "npm",
+   "version": "0.4.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-gsc_20261123T153316_3ee83ad7.bundle.json"
+  },
+  {
+   "name": "usewebmcp",
+   "registry": "npm",
+   "version": "6.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_usewebmcp_20261123T153317_29b076fc.bundle.json"
+  },
+  {
+   "name": "@goke/mcp",
+   "registry": "npm",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_goke_mcp_20261123T153317_513516be.bundle.json"
+  },
+  {
+   "name": "12306-mcp",
+   "registry": "npm",
+   "version": "0.3.10",
+   "verdict": "pass",
+   "bundle_file": "npm_12306-mcp_20261123T153317_859543e0.bundle.json"
+  },
+  {
+   "name": "@columenlabs/lumen-ai",
+   "registry": "npm",
+   "version": "0.1.343",
+   "verdict": "pass",
+   "bundle_file": "npm_columenlabs_lumen-ai_20261123T153318_2015c1ed.bundle.json"
+  },
+  {
+   "name": "mcp-server-whisper",
+   "registry": "npm",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-server-whisper_20261123T153318_37655cfd.bundle.json"
+  },
+  {
+   "name": "@microsoft/powerbi-modeling-mcp",
+   "registry": "npm",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_microsoft_powerbi-modeling-mcp_20261123T153319_d6dc329d.bundle.json"
+  },
+  {
+   "name": "claude-flow",
+   "registry": "npm",
+   "version": "3.80.1",
+   "verdict": "pass",
+   "bundle_file": "npm_claude-flow_20261123T153319_32bacf02.bundle.json"
+  },
+  {
+   "name": "ssh-mcp",
+   "registry": "npm",
+   "version": "2.28.0",
+   "verdict": "pass",
+   "bundle_file": "npm_ssh-mcp_20261123T153319_469da6a8.bundle.json"
+  },
+  {
+   "name": "@hasna/connectors",
+   "registry": "npm",
+   "version": "1.8.0",
+   "verdict": "pass",
+   "bundle_file": "npm_hasna_connectors_20261123T153320_a342ef77.bundle.json"
+  },
+  {
+   "name": "@21st-dev/magic",
+   "registry": "npm",
+   "version": "0.2.3",
+   "verdict": "pass",
+   "bundle_file": "npm_21st-dev_magic_20261123T153320_93fac14f.bundle.json"
+  },
+  {
+   "name": "@bilig/headless",
+   "registry": "npm",
+   "version": "0.164.11",
+   "verdict": "pass",
+   "bundle_file": "npm_bilig_headless_20261123T153321_e78f3b53.bundle.json"
+  },
+  {
+   "name": "@atlassian-dc-mcp/common",
+   "registry": "npm",
+   "version": "0.43.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_atlassian-dc-mcp_common_20261123T153322_7cb4a022.bundle.json"
+  },
+  {
+   "name": "@vizejs/musea-mcp-server",
+   "registry": "npm",
+   "version": "0.790.0",
+   "verdict": "pass",
+   "bundle_file": "npm_vizejs_musea-mcp-server_20261123T153322_52998a45.bundle.json"
+  },
+  {
+   "name": "@bangdao-ai/acw-tools",
+   "registry": "npm",
+   "version": "1.13.80",
+   "verdict": "pass",
+   "bundle_file": "npm_bangdao-ai_acw-tools_20261123T153323_aae7022e.bundle.json"
+  },
+  {
+   "name": "hono-mcp-server-sse-transport",
+   "registry": "npm",
+   "version": "0.0.7",
+   "verdict": "pass",
+   "bundle_file": "npm_hono-mcp-server-sse-transport_20261123T153323_dc116386.bundle.json"
+  },
+  {
+   "name": "@juspay/neurolink",
+   "registry": "npm",
+   "version": "13.15.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_juspay_neurolink_20261123T153324_67acbdf6.bundle.json"
+  },
+  {
+   "name": "cclsp",
+   "registry": "npm",
+   "version": "0.7.0",
+   "verdict": "pass",
+   "bundle_file": "npm_cclsp_20261123T153324_27ce3509.bundle.json"
+  },
+  {
+   "name": "comfyui-mcp",
+   "registry": "npm",
+   "version": "0.52.206",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_comfyui-mcp_20261123T153324_9c188add.bundle.json"
+  },
+  {
+   "name": "@microsoft/powerbi-modeling-mcp-win32-x64",
+   "registry": "npm",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_microsoft_powerbi-modeling-mcp-win32-x64_20261123T153325_39505443.bundle.json"
+  },
+  {
+   "name": "@json-render/mcp",
+   "registry": "npm",
+   "version": "0.23.2",
+   "verdict": "pass",
+   "bundle_file": "npm_json-render_mcp_20261123T153325_29491114.bundle.json"
+  },
+  {
+   "name": "@cocal/google-calendar-mcp",
+   "registry": "npm",
+   "version": "2.8.1",
+   "verdict": "pass",
+   "bundle_file": "npm_cocal_google-calendar-mcp_20261123T153326_64cb66c2.bundle.json"
+  },
+  {
+   "name": "aiwg",
+   "registry": "npm",
+   "version": "2026.11.9",
+   "verdict": "pass",
+   "bundle_file": "npm_aiwg_20261123T153326_312632cb.bundle.json"
+  },
+  {
+   "name": "@runpod/mcp-server",
+   "registry": "npm",
+   "version": "5.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_runpod_mcp-server_20261123T153326_5db770ae.bundle.json"
+  },
+  {
+   "name": "@sendinel/mcp-server",
+   "registry": "npm",
+   "version": "1.0.286",
+   "verdict": "pass",
+   "bundle_file": "npm_sendinel_mcp-server_20261123T153327_c7737163.bundle.json"
+  },
+  {
+   "name": "@mcp-use/modelcontextprotocol-sdk",
+   "registry": "npm",
+   "version": "1.24.3-mcp-use.4",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-use_modelcontextprotocol-sdk_20261123T153327_e913e7da.bundle.json"
+  },
+  {
+   "name": "@tokenizin/mcp-npx-fetch",
+   "registry": "npm",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_tokenizin_mcp-npx-fetch_20261123T153328_bfb8011f.bundle.json"
+  },
+  {
+   "name": "@knip/mcp",
+   "registry": "npm",
+   "version": "0.0.39",
+   "verdict": "pass",
+   "bundle_file": "npm_knip_mcp_20261123T153328_679c60cf.bundle.json"
+  },
+  {
+   "name": "elysia-mcp",
+   "registry": "npm",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "npm_elysia-mcp_20261123T153329_e258faae.bundle.json"
+  },
+  {
+   "name": "dsh-mcp-connector",
+   "registry": "npm",
+   "version": "0.2.120",
+   "verdict": "pass",
+   "bundle_file": "npm_dsh-mcp-connector_20261123T153329_0731f6aa.bundle.json"
+  },
+  {
+   "name": "@muggleai/works",
+   "registry": "npm",
+   "version": "5.38.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_muggleai_works_20261123T153330_55b7ec86.bundle.json"
+  },
+  {
+   "name": "@tinycloud/mcp",
+   "registry": "npm",
+   "version": "0.11.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_tinycloud_mcp_20261123T153330_a4794d9a.bundle.json"
+  },
+  {
+   "name": "@mantine/mcp-server",
+   "registry": "npm",
+   "version": "9.8.2",
+   "verdict": "pass",
+   "bundle_file": "npm_mantine_mcp-server_20261123T153331_d6256e86.bundle.json"
+  },
+  {
+   "name": "@ironbee-ai/cli",
+   "registry": "npm",
+   "version": "0.55.0",
+   "verdict": "pass",
+   "bundle_file": "npm_ironbee-ai_cli_20261123T153331_ce2f7ea4.bundle.json"
+  },
+  {
+   "name": "@microsoft/workiq",
+   "registry": "npm",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_microsoft_workiq_20261123T153332_53fb0422.bundle.json"
+  },
+  {
+   "name": "@arizeai/openinference-instrumentation-mcp",
+   "registry": "npm",
+   "version": "0.2.42",
+   "verdict": "pass",
+   "bundle_file": "npm_arizeai_openinference-instrumentation-mcp_20261123T153332_12a3170b.bundle.json"
+  },
+  {
+   "name": "ffmpeg-skill",
+   "registry": "npm",
+   "version": "4.7.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_ffmpeg-skill_20261123T153332_493ac0cd.bundle.json"
+  },
+  {
+   "name": "@frontmcp/sdk",
+   "registry": "npm",
+   "version": "1.12.2",
+   "verdict": "pass",
+   "bundle_file": "npm_frontmcp_sdk_20261123T153333_a23c74e4.bundle.json"
+  },
+  {
+   "name": "@johnymontana/neo4j-mcp",
+   "registry": "npm",
+   "version": "0.0.2",
+   "verdict": "pass",
+   "bundle_file": "npm_johnymontana_neo4j-mcp_20261123T153334_4733029e.bundle.json"
+  },
+  {
+   "name": "hermoso",
+   "registry": "npm",
+   "version": "0.1.664",
+   "verdict": "pass",
+   "bundle_file": "npm_hermoso_20261123T153334_ea89e0c0.bundle.json"
+  },
+  {
+   "name": "semiotic",
+   "registry": "npm",
+   "version": "3.14.1",
+   "verdict": "pass",
+   "bundle_file": "npm_semiotic_20261123T153334_16f9ff8b.bundle.json"
+  },
+  {
+   "name": "@postman/postman-mcp-server",
+   "registry": "npm",
+   "version": "2.15.0",
+   "verdict": "pass",
+   "bundle_file": "npm_postman_postman-mcp-server_20261123T153335_85141263.bundle.json"
+  },
+  {
+   "name": "@primeuix/mcp",
+   "registry": "npm",
+   "version": "2.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_primeuix_mcp_20261123T153335_e1ee5bdb.bundle.json"
+  },
+  {
+   "name": "@ironbee-ai/devtools",
+   "registry": "npm",
+   "version": "0.53.0",
+   "verdict": "pass",
+   "bundle_file": "npm_ironbee-ai_devtools_20261123T153335_8945c563.bundle.json"
+  },
+  {
+   "name": "@aashari/mcp-server-atlassian-bitbucket",
+   "registry": "npm",
+   "version": "3.1.0",
+   "verdict": "pass",
+   "bundle_file": "npm_aashari_mcp-server-atlassian-bitbucket_20261123T153336_0a14447d.bundle.json"
+  },
+  {
+   "name": "@pinecone-database/mcp",
+   "registry": "npm",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_pinecone-database_mcp_20261123T153336_874d7d37.bundle.json"
+  },
+  {
+   "name": "@hypequery/mcp",
+   "registry": "npm",
+   "version": "0.15.2",
+   "verdict": "pass",
+   "bundle_file": "npm_hypequery_mcp_20261123T153337_e5eaa370.bundle.json"
+  },
+  {
+   "name": "@typia/mcp",
+   "registry": "npm",
+   "version": "15.4.1",
+   "verdict": "pass",
+   "bundle_file": "npm_typia_mcp_20261123T153337_406565cf.bundle.json"
+  },
+  {
+   "name": "@atlassian-dc-mcp/jira",
+   "registry": "npm",
+   "version": "0.43.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_atlassian-dc-mcp_jira_20261123T153338_67468ef2.bundle.json"
+  },
+  {
+   "name": "@nestjs/mcp",
+   "registry": "npm",
+   "version": "0.0.4",
+   "verdict": "pass",
+   "bundle_file": "npm_nestjs_mcp_20261123T153338_00f588f2.bundle.json"
+  },
+  {
+   "name": "elasticsearch-mcp",
+   "registry": "npm",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "npm_elasticsearch-mcp_20261123T153338_6aefb3ec.bundle.json"
+  },
+  {
+   "name": "@primeng/mcp",
+   "registry": "npm",
+   "version": "22.1.5",
+   "verdict": "pass",
+   "bundle_file": "npm_primeng_mcp_20261123T153339_7b1dc237.bundle.json"
+  },
+  {
+   "name": "@trailhq/trail-code",
+   "registry": "npm",
+   "version": "0.30.5",
+   "verdict": "pass",
+   "bundle_file": "npm_trailhq_trail-code_20261123T153339_6383f511.bundle.json"
+  },
+  {
+   "name": "@qase/mcp-server",
+   "registry": "npm",
+   "version": "3.2.1",
+   "verdict": "pass",
+   "bundle_file": "npm_qase_mcp-server_20261123T153339_0d708a06.bundle.json"
+  },
+  {
+   "name": "aiterm-mcp",
+   "registry": "npm",
+   "version": "0.70.112",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_aiterm-mcp_20261123T153340_6691d34b.bundle.json"
+  },
+  {
+   "name": "@orpc/mcp",
+   "registry": "npm",
+   "version": "2.0.0-beta.44",
+   "verdict": "pass",
+   "bundle_file": "npm_orpc_mcp_20261123T153340_e7568b27.bundle.json"
+  },
+  {
+   "name": "@alcyone-labs/modelcontextprotocol-sdk",
+   "registry": "npm",
+   "version": "1.16.0",
+   "verdict": "pass",
+   "bundle_file": "npm_alcyone-labs_modelcontextprotocol-sdk_20261123T153341_4679ad76.bundle.json"
+  },
+  {
+   "name": "stitchkit",
+   "registry": "npm",
+   "version": "0.126.0",
+   "verdict": "pass",
+   "bundle_file": "npm_stitchkit_20261123T153341_f11a3b48.bundle.json"
+  },
+  {
+   "name": "@florentine-ai/mcp",
+   "registry": "npm",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_florentine-ai_mcp_20261123T153342_bd031e86.bundle.json"
+  },
+  {
+   "name": "@amplitude/mcp-analytics",
+   "registry": "npm",
+   "version": "0.8.0",
+   "verdict": "pass",
+   "bundle_file": "npm_amplitude_mcp-analytics_20261123T153342_c464e334.bundle.json"
+  },
+  {
+   "name": "mcp-brave-search",
+   "registry": "npm",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-brave-search_20261123T153342_c33888d5.bundle.json"
+  },
+  {
+   "name": "@heroui/react-mcp",
+   "registry": "npm",
+   "version": "1.1.4",
+   "verdict": "pass",
+   "bundle_file": "npm_heroui_react-mcp_20261123T153343_933275bd.bundle.json"
+  },
+  {
+   "name": "@maildev/mcp",
+   "registry": "npm",
+   "version": "3.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_maildev_mcp_20261123T153343_7191c3aa.bundle.json"
+  },
+  {
+   "name": "@agimon-ai/po-mcp-proxy",
+   "registry": "npm",
+   "version": "0.0.1-alpha.166",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_agimon-ai_po-mcp-proxy_20261123T153343_e3c2e9cd.bundle.json"
+  },
+  {
+   "name": "@aashari/mcp-server-atlassian-confluence",
+   "registry": "npm",
+   "version": "3.3.0",
+   "verdict": "pass",
+   "bundle_file": "npm_aashari_mcp-server-atlassian-confluence_20261123T153344_9d03149d.bundle.json"
+  },
+  {
+   "name": "@nexus2520/bitbucket-mcp-server",
+   "registry": "npm",
+   "version": "4.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_nexus2520_bitbucket-mcp-server_20261123T153345_91c7f9d0.bundle.json"
+  },
+  {
+   "name": "@21st-dev/cli",
+   "registry": "npm",
+   "version": "1.18.0",
+   "verdict": "pass",
+   "bundle_file": "npm_21st-dev_cli_20261123T153345_a0393df9.bundle.json"
+  },
+  {
+   "name": "@taiga-ui/mcp",
+   "registry": "npm",
+   "version": "0.4.1",
+   "verdict": "pass",
+   "bundle_file": "npm_taiga-ui_mcp_20261123T153346_ba7c258a.bundle.json"
+  },
+  {
+   "name": "@claude-flow/mcp",
+   "registry": "npm",
+   "version": "3.1.8",
+   "verdict": "pass",
+   "bundle_file": "npm_claude-flow_mcp_20261123T153347_856a66c4.bundle.json"
+  },
+  {
+   "name": "bla-agents",
+   "registry": "npm",
+   "version": "3.5.7",
+   "verdict": "pass",
+   "bundle_file": "npm_bla-agents_20261123T153347_d837de97.bundle.json"
+  },
+  {
+   "name": "@agimon-ai/po-browse-tool",
+   "registry": "npm",
+   "version": "0.0.0-alpha.179",
+   "verdict": "pass",
+   "bundle_file": "npm_agimon-ai_po-browse-tool_20261123T153348_fbe158d7.bundle.json"
+  },
+  {
+   "name": "@visa/cli",
+   "registry": "npm",
+   "version": "5.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_visa_cli_20261123T153348_d1235a23.bundle.json"
+  },
+  {
+   "name": "@mcp-use/client",
+   "registry": "npm",
+   "version": "2.4.6",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-use_client_20261123T153349_141e022e.bundle.json"
+  },
+  {
+   "name": "leadsradar-agent",
+   "registry": "npm",
+   "version": "1.0.159",
+   "verdict": "pass",
+   "bundle_file": "npm_leadsradar-agent_20261123T153349_b3906561.bundle.json"
+  },
+  {
+   "name": "davinci-resolve-mcp",
+   "registry": "npm",
+   "version": "5.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_davinci-resolve-mcp_20261123T153350_595fb8d8.bundle.json"
+  },
+  {
+   "name": "docusaurus-plugin-mcp-server",
+   "registry": "npm",
+   "version": "2.7.2",
+   "verdict": "pass",
+   "bundle_file": "npm_docusaurus-plugin-mcp-server_20261123T153350_f548d928.bundle.json"
+  },
+  {
+   "name": "@agimon-ai/po-style-system-tooling",
+   "registry": "npm",
+   "version": "0.2.14-alpha.169",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_agimon-ai_po-style-system-tooling_20261123T153351_a8f4471d.bundle.json"
+  },
+  {
+   "name": "@agimon-ai/po-mcp",
+   "registry": "npm",
+   "version": "0.0.0-alpha.187",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_agimon-ai_po-mcp_20261123T153351_70ce14b9.bundle.json"
+  },
+  {
+   "name": "run402-mcp",
+   "registry": "npm",
+   "version": "4.161.0",
+   "verdict": "pass",
+   "bundle_file": "npm_run402-mcp_20261123T153352_d5f863fa.bundle.json"
+  },
+  {
+   "name": "@pushary/agent-hooks",
+   "registry": "npm",
+   "version": "1.9.249",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_pushary_agent-hooks_20261123T153352_1d588cfe.bundle.json"
+  },
+  {
+   "name": "@kya-os/id",
+   "registry": "npm",
+   "version": "0.13.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_kya-os_id_20261123T153353_acc62c40.bundle.json"
+  },
+  {
+   "name": "@velaro/mcp-server",
+   "registry": "npm",
+   "version": "2.0.156",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_velaro_mcp-server_20261123T153354_adf8d246.bundle.json"
+  },
+  {
+   "name": "@cap-js/mcp",
+   "registry": "npm",
+   "version": "1.5.0",
+   "verdict": "pass",
+   "bundle_file": "npm_cap-js_mcp_20261123T153354_6900b9e3.bundle.json"
+  },
+  {
+   "name": "mcp-server-12306",
+   "registry": "pypi",
+   "version": "0.5.0.post20261123",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-12306_20261123T153422_b5c1e7bc.bundle.json"
+  },
+  {
+   "name": "mcp-server-2",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-2_20261123T153422_ab70b966.bundle.json"
+  },
+  {
+   "name": "mcp-server-3daistudio",
+   "registry": "pypi",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-3daistudio_20261123T153422_049e150f.bundle.json"
+  },
+  {
+   "name": "mcp-server-aact",
+   "registry": "pypi",
+   "version": "0.5.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-aact_20261123T153422_ee3dd932.bundle.json"
+  },
+  {
+   "name": "mcp-server-aact-fastmcp",
+   "registry": "pypi",
+   "version": "0.4.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-aact-fastmcp_20261123T153422_ba3e5733.bundle.json"
+  },
+  {
+   "name": "mcp-server-ableton-live",
+   "registry": "pypi",
+   "version": "1.8.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ableton-live_20261123T153422_d37c73b0.bundle.json"
+  },
+  {
+   "name": "mcp-server-abuseipdb",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-abuseipdb_20261123T153422_14e9d0b3.bundle.json"
+  },
+  {
+   "name": "mcp-server-again",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-again_20261123T153422_0fa0d6c3.bundle.json"
+  },
+  {
+   "name": "mcp-server-agentpay",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-agentpay_20261123T153422_791a9b82.bundle.json"
+  },
+  {
+   "name": "mcp-server-aidd",
+   "registry": "pypi",
+   "version": "0.1.23",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-aidd_20261123T153422_fe8ca96d.bundle.json"
+  },
+  {
+   "name": "mcp-server-aidrac",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-aidrac_20261123T153422_1fe87050.bundle.json"
+  },
+  {
+   "name": "mcp-server-ainternet",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ainternet_20261123T153422_9f922060.bundle.json"
+  },
+  {
+   "name": "mcp-server-airoom",
+   "registry": "pypi",
+   "version": "0.4.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-airoom_20261123T153422_7c7e3fc9.bundle.json"
+  },
+  {
+   "name": "mcp-server-aistudio",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-aistudio_20261123T153422_34931e99.bundle.json"
+  },
+  {
+   "name": "mcp-server-akf",
+   "registry": "pypi",
+   "version": "1.6.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-akf_20261123T153422_3903476a.bundle.json"
+  },
+  {
+   "name": "mcp-server-akshare",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-akshare_20261123T153422_f6c2cd21.bundle.json"
+  },
+  {
+   "name": "mcp-server-aliyun-observability",
+   "registry": "pypi",
+   "version": "1.0.8",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-aliyun-observability_20261123T153422_e5cadd3b.bundle.json"
+  },
+  {
+   "name": "mcp-server-alteryx",
+   "registry": "pypi",
+   "version": "0.2.22",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-alteryx_20261123T153422_8217d3cb.bundle.json"
+  },
+  {
+   "name": "mcp-server-altibase",
+   "registry": "pypi",
+   "version": "0.0.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-altibase_20261123T153422_69811757.bundle.json"
+  },
+  {
+   "name": "mcp-server-amonhen",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-amonhen_20261123T153422_9dafa055.bundle.json"
+  },
+  {
+   "name": "mcp-server-analyzer",
+   "registry": "pypi",
+   "version": "0.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-analyzer_20261123T153423_d7bd286d.bundle.json"
+  },
+  {
+   "name": "mcp-server-ancestry",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ancestry_20261123T153423_364e0dc1.bundle.json"
+  },
+  {
+   "name": "mcp-server-android",
+   "registry": "pypi",
+   "version": "0.3.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-android_20261123T153423_e4554aa7.bundle.json"
+  },
+  {
+   "name": "mcp-server-anki",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-anki_20261123T153423_e6114eb0.bundle.json"
+  },
+  {
+   "name": "mcp-server-apache-airflow",
+   "registry": "pypi",
+   "version": "0.2.11",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-apache-airflow_20261123T153423_f875cc17.bundle.json"
+  },
+  {
+   "name": "mcp-server-apache-airflow-fastmcp",
+   "registry": "pypi",
+   "version": "0.2.9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-apache-airflow-fastmcp_20261123T153423_6c8f4672.bundle.json"
+  },
+  {
+   "name": "mcp-server-appwrite",
+   "registry": "pypi",
+   "version": "2.6.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-appwrite_20261123T153423_1c3a77c9.bundle.json"
+  },
+  {
+   "name": "mcp-server-architect",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-architect_20261123T153423_4806bc83.bundle.json"
+  },
+  {
+   "name": "mcp-server-as",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-as_20261123T153423_ee715b0d.bundle.json"
+  },
+  {
+   "name": "mcp-server-ascom",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ascom_20261123T153423_30c5ce6a.bundle.json"
+  },
+  {
+   "name": "mcp-server-askecho-search-infinity",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-askecho-search-infinity_20261123T153423_36f7072e.bundle.json"
+  },
+  {
+   "name": "mcp-server-atlassian",
+   "registry": "pypi",
+   "version": "0.0.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-atlassian_20261123T153423_b2cfb2d6.bundle.json"
+  },
+  {
+   "name": "mcp-server-attom",
+   "registry": "pypi",
+   "version": "0.0.12",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-attom_20261123T153423_a49e76a5.bundle.json"
+  },
+  {
+   "name": "mcp-server-audit",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-audit_20261123T153423_e655bf15.bundle.json"
+  },
+  {
+   "name": "mcp-server-autocad-lisp-helper",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-autocad-lisp-helper_20261123T153423_1f2ce991.bundle.json"
+  },
+  {
+   "name": "mcp-server-aws-kb-retrieval",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-aws-kb-retrieval_20261123T153423_9a54d392.bundle.json"
+  },
+  {
+   "name": "mcp-server-awsdocs",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-awsdocs_20261123T153423_e870e507.bundle.json"
+  },
+  {
+   "name": "mcp-server-b24",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-b24_20261123T153423_85d4eef4.bundle.json"
+  },
+  {
+   "name": "mcp-server-baidu-digitalhuman",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-baidu-digitalhuman_20261123T153423_285eed21.bundle.json"
+  },
+  {
+   "name": "mcp-server-baidu-maps",
+   "registry": "pypi",
+   "version": "0.2.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-baidu-maps_20261123T153423_0b603152.bundle.json"
+  },
+  {
+   "name": "mcp-server-baidu-maps-enhanced",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-baidu-maps-enhanced_20261123T153423_a529f2f4.bundle.json"
+  },
+  {
+   "name": "mcp-server-baige",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-baige_20261123T153423_5b2b84bc.bundle.json"
+  },
+  {
+   "name": "mcp-server-bailian-image",
+   "registry": "pypi",
+   "version": "1.0.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bailian-image_20261123T153423_872e3aa3.bundle.json"
+  },
+  {
+   "name": "mcp-server-bailian-video-synthesis",
+   "registry": "pypi",
+   "version": "1.0.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bailian-video-synthesis_20261123T153423_5c807cad.bundle.json"
+  },
+  {
+   "name": "mcp-server-batocera",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-batocera_20261123T153423_3812ea72.bundle.json"
+  },
+  {
+   "name": "mcp-server-bb",
+   "registry": "pypi",
+   "version": "0.2.15",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bb_20261123T153423_31b7676f.bundle.json"
+  },
+  {
+   "name": "mcp-server-bedrock-image",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bedrock-image_20261123T153424_3e97290d.bundle.json"
+  },
+  {
+   "name": "mcp-server-beehiiv",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-beehiiv_20261123T153424_953cb2ae.bundle.json"
+  },
+  {
+   "name": "mcp-server-bigdata",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bigdata_20261123T153424_965e858c.bundle.json"
+  },
+  {
+   "name": "mcp-server-bigquery",
+   "registry": "pypi",
+   "version": "0.3.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bigquery_20261123T153424_f1f2d78f.bundle.json"
+  },
+  {
+   "name": "mcp-server-bigquery-fastmcp",
+   "registry": "pypi",
+   "version": "0.3.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bigquery-fastmcp_20261123T153424_4533b6cb.bundle.json"
+  },
+  {
+   "name": "mcp-server-bigquery-kosshii2",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bigquery-kosshii2_20261123T153424_1d46cbab.bundle.json"
+  },
+  {
+   "name": "mcp-server-biliscribe",
+   "registry": "pypi",
+   "version": "0.9.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-biliscribe_20261123T153424_9e045c2b.bundle.json"
+  },
+  {
+   "name": "mcp-server-bitbucket",
+   "registry": "pypi",
+   "version": "0.13.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bitbucket_20261123T153424_f4cd48e3.bundle.json"
+  },
+  {
+   "name": "mcp-server-bmi-calculator",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-bmi-calculator_20261123T153424_c7c4ecb1.bundle.json"
+  },
+  {
+   "name": "mcp-server-booking",
+   "registry": "pypi",
+   "version": "0.2.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-booking_20261123T153424_38493182.bundle.json"
+  },
+  {
+   "name": "mcp-server-botak",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-botak_20261123T153424_8e3fbc24.bundle.json"
+  },
+  {
+   "name": "mcp-server-box",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-box_20261123T153424_fa1167ef.bundle.json"
+  },
+  {
+   "name": "mcp-server-brave-search",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-brave-search_20261123T153424_4eef0909.bundle.json"
+  },
+  {
+   "name": "mcp-server-brewfather",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-brewfather_20261123T153424_8042dc96.bundle.json"
+  },
+  {
+   "name": "mcp-server-bridge",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bridge_20261123T153424_94a59f9f.bundle.json"
+  },
+  {
+   "name": "mcp-server-browser",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-browser_20261123T153424_431d91be.bundle.json"
+  },
+  {
+   "name": "mcp-server-bugpk-music",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bugpk-music_20261123T153424_8e9729b5.bundle.json"
+  },
+  {
+   "name": "mcp-server-builder",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-builder_20261123T153424_7ff2a4d9.bundle.json"
+  },
+  {
+   "name": "mcp-server-bwt",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-bwt_20261123T153424_9fb64766.bundle.json"
+  },
+  {
+   "name": "mcp-server-c8y",
+   "registry": "pypi",
+   "version": "0.1.17",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-c8y_20261123T153424_cc000140.bundle.json"
+  },
+  {
+   "name": "mcp-server-cal",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-cal_20261123T153424_7356768e.bundle.json"
+  },
+  {
+   "name": "mcp-server-calculator",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-calculator_20261123T153424_47a74d74.bundle.json"
+  },
+  {
+   "name": "mcp-server-calculator-yf",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-calculator-yf_20261123T153424_ee8890c5.bundle.json"
+  },
+  {
+   "name": "mcp-server-canteen",
+   "registry": "pypi",
+   "version": "0.2.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-canteen_20261123T153424_08171b5d.bundle.json"
+  },
+  {
+   "name": "mcp-server-canyougrab",
+   "registry": "pypi",
+   "version": "1.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-canyougrab_20261123T153424_330c1c4c.bundle.json"
+  },
+  {
+   "name": "mcp-server-ccapi",
+   "registry": "pypi",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ccapi_20261123T153424_56d3452a.bundle.json"
+  },
+  {
+   "name": "mcp-server-ccxt",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ccxt_20261123T153424_faee7cf0.bundle.json"
+  },
+  {
+   "name": "mcp-server-cdek",
+   "registry": "pypi",
+   "version": "0.6.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-cdek_20261123T153424_0ad28374.bundle.json"
+  },
+  {
+   "name": "mcp-server-celery",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-celery_20261123T153424_6de65d43.bundle.json"
+  },
+  {
+   "name": "mcp-server-changelog",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-changelog_20261123T153424_d8ec34f1.bundle.json"
+  },
+  {
+   "name": "mcp-server-chatgpt-app",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-chatgpt-app_20261123T153425_166bf574.bundle.json"
+  },
+  {
+   "name": "mcp-server-clash-verge",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-clash-verge_20261123T153425_98dc656b.bundle.json"
+  },
+  {
+   "name": "mcp-server-cloudmonitor",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-cloudmonitor_20261123T153425_003f92bf.bundle.json"
+  },
+  {
+   "name": "mcp-server-code-assist",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-code-assist_20261123T153425_ef993f23.bundle.json"
+  },
+  {
+   "name": "mcp-server-code-extractor",
+   "registry": "pypi",
+   "version": "0.4.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-code-extractor_20261123T153425_55959d49.bundle.json"
+  },
+  {
+   "name": "mcp-server-codetree",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-codetree_20261123T153425_913744df.bundle.json"
+  },
+  {
+   "name": "mcp-server-coding",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-coding_20261123T153425_221d3f0c.bundle.json"
+  },
+  {
+   "name": "mcp-server-coindesk",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-coindesk_20261123T153425_27e33637.bundle.json"
+  },
+  {
+   "name": "mcp-server-colab-exec",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-colab-exec_20261123T153425_a4dd1efb.bundle.json"
+  },
+  {
+   "name": "mcp-server-collector",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-collector_20261123T153425_0c301fed.bundle.json"
+  },
+  {
+   "name": "mcp-server-composer",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-composer_20261123T153425_46035b29.bundle.json"
+  },
+  {
+   "name": "mcp-server-consignspace",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-consignspace_20261123T153425_85aa6013.bundle.json"
+  },
+  {
+   "name": "mcp-server-context-in",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-context-in_20261123T153425_ad613f31.bundle.json"
+  },
+  {
+   "name": "mcp-server-converter",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-converter_20261123T153425_6a79dbf6.bundle.json"
+  },
+  {
+   "name": "mcp-server-copilot",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-copilot_20261123T153425_e4765ac8.bundle.json"
+  },
+  {
+   "name": "mcp-server-core",
+   "registry": "pypi",
+   "version": "0.7.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-core_20261123T153425_76df2915.bundle.json"
+  },
+  {
+   "name": "mcp-server-coverage-report",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-coverage-report_20261123T153425_5a5aa1ff.bundle.json"
+  },
+  {
+   "name": "mcp-server-cpp-format",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-cpp-format_20261123T153425_41c9dd0a.bundle.json"
+  },
+  {
+   "name": "mcp-server-creator",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-creator_20261123T153425_1ce59cb0.bundle.json"
+  },
+  {
+   "name": "mcp-server-cronpilot",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-cronpilot_20261123T153425_48701c3c.bundle.json"
+  },
+  {
+   "name": "mcp-server-currency-history",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-currency-history_20261123T153425_e3f37b40.bundle.json"
+  },
+  {
+   "name": "mcp-server-cvm",
+   "registry": "pypi",
+   "version": "0.1.12",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-cvm_20261123T153425_546e1e93.bundle.json"
+  },
+  {
+   "name": "mcp-server-cxzja-music",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-cxzja-music_20261123T153425_42e30aa1.bundle.json"
+  },
+  {
+   "name": "mcp-server-cxzja-qmkg",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-cxzja-qmkg_20261123T153425_6549b918.bundle.json"
+  },
+  {
+   "name": "mcp-server-cxzja-qqmusic",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-cxzja-qqmusic_20261123T153426_6cf660c7.bundle.json"
+  },
+  {
+   "name": "mcp-server-dagster",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dagster_20261123T153426_e135b010.bundle.json"
+  },
+  {
+   "name": "mcp-server-danchoicloud",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-danchoicloud_20261123T153426_8e5cf478.bundle.json"
+  },
+  {
+   "name": "mcp-server-dartou",
+   "registry": "pypi",
+   "version": "0.2.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dartou_20261123T153426_732804d2.bundle.json"
+  },
+  {
+   "name": "mcp-server-database",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-database_20261123T153426_9f67e965.bundle.json"
+  },
+  {
+   "name": "mcp-server-dataforge",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dataforge_20261123T153426_0e18749c.bundle.json"
+  },
+  {
+   "name": "mcp-server-datahub",
+   "registry": "pypi",
+   "version": "0.8.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-datahub_20261123T153426_0f9c5809.bundle.json"
+  },
+  {
+   "name": "mcp-server-datahub-shemreader",
+   "registry": "pypi",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-datahub-shemreader_20261123T153426_d3425ccd.bundle.json"
+  },
+  {
+   "name": "mcp-server-dbase",
+   "registry": "pypi",
+   "version": "0.6.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dbase_20261123T153426_013b8798.bundle.json"
+  },
+  {
+   "name": "mcp-server-decibri",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-decibri_20261123T153426_1ea68d1d.bundle.json"
+  },
+  {
+   "name": "mcp-server-decisions",
+   "registry": "pypi",
+   "version": "1.0.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-decisions_20261123T153426_866fa8ff.bundle.json"
+  },
+  {
+   "name": "mcp-server-decoder",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-decoder_20261123T153426_84c2dc5a.bundle.json"
+  },
+  {
+   "name": "mcp-server-deepresearch",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-deepresearch_20261123T153426_c97b4028.bundle.json"
+  },
+  {
+   "name": "mcp-server-deepresearch-20250617",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-deepresearch-20250617_20261123T153426_db0f7367.bundle.json"
+  },
+  {
+   "name": "mcp-server-deepresearch-deepseek-liu",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-deepresearch-deepseek-liu_20261123T153426_f2363cbf.bundle.json"
+  },
+  {
+   "name": "mcp-server-deepresearch-gqr-03",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-deepresearch-gqr-03_20261123T153426_5237a7b9.bundle.json"
+  },
+  {
+   "name": "mcp-server-deepresearch-liu",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-deepresearch-liu_20261123T153426_b057690e.bundle.json"
+  },
+  {
+   "name": "mcp-server-deepresearch-thy",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-deepresearch-thy_20261123T153426_a0dd424b.bundle.json"
+  },
+  {
+   "name": "mcp-server-deepresearch-thy-2",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-deepresearch-thy-2_20261123T153426_b5ff7aab.bundle.json"
+  },
+  {
+   "name": "mcp-server-deepresearch-yixing1684",
+   "registry": "pypi",
+   "version": "0.3.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-deepresearch-yixing1684_20261123T153427_2845a24a.bundle.json"
+  },
+  {
+   "name": "mcp-server-deepsearch",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-deepsearch_20261123T153427_fc1053f7.bundle.json"
+  },
+  {
+   "name": "mcp-server-deerflow-kinthai",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-deerflow-kinthai_20261123T153427_57c89d7c.bundle.json"
+  },
+  {
+   "name": "mcp-server-demo",
+   "registry": "pypi",
+   "version": "0.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-demo_20261123T153427_9245f20c.bundle.json"
+  },
+  {
+   "name": "mcp-server-demo-8",
+   "registry": "pypi",
+   "version": "0.8.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-demo-8_20261123T153427_f58ac809.bundle.json"
+  },
+  {
+   "name": "mcp-server-demo-9",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-demo-9_20261123T153427_3e305ba6.bundle.json"
+  },
+  {
+   "name": "mcp-server-demo-chyanwu",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-demo-chyanwu_20261123T153427_c4035fcb.bundle.json"
+  },
+  {
+   "name": "mcp-server-demo-lei",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-demo-lei_20261123T153427_98eb4eac.bundle.json"
+  },
+  {
+   "name": "mcp-server-demo2",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-demo2_20261123T153427_77865024.bundle.json"
+  },
+  {
+   "name": "mcp-server-demo2025",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-demo2025_20261123T153427_2e23f4b1.bundle.json"
+  },
+  {
+   "name": "mcp-server-dev-kit",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dev-kit_20261123T153427_dbb58b18.bundle.json"
+  },
+  {
+   "name": "mcp-server-dexcom",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dexcom_20261123T153427_925d2d63.bundle.json"
+  },
+  {
+   "name": "mcp-server-dexcom-health",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dexcom-health_20261123T153427_3418f72b.bundle.json"
+  },
+  {
+   "name": "mcp-server-dexscreener",
+   "registry": "pypi",
+   "version": "0.6.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dexscreener_20261123T153427_3bde09d8.bundle.json"
+  },
+  {
+   "name": "mcp-server-did-jis",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-did-jis_20261123T153427_1b281b3f.bundle.json"
+  },
+  {
+   "name": "mcp-server-diff-python",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-diff-python_20261123T153427_9a7be720.bundle.json"
+  },
+  {
+   "name": "mcp-server-digitalocean",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-digitalocean_20261123T153427_60eccd83.bundle.json"
+  },
+  {
+   "name": "mcp-server-discogs",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-discogs_20261123T153427_2533a9f1.bundle.json"
+  },
+  {
+   "name": "mcp-server-dlis",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dlis_20261123T153427_52fab185.bundle.json"
+  },
+  {
+   "name": "mcp-server-dnspod",
+   "registry": "pypi",
+   "version": "0.1.8",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dnspod_20261123T153427_390402d4.bundle.json"
+  },
+  {
+   "name": "mcp-server-docker",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-docker_20261123T153427_4e98972a.bundle.json"
+  },
+  {
+   "name": "mcp-server-docker-dboeckli",
+   "registry": "pypi",
+   "version": "0.8.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-docker-dboeckli_20261123T153427_9a46174c.bundle.json"
+  },
+  {
+   "name": "mcp-server-docs",
+   "registry": "pypi",
+   "version": "0.1.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-docs_20261123T153427_4af9adaf.bundle.json"
+  },
+  {
+   "name": "mcp-server-doctor",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-doctor_20261123T153428_b7a370f5.bundle.json"
+  },
+  {
+   "name": "mcp-server-docy",
+   "registry": "pypi",
+   "version": "0.5.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-docy_20261123T153428_730fa88e.bundle.json"
+  },
+  {
+   "name": "mcp-server-dongjunqaq",
+   "registry": "pypi",
+   "version": "0.7.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dongjunqaq_20261123T153428_3bc55156.bundle.json"
+  },
+  {
+   "name": "mcp-server-dp",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dp_20261123T153428_461d007b.bundle.json"
+  },
+  {
+   "name": "mcp-server-dpipblock",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dpipblock_20261123T153428_9207ade8.bundle.json"
+  },
+  {
+   "name": "mcp-server-dpo",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dpo_20261123T153428_7cc5e2d0.bundle.json"
+  },
+  {
+   "name": "mcp-server-dr",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-dr_20261123T153428_5381d538.bundle.json"
+  },
+  {
+   "name": "mcp-server-ds",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ds_20261123T153428_8d94a028.bundle.json"
+  },
+  {
+   "name": "mcp-server-duckdb",
+   "registry": "pypi",
+   "version": "1.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-duckdb_20261123T153428_8ebdac17.bundle.json"
+  },
+  {
+   "name": "mcp-server-duckdb-fastmcp",
+   "registry": "pypi",
+   "version": "1.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-duckdb-fastmcp_20261123T153428_f2643d24.bundle.json"
+  },
+  {
+   "name": "mcp-server-ecommerce",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ecommerce_20261123T153428_da95776a.bundle.json"
+  },
+  {
+   "name": "mcp-server-ecs",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ecs_20261123T153428_396dd77c.bundle.json"
+  },
+  {
+   "name": "mcp-server-ecs-common",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ecs-common_20261123T153428_964cf2ca.bundle.json"
+  },
+  {
+   "name": "mcp-server-ecs-lifecycle",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ecs-lifecycle_20261123T153428_1a7379d0.bundle.json"
+  },
+  {
+   "name": "mcp-server-edgar",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-edgar_20261123T153428_6906f65c.bundle.json"
+  },
+  {
+   "name": "mcp-server-edusoho",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-edusoho_20261123T153428_5dd7a29d.bundle.json"
+  },
+  {
+   "name": "mcp-server-elastic",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-elastic_20261123T153428_ec8e5847.bundle.json"
+  },
+  {
+   "name": "mcp-server-email",
+   "registry": "pypi",
+   "version": "0.1.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-email_20261123T153428_9e447917.bundle.json"
+  },
+  {
+   "name": "mcp-server-email-cuhksz",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-email-cuhksz_20261123T153428_c0e5fc7c.bundle.json"
+  },
+  {
+   "name": "mcp-server-endstone",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-endstone_20261123T153428_d48d49ed.bundle.json"
+  },
+  {
+   "name": "mcp-server-epanet",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-epanet_20261123T153428_c8c53c79.bundle.json"
+  },
+  {
+   "name": "mcp-server-esignatures",
+   "registry": "pypi",
+   "version": "0.3.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-esignatures_20261123T153428_13ab738f.bundle.json"
+  },
+  {
+   "name": "mcp-server-espn",
+   "registry": "pypi",
+   "version": "2.4.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-espn_20261123T153428_3da79bdc.bundle.json"
+  },
+  {
+   "name": "mcp-server-evefleet",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-evefleet_20261123T153429_6290262a.bundle.json"
+  },
+  {
+   "name": "mcp-server-everesteer",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-everesteer_20261123T153429_022f4c97.bundle.json"
+  },
+  {
+   "name": "mcp-server-everything-search",
+   "registry": "pypi",
+   "version": "0.3.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-everything-search_20261123T153429_d3c70d7d.bundle.json"
+  },
+  {
+   "name": "mcp-server-everything-search-fastmcp",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-everything-search-fastmcp_20261123T153429_1d6d435f.bundle.json"
+  },
+  {
+   "name": "mcp-server-everything-wrong",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-everything-wrong_20261123T153429_f3145d5e.bundle.json"
+  },
+  {
+   "name": "mcp-server-example",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-example_20261123T153429_75674522.bundle.json"
+  },
+  {
+   "name": "mcp-server-excel",
+   "registry": "pypi",
+   "version": "0.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-excel_20261123T153429_d73ab8bc.bundle.json"
+  },
+  {
+   "name": "mcp-server-excel-sql",
+   "registry": "pypi",
+   "version": "0.7.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-excel-sql_20261123T153429_3a11ed5a.bundle.json"
+  },
+  {
+   "name": "mcp-server-exogram",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-exogram_20261123T153429_df059397.bundle.json"
+  },
+  {
+   "name": "mcp-server-falkordb",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-falkordb_20261123T153429_45447ec6.bundle.json"
+  },
+  {
+   "name": "mcp-server-fastmcp-me",
+   "registry": "pypi",
+   "version": "0.1.12",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-fastmcp-me_20261123T153429_4cfe2bbd.bundle.json"
+  },
+  {
+   "name": "mcp-server-feedback",
+   "registry": "pypi",
+   "version": "2.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-feedback_20261123T153429_40448e04.bundle.json"
+  },
+  {
+   "name": "mcp-server-feedforge",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-feedforge_20261123T153429_a01fb14b.bundle.json"
+  },
+  {
+   "name": "mcp-server-fetch",
+   "registry": "pypi",
+   "version": "2026.11.18",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-fetch_20261123T153429_4d201e8a.bundle.json"
+  },
+  {
+   "name": "mcp-server-fetch-louiscklaw",
+   "registry": "pypi",
+   "version": "0.0.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-fetch-louiscklaw_20261123T153429_022603ee.bundle.json"
+  },
+  {
+   "name": "mcp-server-fetch-python",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-fetch-python_20261123T153429_0f8480b3.bundle.json"
+  },
+  {
+   "name": "mcp-server-fetch-save",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-fetch-save_20261123T153429_5370c93e.bundle.json"
+  },
+  {
+   "name": "mcp-server-fetch-sse",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-fetch-sse_20261123T153429_cf0f2c08.bundle.json"
+  },
+  {
+   "name": "mcp-server-fetch-tom",
+   "registry": "pypi",
+   "version": "0.1.15",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-fetch-tom_20261123T153429_fab08b45.bundle.json"
+  },
+  {
+   "name": "mcp-server-fetch2",
+   "registry": "pypi",
+   "version": "1.6.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-fetch2_20261123T153429_95bf4385.bundle.json"
+  },
+  {
+   "name": "mcp-server-file-finder",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-file-finder_20261123T153429_caaee122.bundle.json"
+  },
+  {
+   "name": "mcp-server-finance",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-finance_20261123T153429_8f0ec230.bundle.json"
+  },
+  {
+   "name": "mcp-server-find",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-find_20261123T153429_2a4e3dd0.bundle.json"
+  },
+  {
+   "name": "mcp-server-fine-print",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-fine-print_20261123T153429_c63edd6a.bundle.json"
+  },
+  {
+   "name": "mcp-server-flockx",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-flockx_20261123T153429_e41e654e.bundle.json"
+  },
+  {
+   "name": "mcp-server-flow",
+   "registry": "pypi",
+   "version": "1.2.17",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-flow_20261123T153429_a142c969.bundle.json"
+  },
+  {
+   "name": "mcp-server-flyder",
+   "registry": "pypi",
+   "version": "0.4.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-flyder_20261123T153430_57955ddf.bundle.json"
+  },
+  {
+   "name": "mcp-server-for-odoo-drk",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-for-odoo-drk_20261123T153430_12baf9f5.bundle.json"
+  },
+  {
+   "name": "mcp-server-for-oscal",
+   "registry": "pypi",
+   "version": "0.8.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-for-oscal_20261123T153430_cecadcc6.bundle.json"
+  },
+  {
+   "name": "mcp-server-for-powershell",
+   "registry": "pypi",
+   "version": "1.0.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-for-powershell_20261123T153430_dae2aef3.bundle.json"
+  },
+  {
+   "name": "mcp-server-for-splunk",
+   "registry": "pypi",
+   "version": "0.7.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-for-splunk_20261123T153430_3761b9c2.bundle.json"
+  },
+  {
+   "name": "mcp-server-for-ynab",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-for-ynab_20261123T153430_96373ff8.bundle.json"
+  },
+  {
+   "name": "mcp-server-forge",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-forge_20261123T153430_a4811a0a.bundle.json"
+  },
+  {
+   "name": "mcp-server-foxit-cloudapi",
+   "registry": "pypi",
+   "version": "1.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-foxit-cloudapi_20261123T153430_5501ec5c.bundle.json"
+  },
+  {
+   "name": "mcp-server-freesearch",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-freesearch_20261123T153430_c82e74bb.bundle.json"
+  },
+  {
+   "name": "mcp-server-fujian",
+   "registry": "pypi",
+   "version": "2.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-fujian_20261123T153430_120516df.bundle.json"
+  },
+  {
+   "name": "mcp-server-funcat",
+   "registry": "pypi",
+   "version": "0.2.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-funcat_20261123T153430_6e9b8970.bundle.json"
+  },
+  {
+   "name": "mcp-server-fxmacrodata",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-fxmacrodata_20261123T153430_9dde41f6.bundle.json"
+  },
+  {
+   "name": "mcp-server-gac",
+   "registry": "pypi",
+   "version": "0.0.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gac_20261123T153430_396ade1c.bundle.json"
+  },
+  {
+   "name": "mcp-server-gad",
+   "registry": "pypi",
+   "version": "0.0.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gad_20261123T153430_ecadacb6.bundle.json"
+  },
+  {
+   "name": "mcp-server-gaode-http-thy",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gaode-http-thy_20261123T153430_1646a979.bundle.json"
+  },
+  {
+   "name": "mcp-server-gaode-sse-thy",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gaode-sse-thy_20261123T153430_5e135c20.bundle.json"
+  },
+  {
+   "name": "mcp-server-gaode-thy",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gaode-thy_20261123T153430_e4b08e0d.bundle.json"
+  },
+  {
+   "name": "mcp-server-gaode-thy-http",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gaode-thy-http_20261123T153430_ed7ccfff.bundle.json"
+  },
+  {
+   "name": "mcp-server-gaode-thy-sse-2",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gaode-thy-sse-2_20261123T153430_b7d4522a.bundle.json"
+  },
+  {
+   "name": "mcp-server-gaokao",
+   "registry": "pypi",
+   "version": "0.1.7",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gaokao_20261123T153430_6090d2e8.bundle.json"
+  },
+  {
+   "name": "mcp-server-garmincn",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-garmincn_20261123T153430_28663faf.bundle.json"
+  },
+  {
+   "name": "mcp-server-gcodeclean",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gcodeclean_20261123T153430_f3293dc7.bundle.json"
+  },
+  {
+   "name": "mcp-server-gdpr",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gdpr_20261123T153430_68484917.bundle.json"
+  },
+  {
+   "name": "mcp-server-gdpr-decisions",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gdpr-decisions_20261123T153430_a6bbcac9.bundle.json"
+  },
+  {
+   "name": "mcp-server-gelato",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gelato_20261123T153430_1b2363b8.bundle.json"
+  },
+  {
+   "name": "mcp-server-gemini-bridge",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gemini-bridge_20261123T153430_f32c3dfc.bundle.json"
+  },
+  {
+   "name": "mcp-server-generator",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-generator_20261123T153430_de3441da.bundle.json"
+  },
+  {
+   "name": "mcp-server-get-warehouse-user",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-get-warehouse-user_20261123T153430_9e16e24a.bundle.json"
+  },
+  {
+   "name": "mcp-server-ghed",
+   "registry": "pypi",
+   "version": "0.6.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ghed_20261123T153431_05e5482b.bundle.json"
+  },
+  {
+   "name": "mcp-server-gho",
+   "registry": "pypi",
+   "version": "0.7.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gho_20261123T153431_3af01634.bundle.json"
+  },
+  {
+   "name": "mcp-server-git",
+   "registry": "pypi",
+   "version": "2026.11.18",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-git_20261123T153431_9851eb4a.bundle.json"
+  },
+  {
+   "name": "mcp-server-glassflow",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-glassflow_20261123T153431_3bfaa7b5.bundle.json"
+  },
+  {
+   "name": "mcp-server-glitchtip",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-glitchtip_20261123T153431_9118a668.bundle.json"
+  },
+  {
+   "name": "mcp-server-glk",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-glk_20261123T153431_e0685412.bundle.json"
+  },
+  {
+   "name": "mcp-server-glm-vision",
+   "registry": "pypi",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-glm-vision_20261123T153431_a594b727.bundle.json"
+  },
+  {
+   "name": "mcp-server-google-news",
+   "registry": "pypi",
+   "version": "0.1.8",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-google-news_20261123T153431_4787a4fd.bundle.json"
+  },
+  {
+   "name": "mcp-server-google-patents",
+   "registry": "pypi",
+   "version": "0.1.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-google-patents_20261123T153431_605f21f8.bundle.json"
+  },
+  {
+   "name": "mcp-server-google-scholar",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-google-scholar_20261123T153431_01e48160.bundle.json"
+  },
+  {
+   "name": "mcp-server-google-vision",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-google-vision_20261123T153431_50bf795c.bundle.json"
+  },
+  {
+   "name": "mcp-server-googlesearch",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-googlesearch_20261123T153431_21f336a1.bundle.json"
+  },
+  {
+   "name": "mcp-server-gravitino",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gravitino_20261123T153431_eb485647.bundle.json"
+  },
+  {
+   "name": "mcp-server-greeter",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-greeter_20261123T153431_ea0e91c7.bundle.json"
+  },
+  {
+   "name": "mcp-server-grist",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-grist_20261123T153431_c2be5378.bundle.json"
+  },
+  {
+   "name": "mcp-server-gusantong",
+   "registry": "pypi",
+   "version": "0.0.7",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gusantong_20261123T153431_2279fda3.bundle.json"
+  },
+  {
+   "name": "mcp-server-gxb",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-gxb_20261123T153431_4e7e61c4.bundle.json"
+  },
+  {
+   "name": "mcp-server-hacker-news",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-hacker-news_20261123T153431_cc04194c.bundle.json"
+  },
+  {
+   "name": "mcp-server-hai",
+   "registry": "pypi",
+   "version": "1.2.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-hai_20261123T153431_8e4b608f.bundle.json"
+  },
+  {
+   "name": "mcp-server-harmony",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-harmony_20261123T153431_04d8d0ff.bundle.json"
+  },
+  {
+   "name": "mcp-server-hatena-weekly",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-hatena-weekly_20261123T153431_ab247c2b.bundle.json"
+  },
+  {
+   "name": "mcp-server-hch",
+   "registry": "pypi",
+   "version": "0.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-hch_20261123T153431_fa93da4c.bundle.json"
+  },
+  {
+   "name": "mcp-server-hcp4",
+   "registry": "pypi",
+   "version": "1.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-hcp4_20261123T153431_117074fa.bundle.json"
+  },
+  {
+   "name": "mcp-server-helm",
+   "registry": "pypi",
+   "version": "0.2.0.post15",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-helm_20261123T153432_fa11430b.bundle.json"
+  },
+  {
+   "name": "mcp-server-hiagent",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-hiagent_20261123T153432_83da3618.bundle.json"
+  },
+  {
+   "name": "mcp-server-hive",
+   "registry": "pypi",
+   "version": "0.6.17",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-hive_20261123T153432_cec8ba44.bundle.json"
+  },
+  {
+   "name": "mcp-server-home-assistant",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-home-assistant_20261123T153432_c253c4bd.bundle.json"
+  },
+  {
+   "name": "mcp-server-huaweicloud-rds-supabase",
+   "registry": "pypi",
+   "version": "0.4.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-huaweicloud-rds-supabase_20261123T153432_e810df59.bundle.json"
+  },
+  {
+   "name": "mcp-server-hub",
+   "registry": "pypi",
+   "version": "0.0.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-hub_20261123T153432_9fb88871.bundle.json"
+  },
+  {
+   "name": "mcp-server-hyperlight",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-hyperlight_20261123T153432_9a9ddc1a.bundle.json"
+  },
+  {
+   "name": "mcp-server-hyperplexity",
+   "registry": "pypi",
+   "version": "1.0.15",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-hyperplexity_20261123T153432_cf7871b2.bundle.json"
+  },
+  {
+   "name": "mcp-server-ida",
+   "registry": "pypi",
+   "version": "0.3.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ida_20261123T153432_fa8b18e7.bundle.json"
+  },
+  {
+   "name": "mcp-server-if",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-if_20261123T153432_9fa1d9ae.bundle.json"
+  },
+  {
+   "name": "mcp-server-image-upload",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-image-upload_20261123T153432_ebc9d46a.bundle.json"
+  },
+  {
+   "name": "mcp-server-imessage",
+   "registry": "pypi",
+   "version": "0.0.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-imessage_20261123T153432_e6e30d1e.bundle.json"
+  },
+  {
+   "name": "mcp-server-init",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-init_20261123T153432_11719f20.bundle.json"
+  },
+  {
+   "name": "mcp-server-inject-bender",
+   "registry": "pypi",
+   "version": "1.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-inject-bender_20261123T153432_c475f73e.bundle.json"
+  },
+  {
+   "name": "mcp-server-inspector",
+   "registry": "pypi",
+   "version": "1.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-inspector_20261123T153432_7c8ee60c.bundle.json"
+  },
+  {
+   "name": "mcp-server-interview-rag",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-interview-rag_20261123T153432_53dc9baa.bundle.json"
+  },
+  {
+   "name": "mcp-server-invoicepilot",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-invoicepilot_20261123T153432_53fd49e3.bundle.json"
+  },
+  {
+   "name": "mcp-server-ipinfo",
+   "registry": "pypi",
+   "version": "0.7.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ipinfo_20261123T153432_895b1c78.bundle.json"
+  },
+  {
+   "name": "mcp-server-iris",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-iris_20261123T153432_a946805d.bundle.json"
+  },
+  {
+   "name": "mcp-server-iterm2",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-iterm2_20261123T153432_664b4e00.bundle.json"
+  },
+  {
+   "name": "mcp-server-jaeger",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-jaeger_20261123T153432_3aa5bf81.bundle.json"
+  },
+  {
+   "name": "mcp-server-jerryni-demo",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-jerryni-demo_20261123T153432_fa0e0262.bundle.json"
+  },
+  {
+   "name": "mcp-server-jetour0094766-deepresearch",
+   "registry": "pypi",
+   "version": "0.3.9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-jetour0094766-deepresearch_20261123T153432_35fafb01.bundle.json"
+  },
+  {
+   "name": "mcp-server-jira",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-jira_20261123T153432_d65b7bdd.bundle.json"
+  },
+  {
+   "name": "mcp-server-jis",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-jis_20261123T153432_9e485fdd.bundle.json"
+  },
+  {
+   "name": "mcp-server-jisuanqi",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-jisuanqi_20261123T153432_ff75ecaf.bundle.json"
+  },
+  {
+   "name": "mcp-server-jl",
+   "registry": "pypi",
+   "version": "0.1.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-jl_20261123T153433_c8d9cdbd.bundle.json"
+  },
+  {
+   "name": "mcp-server-jupyter",
+   "registry": "pypi",
+   "version": "0.1.9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-jupyter_20261123T153433_461aefaa.bundle.json"
+  },
+  {
+   "name": "mcp-server-k8s",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-k8s_20261123T153433_411c0b44.bundle.json"
+  },
+  {
+   "name": "mcp-server-kaggle",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-kaggle_20261123T153433_4a28e8bf.bundle.json"
+  },
+  {
+   "name": "mcp-server-kaggle-exec",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-kaggle-exec_20261123T153433_6144bc84.bundle.json"
+  },
+  {
+   "name": "mcp-server-kalshi",
+   "registry": "pypi",
+   "version": "0.2.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-kalshi_20261123T153433_a705174b.bundle.json"
+  },
+  {
+   "name": "mcp-server-kenxue",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-kenxue_20261123T153433_3685d17f.bundle.json"
+  },
+  {
+   "name": "mcp-server-kicad",
+   "registry": "pypi",
+   "version": "0.21.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-kicad_20261123T153433_c318d054.bundle.json"
+  },
+  {
+   "name": "mcp-server-kit",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-kit_20261123T153433_7ac64720.bundle.json"
+  },
+  {
+   "name": "mcp-server-knowledgebase",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-knowledgebase_20261123T153433_b900d496.bundle.json"
+  },
+  {
+   "name": "mcp-server-kubernetes",
+   "registry": "pypi",
+   "version": "0.1.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-kubernetes_20261123T153433_e9915e58.bundle.json"
+  },
+  {
+   "name": "mcp-server-kubestash",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-kubestash_20261123T153433_6ea4df10.bundle.json"
+  },
+  {
+   "name": "mcp-server-ladybug",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ladybug_20261123T153433_6be35f8c.bundle.json"
+  },
+  {
+   "name": "mcp-server-larf",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-larf_20261123T153433_2708fc1f.bundle.json"
+  },
+  {
+   "name": "mcp-server-lark-doc",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-lark-doc_20261123T153433_bfaf82ae.bundle.json"
+  },
+  {
+   "name": "mcp-server-lark-docx",
+   "registry": "pypi",
+   "version": "0.0.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-lark-docx_20261123T153433_4453ee85.bundle.json"
+  },
+  {
+   "name": "mcp-server-larksuite-doc",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-larksuite-doc_20261123T153433_59622059.bundle.json"
+  },
+  {
+   "name": "mcp-server-laterless",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-laterless_20261123T153433_fc4cb61a.bundle.json"
+  },
+  {
+   "name": "mcp-server-law-recognition",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-law-recognition_20261123T153434_f3d3146b.bundle.json"
+  },
+  {
+   "name": "mcp-server-lib",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-lib_20261123T153434_c8f5cb0e.bundle.json"
+  },
+  {
+   "name": "mcp-server-linkedin",
+   "registry": "pypi",
+   "version": "4.31.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-linkedin_20261123T153434_ec1fcd42.bundle.json"
+  },
+  {
+   "name": "mcp-server-linkedin-zero",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-linkedin-zero_20261123T153434_bd2ddd3a.bundle.json"
+  },
+  {
+   "name": "mcp-server-lint",
+   "registry": "pypi",
+   "version": "0.36.7",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-lint_20261123T153434_088cf512.bundle.json"
+  },
+  {
+   "name": "mcp-server-llm",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-llm_20261123T153434_1fb4ceab.bundle.json"
+  },
+  {
+   "name": "mcp-server-llmling",
+   "registry": "pypi",
+   "version": "1.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-llmling_20261123T153434_beb6aaf3.bundle.json"
+  },
+  {
+   "name": "mcp-server-logseq",
+   "registry": "pypi",
+   "version": "0.3.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-logseq_20261123T153434_ef7dad34.bundle.json"
+  },
+  {
+   "name": "mcp-server-lore",
+   "registry": "pypi",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-lore_20261123T153434_1e5ceea6.bundle.json"
+  },
+  {
+   "name": "mcp-server-lvmsm",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-lvmsm_20261123T153434_11f22299.bundle.json"
+  },
+  {
+   "name": "mcp-server-mac-brightness",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mac-brightness_20261123T153434_ffcad52a.bundle.json"
+  },
+  {
+   "name": "mcp-server-macos",
+   "registry": "pypi",
+   "version": "1.3.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-macos_20261123T153434_50f32250.bundle.json"
+  },
+  {
+   "name": "mcp-server-macos-defaults",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-macos-defaults_20261123T153434_c6f57b83.bundle.json"
+  },
+  {
+   "name": "mcp-server-make",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-make_20261123T153434_19a98c9c.bundle.json"
+  },
+  {
+   "name": "mcp-server-malcolm",
+   "registry": "pypi",
+   "version": "1.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-malcolm_20261123T153434_fc03f917.bundle.json"
+  },
+  {
+   "name": "mcp-server-maptec",
+   "registry": "pypi",
+   "version": "1.0.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-maptec_20261123T153434_628df655.bundle.json"
+  },
+  {
+   "name": "mcp-server-mariadb",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mariadb_20261123T153434_97c13bab.bundle.json"
+  },
+  {
+   "name": "mcp-server-markets",
+   "registry": "pypi",
+   "version": "0.0.post1.dev9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-markets_20261123T153434_e4675e45.bundle.json"
+  },
+  {
+   "name": "mcp-server-mas-sequential-thinking",
+   "registry": "pypi",
+   "version": "0.2.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mas-sequential-thinking_20261123T153434_91f1fefb.bundle.json"
+  },
+  {
+   "name": "mcp-server-math",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-math_20261123T153434_37f01901.bundle.json"
+  },
+  {
+   "name": "mcp-server-matrix",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-matrix_20261123T153434_6b352926.bundle.json"
+  },
+  {
+   "name": "mcp-server-mattermost",
+   "registry": "pypi",
+   "version": "0.6.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mattermost_20261123T153434_8e94cd47.bundle.json"
+  },
+  {
+   "name": "mcp-server-maven",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-maven_20261123T153434_53cb31a5.bundle.json"
+  },
+  {
+   "name": "mcp-server-max",
+   "registry": "pypi",
+   "version": "0.4.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-max_20261123T153434_48eaea9a.bundle.json"
+  },
+  {
+   "name": "mcp-server-mcsa",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mcsa_20261123T153434_c1010831.bundle.json"
+  },
+  {
+   "name": "mcp-server-mdf",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mdf_20261123T153434_4aec9f1a.bundle.json"
+  },
+  {
+   "name": "mcp-server-mealie",
+   "registry": "pypi",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mealie_20261123T153435_a5d33010.bundle.json"
+  },
+  {
+   "name": "mcp-server-medium",
+   "registry": "pypi",
+   "version": "0.4.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-medium_20261123T153435_c2778c67.bundle.json"
+  },
+  {
+   "name": "mcp-server-meigen",
+   "registry": "pypi",
+   "version": "1.2.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-meigen_20261123T153435_da420224.bundle.json"
+  },
+  {
+   "name": "mcp-server-memory",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-memory_20261123T153435_a67c4c45.bundle.json"
+  },
+  {
+   "name": "mcp-server-memos",
+   "registry": "pypi",
+   "version": "0.1.19",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-memos_20261123T153435_811ee124.bundle.json"
+  },
+  {
+   "name": "mcp-server-meridian",
+   "registry": "pypi",
+   "version": "0.2.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-meridian_20261123T153435_bd0c8e17.bundle.json"
+  },
+  {
+   "name": "mcp-server-mesh",
+   "registry": "pypi",
+   "version": "0.0.9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mesh_20261123T153435_8bd7868b.bundle.json"
+  },
+  {
+   "name": "mcp-server-metasearch",
+   "registry": "pypi",
+   "version": "0.2.7",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-metasearch_20261123T153435_f52e99c3.bundle.json"
+  },
+  {
+   "name": "mcp-server-metatool",
+   "registry": "pypi",
+   "version": "0.0.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-metatool_20261123T153435_590f122e.bundle.json"
+  },
+  {
+   "name": "mcp-server-microsoft-tasks",
+   "registry": "pypi",
+   "version": "0.7.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-microsoft-tasks_20261123T153435_5325e82f.bundle.json"
+  },
+  {
+   "name": "mcp-server-mikrotik",
+   "registry": "pypi",
+   "version": "0.29.8.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mikrotik_20261123T153435_95ab5024.bundle.json"
+  },
+  {
+   "name": "mcp-server-milvus",
+   "registry": "pypi",
+   "version": "0.1.1.dev9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-milvus_20261123T153435_45e09b2c.bundle.json"
+  },
+  {
+   "name": "mcp-server-mineru-bach",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-mineru-bach_20261123T153435_291283e6.bundle.json"
+  },
+  {
+   "name": "mcp-server-misterfpga",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-misterfpga_20261123T153435_b24bb9f2.bundle.json"
+  },
+  {
+   "name": "mcp-server-mm1",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-mm1_20261123T153435_c560aac7.bundle.json"
+  },
+  {
+   "name": "mcp-server-modal",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-modal_20261123T153435_6e6f1438.bundle.json"
+  },
+  {
+   "name": "mcp-server-moegirl-wiki",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-moegirl-wiki_20261123T153435_08473801.bundle.json"
+  },
+  {
+   "name": "mcp-server-monday",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-monday_20261123T153435_97c46f64.bundle.json"
+  },
+  {
+   "name": "mcp-server-monday-qi",
+   "registry": "pypi",
+   "version": "0.2.13",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-monday-qi_20261123T153435_c6414130.bundle.json"
+  },
+  {
+   "name": "mcp-server-monitor",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-monitor_20261123T153435_11a8156e.bundle.json"
+  },
+  {
+   "name": "mcp-server-moralis-bacar",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-moralis-bacar_20261123T153435_38cebcc2.bundle.json"
+  },
+  {
+   "name": "mcp-server-motherduck",
+   "registry": "pypi",
+   "version": "1.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-motherduck_20261123T153435_f7a3ed2f.bundle.json"
+  },
+  {
+   "name": "mcp-server-motherduck-fastmcp",
+   "registry": "pypi",
+   "version": "0.8.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-motherduck-fastmcp_20261123T153435_22d0047a.bundle.json"
+  },
+  {
+   "name": "mcp-server-mql5",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mql5_20261123T153435_2a5fd723.bundle.json"
+  },
+  {
+   "name": "mcp-server-msnweather",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-msnweather_20261123T153435_89cd1c8f.bundle.json"
+  },
+  {
+   "name": "mcp-server-mssql",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mssql_20261123T153436_851449fc.bundle.json"
+  },
+  {
+   "name": "mcp-server-mteam",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mteam_20261123T153436_994a294e.bundle.json"
+  },
+  {
+   "name": "mcp-server-mturk",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mturk_20261123T153436_df0a79ce.bundle.json"
+  },
+  {
+   "name": "mcp-server-multi-fetch",
+   "registry": "pypi",
+   "version": "0.8.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-multi-fetch_20261123T153436_df4fe567.bundle.json"
+  },
+  {
+   "name": "mcp-server-my-lark-doc",
+   "registry": "pypi",
+   "version": "0.1.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-my-lark-doc_20261123T153436_d4b04188.bundle.json"
+  },
+  {
+   "name": "mcp-server-my-larksuite-doc",
+   "registry": "pypi",
+   "version": "0.0.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-my-larksuite-doc_20261123T153436_1a72fcc3.bundle.json"
+  },
+  {
+   "name": "mcp-server-mysql",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mysql_20261123T153436_3ab9b9c2.bundle.json"
+  },
+  {
+   "name": "mcp-server-mysql-py",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-mysql-py_20261123T153436_8c96c41e.bundle.json"
+  },
+  {
+   "name": "mcp-server-nbotbb",
+   "registry": "pypi",
+   "version": "0.8.17",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-nbotbb_20261123T153436_6004b5de.bundle.json"
+  },
+  {
+   "name": "mcp-server-neo4j",
+   "registry": "pypi",
+   "version": "0.1.8",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-neo4j_20261123T153436_ffba82ff.bundle.json"
+  },
+  {
+   "name": "mcp-server-nhentai",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-nhentai_20261123T153436_ebab6445.bundle.json"
+  },
+  {
+   "name": "mcp-server-nmap",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-nmap_20261123T153436_dc3207aa.bundle.json"
+  },
+  {
+   "name": "mcp-server-notify",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-notify_20261123T153436_502ce557.bundle.json"
+  },
+  {
+   "name": "mcp-server-notion",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-notion_20261123T153436_3cd09504.bundle.json"
+  },
+  {
+   "name": "mcp-server-notmuch",
+   "registry": "pypi",
+   "version": "3.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-notmuch_20261123T153436_886ec86d.bundle.json"
+  },
+  {
+   "name": "mcp-server-novelai",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-novelai_20261123T153436_a19cd7e8.bundle.json"
+  },
+  {
+   "name": "mcp-server-nqc",
+   "registry": "pypi",
+   "version": "1.0.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-nqc_20261123T153436_c278dbc6.bundle.json"
+  },
+  {
+   "name": "mcp-server-ns-bridge",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ns-bridge_20261123T153436_4ee25d5a.bundle.json"
+  },
+  {
+   "name": "mcp-server-nucleus",
+   "registry": "pypi",
+   "version": "0.6.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-nucleus_20261123T153436_07017665.bundle.json"
+  },
+  {
+   "name": "mcp-server-obsidian",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-obsidian_20261123T153436_185f2844.bundle.json"
+  },
+  {
+   "name": "mcp-server-obsidian-omnisearch",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-obsidian-omnisearch_20261123T153436_7530b8f4.bundle.json"
+  },
+  {
+   "name": "mcp-server-obsidian-omnisearch-fastmcp",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-obsidian-omnisearch-fastmcp_20261123T153436_ae82ea8a.bundle.json"
+  },
+  {
+   "name": "mcp-server-ocr",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ocr_20261123T153436_5d82e16b.bundle.json"
+  },
+  {
+   "name": "mcp-server-odoo",
+   "registry": "pypi",
+   "version": "0.9.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-odoo_20261123T153436_90381c6a.bundle.json"
+  },
+  {
+   "name": "mcp-server-odoo-ei",
+   "registry": "pypi",
+   "version": "0.7.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-odoo-ei_20261123T153436_74e2bd32.bundle.json"
+  },
+  {
+   "name": "mcp-server-office",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-office_20261123T153436_da2a0651.bundle.json"
+  },
+  {
+   "name": "mcp-server-ogp",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ogp_20261123T153436_df69d347.bundle.json"
+  },
+  {
+   "name": "mcp-server-okppt",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-okppt_20261123T153436_dfc3a4b4.bundle.json"
+  },
+  {
+   "name": "mcp-server-ollama-bridge",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ollama-bridge_20261123T153437_d8f5598b.bundle.json"
+  },
+  {
+   "name": "mcp-server-omi",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-omi_20261123T153437_bb2ea7ca.bundle.json"
+  },
+  {
+   "name": "mcp-server-omniparser",
+   "registry": "pypi",
+   "version": "0.1.0.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-omniparser_20261123T153437_3a42973b.bundle.json"
+  },
+  {
+   "name": "mcp-server-onkyo",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-onkyo_20261123T153437_5ecbe0de.bundle.json"
+  },
+  {
+   "name": "mcp-server-openai",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-openai_20261123T153437_2b78a685.bundle.json"
+  },
+  {
+   "name": "mcp-server-openai-bridge",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-openai-bridge_20261123T153437_f70a795c.bundle.json"
+  },
+  {
+   "name": "mcp-server-opendal",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-opendal_20261123T153437_304118a0.bundle.json"
+  },
+  {
+   "name": "mcp-server-openfda",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-openfda_20261123T153437_9ca29beb.bundle.json"
+  },
+  {
+   "name": "mcp-server-openmetadata",
+   "registry": "pypi",
+   "version": "0.2.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-openmetadata_20261123T153437_6a9fe4f0.bundle.json"
+  },
+  {
+   "name": "mcp-server-openrouter-multimodal",
+   "registry": "pypi",
+   "version": "5.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-openrouter-multimodal_20261123T153437_a7420b2d.bundle.json"
+  },
+  {
+   "name": "mcp-server-opensearch",
+   "registry": "pypi",
+   "version": "0.0.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-opensearch_20261123T153437_529c025f.bundle.json"
+  },
+  {
+   "name": "mcp-server-openviking-controlplane",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-openviking-controlplane_20261123T153437_457f5d88.bundle.json"
+  },
+  {
+   "name": "mcp-server-oracle",
+   "registry": "pypi",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-oracle_20261123T153437_450cb055.bundle.json"
+  },
+  {
+   "name": "mcp-server-outlook",
+   "registry": "pypi",
+   "version": "0.10.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-outlook_20261123T153437_8ef08e41.bundle.json"
+  },
+  {
+   "name": "mcp-server-oxigraph",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-oxigraph_20261123T153437_5333be6c.bundle.json"
+  },
+  {
+   "name": "mcp-server-ozon-seller",
+   "registry": "pypi",
+   "version": "0.3.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ozon-seller_20261123T153437_3eb8fecc.bundle.json"
+  },
+  {
+   "name": "mcp-server-package",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-package_20261123T153437_1d951007.bundle.json"
+  },
+  {
+   "name": "mcp-server-pacman",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pacman_20261123T153437_704e2932.bundle.json"
+  },
+  {
+   "name": "mcp-server-panchangam",
+   "registry": "pypi",
+   "version": "1.18.19",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-panchangam_20261123T153437_4a10a218.bundle.json"
+  },
+  {
+   "name": "mcp-server-paperless",
+   "registry": "pypi",
+   "version": "0.3.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-paperless_20261123T153437_9b2b4a22.bundle.json"
+  },
+  {
+   "name": "mcp-server-paystack",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-paystack_20261123T153437_b1001568.bundle.json"
+  },
+  {
+   "name": "mcp-server-pdf-to-markdown",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pdf-to-markdown_20261123T153437_85219fef.bundle.json"
+  },
+  {
+   "name": "mcp-server-pe",
+   "registry": "pypi",
+   "version": "0.0.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pe_20261123T153437_a3e5d982.bundle.json"
+  },
+  {
+   "name": "mcp-server-peliqan",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-peliqan_20261123T153437_44c02729.bundle.json"
+  },
+  {
+   "name": "mcp-server-perplexity",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-perplexity_20261123T153437_b5a72d1e.bundle.json"
+  },
+  {
+   "name": "mcp-server-pgvector",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pgvector_20261123T153437_3c9c4fb4.bundle.json"
+  },
+  {
+   "name": "mcp-server-pixelcade",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pixelcade_20261123T153438_b74937c2.bundle.json"
+  },
+  {
+   "name": "mcp-server-pixeltable-developer",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pixeltable-developer_20261123T153438_9ca06fd7.bundle.json"
+  },
+  {
+   "name": "mcp-server-plaid",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-plaid_20261123T153438_678425ef.bundle.json"
+  },
+  {
+   "name": "mcp-server-plaud",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-plaud_20261123T153438_1a75b468.bundle.json"
+  },
+  {
+   "name": "mcp-server-pliakh",
+   "registry": "pypi",
+   "version": "0.1.9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pliakh_20261123T153438_09765af1.bundle.json"
+  },
+  {
+   "name": "mcp-server-poc-rahmac",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-poc-rahmac_20261123T153438_4db1e870.bundle.json"
+  },
+  {
+   "name": "mcp-server-polarion",
+   "registry": "pypi",
+   "version": "2.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-polarion_20261123T153438_90779a5d.bundle.json"
+  },
+  {
+   "name": "mcp-server-polymarket",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-polymarket_20261123T153438_c0902822.bundle.json"
+  },
+  {
+   "name": "mcp-server-port",
+   "registry": "pypi",
+   "version": "0.2.21",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-port_20261123T153438_b9c28146.bundle.json"
+  },
+  {
+   "name": "mcp-server-postgres",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-postgres_20261123T153438_03e0f754.bundle.json"
+  },
+  {
+   "name": "mcp-server-postgresql",
+   "registry": "pypi",
+   "version": "0.1.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-postgresql_20261123T153438_dc1353a0.bundle.json"
+  },
+  {
+   "name": "mcp-server-pp",
+   "registry": "pypi",
+   "version": "1.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pp_20261123T153438_e3d589fb.bundle.json"
+  },
+  {
+   "name": "mcp-server-privatedns",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-privatedns_20261123T153438_e3544963.bundle.json"
+  },
+  {
+   "name": "mcp-server-product",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-product_20261123T153438_08e023c8.bundle.json"
+  },
+  {
+   "name": "mcp-server-proj",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-proj_20261123T153438_4e146f1b.bundle.json"
+  },
+  {
+   "name": "mcp-server-project",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-project_20261123T153438_a2364dd6.bundle.json"
+  },
+  {
+   "name": "mcp-server-project-zheng-zheng",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-project-zheng-zheng_20261123T153438_fe516c51.bundle.json"
+  },
+  {
+   "name": "mcp-server-pronunciation",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pronunciation_20261123T153438_2d216544.bundle.json"
+  },
+  {
+   "name": "mcp-server-propel",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-propel_20261123T153438_b4438e77.bundle.json"
+  },
+  {
+   "name": "mcp-server-proxmox",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-proxmox_20261123T153438_3a5384d3.bundle.json"
+  },
+  {
+   "name": "mcp-server-public-transport",
+   "registry": "pypi",
+   "version": "0.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-public-transport_20261123T153438_dac63004.bundle.json"
+  },
+  {
+   "name": "mcp-server-pubmed",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pubmed_20261123T153438_d245e130.bundle.json"
+  },
+  {
+   "name": "mcp-server-pubtator3",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-pubtator3_20261123T153438_89c54b40.bundle.json"
+  },
+  {
+   "name": "mcp-server-py",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-py_20261123T153438_7a14613e.bundle.json"
+  },
+  {
+   "name": "mcp-server-py2many",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-py2many_20261123T153438_73505101.bundle.json"
+  },
+  {
+   "name": "mcp-server-qdrant",
+   "registry": "pypi",
+   "version": "0.8.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-qdrant_20261123T153439_f308da9a.bundle.json"
+  },
+  {
+   "name": "mcp-server-qdrant-embeddings",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-qdrant-embeddings_20261123T153439_4821ebf4.bundle.json"
+  },
+  {
+   "name": "mcp-server-qdrant-im",
+   "registry": "pypi",
+   "version": "1.0.7",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-qdrant-im_20261123T153439_14f17ef5.bundle.json"
+  },
+  {
+   "name": "mcp-server-qdrant-memory",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-qdrant-memory_20261123T153439_cf376407.bundle.json"
+  },
+  {
+   "name": "mcp-server-qdrant-multicollection",
+   "registry": "pypi",
+   "version": "0.8.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-qdrant-multicollection_20261123T153439_a86442af.bundle.json"
+  },
+  {
+   "name": "mcp-server-qdrant-openai",
+   "registry": "pypi",
+   "version": "0.8.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-qdrant-openai_20261123T153439_6ce8cb55.bundle.json"
+  },
+  {
+   "name": "mcp-server-qdrant-pro",
+   "registry": "pypi",
+   "version": "0.1.7",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-qdrant-pro_20261123T153439_678e4251.bundle.json"
+  },
+  {
+   "name": "mcp-server-qdrant-rs",
+   "registry": "pypi",
+   "version": "0.1.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-qdrant-rs_20261123T153439_45777987.bundle.json"
+  },
+  {
+   "name": "mcp-server-qiwei",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-qiwei_20261123T153439_6faf2cd7.bundle.json"
+  },
+  {
+   "name": "mcp-server-qnap-qvs",
+   "registry": "pypi",
+   "version": "0.9.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-qnap-qvs_20261123T153439_2b607caa.bundle.json"
+  },
+  {
+   "name": "mcp-server-qq-music",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-qq-music_20261123T153439_3cb346d0.bundle.json"
+  },
+  {
+   "name": "mcp-server-r-counter",
+   "registry": "pypi",
+   "version": "0.0.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-r-counter_20261123T153439_3ef6210b.bundle.json"
+  },
+  {
+   "name": "mcp-server-r4j",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-r4j_20261123T153439_0c6240c1.bundle.json"
+  },
+  {
+   "name": "mcp-server-rabbitmq",
+   "registry": "pypi",
+   "version": "2.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rabbitmq_20261123T153439_f6882e5d.bundle.json"
+  },
+  {
+   "name": "mcp-server-rabel",
+   "registry": "pypi",
+   "version": "0.3.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rabel_20261123T153439_a389fca3.bundle.json"
+  },
+  {
+   "name": "mcp-server-rag",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rag_20261123T153439_d48b8641.bundle.json"
+  },
+  {
+   "name": "mcp-server-rag-MiniLM",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rag-MiniLM_20261123T153439_a2836c35.bundle.json"
+  },
+  {
+   "name": "mcp-server-rapid-rag",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rapid-rag_20261123T153439_455c9be3.bundle.json"
+  },
+  {
+   "name": "mcp-server-ray",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ray_20261123T153439_7fbb5b59.bundle.json"
+  },
+  {
+   "name": "mcp-server-rc",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rc_20261123T153439_dd4786f3.bundle.json"
+  },
+  {
+   "name": "mcp-server-rds-mysql",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rds-mysql_20261123T153439_54ef684a.bundle.json"
+  },
+  {
+   "name": "mcp-server-redcap",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-redcap_20261123T153439_913f33bf.bundle.json"
+  },
+  {
+   "name": "mcp-server-reddit",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-reddit_20261123T153439_cae75319.bundle.json"
+  },
+  {
+   "name": "mcp-server-redis",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-redis_20261123T153439_480b7749.bundle.json"
+  },
+  {
+   "name": "mcp-server-rednote",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rednote_20261123T153439_77712102.bundle.json"
+  },
+  {
+   "name": "mcp-server-reducto",
+   "registry": "pypi",
+   "version": "0.3.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-reducto_20261123T153439_bb7f49ea.bundle.json"
+  },
+  {
+   "name": "mcp-server-relay",
+   "registry": "pypi",
+   "version": "1.2.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-relay_20261123T153439_d227965c.bundle.json"
+  },
+  {
+   "name": "mcp-server-rememberizer",
+   "registry": "pypi",
+   "version": "0.1.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rememberizer_20261123T153440_536e56d2.bundle.json"
+  },
+  {
+   "name": "mcp-server-remote",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-remote_20261123T153440_b96509b9.bundle.json"
+  },
+  {
+   "name": "mcp-server-repairworld",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-repairworld_20261123T153440_c63ac16a.bundle.json"
+  },
+  {
+   "name": "mcp-server-replicate",
+   "registry": "pypi",
+   "version": "0.1.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-replicate_20261123T153440_2491c31c.bundle.json"
+  },
+  {
+   "name": "mcp-server-researchtwin",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-researchtwin_20261123T153440_b386c3b2.bundle.json"
+  },
+  {
+   "name": "mcp-server-restart",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-restart_20261123T153440_338d12dc.bundle.json"
+  },
+  {
+   "name": "mcp-server-rewind",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rewind_20261123T153440_fabdc113.bundle.json"
+  },
+  {
+   "name": "mcp-server-rfc",
+   "registry": "pypi",
+   "version": "0.6.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rfc_20261123T153440_3a0b5697.bundle.json"
+  },
+  {
+   "name": "mcp-server-roboflow",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-roboflow_20261123T153440_8deb835a.bundle.json"
+  },
+  {
+   "name": "mcp-server-rss",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rss_20261123T153440_c7c82ee3.bundle.json"
+  },
+  {
+   "name": "mcp-server-rypowernl2sql",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rypowernl2sql_20261123T153440_8eefe151.bundle.json"
+  },
+  {
+   "name": "mcp-server-s3",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-s3_20261123T153440_1b760db7.bundle.json"
+  },
+  {
+   "name": "mcp-server-salesforce-npsp",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-salesforce-npsp_20261123T153440_126f0e4a.bundle.json"
+  },
+  {
+   "name": "mcp-server-sample",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-sample_20261123T153440_06dfc0f3.bundle.json"
+  },
+  {
+   "name": "mcp-server-saxo-openapi",
+   "registry": "pypi",
+   "version": "0.3.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-saxo-openapi_20261123T153440_e8f109f9.bundle.json"
+  },
+  {
+   "name": "mcp-server-say-hello",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-say-hello_20261123T153440_eab738d3.bundle.json"
+  },
+  {
+   "name": "mcp-server-schedule-manager",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-schedule-manager_20261123T153440_ecc8cc51.bundle.json"
+  },
+  {
+   "name": "mcp-server-schedule-manager-new",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-schedule-manager-new_20261123T153440_d9dc01d7.bundle.json"
+  },
+  {
+   "name": "mcp-server-screenshot",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-screenshot_20261123T153440_517b8b02.bundle.json"
+  },
+  {
+   "name": "mcp-server-screeny",
+   "registry": "pypi",
+   "version": "0.3.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-screeny_20261123T153440_a5a02796.bundle.json"
+  },
+  {
+   "name": "mcp-server-sdlxliff",
+   "registry": "pypi",
+   "version": "1.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sdlxliff_20261123T153440_016f8757.bundle.json"
+  },
+  {
+   "name": "mcp-server-searxng",
+   "registry": "pypi",
+   "version": "0.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-searxng_20261123T153440_390c0816.bundle.json"
+  },
+  {
+   "name": "mcp-server-secops",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-secops_20261123T153440_5cfbf758.bundle.json"
+  },
+  {
+   "name": "mcp-server-selenium",
+   "registry": "pypi",
+   "version": "0.1.8",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-selenium_20261123T153440_9b4e1c41.bundle.json"
+  },
+  {
+   "name": "mcp-server-semanticscholar",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-semanticscholar_20261123T153440_e85d559c.bundle.json"
+  },
+  {
+   "name": "mcp-server-senseca-pro",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-senseca-pro_20261123T153440_a0741fe5.bundle.json"
+  },
+  {
+   "name": "mcp-server-sensory",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sensory_20261123T153440_d7a83881.bundle.json"
+  },
+  {
+   "name": "mcp-server-sentinel",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sentinel_20261123T153441_d1af971c.bundle.json"
+  },
+  {
+   "name": "mcp-server-sentry",
+   "registry": "pypi",
+   "version": "2025.1.14",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sentry_20261123T153441_e81d338b.bundle.json"
+  },
+  {
+   "name": "mcp-server-sentry-xhs",
+   "registry": "pypi",
+   "version": "0.6.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sentry-xhs_20261123T153441_fe6b4f10.bundle.json"
+  },
+  {
+   "name": "mcp-server-servicenow",
+   "registry": "pypi",
+   "version": "0.9.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-servicenow_20261123T153441_ccabfc43.bundle.json"
+  },
+  {
+   "name": "mcp-server-sharepoint",
+   "registry": "pypi",
+   "version": "0.7.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sharepoint_20261123T153441_1fef4190.bundle.json"
+  },
+  {
+   "name": "mcp-server-shell",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-shell_20261123T153441_02a3ec40.bundle.json"
+  },
+  {
+   "name": "mcp-server-shield",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-shield_20261123T153441_6656cdc9.bundle.json"
+  },
+  {
+   "name": "mcp-server-shieldtv",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-shieldtv_20261123T153441_3cea2fea.bundle.json"
+  },
+  {
+   "name": "mcp-server-shiran",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-shiran_20261123T153441_07aae8c4.bundle.json"
+  },
+  {
+   "name": "mcp-server-shu1l",
+   "registry": "pypi",
+   "version": "0.2.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-shu1l_20261123T153441_e0a3a223.bundle.json"
+  },
+  {
+   "name": "mcp-server-siglent-sdm3045x",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-siglent-sdm3045x_20261123T153441_94336789.bundle.json"
+  },
+  {
+   "name": "mcp-server-sigma",
+   "registry": "pypi",
+   "version": "2.5.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sigma_20261123T153441_b58e540e.bundle.json"
+  },
+  {
+   "name": "mcp-server-sila",
+   "registry": "pypi",
+   "version": "0.0.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sila_20261123T153441_9bafeaa6.bundle.json"
+  },
+  {
+   "name": "mcp-server-sis",
+   "registry": "pypi",
+   "version": "0.1.9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sis_20261123T153441_6705be2f.bundle.json"
+  },
+  {
+   "name": "mcp-server-site-search",
+   "registry": "pypi",
+   "version": "0.1.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-site-search_20261123T153441_810dc3cf.bundle.json"
+  },
+  {
+   "name": "mcp-server-skill",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-skill_20261123T153441_b8548992.bundle.json"
+  },
+  {
+   "name": "mcp-server-smartsheet-rm",
+   "registry": "pypi",
+   "version": "2.5.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-smartsheet-rm_20261123T153441_5fc2bb8e.bundle.json"
+  },
+  {
+   "name": "mcp-server-sms",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sms_20261123T153441_6ed90a83.bundle.json"
+  },
+  {
+   "name": "mcp-server-sofabaton",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sofabaton_20261123T153441_4eac8c59.bundle.json"
+  },
+  {
+   "name": "mcp-server-software",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-software_20261123T153441_b2530495.bundle.json"
+  },
+  {
+   "name": "mcp-server-solotodo",
+   "registry": "pypi",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-solotodo_20261123T153441_8a5fcac2.bundle.json"
+  },
+  {
+   "name": "mcp-server-sparql",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sparql_20261123T153441_bbd9ebec.bundle.json"
+  },
+  {
+   "name": "mcp-server-sparql-9k",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sparql-9k_20261123T153441_5a665398.bundle.json"
+  },
+  {
+   "name": "mcp-server-sparql-cert",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sparql-cert_20261123T153441_3c35ed53.bundle.json"
+  },
+  {
+   "name": "mcp-server-spectrum-stravision",
+   "registry": "pypi",
+   "version": "2.0.12",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-spectrum-stravision_20261123T153441_c3445bfc.bundle.json"
+  },
+  {
+   "name": "mcp-server-spider",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-spider_20261123T153442_e6a3cc70.bundle.json"
+  },
+  {
+   "name": "mcp-server-spidy",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-spidy_20261123T153442_794e20a9.bundle.json"
+  },
+  {
+   "name": "mcp-server-spira",
+   "registry": "pypi",
+   "version": "2.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-spira_20261123T153442_575071df.bundle.json"
+  },
+  {
+   "name": "mcp-server-splunk",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-splunk_20261123T153442_ce5420e4.bundle.json"
+  },
+  {
+   "name": "mcp-server-splunk-oncall",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-splunk-oncall_20261123T153442_fb7cf44c.bundle.json"
+  },
+  {
+   "name": "mcp-server-spotify",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-spotify_20261123T153442_9e322382.bundle.json"
+  },
+  {
+   "name": "mcp-server-spotinst",
+   "registry": "pypi",
+   "version": "0.7.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-spotinst_20261123T153442_96b6fb56.bundle.json"
+  },
+  {
+   "name": "mcp-server-spreadsheet",
+   "registry": "pypi",
+   "version": "0.3.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-spreadsheet_20261123T153442_74fc58c2.bundle.json"
+  },
+  {
+   "name": "mcp-server-sql-inspector",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sql-inspector_20261123T153442_243a9d45.bundle.json"
+  },
+  {
+   "name": "mcp-server-sqlite",
+   "registry": "pypi",
+   "version": "2025.4.25",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sqlite_20261123T153442_b55c8cd2.bundle.json"
+  },
+  {
+   "name": "mcp-server-sqlite-cn",
+   "registry": "pypi",
+   "version": "2025.1.14",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sqlite-cn_20261123T153442_3de609ff.bundle.json"
+  },
+  {
+   "name": "mcp-server-sqlite3",
+   "registry": "pypi",
+   "version": "20260116",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sqlite3_20261123T153442_3d737fee.bundle.json"
+  },
+  {
+   "name": "mcp-server-sqlseed",
+   "registry": "pypi",
+   "version": "0.2.7",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sqlseed_20261123T153442_b0513ef4.bundle.json"
+  },
+  {
+   "name": "mcp-server-ssh",
+   "registry": "pypi",
+   "version": "2.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ssh_20261123T153442_95c2696f.bundle.json"
+  },
+  {
+   "name": "mcp-server-ssh-exec",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ssh-exec_20261123T153442_a795c6b4.bundle.json"
+  },
+  {
+   "name": "mcp-server-ssp",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ssp_20261123T153442_fb70de42.bundle.json"
+  },
+  {
+   "name": "mcp-server-starrocks",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-starrocks_20261123T153442_1511ae73.bundle.json"
+  },
+  {
+   "name": "mcp-server-stat",
+   "registry": "pypi",
+   "version": "0.1.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-stat_20261123T153442_834df539.bundle.json"
+  },
+  {
+   "name": "mcp-server-statbridge",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-statbridge_20261123T153442_ba4288f4.bundle.json"
+  },
+  {
+   "name": "mcp-server-stats",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-stats_20261123T153442_ea22dcf8.bundle.json"
+  },
+  {
+   "name": "mcp-server-stdio",
+   "registry": "pypi",
+   "version": "0.1.10",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-stdio_20261123T153442_836e889e.bundle.json"
+  },
+  {
+   "name": "mcp-server-steam",
+   "registry": "pypi",
+   "version": "1.0.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-steam_20261123T153442_3baab788.bundle.json"
+  },
+  {
+   "name": "mcp-server-stock-hedge",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-stock-hedge_20261123T153442_d46b9a15.bundle.json"
+  },
+  {
+   "name": "mcp-server-subindex",
+   "registry": "pypi",
+   "version": "1.0.22",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-subindex_20261123T153442_f5525328.bundle.json"
+  },
+  {
+   "name": "mcp-server-sum-ylg",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-sum-ylg_20261123T153442_74a6b706.bundle.json"
+  },
+  {
+   "name": "mcp-server-supos-ds",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-supos-ds_20261123T153442_a06e51c7.bundle.json"
+  },
+  {
+   "name": "mcp-server-svn",
+   "registry": "pypi",
+   "version": "0.1.4.post2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-svn_20261123T153442_debeff92.bundle.json"
+  },
+  {
+   "name": "mcp-server-synology",
+   "registry": "pypi",
+   "version": "1.9.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-synology_20261123T153442_31361803.bundle.json"
+  },
+  {
+   "name": "mcp-server-table",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-table_20261123T153443_598dddfa.bundle.json"
+  },
+  {
+   "name": "mcp-server-tapd",
+   "registry": "pypi",
+   "version": "8.0.84",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tapd_20261123T153443_f2757fdd.bundle.json"
+  },
+  {
+   "name": "mcp-server-tapd-cmhk",
+   "registry": "pypi",
+   "version": "8.0.88",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-tapd-cmhk_20261123T153443_80a749c5.bundle.json"
+  },
+  {
+   "name": "mcp-server-tat",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tat_20261123T153443_e2012601.bundle.json"
+  },
+  {
+   "name": "mcp-server-taxcode",
+   "registry": "pypi",
+   "version": "1.5.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-taxcode_20261123T153443_064f1a76.bundle.json"
+  },
+  {
+   "name": "mcp-server-tb-project-stat",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tb-project-stat_20261123T153443_a66c1e54.bundle.json"
+  },
+  {
+   "name": "mcp-server-tb-project-stat-1",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tb-project-stat-1_20261123T153443_dd528743.bundle.json"
+  },
+  {
+   "name": "mcp-server-tb-project-stat-2",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tb-project-stat-2_20261123T153443_d43940c3.bundle.json"
+  },
+  {
+   "name": "mcp-server-tb-project-stat-3",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tb-project-stat-3_20261123T153443_32bea631.bundle.json"
+  },
+  {
+   "name": "mcp-server-tcp",
+   "registry": "pypi",
+   "version": "1.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tcp_20261123T153443_6e323d49.bundle.json"
+  },
+  {
+   "name": "mcp-server-telegram-bot",
+   "registry": "pypi",
+   "version": "0.4.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-telegram-bot_20261123T153443_ec35a20e.bundle.json"
+  },
+  {
+   "name": "mcp-server-telegram-pager",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-telegram-pager_20261123T153443_ae5da087.bundle.json"
+  },
+  {
+   "name": "mcp-server-tempest",
+   "registry": "pypi",
+   "version": "0.12.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tempest_20261123T153443_0f5bff5b.bundle.json"
+  },
+  {
+   "name": "mcp-server-template",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-template_20261123T153443_5e8904ec.bundle.json"
+  },
+  {
+   "name": "mcp-server-tester",
+   "registry": "pypi",
+   "version": "1.4.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tester_20261123T153443_a0154638.bundle.json"
+  },
+  {
+   "name": "mcp-server-testing",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-testing_20261123T153443_a90c9e14.bundle.json"
+  },
+  {
+   "name": "mcp-server-testmailbox",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-testmailbox_20261123T153443_1dc1704f.bundle.json"
+  },
+  {
+   "name": "mcp-server-the-dpo",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-the-dpo_20261123T153443_f0495a6c.bundle.json"
+  },
+  {
+   "name": "mcp-server-things",
+   "registry": "pypi",
+   "version": "1.13.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-things_20261123T153443_b052d455.bundle.json"
+  },
+  {
+   "name": "mcp-server-thoth",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-thoth_20261123T153444_23c52d19.bundle.json"
+  },
+  {
+   "name": "mcp-server-threatbook",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-threatbook_20261123T153444_c488cf02.bundle.json"
+  },
+  {
+   "name": "mcp-server-tianditu",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tianditu_20261123T153444_765c9a63.bundle.json"
+  },
+  {
+   "name": "mcp-server-tibet",
+   "registry": "pypi",
+   "version": "1.0.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tibet_20261123T153444_8cc42358.bundle.json"
+  },
+  {
+   "name": "mcp-server-tibet-core",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tibet-core_20261123T153444_87eb7165.bundle.json"
+  },
+  {
+   "name": "mcp-server-tibet-forge",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tibet-forge_20261123T153444_41f6c6b7.bundle.json"
+  },
+  {
+   "name": "mcp-server-ticktick",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-ticktick_20261123T153444_9985feca.bundle.json"
+  },
+  {
+   "name": "mcp-server-time",
+   "registry": "pypi",
+   "version": "2026.11.18",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-time_20261123T153444_6d7ad33f.bundle.json"
+  },
+  {
+   "name": "mcp-server-time-allenash-pypi-test",
+   "registry": "pypi",
+   "version": "0.6.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-time-allenash-pypi-test_20261123T153444_a0f86625.bundle.json"
+  },
+  {
+   "name": "mcp-server-timewyb",
+   "registry": "pypi",
+   "version": "0.8.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-timewyb_20261123T153444_2cede288.bundle.json"
+  },
+  {
+   "name": "mcp-server-tke",
+   "registry": "pypi",
+   "version": "0.0.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tke_20261123T153444_bb5df992.bundle.json"
+  },
+  {
+   "name": "mcp-server-tochka-bank",
+   "registry": "pypi",
+   "version": "0.6.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tochka-bank_20261123T153444_bc223bce.bundle.json"
+  },
+  {
+   "name": "mcp-server-toggl",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-toggl_20261123T153444_2702f65f.bundle.json"
+  },
+  {
+   "name": "mcp-server-toolhouse",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-toolhouse_20261123T153444_39982573.bundle.json"
+  },
+  {
+   "name": "mcp-server-toolkit",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-toolkit_20261123T153444_b9981f07.bundle.json"
+  },
+  {
+   "name": "mcp-server-tools",
+   "registry": "pypi",
+   "version": "0.0.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tools_20261123T153444_6dbbe5e9.bundle.json"
+  },
+  {
+   "name": "mcp-server-trading212",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-trading212_20261123T153444_fea7b2de.bundle.json"
+  },
+  {
+   "name": "mcp-server-tree-sitter",
+   "registry": "pypi",
+   "version": "0.7.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tree-sitter_20261123T153444_714083a0.bundle.json"
+  },
+  {
+   "name": "mcp-server-tree-sitter-extra",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tree-sitter-extra_20261123T153444_2b9bc27f.bundle.json"
+  },
+  {
+   "name": "mcp-server-trello",
+   "registry": "pypi",
+   "version": "0.5.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-trello_20261123T153444_4bf39f57.bundle.json"
+  },
+  {
+   "name": "mcp-server-trending",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-trending_20261123T153444_378091b9.bundle.json"
+  },
+  {
+   "name": "mcp-server-tutorial",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tutorial_20261123T153444_a0642e3b.bundle.json"
+  },
+  {
+   "name": "mcp-server-tuya",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-tuya_20261123T153444_6c3da5b4.bundle.json"
+  },
+  {
+   "name": "mcp-server-twelve-data",
+   "registry": "pypi",
+   "version": "0.2.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-twelve-data_20261123T153444_53a4275a.bundle.json"
+  },
+  {
+   "name": "mcp-server-twse",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-twse_20261123T153444_9965ed8d.bundle.json"
+  },
+  {
+   "name": "mcp-server-unifi",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-unifi_20261123T153444_a6eaf702.bundle.json"
+  },
+  {
+   "name": "mcp-server-unipile",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-unipile_20261123T153444_c79c8d22.bundle.json"
+  },
+  {
+   "name": "mcp-server-upstage",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-upstage_20261123T153444_4493e9d3.bundle.json"
+  },
+  {
+   "name": "mcp-server-uv",
+   "registry": "pypi",
+   "version": "0.0.9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-uv_20261123T153444_b176796b.bundle.json"
+  },
+  {
+   "name": "mcp-server-vdb",
+   "registry": "pypi",
+   "version": "7.0.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-vdb_20261123T153444_805d6800.bundle.json"
+  },
+  {
+   "name": "mcp-server-vector-memory",
+   "registry": "pypi",
+   "version": "0.4.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-vector-memory_20261123T153445_f2c5c3f8.bundle.json"
+  },
+  {
+   "name": "mcp-server-vecx",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-vecx_20261123T153445_04f8ad01.bundle.json"
+  },
+  {
+   "name": "mcp-server-vefaas-function",
+   "registry": "pypi",
+   "version": "0.0.7",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-vefaas-function_20261123T153445_a39e7c0f.bundle.json"
+  },
+  {
+   "name": "mcp-server-videogenerator",
+   "registry": "pypi",
+   "version": "0.0.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-videogenerator_20261123T153445_c8954a15.bundle.json"
+  },
+  {
+   "name": "mcp-server-vikingdb",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-vikingdb_20261123T153445_c50fc0ad.bundle.json"
+  },
+  {
+   "name": "mcp-server-vikingdb-fastmcp",
+   "registry": "pypi",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-vikingdb-fastmcp_20261123T153445_b685352a.bundle.json"
+  },
+  {
+   "name": "mcp-server-voicevox",
+   "registry": "pypi",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-voicevox_20261123T153445_1b8c706e.bundle.json"
+  },
+  {
+   "name": "mcp-server-vyos",
+   "registry": "pypi",
+   "version": "0.6.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-vyos_20261123T153445_f570dd19.bundle.json"
+  },
+  {
+   "name": "mcp-server-w",
+   "registry": "pypi",
+   "version": "0.6.3",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-w_20261123T153445_2c5960b9.bundle.json"
+  },
+  {
+   "name": "mcp-server-waii",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-waii_20261123T153445_c00e179c.bundle.json"
+  },
+  {
+   "name": "mcp-server-waitlistkit",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-waitlistkit_20261123T153445_bd66ba18.bundle.json"
+  },
+  {
+   "name": "mcp-server-wavespeed",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-wavespeed_20261123T153445_d419eb35.bundle.json"
+  },
+  {
+   "name": "mcp-server-wayback",
+   "registry": "pypi",
+   "version": "0.2.7",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-wayback_20261123T153445_669748f6.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-weather_20261123T153445_8ce9e032.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather-1",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weather-1_20261123T153445_04909cee.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather-cf",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weather-cf_20261123T153445_de665cd3.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather-cjshen",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weather-cjshen_20261123T153445_5d3d4bd9.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather-cuhksz",
+   "registry": "pypi",
+   "version": "0.2.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weather-cuhksz_20261123T153445_61fee1a6.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather-dashi",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weather-dashi_20261123T153445_d26ff46b.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather-lei",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-weather-lei_20261123T153445_2eb88a80.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather-luht",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weather-luht_20261123T153445_bd2d89ec.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather-xiawenzhuo",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weather-xiawenzhuo_20261123T153445_00abd2f0.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather-yumi",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weather-yumi_20261123T153445_43d34ea2.bundle.json"
+  },
+  {
+   "name": "mcp-server-weather666",
+   "registry": "pypi",
+   "version": "0.1.8",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weather666_20261123T153446_6523fe21.bundle.json"
+  },
+  {
+   "name": "mcp-server-webcrawl",
+   "registry": "pypi",
+   "version": "0.16.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-webcrawl_20261123T153446_4848ecbe.bundle.json"
+  },
+  {
+   "name": "mcp-server-webdriver",
+   "registry": "pypi",
+   "version": "0.6.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-webdriver_20261123T153446_25d6042b.bundle.json"
+  },
+  {
+   "name": "mcp-server-webos",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-webos_20261123T153446_4e4b4b50.bundle.json"
+  },
+  {
+   "name": "mcp-server-websearch",
+   "registry": "pypi",
+   "version": "0.1.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-websearch_20261123T153446_67273e48.bundle.json"
+  },
+  {
+   "name": "mcp-server-wechat",
+   "registry": "pypi",
+   "version": "0.8",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-wechat_20261123T153446_aa23429a.bundle.json"
+  },
+  {
+   "name": "mcp-server-wecom-doc",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-wecom-doc_20261123T153446_17945699.bundle.json"
+  },
+  {
+   "name": "mcp-server-weibo",
+   "registry": "pypi",
+   "version": "1.3.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weibo_20261123T153446_d38821b9.bundle.json"
+  },
+  {
+   "name": "mcp-server-weisheng-scrm",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-weisheng-scrm_20261123T153446_f3ac03c7.bundle.json"
+  },
+  {
+   "name": "mcp-server-whisper",
+   "registry": "pypi",
+   "version": "1.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-whisper_20261123T153446_4ef70b4e.bundle.json"
+  },
+  {
+   "name": "mcp-server-wikijs",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-wikijs_20261123T153446_f3564d77.bundle.json"
+  },
+  {
+   "name": "mcp-server-wikipedia",
+   "registry": "pypi",
+   "version": "0.5.6",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-wikipedia_20261123T153446_65c34138.bundle.json"
+  },
+  {
+   "name": "mcp-server-wildberries",
+   "registry": "pypi",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-wildberries_20261123T153446_8e365596.bundle.json"
+  },
+  {
+   "name": "mcp-server-windbg",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-windbg_20261123T153446_afdf8b63.bundle.json"
+  },
+  {
+   "name": "mcp-server-wlzdgk",
+   "registry": "pypi",
+   "version": "1.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-wlzdgk_20261123T153446_b6f92274.bundle.json"
+  },
+  {
+   "name": "mcp-server-worldquantbrain",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-worldquantbrain_20261123T153446_ef487c8b.bundle.json"
+  },
+  {
+   "name": "mcp-server-ws",
+   "registry": "pypi",
+   "version": "0.1.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-ws_20261123T153446_2a8e14b2.bundle.json"
+  },
+  {
+   "name": "mcp-server-wxa4z",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-wxa4z_20261123T153446_6364069b.bundle.json"
+  },
+  {
+   "name": "mcp-server-x",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-x_20261123T153446_08c021da.bundle.json"
+  },
+  {
+   "name": "mcp-server-xfetch",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-xfetch_20261123T153446_17db0ac6.bundle.json"
+  },
+  {
+   "name": "mcp-server-xigua",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-xigua_20261123T153446_a6859f2b.bundle.json"
+  },
+  {
+   "name": "mcp-server-xigualaoshi",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-xigualaoshi_20261123T153446_3e3f76ed.bundle.json"
+  },
+  {
+   "name": "mcp-server-xlwings",
+   "registry": "pypi",
+   "version": "0.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-xlwings_20261123T153446_b751d99e.bundle.json"
+  },
+  {
+   "name": "mcp-server-y-demo",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-y-demo_20261123T153446_21ccccb4.bundle.json"
+  },
+  {
+   "name": "mcp-server-yandex-direct",
+   "registry": "pypi",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-yandex-direct_20261123T153446_fa012964.bundle.json"
+  },
+  {
+   "name": "mcp-server-yandex-market-seller",
+   "registry": "pypi",
+   "version": "0.6.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-yandex-market-seller_20261123T153446_bf53f355.bundle.json"
+  },
+  {
+   "name": "mcp-server-yandex-metrika",
+   "registry": "pypi",
+   "version": "0.2.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-yandex-metrika_20261123T153447_4665b081.bundle.json"
+  },
+  {
+   "name": "mcp-server-yfinance",
+   "registry": "pypi",
+   "version": "0.1.0a0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-yfinance_20261123T153447_833f084b.bundle.json"
+  },
+  {
+   "name": "mcp-server-youtube",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-youtube_20261123T153447_b4e8e25b.bundle.json"
+  },
+  {
+   "name": "mcp-server-youtube-info",
+   "registry": "pypi",
+   "version": "0.1.8",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-youtube-info_20261123T153447_6557d872.bundle.json"
+  },
+  {
+   "name": "mcp-server-zap",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-zap_20261123T153447_98ed4fbf.bundle.json"
+  },
+  {
+   "name": "mcp-server-zefix",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-zefix_20261123T153447_48182bd6.bundle.json"
+  },
+  {
+   "name": "mcp-server-zf",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-zf_20261123T153447_498e376c.bundle.json"
+  },
+  {
+   "name": "mcp-server-ziwei",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-ziwei_20261123T153447_ec17dc38.bundle.json"
+  },
+  {
+   "name": "mcp-server-zoomeye",
+   "registry": "pypi",
+   "version": "0.1.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-zoomeye_20261123T153447_761ca3eb.bundle.json"
+  },
+  {
+   "name": "mcp-server-zwave-js-ui",
+   "registry": "pypi",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-zwave-js-ui_20261123T153447_970979e8.bundle.json"
+  },
+  {
+   "name": "ac.inference.sh/mcp",
+   "registry": "mcp-registry",
+   "version": "2.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ac.inference.sh_mcp_20261123T153447_36c9dc2d.bundle.json"
+  },
+  {
+   "name": "ac.mizan/registry",
+   "registry": "mcp-registry",
+   "version": "1.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ac.mizan_registry_20261123T153447_1023a8aa.bundle.json"
+  },
+  {
+   "name": "ac.snag/snag",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ac.snag_snag_20261123T153447_a1c519cd.bundle.json"
+  },
+  {
+   "name": "ac.tandem/docs-mcp",
+   "registry": "mcp-registry",
+   "version": "0.3.2",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ac.tandem_docs-mcp_20261123T153447_2b31fcff.bundle.json"
+  },
+  {
+   "name": "academy.apexai/apex-ai-academy",
+   "registry": "mcp-registry",
+   "version": "1.0.2",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_academy.apexai_apex-ai-academy_20261123T153447_efb8df6c.bundle.json"
+  },
+  {
+   "name": "academy.ase/periodic-system",
+   "registry": "mcp-registry",
+   "version": "2026.4.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_academy.ase_periodic-system_20261123T153447_794ace9f.bundle.json"
+  },
+  {
+   "name": "academy.jasonlau/classes",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_academy.jasonlau_classes_20261123T153447_f3f5dbde.bundle.json"
+  },
+  {
+   "name": "academy.mycontent/google-ads",
+   "registry": "mcp-registry",
+   "version": "0.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_academy.mycontent_google-ads_20261123T153447_6c77b930.bundle.json"
+  },
+  {
+   "name": "academy.serviceengineer/se-ai",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_academy.serviceengineer_se-ai_20261123T153447_66a1bd69.bundle.json"
+  },
+  {
+   "name": "ad.apogee/apogee",
+   "registry": "mcp-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.apogee_apogee_20261123T153447_1e91bc73.bundle.json"
+  },
+  {
+   "name": "ad.getle/leads",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.getle_leads_20261123T153447_97e624ec.bundle.json"
+  },
+  {
+   "name": "ad.inside/inside-ads",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.inside_inside-ads_20261123T153447_6e9d3cd5.bundle.json"
+  },
+  {
+   "name": "ad.pantheon/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.pantheon_mcp_20261123T153447_a2637437.bundle.json"
+  },
+  {
+   "name": "ad.tide/mcp",
+   "registry": "mcp-registry",
+   "version": "2.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.tide_mcp_20261123T153447_60d51971.bundle.json"
+  },
+  {
+   "name": "ad.tributs/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.tributs_mcp_20261123T153447_816e8d08.bundle.json"
+  },
+  {
+   "name": "ae.alexeysound/alexey-sound",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.alexeysound_alexey-sound_20261123T153447_ee72f8e7.bundle.json"
+  },
+  {
+   "name": "ae.beachclubs/mcp",
+   "registry": "mcp-registry",
+   "version": "0.3.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.beachclubs_mcp_20261123T153447_22b37400.bundle.json"
+  },
+  {
+   "name": "ae.brainy.tipline/gta6",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.brainy.tipline_gta6_20261123T153447_011263ff.bundle.json"
+  },
+  {
+   "name": "ae.brainy/brainy-48",
+   "registry": "mcp-registry",
+   "version": "0.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.brainy_brainy-48_20261123T153447_b7fbf196.bundle.json"
+  },
+  {
+   "name": "ae.brainy/grocery-prices",
+   "registry": "mcp-registry",
+   "version": "2.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.brainy_grocery-prices_20261123T153447_402be345.bundle.json"
+  },
+  {
+   "name": "ae.datadubai/dubai-real-estate",
+   "registry": "mcp-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.datadubai_dubai-real-estate_20261123T153447_05c634cb.bundle.json"
+  },
+  {
+   "name": "ae.discond/discond",
+   "registry": "mcp-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.discond_discond_20261123T153447_20f7d752.bundle.json"
+  },
+  {
+   "name": "ae.easyvoice/tts",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.easyvoice_tts_20261123T153447_6f67cf17.bundle.json"
+  },
+  {
+   "name": "ae.employerofrecord/moha",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.employerofrecord_moha_20261123T153447_30bff91a.bundle.json"
+  },
+  {
+   "name": "ae.employerofrecord/moha-account",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.employerofrecord_moha-account_20261123T153447_11f2375e.bundle.json"
+  },
+  {
+   "name": "ae.framerfy/store-builder",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.framerfy_store-builder_20261123T153447_c95726fe.bundle.json"
+  },
+  {
+   "name": "ae.genosys/genosys",
+   "registry": "mcp-registry",
+   "version": "1.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.genosys_genosys_20261123T153447_5b9c7120.bundle.json"
+  },
+  {
+   "name": "ae.grovisor/grotax",
+   "registry": "mcp-registry",
+   "version": "1.3.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.grovisor_grotax_20261123T153447_9de95096.bundle.json"
+  },
+  {
+   "name": "ae.mrk/dubai-property",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.mrk_dubai-property_20261123T153447_e2b73ba3.bundle.json"
+  },
+  {
+   "name": "ae.plantguide/dubai-gardening",
+   "registry": "mcp-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.plantguide_dubai-gardening_20261123T153447_815b405e.bundle.json"
+  },
+  {
+   "name": "ae.projectory/mcp",
+   "registry": "mcp-registry",
+   "version": "0.7.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.projectory_mcp_20261123T153447_d54edb13.bundle.json"
+  },
+  {
+   "name": "ae.propick/propick",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.propick_propick_20261123T153447_69000284.bundle.json"
+  },
+  {
+   "name": "ae.waggle/fenlight",
+   "registry": "mcp-registry",
+   "version": "0.3.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.waggle_fenlight_20261123T153447_5fcc1cee.bundle.json"
+  },
+  {
+   "name": "ae.waggle/vera",
+   "registry": "mcp-registry",
+   "version": "0.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.waggle_vera_20261123T153447_444aff48.bundle.json"
+  },
+  {
+   "name": "aero.avioverse/library",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_aero.avioverse_library_20261123T153447_559ecaa5.bundle.json"
+  },
+  {
+   "name": "aero.events/events",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_aero.events_events_20261123T153447_a14c73f7.bundle.json"
+  },
+  {
+   "name": "africa.divisi/divisi",
+   "registry": "mcp-registry",
+   "version": "26.11.20.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_africa.divisi_divisi_20261123T153447_2009a924.bundle.json"
+  },
+  {
+   "name": "africa.lomi/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_africa.lomi_mcp_20261123T153447_b73794ad.bundle.json"
+  },
+  {
+   "name": "africa.startuplist/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_africa.startuplist_mcp_20261123T153447_d696ecb0.bundle.json"
+  },
+  {
+   "name": "africa.ugc/ugc",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_africa.ugc_ugc_20261123T153447_30dafee7.bundle.json"
+  },
+  {
+   "name": "ag.hood/name-service",
+   "registry": "mcp-registry",
+   "version": "0.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ag.hood_name-service_20261123T153447_c956113b.bundle.json"
+  },
+  {
+   "name": "agency.almostimpossible/site",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.almostimpossible_site_20261123T153447_c3c060c3.bundle.json"
+  },
+  {
+   "name": "agency.extremely/agency",
+   "registry": "mcp-registry",
+   "version": "0.1.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.extremely_agency_20261123T153447_afa1f220.bundle.json"
+  },
+  {
+   "name": "agency.goji/goji",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.goji_goji_20261123T153447_f97c7e61.bundle.json"
+  },
+  {
+   "name": "agency.granek.signal/signal",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.granek.signal_signal_20261123T153447_9a870129.bundle.json"
+  },
+  {
+   "name": "agency.justidea/justidea-agency",
+   "registry": "mcp-registry",
+   "version": "1.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.justidea_justidea-agency_20261123T153447_dc05a667.bundle.json"
+  },
+  {
+   "name": "agency.kesey/pretrip",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.kesey_pretrip_20261123T153447_14a57a62.bundle.json"
+  },
+  {
+   "name": "agency.lona/trading",
+   "registry": "mcp-registry",
+   "version": "2.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.lona_trading_20261123T153447_2a0edaf3.bundle.json"
+  },
+  {
+   "name": "agency.ottobot/business-contact-finder",
+   "registry": "mcp-registry",
+   "version": "0.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.ottobot_business-contact-finder_20261123T153447_0b7a87d4.bundle.json"
+  },
+  {
+   "name": "agency.ottobot/contractor-license-changes",
+   "registry": "mcp-registry",
+   "version": "0.1.3",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.ottobot_contractor-license-changes_20261123T153447_a848c320.bundle.json"
+  },
+  {
+   "name": "agency.ottobot/licensed-house-painters",
+   "registry": "mcp-registry",
+   "version": "0.1.3",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.ottobot_licensed-house-painters_20261123T153447_45570c63.bundle.json"
+  },
+  {
+   "name": "agency.thebureauoflostcontext/bureau-public",
+   "registry": "mcp-registry",
+   "version": "3.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.thebureauoflostcontext_bureau-public_20261123T153447_1f721ef0.bundle.json"
+  },
+  {
+   "name": "agency.thirdhemisphere/ai-authority-index",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.thirdhemisphere_ai-authority-index_20261123T153447_410d990c.bundle.json"
+  },
+  {
+   "name": "agency.zoll/ausfuhr",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.zoll_ausfuhr_20261123T153447_0c66d3cd.bundle.json"
+  },
+  {
+   "name": "ai.0si/disclosures",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.0si_disclosures_20261123T153447_3a139b75.bundle.json"
+  },
+  {
+   "name": "ai.1325/mcp",
+   "registry": "mcp-registry",
+   "version": "0.1.3",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.1325_mcp_20261123T153447_abeac1b1.bundle.json"
+  },
+  {
+   "name": "ai.13f/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.13f_mcp_20261123T153447_4e66f001.bundle.json"
+  },
+  {
+   "name": "ai.1clickwebsite/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.1clickwebsite_mcp_20261123T153447_892c0e99.bundle.json"
+  },
+  {
+   "name": "ai.1court.state/court-directory",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.1court.state_court-directory_20261123T153447_a5b10796.bundle.json"
+  },
+  {
+   "name": "ai.28in28/agent-service-desk",
+   "registry": "mcp-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.28in28_agent-service-desk_20261123T153447_f59f8ccf.bundle.json"
+  },
+  {
+   "name": "ai.2kw/mcp-server",
+   "registry": "mcp-registry",
+   "version": "8.0.3",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.2kw_mcp-server_20261123T153447_60662006.bundle.json"
+  },
+  {
+   "name": "ai.4ai/domains",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.4ai_domains_20261123T153447_4c2b41f0.bundle.json"
+  },
+  {
+   "name": "ai.69ai/69ai",
+   "registry": "mcp-registry",
+   "version": "1.5.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.69ai_69ai_20261123T153447_bc0f4a8b.bundle.json"
+  },
+  {
+   "name": "ai.a1lane/a1lane",
+   "registry": "mcp-registry",
+   "version": "1.10.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.a1lane_a1lane_20261123T153447_32209de6.bundle.json"
+  }
+ ]
+}
