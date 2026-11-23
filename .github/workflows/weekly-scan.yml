@@ -51,8 +51,15 @@ jobs:
           for f in public_key.json key_registry.json; do
             [ -f "dataset/$f" ] && cp -a "dataset/$f" "out/$f" || true
           done
+          # Feeds and drift are dated history, not a projection of this run.
+          # sync_dataset now merges them, but seed them too so the runner's view
+          # is complete from the first step.
+          if [ -d dataset/feeds ]; then mkdir -p out/feed && cp -a dataset/feeds/. out/feed/; fi
+          if [ -d dataset/drift ]; then mkdir -p out/drift && cp -a dataset/drift/. out/drift/; fi
           printf 'seeded attestations: '
           ls out/attestations | wc -l
+          printf 'seeded feeds: '
+          ls out/feed | wc -l
           # Restore the published metadata baseline. Attestations do not carry
           # maintainers/homepage and out/state.json is not committed, so without
           # this every run is a "first scan" and L2.5 can only ever answer

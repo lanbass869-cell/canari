@@ -29,6 +29,24 @@ def _copy_tree(src, dst, pattern="*.json"):
     return n
 
 
+def _merge_tree(src, dst, pattern="*.json"):
+    """Copy in, never delete what is already published.
+
+    ★2026-11-23: feeds and drift are dated history, not a projection of the
+    current store. _copy_tree rmtree()d the destination first, and out/feed only
+    ever holds the files this run produced - so every weekly CI run silently
+    deleted the previous weeks' feeds. Measured: 21 published feeds became 3.
+    Same failure class as the attestation shrink on 6f7f5ca; this time it hit
+    the directory that commit did not seed.
+    """
+    os.makedirs(dst, exist_ok=True)
+    n = 0
+    for f in sorted(glob.glob(os.path.join(src, pattern))):
+        shutil.copy2(f, os.path.join(dst, os.path.basename(f)))
+        n += 1
+    return n
+
+
 def _rebuild_canonical_feed():
     """Rebuild feed/feed-multi-YYYYMMDD.json from the store before publishing.
 
@@ -48,10 +66,10 @@ def sync():
     fp_feed = _rebuild_canonical_feed()
     n_att = _copy_tree(os.path.join(OUT, "attestations"), os.path.join(DS, "attestations"),
                        "*.bundle.json")
-    n_feed = _copy_tree(os.path.join(OUT, "feed"), os.path.join(DS, "feeds"))
+    n_feed = _merge_tree(os.path.join(OUT, "feed"), os.path.join(DS, "feeds"))
     drift_src = os.path.join(OUT, "drift")
     if os.path.isdir(drift_src):
-        _copy_tree(drift_src, os.path.join(DS, "drift"))
+        _merge_tree(drift_src, os.path.join(DS, "drift"))
     for name in ("public_key.json", "public_key_20261108.json"):
         src = os.path.join(OUT, name)
         if os.path.exists(src):
