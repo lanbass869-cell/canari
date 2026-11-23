@@ -1,0 +1,63 @@
+{
+ "envelope": {
+  "payload": "eyJfdHlwZSI6ICJodHRwczovL2luLXRvdG8uaW8vU3RhdGVtZW50L3YxIiwgInByZWRpY2F0ZSI6IHsiX3R5cGUiOiAiaHR0cHM6Ly9hZ2VudGNoZWNrLmRldi9hdHRlc3RhdGlvbi92MC4xIiwgImNoZWNrZXIiOiB7ImlkIjogImNhbmFyaS1tMSIsICJraW5kIjogImF1dG9tYXRpb24iLCAidG9vbHMiOiBbImNhbmFyaS1tMS8wLjEiXX0sICJjaGVja3MiOiBbeyJpZCI6ICJMMS4xX1JFR0lTVFJZX1BSRVNFTlQiLCAidG9vbCI6ICJjYW5hcmktbTEvMC4xIiwgInZlcmRpY3QiOiAicGFzcyJ9LCB7ImlkIjogIkwyLjFfQVJUSUZBQ1RfSEFTSCIsICJ0b29sIjogImNhbmFyaS1tMS8wLjEiLCAidmVyZGljdCI6ICJwYXNzIn1dLCAiZXZpZGVuY2VfY29tcGxldGVuZXNzIjogeyJkcm9wcGVkX2xvZ3MiOiAwLCAibWlzc2luZ19vYnNlcnZlcnMiOiBbXSwgInRydW5jYXRlZF9maWVsZHMiOiBbXX0sICJldmlkZW5jZV9yZWZzIjogWyJucG0tcGFja3VtZW50OkBtY3BqYW0vc2RrIl0sICJleHBpcmVzX2F0IjogIjIwMjYtMTEtMTVUMDY6MDE6NDlaIiwgImdlbmVyYXRlZF9hdCI6ICIyMDI2LTExLTA4VDA2OjAxOjQ5WiIsICJob3N0IjogeyJjbGFzcyI6ICJtY3AiLCAiaG9zdF92ZXJzaW9uIjogInJlZ2lzdHJ5LW1ldGEtdjEifSwgInNjZW5hcmlvX3NoYTI1NiI6ICJlNDEwODdhNDZjZTU0Zjk3NjE3ZmIwMzFkMzUzYTUyM2UyYTQyZWI3NzNkMWUzODE1YmI5NmM5MmQzNjc0YzI3IiwgInNpZ25hdHVyZSI6IHsiZW52ZWxvcGUiOiAiRFNTRSIsICJrZXlpZCI6ICJkMWZkMGM3Y2M4ZjM4NGFmYjRmNTdhMzhhYTFjMGNhNmI5ODM0YTlmN2Y1YWY0MjJhZDIzMzA4YmYzOWE5ZGZlIiwgInBheWxvYWRfdHlwZSI6ICJodHRwczovL2FnZW50Y2hlY2suZGV2L2F0dGVzdGF0aW9uL3YwLjEiLCAic2lnIjogIjI5MGI1ZDUwZjY4ODM4MWYzMzAwN2YwYmI3NTc3YTM2NWU1NzRlYzU4NmM1YTJkZDRjNTg0NDljMzI2ZjQ1NjJhNDIzMDg4NjU3YWY2NWJjYWRlMzI4MTlhOGI1ZGU3MzI4MjRhMzQzYzA4OTA5NDk5YWY2ZDg5YzE2ZDBjZDBkIn0sICJzdWJqZWN0IjogeyJhcnRpZmFjdF9zaGEyNTYiOiAiZjAzNTU1MTAxYzU3NjI3Y2Y5Y2EwNWFlNDU1ZDQ4NGU2MjdmMDk3YTEyNzM5ODI1NTNmZTgyY2M3NDc1NjAyZCIsICJtYWludGFpbmVycyI6IFtdLCAibmFtZSI6ICJAbWNwamFtL3NkayIsICJyZWdpc3RyeSI6ICJucG0iLCAidmVyc2lvbiI6ICIxMC4zLjAifSwgInZlcmRpY3QiOiAicGFzcyJ9LCAicHJlZGljYXRlVHlwZSI6ICJodHRwczovL2FnZW50Y2hlY2suZGV2L2F0dGVzdGF0aW9uL3YwLjEiLCAic3ViamVjdCI6IFt7ImRpZ2VzdCI6IHsic2hhMjU2IjogImYwMzU1NTEwMWM1NzYyN2NmOWNhMDVhZTQ1NWQ0ODRlNjI3ZjA5N2ExMjczOTgyNTUzZmU4MmNjNzQ3NTYwMmQifSwgIm5hbWUiOiAibnBtOkBtY3BqYW0vc2RrQDEwLjMuMCJ9XX0=",
+  "payloadType": "application/vnd.in-toto+json",
+  "signatures": [
+   {
+    "keyid": "d1fd0c7cc8f384afb4f57a38aa1c0ca6b9834a9f7f5af422ad23308bf39a9dfe",
+    "sig": "p0s9a9ezFlyBs4LTyAvZNvZ+3r8kCqPnalPp1p7uiI1ovCNuebq+Q2EA9755YFmgvIJFPsmdP/Punril0e0zBg=="
+   }
+  ]
+ },
+ "payload": {
+  "_type": "https://agentcheck.dev/attestation/v0.1",
+  "subject": {
+   "name": "@mcpjam/sdk",
+   "version": "10.3.0",
+   "registry": "npm",
+   "artifact_sha256": "f03555101c57627cf9ca05ae455d484e627f097a1273982553fe82cc7475602d",
+   "maintainers": []
+  },
+  "host": {
+   "class": "mcp",
+   "host_version": "registry-meta-v1"
+  },
+  "scenario_sha256": "e41087a46ce54f97617fb031d353a523e2a42eb773d1e3815bb96c92d3674c27",
+  "checks": [
+   {
+    "id": "L1.1_REGISTRY_PRESENT",
+    "verdict": "pass",
+    "tool": "canari-m1/0.1"
+   },
+   {
+    "id": "L2.1_ARTIFACT_HASH",
+    "verdict": "pass",
+    "tool": "canari-m1/0.1"
+   }
+  ],
+  "verdict": "pass",
+  "checker": {
+   "kind": "automation",
+   "id": "canari-m1",
+   "tools": [
+    "canari-m1/0.1"
+   ]
+  },
+  "evidence_refs": [
+   "npm-packument:@mcpjam/sdk"
+  ],
+  "evidence_completeness": {
+   "dropped_logs": 0,
+   "missing_observers": [],
+   "truncated_fields": []
+  },
+  "expires_at": "2026-11-15T06:01:49Z",
+  "generated_at": "2026-11-08T06:01:49Z",
+  "signature": {
+   "envelope": "DSSE",
+   "keyid": "d1fd0c7cc8f384afb4f57a38aa1c0ca6b9834a9f7f5af422ad23308bf39a9dfe",
+   "sig": "a74b3d6bd7b3165c81b382d3c80bd936f67edebf240aa3e76a53e9d69eee888d68bc236e79babe436100f7be796059a0bc82453ec99d3ff3ee9eb8a5d1ed3306",
+   "payload_type": "https://agentcheck.dev/attestation/v0.1"
+  }
+ }
+}

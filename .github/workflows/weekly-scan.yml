@@ -40,6 +40,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e . pytest
 
+      - name: Seed the working store from the committed dataset
+        # sync_dataset replaces dataset/attestations with out/attestations, so a
+        # runner that starts with an empty out/ would delete every component it
+        # did not rescan this run. That is what happened on the first CI run:
+        # 6,063 attestations (1,590 dsh) became 893. Seed first, then scan.
+        run: |
+          mkdir -p out
+          if [ -d dataset/attestations ]; then cp -a dataset/attestations out/; fi
+          for f in public_key.json key_registry.json; do
+            [ -f "dataset/$f" ] && cp -a "dataset/$f" "out/$f" || true
+          done
+          printf 'seeded attestations: '
+          ls out/attestations | wc -l
+
       - name: Write the signing key
         env:
           CANARI_ATTEST_KEY_PEM: ${{ secrets.CANARI_ATTEST_KEY_PEM }}

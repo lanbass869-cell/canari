@@ -1,0 +1,63 @@
+{
+ "envelope": {
+  "payload": "eyJfdHlwZSI6ICJodHRwczovL2luLXRvdG8uaW8vU3RhdGVtZW50L3YxIiwgInByZWRpY2F0ZSI6IHsiX3R5cGUiOiAiaHR0cHM6Ly9hZ2VudGNoZWNrLmRldi9hdHRlc3RhdGlvbi92MC4xIiwgImNoZWNrZXIiOiB7ImlkIjogImNhbmFyaS1tMSIsICJraW5kIjogImF1dG9tYXRpb24iLCAidG9vbHMiOiBbImNhbmFyaS1tMS8wLjEiXX0sICJjaGVja3MiOiBbeyJpZCI6ICJMMS4xX1JFR0lTVFJZX1BSRVNFTlQiLCAidG9vbCI6ICJjYW5hcmktbTEvMC4xIiwgInZlcmRpY3QiOiAicGFzcyJ9LCB7ImlkIjogIkwyLjFfQVJUSUZBQ1RfSEFTSCIsICJ0b29sIjogImNhbmFyaS1tMS8wLjEiLCAidmVyZGljdCI6ICJwYXNzIn1dLCAiZXZpZGVuY2VfY29tcGxldGVuZXNzIjogeyJkcm9wcGVkX2xvZ3MiOiAwLCAibWlzc2luZ19vYnNlcnZlcnMiOiBbXSwgInRydW5jYXRlZF9maWVsZHMiOiBbXX0sICJldmlkZW5jZV9yZWZzIjogWyJucG0tcGFja3VtZW50OkBnbGVhbndvcmsvbWNwLWNvbmZpZy1zY2hlbWEiXSwgImV4cGlyZXNfYXQiOiAiMjAyNi0xMS0xNVQwNjoxMjo1OVoiLCAiZ2VuZXJhdGVkX2F0IjogIjIwMjYtMTEtMDhUMDY6MTI6NTlaIiwgImhvc3QiOiB7ImNsYXNzIjogIm1jcCIsICJob3N0X3ZlcnNpb24iOiAicmVnaXN0cnktbWV0YS12MSJ9LCAic2NlbmFyaW9fc2hhMjU2IjogImU0MTA4N2E0NmNlNTRmOTc2MTdmYjAzMWQzNTNhNTIzZTJhNDJlYjc3M2QxZTM4MTViYjk2YzkyZDM2NzRjMjciLCAic2lnbmF0dXJlIjogeyJlbnZlbG9wZSI6ICJEU1NFIiwgImtleWlkIjogImQxZmQwYzdjYzhmMzg0YWZiNGY1N2EzOGFhMWMwY2E2Yjk4MzRhOWY3ZjVhZjQyMmFkMjMzMDhiZjM5YTlkZmUiLCAicGF5bG9hZF90eXBlIjogImh0dHBzOi8vYWdlbnRjaGVjay5kZXYvYXR0ZXN0YXRpb24vdjAuMSIsICJzaWciOiAiMDdlYjUwNTIyMzY2YTMxODY4NDUwZDVjMjc1N2NiODdhNzM0NjRkNjllNmU0ZGY2MDA1OTg5NmI0ZTAyNDY4ZTE3MWJlZjliZjNhOTNiM2U2NDQ1ODMyYzExNDg1MzZhZThiODkxNDk0YmRmMTE0MTAwMTBhZWRiZGQ1MDM3MGUifSwgInN1YmplY3QiOiB7ImFydGlmYWN0X3NoYTI1NiI6ICI5OTZmMmJiOTBiOTdiODVlYjgxMjM1YjUyZGEyMzM5N2FiZGEyZDhiOTAyNDhlNzY1ZTg5N2IxNjJiMWVjNGU1IiwgIm1haW50YWluZXJzIjogW10sICJuYW1lIjogIkBnbGVhbndvcmsvbWNwLWNvbmZpZy1zY2hlbWEiLCAicmVnaXN0cnkiOiAibnBtIiwgInZlcnNpb24iOiAiNS40LjEifSwgInZlcmRpY3QiOiAicGFzcyJ9LCAicHJlZGljYXRlVHlwZSI6ICJodHRwczovL2FnZW50Y2hlY2suZGV2L2F0dGVzdGF0aW9uL3YwLjEiLCAic3ViamVjdCI6IFt7ImRpZ2VzdCI6IHsic2hhMjU2IjogIjk5NmYyYmI5MGI5N2I4NWViODEyMzViNTJkYTIzMzk3YWJkYTJkOGI5MDI0OGU3NjVlODk3YjE2MmIxZWM0ZTUifSwgIm5hbWUiOiAibnBtOkBnbGVhbndvcmsvbWNwLWNvbmZpZy1zY2hlbWFANS40LjEifV19",
+  "payloadType": "application/vnd.in-toto+json",
+  "signatures": [
+   {
+    "keyid": "d1fd0c7cc8f384afb4f57a38aa1c0ca6b9834a9f7f5af422ad23308bf39a9dfe",
+    "sig": "i4rE56Cky0bTwko1VD+E+4taaBg6HMLQQ8a5ywLLpSi9VTTqvrix/xV9SCfGB04VcKphw0z1Pfj0Fc4tZ3mzBg=="
+   }
+  ]
+ },
+ "payload": {
+  "_type": "https://agentcheck.dev/attestation/v0.1",
+  "subject": {
+   "name": "@gleanwork/mcp-config-schema",
+   "version": "5.4.1",
+   "registry": "npm",
+   "artifact_sha256": "996f2bb90b97b85eb81235b52da23397abda2d8b90248e765e897b162b1ec4e5",
+   "maintainers": []
+  },
+  "host": {
+   "class": "mcp",
+   "host_version": "registry-meta-v1"
+  },
+  "scenario_sha256": "e41087a46ce54f97617fb031d353a523e2a42eb773d1e3815bb96c92d3674c27",
+  "checks": [
+   {
+    "id": "L1.1_REGISTRY_PRESENT",
+    "verdict": "pass",
+    "tool": "canari-m1/0.1"
+   },
+   {
+    "id": "L2.1_ARTIFACT_HASH",
+    "verdict": "pass",
+    "tool": "canari-m1/0.1"
+   }
+  ],
+  "verdict": "pass",
+  "checker": {
+   "kind": "automation",
+   "id": "canari-m1",
+   "tools": [
+    "canari-m1/0.1"
+   ]
+  },
+  "evidence_refs": [
+   "npm-packument:@gleanwork/mcp-config-schema"
+  ],
+  "evidence_completeness": {
+   "dropped_logs": 0,
+   "missing_observers": [],
+   "truncated_fields": []
+  },
+  "expires_at": "2026-11-15T06:12:59Z",
+  "generated_at": "2026-11-08T06:12:59Z",
+  "signature": {
+   "envelope": "DSSE",
+   "keyid": "d1fd0c7cc8f384afb4f57a38aa1c0ca6b9834a9f7f5af422ad23308bf39a9dfe",
+   "sig": "8b8ac4e7a0a4cb46d3c24a35543f84fb8b5a68183a1cc2d043c6b9cb02cba528bd5534eabeb8b1ff157d4827c6074e1570aa61c34cf53df8f415ce2d6779b306",
+   "payload_type": "https://agentcheck.dev/attestation/v0.1"
+  }
+ }
+}

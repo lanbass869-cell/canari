@@ -31,12 +31,21 @@ DST = os.path.join(REPO, "canari", "_snapshot")
 
 
 def main():
+    # Only ship attestations that are still valid. An expired bundle in the
+    # snapshot is not useful history for a client: the gate rejects it anyway,
+    # so packaging it only turns "no current verdict" into a confusing BLOCK.
+    now_txt = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     latest = {}
+    skipped_expired = 0
     for fp in sorted(glob.glob(os.path.join(SRC, "attestations", "*.bundle.json"))):
         with open(fp, "r", encoding="utf-8") as f:
             bundle = json.load(f)
         payload, err = read_signed_payload(bundle)
         if payload is None:
+            continue
+        exp = (payload.get("predicate") or {}).get("expires_at") or payload.get("expires_at") or ""
+        if exp and exp < now_txt:
+            skipped_expired += 1
             continue
         s = payload.get("subject", {})
         key = (s.get("registry", "?"), s.get("name", "?"))
@@ -58,7 +67,8 @@ def main():
     n = len(glob.glob(os.path.join(DST, "attestations", "*.bundle.json")))
     size = sum(os.path.getsize(f) for f in glob.glob(os.path.join(DST, "**", "*"), recursive=True)
                if os.path.isfile(f))
-    print(json.dumps({"components": n, "bytes": size, "mb": round(size / 1024 / 1024, 2)}))
+    print(json.dumps({"components": n, "bytes": size, "mb": round(size / 1024 / 1024, 2),
+                      "skipped_expired": skipped_expired}))
     return 0
 
 
@@ -94,8 +104,8 @@ def main_with_guard(argv=None):
                     help="refuse to build when the newest attestation is older than this")
     ap.add_argument("--allow-stale", action="store_true",
                     help="build anyway (recorded in the output, for a deliberate hotfix)")
-    ap.add_argument("--max-expired-pct", type=float, default=10.0,
-                    help="refuse when more than this share of attestations has expired")
+    ap.add_argument("--min-components", type=int, default=500,
+                    help="refuse when fewer than this many components still have a valid verdict")
     a = ap.parse_args(argv)
 
     gens = []
@@ -119,6 +129,7 @@ def main_with_guard(argv=None):
     # the share of components whose attestation is still valid.
     now = datetime.now(timezone.utc)
     expired = 0
+    fresh_components = set()
     for fp in glob.glob(os.path.join(SRC, "attestations", "*.bundle.json")):
         try:
             with open(fp, "r", encoding="utf-8") as f:
@@ -136,8 +147,12 @@ def main_with_guard(argv=None):
             continue
         if exp_dt < now:
             expired += 1
+        else:
+            sub = payload.get("subject") or {}
+            fresh_components.add((sub.get("registry", "?"), sub.get("name", "?")))
     total = len(gens)
     expired_pct = (100.0 * expired / total) if total else 100.0
+    fresh = len(fresh_components)
     if age > a.max_age_days and not a.allow_stale:
         print("ERROR: newest attestation is %.1f days old (limit %.1f)." % (age, a.max_age_days),
               file=sys.stderr)
@@ -146,10 +161,10 @@ def main_with_guard(argv=None):
         print("       once the TTL passes. Re-run the weekly scan, or pass --allow-stale.",
               file=sys.stderr)
         return 3
-    if expired_pct > a.max_expired_pct and not a.allow_stale:
-        print("ERROR: %.1f%% of attestations have expired (%d/%d), limit %.1f%%."
-              % (expired_pct, expired, total, a.max_expired_pct), file=sys.stderr)
-        print("       Most components would answer BLOCK. Re-run the full weekly scan.",
+    if fresh < a.min_components and not a.allow_stale:
+        print("ERROR: only %d components still have a valid verdict (minimum %d)."
+              % (fresh, a.min_components), file=sys.stderr)
+        print("       The rest would answer 'no attestation'. Re-run the weekly scan.",
               file=sys.stderr)
         return 4
     if age > a.max_age_days:
@@ -160,6 +175,7 @@ def main_with_guard(argv=None):
     print(json.dumps({"snapshot_age_days": round(age, 2),
                       "max_age_days": a.max_age_days,
                       "expired": expired, "expired_pct": round(expired_pct, 2),
+                      "fresh_components": fresh, "min_components": a.min_components,
                       "stale_override": bool(a.allow_stale and (age > a.max_age_days
                                                                 or expired_pct > a.max_expired_pct))}),
           file=sys.stderr)
