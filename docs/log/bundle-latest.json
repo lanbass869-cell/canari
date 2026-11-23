@@ -1,36 +1,36 @@
 {
- "checkpoint": "github.com/lanbass869-cell/canari/log\n57\nZDGHdG15xjvD137HW3EkRyQs/sbKczHS/7+t7/l2d2E=\n\n— github.com/lanbass869-cell/canari/log eIfAqKp69TnWchy+NBxRRQzqOSPursAl5oISYJLfuS0wg0t+9pcye6I1weDSjKxqLfraQK5TAJAFP1q9V4ojsgvcYQ0=\n",
+ "checkpoint": "github.com/lanbass869-cell/canari/log\n59\nYRBHeVBFNobJY/KdOreIpETXfUd2KBsPznTzZSSt/Eo=\n\n— github.com/lanbass869-cell/canari/log eIfAqPtV6YjKBIpj+kjC54BFMtebFKwQAcDtKFdzPfq3aqoxsqICJKR5o5iImpib4AGaN6n83EW2f1Gq1xO+wsH5TwI=\n",
  "consistency": {
   "from_head": {
    "body": {
     "log_id": "canari-snapshot-log",
-    "prev": "dbc08510dfc0adc8dbe5dcdc1ef109d0b796408e35e970d0f0412fc93e0d483d",
-    "root": "45928adc8238f84627609da0adbb569174c32b38c1276936c3c5ad9c8e2bb07b",
-    "size": 55,
+    "prev": "4ab34bc370780427d40ce9b550ab9b475188de639918eb702c8a985a7a21f7e1",
+    "root": "643187746d79c63bc3d77ec75b712447242cfec6ca7331d2ffbfadeff9767761",
+    "size": 57,
     "spec": "canari-append-only-log/v1",
-    "timestamp": "2026-11-21T12:36:56Z"
+    "timestamp": "2026-11-22T12:33:26Z"
    },
    "signature": {
     "keyid": "81a26c41adc140bacd06c98472a2260a9d75fb18cdc39ccda903129fa78c922b",
     "scheme": "ed25519",
-    "sig": "9e3a533a73d0eb4a1a9dc0f3c0a38b72919af9eadb0333a8403afc7e06b428e3d5bb6a3c13b201239eee26c8772094d35c764e1fce805bc7d14f628144f2e105"
+    "sig": "56c3baab0046481419f04d03e2dd3b3db603944d2f89ff5895ac35a73d133744626b3729c807650fd37c33cb6d90b8efdc04c064186b0cbb85dcdeb4c0864a02"
    }
   },
   "proof": [
-   "97ba0e1a59a3721098dc5c4f7f8b6791751a3d92dda1e2b8a9e48262988ac07d",
-   "32e383d8d41e999de0b8758ae212d3d517c238ead3c5e591f47fcaa8f8a5f98f",
-   "577dbfebca084fed7e7a79b634ff6d942e37e65e06185ff8db3663e9954bf39a",
-   "e68e5a828a20211cb372727c2a909b1c86ceb0bc5c40f8e4b07028ef2143ce94",
    "2f87821c233ad15bce2a772b80aac0f89457763b9d86cfcfab9d970cc563f19e",
+   "512829c556d66b5630f941b1f83cfc781e53d27dcf0aff5d12821a38dce911bf",
+   "dcc45d29ecf3669a6b58ec7c7bcab76b48642b932550a4edb875692c2f6c712f",
+   "009fc15d73741c28591385ee5cc1ecf4250da590348fc95200dd73fed801ef23",
    "03f6d5c16800278cae83c51b9e4545d5f3067b250ff5783f7a7330529a444471",
    "a8b69307731574920ff066e7014e35d0e624ce0458a94ffe39bdb57961adb1f2"
   ]
  },
  "entry": {
-  "data_b64": "eyJraW5kIjoic291cmNlLXNuYXBzaG90IiwicGF5bG9hZCI6eyJieXRlcyI6MTUwOTU3NiwiY2hlY2tzIjoicGFja2FnZSByZWNvcmQgKyByZXBvc2l0b3J5IHJlYWNoYWJpbGl0eSIsImZldGNoZWRfYXQiOiIyMDI2LTExLTIyVDEyOjMzOjI2WiIsImxpY2Vuc2UiOiJDQyBCWSA0LjAiLCJwbGFpbl9ieXRlcyI6MTYxMDY0MDYsInBsYWluX3NoYTI1NiI6IjAxYmY0NzQxZGZmMjc3YjkzZjBiNzU2NDczYTNlMzQ4MzBjY2FhYjdiYWU1NGYyY2VhNDBiMjA3ZTM5NzUyODciLCJyb3dzIjo2Nzg1OCwic2VydmVycyI6Njk1MTcsInNoYTI1NiI6IjlmNmQwODljOTMxZGZkNTcwNTE4ZTgyNDcwMTUwOWViYTE1ODQ0NTdlNjEzMmIxZjZmZTAxMTk4ZTJmZWQwMmIiLCJzb3VyY2UiOiJwcm90b2NvbHByb2JlLWV2aWRlbmNlIiwic291cmNlX2RhdGFzZXQiOiJwcm90b2NvbHByb2JlLWV2aWRlbmNlIiwic291cmNlX2Zvcm1hdCI6InByb3RvY29scHJvYmUtZXZpZGVuY2UtMSIsInNvdXJjZV9nZW5lcmF0ZWRfYXQiOiIyMDI2LTExLTIxVDE2OjA1OjEwLjkzMFoiLCJzb3VyY2VfcHJvYmVkX2F0IjoiMjAyNi0xMS0yMVQxNDoxMDo1Ni40MjBaIiwic291cmNlX3NuYXBzaG90IjoiMjAyNi0xMS0yMSIsInN0YXRlcyI6eyJhbGl2ZSI6NjIxNzAsImRlYWQiOjUzNDMsInVua25vd24iOjM0NX0sInVybCI6Imh0dHBzOi8vcHJvdG9jb2xwcm9iZS5jb20vYXBpL3YxL2V2aWRlbmNlIn0sInNlcSI6NTYsInNwZWMiOiJjYW5hcmktbG9nLWVudHJ5L3YxIiwidGltZXN0YW1wIjoiMjAyNi0xMS0yMlQxMjozMzoyNloifQ==",
-  "index": 56
+  "data_b64": "eyJraW5kIjoic291cmNlLXNuYXBzaG90IiwicGF5bG9hZCI6eyJieXRlcyI6MTUyMzMxNiwiY2hlY2tzIjoicGFja2FnZSByZWNvcmQgKyByZXBvc2l0b3J5IHJlYWNoYWJpbGl0eSIsImZldGNoZWRfYXQiOiIyMDI2LTExLTIzVDE0OjM0OjI1WiIsImxpY2Vuc2UiOiJDQyBCWSA0LjAiLCJwbGFpbl9ieXRlcyI6MTYxOTI4NTgsInBsYWluX3NoYTI1NiI6IjFjZDYyYjU2YjIzMzkxODg4YmFlY2ZmZDBkOTE5NTgxMTNjZTJjNmYyMTJhYWUxNTNmOGVlZDBmYTJlMzYyNjgiLCJyb3dzIjo2ODIyOCwic2VydmVycyI6NzAwNzcsInNoYTI1NiI6IjdkZWE5NGY5MjA2MDA0ODkxYmVjZWU3YzI3NWIwYjE3M2ZjNDlmNThmZmQ2MzA0N2FiYmIzOTgwZjUyNjUwZGMiLCJzb3VyY2UiOiJwcm90b2NvbHByb2JlLWV2aWRlbmNlIiwic291cmNlX2RhdGFzZXQiOiJwcm90b2NvbHByb2JlLWV2aWRlbmNlIiwic291cmNlX2Zvcm1hdCI6InByb3RvY29scHJvYmUtZXZpZGVuY2UtMSIsInNvdXJjZV9nZW5lcmF0ZWRfYXQiOiIyMDI2LTExLTIyVDE1OjU3OjE4LjIxM1oiLCJzb3VyY2VfcHJvYmVkX2F0IjoiMjAyNi0xMS0yMlQxNDowODowNy40NzRaIiwic291cmNlX3NuYXBzaG90IjoiMjAyNi0xMS0yMiIsInN0YXRlcyI6eyJhbGl2ZSI6NjI1MjMsImRlYWQiOjUzNTgsInVua25vd24iOjM0N30sInVybCI6Imh0dHBzOi8vcHJvdG9jb2xwcm9iZS5jb20vYXBpL3YxL2V2aWRlbmNlIn0sInNlcSI6NTgsInNwZWMiOiJjYW5hcmktbG9nLWVudHJ5L3YxIiwidGltZXN0YW1wIjoiMjAyNi0xMS0yM1QxNDozNDoyNVoifQ==",
+  "index": 58
  },
  "inclusion_proof": [
+  "b23052f3ce64d64dc10765d28166846130a52ff0f18511cc00a77b96389eba32",
   "009fc15d73741c28591385ee5cc1ecf4250da590348fc95200dd73fed801ef23",
   "03f6d5c16800278cae83c51b9e4545d5f3067b250ff5783f7a7330529a444471",
   "a8b69307731574920ff066e7014e35d0e624ce0458a94ffe39bdb57961adb1f2"
@@ -48,16 +48,16 @@
  "tree_head": {
   "body": {
    "log_id": "canari-snapshot-log",
-   "prev": "4ab34bc370780427d40ce9b550ab9b475188de639918eb702c8a985a7a21f7e1",
-   "root": "643187746d79c63bc3d77ec75b712447242cfec6ca7331d2ffbfadeff9767761",
-   "size": 57,
+   "prev": "fc1c18fdf58e3c2e58f89d5a140304e9f2eb1253fa677b56cb9d7f3552b4ead2",
+   "root": "6110477950453686c963f29d3ab788a444d77d4776281b0fce74f36524adfc4a",
+   "size": 59,
    "spec": "canari-append-only-log/v1",
-   "timestamp": "2026-11-22T12:33:26Z"
+   "timestamp": "2026-11-23T14:34:25Z"
   },
   "signature": {
    "keyid": "81a26c41adc140bacd06c98472a2260a9d75fb18cdc39ccda903129fa78c922b",
    "scheme": "ed25519",
-   "sig": "56c3baab0046481419f04d03e2dd3b3db603944d2f89ff5895ac35a73d133744626b3729c807650fd37c33cb6d90b8efdc04c064186b0cbb85dcdeb4c0864a02"
+   "sig": "051bc25a209c7641a68708072f39ba4d462e88827edea7b4662344c25d4a448808a5a4be955cf9a3dcac5c0edcee924b9cf3c0d4ea7308b24a417ae400b7ea0a"
   }
  }
 }
