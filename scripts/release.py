@@ -174,6 +174,83 @@ def set_repo_metadata(repo="lanbass869-cell/canari", description=None,
             "homepage": d.get("homepage")}
 
 
+def rebuild_snapshot():
+    """Regenerate canari/_snapshot from dataset/, refusing stale input."""
+    sys.path.insert(0, os.path.join(REPO, "scripts"))
+    import build_snapshot  # noqa: E402
+    rc = build_snapshot.main_with_guard([])
+    if rc != 0:
+        raise SystemExit("build_snapshot refused to package this dataset (rc=%d); "
+                         "re-run the weekly scan or pass --allow-stale deliberately" % rc)
+    return rc
+
+
+def wheel_snapshot_stats(payloads, now=None, max_age_days=3.0):
+    """Freshness of the attestations that ended up INSIDE a built wheel."""
+    from datetime import datetime, timezone
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    newest = ""
+    total = expired = 0
+    for p in payloads:
+        pred = p.get("predicate") or {}
+        total += 1
+        gen = pred.get("generated_at") or p.get("generated_at") or ""
+        if gen > newest:
+            newest = gen
+        exp = pred.get("expires_at") or p.get("expires_at") or ""
+        if not exp:
+            continue
+        try:
+            exp_dt = datetime.fromisoformat(exp.replace("Z", "+00:00"))
+            if exp_dt.tzinfo is None:
+                exp_dt = exp_dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if exp_dt < now:
+            expired += 1
+    age = None
+    if newest:
+        try:
+            age = (now - datetime.fromisoformat(newest.replace("Z", "+00:00"))).total_seconds() / 86400.0
+        except ValueError:
+            age = None
+    ok = bool(total) and expired == 0 and age is not None and age <= max_age_days
+    return {"attestations": total, "expired": expired,
+            "newest": newest or None,
+            "age_days": None if age is None else round(age, 2),
+            "max_age_days": max_age_days, "ok": ok}
+
+
+def verify_built_wheels(dist_dir=None, max_age_days=3.0):
+    """Open each built wheel and assert its bundled snapshot is usable."""
+    import zipfile
+    from canari.signing import read_signed_payload
+    dist_dir = dist_dir or DIST
+    wheels = sorted(f for f in os.listdir(dist_dir) if f.endswith(".whl"))
+    if not wheels:
+        raise SystemExit("no wheel in %s - nothing to verify" % dist_dir)
+    results = {}
+    for name in wheels:
+        payloads = []
+        with zipfile.ZipFile(os.path.join(dist_dir, name)) as z:
+            members = [m for m in z.namelist() if "/_snapshot/attestations/" in m and m.endswith(".json")]
+            for m in members:
+                try:
+                    payload, _err = read_signed_payload(json.loads(z.read(m)))
+                except Exception:
+                    continue
+                if payload:
+                    payloads.append(payload)
+        stats = wheel_snapshot_stats(payloads, max_age_days=max_age_days)
+        if stats["attestations"] == 0:
+            raise SystemExit("%s contains no bundled snapshot; a fresh install would answer "
+                             "'no attestation' for every component" % name)
+        results[name] = stats
+    return results
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(prog="canari-release")
@@ -183,9 +260,25 @@ def main(argv=None):
     ap.add_argument("--no-build", action="store_true", help="reuse existing dist/")
     ap.add_argument("--metadata", action="store_true",
                     help="also refresh repo description/homepage/topics")
+    ap.add_argument("--max-age-days", type=float, default=3.0,
+                    help="refuse to release when the bundled snapshot is older than this")
+    ap.add_argument("--allow-stale", action="store_true",
+                    help="release a snapshot older than --max-age-days (recorded)")
+
     a = ap.parse_args(argv)
     if not a.no_build:
+        rebuild_snapshot()
         build()
+        wstats = verify_built_wheels(max_age_days=a.max_age_days)
+        print(json.dumps({"wheel_snapshots": wstats}, indent=1))
+        bad = {k: v for k, v in wstats.items() if not v["ok"]}
+        if bad and not a.allow_stale:
+            raise SystemExit(
+                "REFUSING TO RELEASE: the built wheel contains a snapshot that is expired "
+                "or older than %.1f days: %s" % (a.max_age_days, json.dumps(bad)))
+        if bad:
+            print("WARNING: releasing a stale snapshot (--allow-stale): %s" % json.dumps(bad),
+                  file=sys.stderr)
     print(checksum_and_sign())
     if a.tag:
         print("release:", github_release(a.tag, a.notes))
