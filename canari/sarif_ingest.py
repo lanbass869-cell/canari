@@ -171,7 +171,8 @@ def sarif_to_checks(sarif):
     else:
         scan_verdict = "pass"
 
-    # NOTE: a per-check verdict may only be pass/fail/skip/unsupported/error.
+    # NOTE: a per-check verdict may only be
+    # pass/fail/skip/not_applicable/unsupported/error.
     # "pass-with-findings" exists only at the attestation level. A scan that
     # ran and produced non-blocking findings is recorded as a PASSING check
     # whose evidence says "finding: ..." - the same convention Canari uses for

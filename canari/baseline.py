@@ -247,6 +247,13 @@ def _record_verdict(checks, sha):
         any 'finding:'            -> pass-with-findings
         otherwise                 -> pass
 
+    "not_applicable" is deliberately NOT in the unresolved list. It means the
+    check had nothing to evaluate on this input (an anomaly check on a first
+    scan, where there is no baseline). That is different from "skip", which
+    means we tried and could not. Vetoing on not_applicable made every
+    first-scanned component unsupported, and a CI runner starts from empty state
+    every week, so that would have been permanent.
+
     Changing this reclassifies new records; it does not rewrite the signed ones
     already in the store, which stay as they were recorded.
     """
@@ -867,7 +874,11 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
                                            "tool": "canari-anomaly/0.1",
                                            "evidence_ref": "no maintainer/homepage change vs previous scan"}])
                 else:
-                    checks.append({"id": "L2.5_METADATA_ANOMALY", "verdict": "skip",
+                    # No baseline means nothing to compare against: not applicable,
+                    # not "could not be evaluated". Recording skip made every
+                    # first-scanned component unsupported, and a CI runner starts
+                    # from empty state every week, so that would be permanent.
+                    checks.append({"id": "L2.5_METADATA_ANOMALY", "verdict": "not_applicable",
                                    "tool": "canari-anomaly/0.1",
                                    "evidence_ref": "first scan of this component; no baseline to compare"})
             except Exception as _ae:
@@ -1011,7 +1022,7 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
                                        "tool": "canari-anomaly/0.1",
                                        "evidence_ref": "no maintainer/homepage change vs previous scan"}])
             else:
-                checks.append({"id": "L2.5_METADATA_ANOMALY", "verdict": "skip",
+                checks.append({"id": "L2.5_METADATA_ANOMALY", "verdict": "not_applicable",
                                "tool": "canari-anomaly/0.1",
                                "evidence_ref": "first scan of this component; no baseline to compare"})
         except Exception as _ae:
@@ -1356,6 +1367,15 @@ def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
                             registry_limit=100, dsh_limit=0,
                             dsh_names=dsh_names,
                             signer=signer, pub_key=pub_key, out_dir=out_dir)
+
+    # 2026-11-23: run_multi() owns its own StateStore and saves state.json when
+    # it finishes. state above was loaded BEFORE that save, so it is now a
+    # stale pre-run copy. Writing it back at the end of this function used to
+    # roll back every deep-scan baseline run_multi had just persisted - measured:
+    # metadata-tier entries survived, but 0 of the deep components kept their
+    # maintainers/homepage snapshot, so L2.5 could never find a baseline and
+    # every record fell to skip/unsupported. Reload instead of overwriting.
+    state = StateStore(os.path.join(out_dir, "state.json"))
 
     # Tier 2: metadata scan (fast, no downloads for npm/pypi)
     print("[meta] npm metadata scan (up to %d)..." % npm_meta)

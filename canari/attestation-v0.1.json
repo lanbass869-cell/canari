@@ -120,6 +120,7 @@
        "pass",
        "fail",
        "skip",
+       "not_applicable",
        "unsupported",
        "error"
       ]

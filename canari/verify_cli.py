@@ -204,17 +204,23 @@ def verify_bundle(bundle_path: str, key_path: str, verbose: bool = False,
 
     # 4. per-check breakdown (the actual value:逐项 pass/fail)
     checks = payload.get("checks", [])
-    n_pass = n_fail = n_skip = n_unsupported = n_error = 0
+    n_pass = n_fail = n_skip = n_na = n_unsupported = n_error = 0
     for c in checks:
         v = c.get("verdict")
         marker = {"pass": "PASS", "fail": "FAIL", "skip": "SKIP",
-                  "unsupported": "UNSUP", "error": "ERROR"}.get(v, "?%s" % v)
+                  "not_applicable": "N/A", "unsupported": "UNSUP",
+                  "error": "ERROR"}.get(v, "?%s" % v)
         if v == "pass":
             n_pass += 1
         elif v == "fail":
             n_fail += 1
         elif v == "skip":
             n_skip += 1
+        elif v == "not_applicable":
+            # Distinct from skip: nothing to evaluate on this input (first scan,
+            # no baseline). Counting it as ERROR, or folding it into SKIP, made a
+            # healthy record read as broken.
+            n_na += 1
         elif v == "unsupported":
             n_unsupported += 1
         else:
@@ -226,8 +232,8 @@ def verify_bundle(bundle_path: str, key_path: str, verbose: bool = False,
                 marker, c.get("id", "<no-id>"), c.get("tool", "?"), dur,
                 ("ev=%s" % ev[:40]) if ev else ""))
     print("-" * 60)
-    print("checks: %d total | PASS %d | FAIL %d | SKIP %d | UNSUP %d | ERROR %d"
-          % (len(checks), n_pass, n_fail, n_skip, n_unsupported, n_error))
+    print("checks: %d total | PASS %d | FAIL %d | SKIP %d | N/A %d | UNSUP %d | ERROR %d"
+          % (len(checks), n_pass, n_fail, n_skip, n_na, n_unsupported, n_error))
     print("run verdict: %s | gate: %s"
           % (payload.get("verdict"), "ALLOW" if is_gate_passing(payload) else "BLOCK"))
 

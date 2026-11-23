@@ -66,6 +66,18 @@ def sync():
     shutil.copy2(os.path.join(REPO, "canari", "attestation-v0.1.json"),
                  os.path.join(DS, "attestation-v0.1.json"))
 
+    # Publish the metadata baseline as DATA. Attestations do not carry
+    # maintainers/homepage, and out/state.json is gitignored, so without this
+    # file a fresh CI runner has no previous snapshot to compare against and
+    # L2.5_METADATA_ANOMALY can never produce anything but "no baseline".
+    n_baseline = 0
+    try:
+        from canari.state import export_meta_baseline
+        n_baseline = export_meta_baseline(os.path.join(OUT, "state.json"),
+                                          os.path.join(DS, "meta_baseline.json"))
+    except Exception as e:
+        print("meta baseline export failed: %s" % e)
+
     manifest = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "license": "CC-BY-4.0", "attestations": n_att, "feeds": n_feed,
                 "sha256": {}}

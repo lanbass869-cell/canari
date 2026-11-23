@@ -98,3 +98,73 @@ class StateStore:
     @property
     def is_first_run(self):
         return self._data.get('run_count', 0) == 0
+
+
+def export_meta_baseline(state_path, dest_path):
+    """Publish only the metadata baseline: registry:name -> version/maintainers/homepage.
+
+    out/state.json is gitignored and carries local absolute paths, so it cannot be
+    shipped. But L2.5_METADATA_ANOMALY needs a previous maintainers/homepage
+    snapshot, and attestations do not carry one (measured 2026-11-23: 0 of 893
+    published records had subject.maintainers). Without this the weekly CI scan
+    starts from an empty baseline forever, so the anomaly check can never run
+    there - it would answer not_applicable every week and mean nothing.
+
+    Writes nothing but the three fields H2 actually reads.
+    """
+    st = StateStore(state_path)
+    slim = {}
+    for key, entry in (st._data.get("components") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        meta = entry.get("meta")
+        if not isinstance(meta, dict):
+            continue
+        if "maintainers" not in meta and "homepage" not in meta:
+            continue  # tier-2 placeholder: not a baseline
+        slim[key] = {"version": entry.get("version") or "",
+                     "maintainers": meta.get("maintainers") or [],
+                     "homepage": meta.get("homepage") or ""}
+    os.makedirs(os.path.dirname(dest_path) or ".", exist_ok=True)
+    tmp = dest_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                   "components": slim}, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, dest_path)
+    return len(slim)
+
+
+def seed_state_from_baseline(state_path, baseline_path):
+    """Merge a published baseline back into a working state.json.
+
+    Only fills entries that are missing or carry no usable baseline; a fresh scan
+    result always wins over the published snapshot.
+    """
+    if not os.path.exists(baseline_path):
+        return 0
+    try:
+        with open(baseline_path, "r", encoding="utf-8") as f:
+            doc = json.load(f)
+    except Exception:
+        return 0
+    comps = doc.get("components") or {}
+    if not comps:
+        return 0
+    st = StateStore(state_path)
+    added = 0
+    for key, val in comps.items():
+        cur = st._data.setdefault("components", {}).get(key)
+        if isinstance(cur, dict) and isinstance(cur.get("meta"), dict) and (
+                "maintainers" in cur["meta"] or "homepage" in cur["meta"]):
+            continue
+        entry = cur if isinstance(cur, dict) else {}
+        entry.setdefault("version", val.get("version") or "")
+        entry.setdefault("sha256", "")
+        entry.setdefault("attestation_digest", "")
+        entry["meta"] = {"maintainers": val.get("maintainers") or [],
+                         "homepage": val.get("homepage") or ""}
+        st._data["components"][key] = entry
+        added += 1
+    if added:
+        st.save()
+    return added
