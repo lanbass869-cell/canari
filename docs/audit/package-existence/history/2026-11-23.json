@@ -1,0 +1,836 @@
+{
+ "as_of": "2026-11-23",
+ "pages": 713,
+ "summary": {
+  "checked": 24469,
+  "ok": 24395,
+  "package_gone": 21,
+  "version_absent": 53,
+  "reserved_tag": 0,
+  "unknown": 0,
+  "missing": 74,
+  "missing_rate": 0.0030242347460051494,
+  "affected_servers": 73,
+  "by_registry": {
+   "npm": 33,
+   "pypi": 41
+  }
+ },
+ "excluded_reserved_tag": 0,
+ "ranking": [
+  {
+   "namespace": "io.github.cyanheads",
+   "entries": 5,
+   "refs": 5,
+   "share": 0.0684931506849315
+  },
+  {
+   "namespace": "io.arxo",
+   "entries": 4,
+   "refs": 4,
+   "share": 0.0547945205479452
+  },
+  {
+   "namespace": "io.github.huoshuiai42",
+   "entries": 3,
+   "refs": 3,
+   "share": 0.0410958904109589
+  },
+  {
+   "namespace": "io.github.ipezygj",
+   "entries": 3,
+   "refs": 3,
+   "share": 0.0410958904109589
+  },
+  {
+   "namespace": "io.github.wmarceau",
+   "entries": 3,
+   "refs": 3,
+   "share": 0.0410958904109589
+  },
+  {
+   "namespace": "com.microsoft",
+   "entries": 2,
+   "refs": 2,
+   "share": 0.0273972602739726
+  },
+  {
+   "namespace": "ai.positif",
+   "entries": 1,
+   "refs": 2,
+   "share": 0.0136986301369863
+  },
+  {
+   "namespace": "dev.whiteintel",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.0136986301369863
+  },
+  {
+   "namespace": "io.github.Abhigyan-Shekhar",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.0136986301369863
+  },
+  {
+   "namespace": "io.github.Combjellyshen",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.0136986301369863
+  }
+ ],
+ "ranking_denominators": {
+  "io.github.cyanheads": 165,
+  "io.arxo": 6,
+  "io.github.huoshuiai42": 5,
+  "io.github.ipezygj": 3,
+  "io.github.wmarceau": 12,
+  "com.microsoft": 20,
+  "ai.positif": 1,
+  "dev.whiteintel": 1,
+  "io.github.Abhigyan-Shekhar": 1,
+  "io.github.Combjellyshen": 1
+ },
+ "rows": [
+  {
+   "registry": "npm",
+   "identifier": "@arxo/mcp-charter",
+   "version": "0.1.8",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.arxo/charter"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@arxo/mcp-code-civil",
+   "version": "0.1.10",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.arxo/code-civil"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@arxo/mcp-de-bgb",
+   "version": "0.1.9",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.arxo/de-bgb"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@arxo/mcp-picc",
+   "version": "0.3.11",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.arxo/picc"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@asterpay/mcp-server",
+   "version": "1.0.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.timolein74/asterpay"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@cyanheads/bls-mcp-server",
+   "version": "0.1.9",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.cyanheads/bls-mcp-server"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@cyanheads/eia-mcp-server",
+   "version": "0.1.7",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.cyanheads/eia-mcp-server"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@cyanheads/fred-mcp-server",
+   "version": "0.1.6",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.cyanheads/fred-mcp-server"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@cyanheads/gbif-mcp-server",
+   "version": "0.1.7",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.cyanheads/gbif-mcp-server"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@cyanheads/nominatim-mcp-server",
+   "version": "0.1.8",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.cyanheads/nominatim-mcp-server"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@j0hanz/fetch-url-mcp",
+   "version": "3.0.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.j0hanz/fetch-url-mcp"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@jamesrez/valoria",
+   "version": "1.3.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.jamesrez/valoria"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@meltingpixels/harvey-tools",
+   "version": "1.1.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.meltingpixelsai/harvey-tools"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@memoro/mcp-server",
+   "version": "1.0.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.circassian1977-byte/memoro"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@mojomo/mcp-server",
+   "version": "1.4.4",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.MojoMo-io/mcp-server"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@nottiboy1337/mcp-update-hijack-poc",
+   "version": "1.0.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.NOTTIBOY137/update-hijack-poc"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@scratchpadsh/mcp",
+   "version": "1.0.0",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.scratchpad-sh/scratchpad"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@whiteintel/mcp-server",
+   "version": "0.7.10",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "dev.whiteintel/whiteintel"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "@zebpay_rajesh/zebpay-mcp-server",
+   "version": "1.0.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.ZebpayRajesh/zebpay-mcp-server"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "acf-mcp",
+   "version": "1.0.3",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.aiconsulting06000-tech/acf-mcp"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "bash-command-mcp",
+   "version": "0.1.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.mrorigo/bash-command-mcp"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "godavaii-mcp-server",
+   "version": "1.0.2",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.GoDavai01/godavaii-mcp-server"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "google-researcher-mcp",
+   "version": "6.3.3",
+   "status": "package-gone",
+   "http": 200,
+   "servers": [
+    "io.github.zoharbabin/google-researcher"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "guesty-mcp-server",
+   "version": "0.11.2",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.DLJRealty/guesty"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "ha-mcp-server",
+   "version": "0.6.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.Koneisto/HomeAssistant-Light-MCP"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "image-puma",
+   "version": "1.0.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.panth-net/Image-Puma"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "k8s-port-forward-mcp",
+   "version": "0.0.8",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.oijusti/k8s-port-forward-mcp"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "neural-memory-mcp",
+   "version": "4.27.2",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.nhadaututtheky/neural-memory"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "positif-ai",
+   "version": "0.2.2",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "ai.positif/positif"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "silpo-mcp",
+   "version": "1.1.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.MIt9/silpo-mcp"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "spendlog",
+   "version": "1.0.4",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.makz81/spendlog"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "universal-brute-workpack",
+   "version": "0.1.4",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.haoyun18881-beep/universal-brute-workpack"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "zotero-bridge",
+   "version": "1.0.3",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.Combjellyshen/zotero-bridge"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "agent-tripwire",
+   "version": "0.2.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.ipezygj/agent-guard"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "artefact-mcp",
+   "version": "0.3.3",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.alexboissAV/artefact-revenue-intelligence"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "cg-agent-kit",
+   "version": "0.2.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.neosyn/cg-agent-kit"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "contest-mcp",
+   "version": "0.1.2",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.sbrunner-atx/contest-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "contextual-engine",
+   "version": "1.0.2",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.Contextual-Laboratories/contextual"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "crosstabs-mcp",
+   "version": "1.0.0",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.barangaroo/crosstabs-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "db-compare-mcp",
+   "version": "v0.1.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.yadu-tv/db-compare"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "edinet-mcp",
+   "version": "0.4.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.ajtgjmdjp/edinet-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "eval-integrity",
+   "version": "0.4.1",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.ipezygj/evalgate"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "fitness-influencer-mcp",
+   "version": "1.3.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.wmarceau/fitness-influencer"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "grandline-mcp",
+   "version": "0.2.1",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.dmsnavin/grandline-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "grandline-mcp",
+   "version": "0.2.2",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.luzomi/grandline-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "horus-flow-mcp",
+   "version": "1.0.2",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.horustechltd/horus-flow-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "huoshui-fetch",
+   "version": "1.0.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.huoshuiai42/huoshui-fetch"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "huoshui-file-converter",
+   "version": "1.0.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.huoshuiai42/huoshui-file-converter"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "huoshui-pdf-translator",
+   "version": "1.0.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.huoshuiai42/huoshui-pdf-translator"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "innoday",
+   "version": "0.112.2-beta",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.havilandsoftware/mcp-server-innoday"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "leangate",
+   "version": "0.1.2",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.lambdabypi/leangate"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "local-faiss-mcp",
+   "version": "0.2.0-rc.3",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.nonatofabio/local-faiss-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "log-ai-compressor",
+   "version": "2.13.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.hu-chenyu/log-ai-compressor"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "mcp-edgar",
+   "version": "0.1.2",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.birthday-tools/edgarmcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "mcp-trace-inspector",
+   "version": "0.3.1",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.abhishekash/mcp-trace-inspector"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "mcp-weather-augee99",
+   "version": "0.1.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.augee99/mcp-weather"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "mnemex",
+   "version": "0.5.2",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.simplemindedbot/mnemex"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "msmcp-azure",
+   "version": "3.0.0b48",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "com.microsoft/azure"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "msmcp-template",
+   "version": "0.0.12-alpha.5932986",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "com.microsoft/template-server-name"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "nanobanana-mcp-server",
+   "version": "1.0.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.zhongweili/nanobanana-mcp-server"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "neopat-mcp",
+   "version": "0.1.4",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.Udhay-Adithya/neopat-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "numguard",
+   "version": "0.1.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.ipezygj/numguard"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "omega-memory",
+   "version": "1.3.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.omega-memory/omega-memory"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "orionbelt-semantic-layer",
+   "version": "0.3.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.ralfbecher/orionbelt-semantic-layer"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "positif-ai",
+   "version": "0.2.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "ai.positif/positif"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "prefect-mcp",
+   "version": "0.0.1-beta.13",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.PrefectHQ/prefect-mcp-server"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "regula-ai",
+   "version": "1.9.0",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.kuzivaai/regula"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "stockfish-mcp",
+   "version": "v1.0.2",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.stepbot/stockfish-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "stv",
+   "version": "0.4.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.Hybirdss/smartest-tv"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "tiktok-creator-mcp",
+   "version": "1.0.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.wmarceau/tiktok-creator"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "toon-parse-mcp",
+   "version": "1.0.4-beta",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.ankitpal181/toon-parse-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "video-editor-mcp",
+   "version": "1.0.1",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.burningion/video-editing-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "waggle-mcp",
+   "version": "0.1.8",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.Abhigyan-Shekhar/Waggle-mcp"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "youtube-creator-mcp",
+   "version": "1.0.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.wmarceau/youtube-creator"
+   ]
+  }
+ ]
+}
