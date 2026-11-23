@@ -31,11 +31,11 @@ def test_shipped_snapshot_is_not_already_expired():
     """At least one bundled attestation must still be valid right now."""
     f = mcp_server.store_freshness(SNAPSHOT)
     assert f["attestations"] > 0, "no bundles in the shipped snapshot"
-    assert f["expired"] < f["attestations"], (
-        "every attestation in canari/_snapshot has expired (%d/%d): a wheel built "
-        "from this would answer BLOCK for every component. Re-run the weekly scan "
-        "and scripts/build_snapshot.py before releasing."
-        % (f["expired"], f["attestations"]))
+    expired_pct = 100.0 * f["expired"] / f["attestations"]
+    assert expired_pct <= 10.0, (
+        "%.1f%% of the shipped attestations have expired (%d/%d): most components "
+        "would answer BLOCK. Re-run the weekly scan and scripts/build_snapshot.py "
+        "before releasing." % (expired_pct, f["expired"], f["attestations"]))
 
 
 def test_store_current_flag_is_false_when_everything_expired(tmp_path):

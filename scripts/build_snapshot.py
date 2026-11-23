@@ -94,6 +94,8 @@ def main_with_guard(argv=None):
                     help="refuse to build when the newest attestation is older than this")
     ap.add_argument("--allow-stale", action="store_true",
                     help="build anyway (recorded in the output, for a deliberate hotfix)")
+    ap.add_argument("--max-expired-pct", type=float, default=10.0,
+                    help="refuse when more than this share of attestations has expired")
     a = ap.parse_args(argv)
 
     gens = []
@@ -111,6 +113,31 @@ def main_with_guard(argv=None):
     if age is None:
         print("ERROR: dataset/attestations has no readable signed bundle", file=sys.stderr)
         return 2
+
+    # Age alone is not enough: one freshly scanned component would make the
+    # whole store look current while the rest is expired. What a user feels is
+    # the share of components whose attestation is still valid.
+    now = datetime.now(timezone.utc)
+    expired = 0
+    for fp in glob.glob(os.path.join(SRC, "attestations", "*.bundle.json")):
+        try:
+            with open(fp, "r", encoding="utf-8") as f:
+                payload, _err = read_signed_payload(json.load(f))
+        except Exception:
+            continue
+        if not payload:
+            continue
+        exp = (payload.get("predicate") or {}).get("expires_at") or payload.get("expires_at") or ""
+        if not exp:
+            continue
+        try:
+            exp_dt = parse_ts(exp)
+        except ValueError:
+            continue
+        if exp_dt < now:
+            expired += 1
+    total = len(gens)
+    expired_pct = (100.0 * expired / total) if total else 100.0
     if age > a.max_age_days and not a.allow_stale:
         print("ERROR: newest attestation is %.1f days old (limit %.1f)." % (age, a.max_age_days),
               file=sys.stderr)
@@ -119,6 +146,12 @@ def main_with_guard(argv=None):
         print("       once the TTL passes. Re-run the weekly scan, or pass --allow-stale.",
               file=sys.stderr)
         return 3
+    if expired_pct > a.max_expired_pct and not a.allow_stale:
+        print("ERROR: %.1f%% of attestations have expired (%d/%d), limit %.1f%%."
+              % (expired_pct, expired, total, a.max_expired_pct), file=sys.stderr)
+        print("       Most components would answer BLOCK. Re-run the full weekly scan.",
+              file=sys.stderr)
+        return 4
     if age > a.max_age_days:
         print("WARNING: building with a %.1f-day-old snapshot (--allow-stale)" % age,
               file=sys.stderr)
@@ -126,7 +159,9 @@ def main_with_guard(argv=None):
     rc = main()
     print(json.dumps({"snapshot_age_days": round(age, 2),
                       "max_age_days": a.max_age_days,
-                      "stale_override": bool(a.allow_stale and age > a.max_age_days)}),
+                      "expired": expired, "expired_pct": round(expired_pct, 2),
+                      "stale_override": bool(a.allow_stale and (age > a.max_age_days
+                                                                or expired_pct > a.max_expired_pct))}),
           file=sys.stderr)
     return rc
 

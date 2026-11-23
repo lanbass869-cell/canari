@@ -89,6 +89,7 @@ jobs:
           fi
 
       - name: Assert the result is actually fresh
+        if: github.event_name == 'schedule' || !inputs.smoke
         run: pytest tests/test_snapshot_freshness.py -m freshness -q
 
       - name: Report freshness
