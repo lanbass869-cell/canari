@@ -93,7 +93,7 @@ class TestSupersedesDigestGuard:
                 pass
             def get_component(self, name):
                 return {"version": "0.1", "sha256": "0" * 64,
-                        "attestation_digest": "E:\\Temp\\out\\attestations\\x.bundle.json"}
+                        "attestation_digest": "attestations/x.bundle.json"}
             def set_component(self, *a, **k):
                 pass
             def save(self):
