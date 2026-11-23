@@ -19,7 +19,7 @@ import json
 import os
 import sys
 
-from canari.consumer import check_component, list_components
+from canari.consumer import check_component, iter_bundles, list_components
 from canari.drift import compute_drift
 
 PROTOCOL_VERSION = "2025-06-18"
@@ -85,6 +85,67 @@ def _tool_verify_bundle(args, store, key):
             "subject": (payload or {}).get("subject", {})}
 
 
+def store_freshness(store, now=None):
+    """How current is this store? Returns counts a caller can act on.
+
+    Why this exists: canari-mcp 0.1.4 shipped a snapshot whose newest
+    attestation was from 2026-11-06, and with a 14-day TTL every gate_check
+    answered "stale: attestation expired" from 2026-11-20 onwards. Nothing in
+    the response said the whole store had aged out, so a working product looked
+    like a broken one. Attestations carry their own expires_at; this summarises
+    them instead of leaving each caller to discover it one lookup at a time.
+    """
+    from datetime import datetime, timedelta, timezone
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    soon = now + timedelta(days=2)
+    newest = ""
+    earliest_exp = ""
+    latest_exp = ""
+    total = expired = expiring = 0
+    for _fp, payload in iter_bundles(store):
+        total += 1
+        pred = payload.get("predicate") or {}
+        gen = pred.get("generated_at") or payload.get("generated_at") or ""
+        if gen > newest:
+            newest = gen
+        exp = pred.get("expires_at") or payload.get("expires_at") or ""
+        if exp:
+            if not earliest_exp or exp < earliest_exp:
+                earliest_exp = exp
+            if exp > latest_exp:
+                latest_exp = exp
+        if not exp:
+            continue
+        try:
+            exp_txt = exp.replace("Z", "+00:00")
+            exp_dt = datetime.fromisoformat(exp_txt)
+            if exp_dt.tzinfo is None:
+                exp_dt = exp_dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if exp_dt < now:
+            expired += 1
+        elif exp_dt < soon:
+            expiring += 1
+    age = None
+    if newest:
+        try:
+            age = round((now - datetime.fromisoformat(
+                newest.replace("Z", "+00:00"))).total_seconds() / 86400.0, 1)
+        except ValueError:
+            age = None
+    return {"snapshot_generated_at": newest or None,
+            "snapshot_age_days": age,
+            "earliest_expires_at": earliest_exp or None,
+            "latest_expires_at": latest_exp or None,
+            "attestations": total,
+            "expired": expired,
+            "expiring_within_2_days": expiring,
+            "store_current": bool(total and expired == 0)}
+
+
 def _tool_store_summary(args, store, key):
     comps = list_components(store)
     by_reg = {}
@@ -94,6 +155,7 @@ def _tool_store_summary(args, store, key):
         by_verdict[c["verdict"]] = by_verdict.get(c["verdict"], 0) + 1
     rep = compute_drift(store)
     return {"components": len(comps), "by_registry": by_reg, "by_verdict": by_verdict,
+            "freshness": store_freshness(store),
             "drift": {"compared": rep["compared"],
                       "verdict_flips": len(rep["verdict_flips"]),
                       "silent_changes": len(rep["silent_changes"]),

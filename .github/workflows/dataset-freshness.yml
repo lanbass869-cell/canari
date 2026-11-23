@@ -1,0 +1,40 @@
+name: Dataset freshness
+
+# Two ways the shipped product has already broken:
+#   1. the weekly scan died locally, so no new attestations were produced;
+#   2. a release packaged a snapshot that was already past its TTL, so every
+#      gate_check answered "stale: attestation expired".
+# This job is the alarm for (1) and the backstop for (2). It is deliberately
+# NOT part of the default pytest run: when it goes red it means the data
+# pipeline is stalled, and that must not block unrelated pull requests.
+
+on:
+  schedule:
+    - cron: "23 5 * * *"   # daily, 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+
+      - name: Assert the shipped snapshot is still inside its TTL
+        run: pytest tests/test_snapshot_freshness.py -m freshness -q
+
+      - name: Report snapshot age
+        if: always()
+        run: |
+          python -c "import json;from canari import mcp_server;print(json.dumps(mcp_server.store_freshness('canari/_snapshot'), indent=1))"

@@ -12,11 +12,13 @@ The snapshot is a PROJECTION of dataset/attestations, built by the same rule the
 consumers use (newest generated_at per registry:name), so it cannot disagree
 with the ledger.
 """
+import argparse
 import glob
 import json
 import os
 import shutil
 import sys
+from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO not in sys.path:
@@ -60,5 +62,74 @@ def main():
     return 0
 
 
+def parse_ts(text):
+    """Parse the Z-suffixed timestamps the ledger writes."""
+    t = text.strip().replace("Z", "+00:00")
+    dt = datetime.fromisoformat(t)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
+def snapshot_age_days(gens, now=None):
+    """Newest generated_at -> age in days (float). None when nothing measurable."""
+    newest = max([g for g in gens if g] or [None])
+    if not newest:
+        return None
+    now = now or datetime.now(timezone.utc)
+    return (now - parse_ts(newest)).total_seconds() / 86400.0
+
+
+def main_with_guard(argv=None):
+    """Build the snapshot, but refuse to package data that is already stale.
+
+    Why: canari-mcp 0.1.4 shipped a snapshot whose newest attestation was from
+    2026-11-06. With a 14-day TTL that wheel answered "stale: attestation
+    expired" for every component within about a week of release. The wheel is a
+    frozen copy, so a stale build is a permanently broken product, not a
+    temporarily slow one. This gate makes such a build fail instead.
+    """
+    ap = argparse.ArgumentParser(prog="build_snapshot")
+    ap.add_argument("--max-age-days", type=float, default=3.0,
+                    help="refuse to build when the newest attestation is older than this")
+    ap.add_argument("--allow-stale", action="store_true",
+                    help="build anyway (recorded in the output, for a deliberate hotfix)")
+    a = ap.parse_args(argv)
+
+    gens = []
+    for fp in sorted(glob.glob(os.path.join(SRC, "attestations", "*.bundle.json"))):
+        try:
+            with open(fp, "r", encoding="utf-8") as f:
+                bundle = json.load(f)
+            payload, _err = read_signed_payload(bundle)
+            if payload and payload.get("generated_at"):
+                gens.append(payload["generated_at"])
+        except Exception:
+            continue
+
+    age = snapshot_age_days(gens)
+    if age is None:
+        print("ERROR: dataset/attestations has no readable signed bundle", file=sys.stderr)
+        return 2
+    if age > a.max_age_days and not a.allow_stale:
+        print("ERROR: newest attestation is %.1f days old (limit %.1f)." % (age, a.max_age_days),
+              file=sys.stderr)
+        print("       A wheel built from this snapshot would answer BLOCK for every component",
+              file=sys.stderr)
+        print("       once the TTL passes. Re-run the weekly scan, or pass --allow-stale.",
+              file=sys.stderr)
+        return 3
+    if age > a.max_age_days:
+        print("WARNING: building with a %.1f-day-old snapshot (--allow-stale)" % age,
+              file=sys.stderr)
+
+    rc = main()
+    print(json.dumps({"snapshot_age_days": round(age, 2),
+                      "max_age_days": a.max_age_days,
+                      "stale_override": bool(a.allow_stale and age > a.max_age_days)}),
+          file=sys.stderr)
+    return rc
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main_with_guard())
