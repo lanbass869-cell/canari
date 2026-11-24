@@ -35,6 +35,12 @@
 - 商业化：$5.99/月 或 $49.99/年（Indie），付费墙建在**检查频率与历史深度**上，不建在服务器数量上
 - 还给 agent 提供 MCP 端点——**agent 可以直接问它**
 - **它的对象是"端点行为"**：可达性、重定向策略、传输、认证元数据、`toolset_unchanged_vs_approved`。页面原文：*"The signature vouches only for reachability, redirect policy, transport and authentication metadata."*
+- **★ 我独立验过一份真实存证（不是看它自报）**：拉取 `/attestations/f9f80ee6-…` 的 DSSE 信封，用 `/keys` 公布的 SPKI(Ed25519) 按 DSSE PAE 自己算签名 →
+  - `DSSE signature VERIFIED independently`（未调用它的验证器）
+  - `keyid == sha256(SPKI)[:16]` 成立（`70222b3a2c05e79a`）
+  - `payloadType = application/vnd.mcpcheckup.attestation+json;version=0.4`
+  - payload 内：`canonicalization = nfc-jcs/v1`、`suite = remote-baseline-v0.1 0.21.0`、15 条 assertion（4 VERIFIED / 11 UNVERIFIED）、`coverage = auth_gated`
+  - 含义：它和我们用的是**同一套安全模型**（DSSE + NFC-JCS 规范化 + keyid 派生 + key 有效期/撤销），差别只在"验什么对象" 
 - 壁垒：目录 + 徽章 + 8 小时循环积累的时序 + 已付费的维护者
 
 **NVIDIA SkillSpector**
@@ -173,6 +179,8 @@ hash          in schema: True   （仅制品摘要字段）
 ## 8. 未覆盖 / 可信度声明
 
 - 星数、贡献者、发布数来自 GitHub API 实时值（2026-11-24）；代码体积是仓库树中 blob 大小求和，含测试与文档，不等于有效代码行。
-- mcpcheckup 的 7,597 / 749,709 / 443,640 是其首页**自报**，未获第三方审计；但 `/keys`、`/.well-known` 公钥、公开验证器仓库均可独立验证其签名机制真实存在。
+- mcpcheckup 的 7,597 / 749,709 / 443,640 是其首页**自报**，未获第三方审计。
+- 但**签名机制不是自报**：我已用其公布公钥独立验证了一份真实 attestation（见 §2），并核对了 `keyid == sha256(SPKI)[:16]`。
+- 一个方法论坑（值得记）：首次验签失败是因为 `payloadType` 带 `;version=0.4` 后缀，漏了它 PAE 就对不上——**验签失败不等于对方签名有问题**，先把参数对齐再下结论。
 - Socket/Snyk/dsh.so 为闭源商业产品，只核实了公开页面与集成形态，未做逆向。
 - 未评估中国市场同类（腾讯 AI-Infra-Guard 仅取指标，未读全部源码）。
