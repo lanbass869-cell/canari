@@ -129,6 +129,19 @@
 
 ---
 
+## 4.5 上位标准层的壁垒（为什么"标准"这一层谁都抢不走）
+
+实测两个公共基础设施的规模（2026-11-24）：
+
+| 设施 | 实测值 | 含义 |
+|---|---|---|
+| Sigstore Rekor 透明日志 | `GET https://rekor.sigstore.dev/api/v1/log` → **treeSize = 3,944,153,215** | 近 39 亿条已签名条目。任何人想另起一个"被信任的透明日志"，起点是 0 |
+| OpenSSF Scorecard | 5,863★、`checks/` 下 68 个 `.go` 实现（含分语言/分平台重复，去重后 20+ 项检查） | 已被 deps.dev 等聚合器消费，成为"仓库健康度"的事实口径 |
+
+这两条说明：**标准层的壁垒不是代码，是"已经有多少东西按这个格式产生了数据"**。Canari 的 attestation 想被引用，最现实的路不是让更多人用我们的 CLI，而是让我们的格式能挂在 Rekor / in-toto / SLSA 这条既有链上——否则永远是自己造一个零起点的日志。
+
+---
+
 ## 5. 结构性约束（这条最重要）
 
 实测官方 MCP Registry 的 server schema（`static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`）：
