@@ -71,6 +71,14 @@ jobs:
           n = seed_state_from_baseline(os.path.join("out", "state.json"),
                                        os.path.join("dataset", "meta_baseline.json"))
           print("seeded baseline entries: %d" % n)
+          # dsh is refreshed from the names stored in state.json. meta_baseline
+          # never carried dsh, so without this the weekly scan found zero dsh
+          # names and every dsh record aged out: 1,590 -> 0 in the shipped
+          # snapshot, with nothing to bring them back.
+          from canari.state import seed_component_names_from_bundles
+          m = seed_component_names_from_bundles(os.path.join("out", "state.json"),
+                                                os.path.join("dataset", "attestations"))
+          print("seeded component names for re-verification: %d" % m)
           PY
 
       - name: Write the signing key

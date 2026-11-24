@@ -168,3 +168,52 @@ def seed_state_from_baseline(state_path, baseline_path):
     if added:
         st.save()
     return added
+
+
+def seed_component_names_from_bundles(state_path, attestations_dir, prefixes=("dsh-registry:",)):
+    """Put component names back into state so a scan can re-verify them.
+
+    ★2026-11-24: the weekly CI scan refreshes dsh by reading the names stored
+    under `dsh-registry:` in state.json. CI seeds state from meta_baseline.json,
+    which only holds components that once had a maintainers/homepage snapshot -
+    dsh never had one. So CI found zero dsh names, rescanned nothing, and every
+    dsh attestation in dataset/ aged past its TTL. The shipped snapshot went from
+    1,590 dsh records to 0 and nothing would ever bring them back.
+
+    This reads the names out of the published bundles themselves (the registry is
+    in every subject) and ensures a state entry exists. Version and sha stay
+    empty: the next scan fills them.
+    """
+    import json as _json
+    import os as _os
+
+    if not _os.path.isdir(attestations_dir):
+        return 0
+    st = StateStore(state_path)
+    comps = st._data.setdefault("components", {})
+    added = 0
+    for fn in sorted(_os.listdir(attestations_dir)):
+        if not fn.endswith(".json"):
+            continue
+        try:
+            with open(_os.path.join(attestations_dir, fn), "r", encoding="utf-8") as f:
+                doc = _json.load(f)
+            payload = doc.get("payload") or doc.get("predicate") or {}
+        except Exception:
+            continue
+        subject = payload.get("subject") or {}
+        reg, name = subject.get("registry"), subject.get("name")
+        if not reg or not name:
+            continue
+        key = "%s:%s" % (reg, name)
+        if not any(key.startswith(p) for p in prefixes):
+            continue
+        if key in comps:
+            continue
+        comps[key] = {"version": subject.get("version") or "",
+                      "sha256": "",
+                      "attestation_digest": ""}
+        added += 1
+    if added:
+        st.save()
+    return added
