@@ -241,7 +241,11 @@
 
 代码已推送到 `lanbass869-cell/canari` main：`99fb145`（digest）、`bf8d90a`（receipt）、`ae5dd97`（端点 digest）。
 
-**尚未开始**：阶段 D（给 WARDEN / agentgate 提 PR——这是对外动作，需要先确认）、阶段 E（持续，已在跑）。
+| 阶段 D：WARDEN PR | **已提交，待回应** | `alexar76/warden#15`，7 文件 +357/-0，零依赖 DSSE 验签适配器，`node --test` 7/7 |
+
+**阶段 D 说明**：PR 只新增 `integrations/canari/`，不改 WARDEN 任何既有代码；映射规则是 pass→allow、findings→review、fail/error/unsupported→block、过期一律 block。判据与方案一致：两周内无回应或明确拒绝 → 转 agentgate（AGPL，只做 evidence producer，不在我们代码里链接它）。
+
+**尚未完成**：阶段 E（持续，周扫在跑，但"连续 8 周"要等时间）。
 
 ---
 
