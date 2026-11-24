@@ -148,7 +148,8 @@ def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(prog="canari-guard",
                                  description="Gate an install command against the signed ledger, then run it.")
-    ap.add_argument("--store", default="out")
+    from canari.consumer import default_store
+    ap.add_argument("--store", default=default_store())
     ap.add_argument("--key", default=None)
     ap.add_argument("--policy", default="default")
     ap.add_argument("--policy-file", default=None)

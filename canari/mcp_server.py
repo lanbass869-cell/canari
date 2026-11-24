@@ -19,7 +19,8 @@ import json
 import os
 import sys
 
-from canari.consumer import check_component, iter_bundles, list_components
+from canari.consumer import (check_component, default_key, default_store,
+                            iter_bundles, list_components)
 from canari.drift import compute_drift
 
 PROTOCOL_VERSION = "2025-06-18"
@@ -218,33 +219,6 @@ def serve(stdin=None, stdout=None, store="out", key=None):
         if resp is not None:
             stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
             stdout.flush()
-
-
-def default_store():
-    """Store to query when the user passes none.
-
-    1. $CANARI_STORE (explicit operator override)
-    2. ./out            (running from a checkout of the repo - full history)
-    3. bundled snapshot (installed wheel - newest attestation per component)
-    """
-    env = os.environ.get("CANARI_STORE")
-    if env:
-        return env
-    if os.path.isdir(os.path.join("out", "attestations")):
-        return "out"
-    snap = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_snapshot")
-    if os.path.isdir(os.path.join(snap, "attestations")):
-        return snap
-    return "out"
-
-
-def default_key(store):
-    """Public key that belongs to the store being queried, if one is present."""
-    for name in ("public_key.json",):
-        p = os.path.join(store, name)
-        if os.path.isfile(p):
-            return p
-    return None
 
 
 def main(argv=None):

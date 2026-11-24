@@ -6,17 +6,19 @@ import os
 import sys
 from datetime import datetime, timezone
 
+from canari.consumer import default_store
 from canari.drift import compute_drift, format_report
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="canari-drift",
                                  description="Compare each component's newest attestation with its previous one.")
-    ap.add_argument("--store", default="out")
+    ap.add_argument("--store", default=None)
     ap.add_argument("--since", default=None, help="ISO timestamp; skip components older than this")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--write", default=None, help="write JSON to DIR (default name drift-YYYYMMDD.json)")
     a = ap.parse_args(argv)
+    a.store = a.store or default_store()
 
     rep = compute_drift(a.store, since=a.since)
     if a.write:

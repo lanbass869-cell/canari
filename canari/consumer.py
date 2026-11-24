@@ -116,3 +116,37 @@ def list_components(store_dir):
     return [{"registry": k[0], "name": k[1], "generated_at": v[0],
              "verdict": v[1], "version": v[2], "bundle": v[3]}
             for k, v in sorted(seen.items())]
+
+
+def default_store():
+    """Store to query when the caller does not name one.
+
+    Order matters:
+      1. $CANARI_STORE          explicit operator/CI override
+      2. ./out                  running inside a checkout: full ledger history
+      3. bundled _snapshot      installed wheel: newest attestation per component
+
+    ★2026-11-24: only the MCP server used to do this. Every CLI defaulted to the
+    literal string "out", so a fresh `pip install canari-mcp` followed by
+    `canari-gate --registry pypi --name X` answered "no attestation" from an
+    empty ./out - the package looked broken out of the box. The fallback belongs
+    in one place that the CLIs and the server share.
+    """
+    env = os.environ.get("CANARI_STORE")
+    if env:
+        return env
+    if os.path.isdir(os.path.join("out", "attestations")):
+        return "out"
+    here = os.path.dirname(os.path.abspath(__file__))
+    snap = os.path.join(here, "_snapshot")
+    if os.path.isdir(os.path.join(snap, "attestations")):
+        return snap
+    return "out"
+
+
+def default_key(store):
+    """Public key that belongs to the store being queried, if one is present."""
+    if not store:
+        return None
+    p = os.path.join(store, "public_key.json")
+    return p if os.path.isfile(p) else None

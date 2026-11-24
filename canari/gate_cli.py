@@ -12,14 +12,15 @@ import argparse
 import json
 import sys
 
-from canari.consumer import check_component, list_components
+from canari.consumer import check_component, default_store, list_components
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
         prog="canari-gate",
         description="Resolve a component's latest signed attestation and run the install gate.")
-    ap.add_argument("--store", default="out", help="attestation store dir (default: out)")
+    ap.add_argument("--store", default=None,
+                    help="attestation store dir (default: , ./out, else the bundled snapshot)")
     ap.add_argument("--registry", default=None, help="npm | pypi | mcp-registry | dsh-registry")
     ap.add_argument("--name", default=None, help="component name")
     ap.add_argument("--version", default=None, help="pin an exact version")
@@ -33,6 +34,7 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--list", action="store_true", help="list all components in the store")
     a = ap.parse_args(argv)
+    a.store = a.store or default_store()
 
     if a.list:
         comps = list_components(a.store)

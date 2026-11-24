@@ -500,11 +500,11 @@ def main(argv=None):
     chk.add_argument("b")
     chk.add_argument("--json", action="store_true")
     cl = sub.add_parser("clusters", help="group a store by publishing repository")
-    cl.add_argument("--store", default="out", help="attestation store dir (default: out)")
+    cl.add_argument("--store", default=None, help="attestation store dir (default: resolved like the other tools)")
     cl.add_argument("--write", default=None, help="write clusters.json/conflicts.json here")
     cl.add_argument("--json", action="store_true")
     sg = sub.add_parser("sign", help="sign one identity claim per cluster")
-    sg.add_argument("--store", default="out")
+    sg.add_argument("--store", default=None)
     sg.add_argument("--key", required=True, help="private key PEM")
     sg.add_argument("--out", default=None, help="output dir (default: <store>/identity)")
     sg.add_argument("--json", action="store_true")
@@ -513,6 +513,9 @@ def main(argv=None):
     vf.add_argument("--key", required=True, help="public key JSON")
     vf.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
+    if getattr(a, "store", None) is None:
+        from canari.consumer import default_store
+        a.store = default_store()
 
     if a.cmd == "clusters":
         return _clusters_cmd(a)

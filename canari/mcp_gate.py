@@ -166,8 +166,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(
         prog="canari-mcp-gate",
         description="Gate an MCP server against the signed ledger, then run it.")
-    ap.add_argument("--store", default=os.environ.get("CANARI_STORE", "out"),
-                    help="attestation store dir (default: $CANARI_STORE or ./out)")
+    ap.add_argument("--store", default=None,
+                    help="attestation store dir (default: $CANARI_STORE, ./out, else bundled snapshot)")
     ap.add_argument("--registry", default=None,
                     help="override the derived registry (npm|pypi|mcp-registry|dsh-registry)")
     ap.add_argument("--name", default=None, help="override the derived component name")
@@ -184,6 +184,8 @@ def main(argv=None):
     ap.add_argument("child", nargs=argparse.REMAINDER,
                     help="-- command to wrap, e.g. -- npx -y some-server")
     a = ap.parse_args(argv)
+    from canari.consumer import default_store
+    a.store = a.store or default_store()
 
     child = list(a.child)
     if child and child[0] == "--":
