@@ -37,7 +37,7 @@ Named after the canary in the coal mine: the first to detect that something went
   Canari record and refuses the tool set when the signature or the artifact hash
   does not verify: [`integrations/canari/`](https://github.com/alexar76/warden/tree/main/integrations/canari)
   (upstream pull request #15, merged by the WARDEN maintainer, with the
-  maintainer's own 31-test suite passing in their CI).
+  maintainer's own 37-test suite passing in their CI on Node 20, 22 and 24).
 
 ## Install
 
