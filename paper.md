@@ -114,7 +114,11 @@ record for another tool.
 *Coverage is stated, not implied.* Each check names the evidence behind it and,
 where relevant, the comparison corpus it used. A tool-set digest over an
 incomplete page sequence is not produced at all -- the probe follows pagination to
-the end, and a partial read is reported as such rather than hashed.
+the end, and a partial read is reported as such rather than hashed. The same rule
+shows up in the shipped snapshot: of its 897 records, 831 (92.6%) carry an
+artifact SHA-256 subject digest -- every record that carries a verdict does --
+and the remaining 66 are `unsupported`, meaning only that the name was present in
+a registry. Those 66 are reported as inconclusive, never as clean.
 
 The shipped snapshot and the published dataset are deliberately different
 artifacts: the snapshot contains only currently valid records (897 of 897
