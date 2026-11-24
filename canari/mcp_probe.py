@@ -29,6 +29,8 @@ import urllib.request
 DEFAULT_PROTOCOL = "2025-06-18"
 CLIENT_INFO = {"name": "canari-probe", "version": "0.1.0"}
 MAX_BODY = 2 * 1024 * 1024
+# A server that keeps handing out cursors is not a tool set we can digest.
+MAX_PAGES = 20
 
 
 def _post(url, payload, timeout, headers=None):
@@ -123,6 +125,13 @@ def probe_endpoint(url, timeout=15, protocol_version=DEFAULT_PROTOCOL, headers=N
         # digest of the raw initialize response bytes: a capsule's sources must
         # be digests, so the probe has to hand one back rather than the body
         "initialize_response_sha256": None,
+        # mcp-tool-set-digest/1 over the COMPLETE tools/list (all pages joined).
+        # None unless every page was read: a partial read has no digest
+        # (TSD-PAGE), and pretending otherwise would let a truncated list look
+        # like a stable contract.
+        "toolset_digest": None,
+        "toolset_pages": None,
+        "toolset_error": None,
     }
 
     status, body, err = _post(url, {
@@ -164,22 +173,84 @@ def probe_endpoint(url, timeout=15, protocol_version=DEFAULT_PROTOCOL, headers=N
     # notifications/initialized carries no id and expects no body; ignore result
     _post(url, {"jsonrpc": "2.0", "method": "notifications/initialized"}, timeout, headers)
 
-    status2, body2, err2 = _post(url, {
-        "jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
-        timeout, headers)
-    if err2:
-        out["outcome"] = "partial"
-        out["error"] = "tools/list failed: %s" % err2
-        return out
-    msg2 = _parse_jsonrpc(body2)
-    if not isinstance(msg2, dict) or msg2.get("error"):
-        out["outcome"] = "partial"
-        out["error"] = "tools/list returned no tool list"
-        return out
-    tools = (msg2.get("result") or {}).get("tools") or []
-    if isinstance(tools, list):
-        out["tool_names"] = sorted(str(t.get("name")) for t in tools
-                                   if isinstance(t, dict) and t.get("name"))
-        out["tool_count"] = len(out["tool_names"])
+    # tools/list, following nextCursor to the end. A digest of the first page
+    # alone would change whenever pagination changes, and per the digest spec a
+    # partial read has no digest at all (TSD-PAGE).
+    collected = []
+    pages = 0
+    cursor = None
+    seen_cursors = set()
+    while True:
+        params = {} if cursor is None else {"cursor": cursor}
+        status2, body2, err2 = _post(url, {
+            "jsonrpc": "2.0", "id": 2 + pages, "method": "tools/list",
+            "params": params}, timeout, headers)
+        pages += 1
+        if err2:
+            out["outcome"] = "partial"
+            out["error"] = "tools/list failed: %s" % err2
+            out["toolset_error"] = "TSD-PAGE"
+            out["toolset_pages"] = pages
+            return out
+        msg2 = _parse_jsonrpc(body2)
+        if not isinstance(msg2, dict) or msg2.get("error"):
+            out["outcome"] = "partial"
+            out["error"] = "tools/list returned no tool list"
+            out["toolset_error"] = "TSD-PAGE"
+            out["toolset_pages"] = pages
+            return out
+        result = msg2.get("result") or {}
+        page_tools = result.get("tools")
+        if not isinstance(page_tools, list):
+            out["outcome"] = "partial"
+            out["error"] = "tools/list result carries no tools array"
+            out["toolset_error"] = "TSD-TOOL"
+            out["toolset_pages"] = pages
+            return out
+        collected.extend(page_tools)
+        nxt = result.get("nextCursor")
+        if not nxt:
+            break
+        if nxt in seen_cursors:
+            out["outcome"] = "partial"
+            out["error"] = "tools/list repeated a cursor"
+            out["toolset_error"] = "TSD-PAGE"
+            out["toolset_pages"] = pages
+            return out
+        seen_cursors.add(nxt)
+        cursor = nxt
+        if pages >= MAX_PAGES:
+            out["outcome"] = "partial"
+            out["error"] = "tools/list exceeded %d pages" % MAX_PAGES
+            out["toolset_error"] = "TSD-PAGE"
+            out["toolset_pages"] = pages
+            return out
+
+    out["tool_names"] = sorted(str(t.get("name")) for t in collected
+                               if isinstance(t, dict) and t.get("name"))
+    out["tool_count"] = len(out["tool_names"])
+    out["toolset_pages"] = pages
+
+    # Hash what the server actually served, using the published standard so a
+    # third party can recompute it without our code.
+    try:
+        from canari.toolset_digest import both as _toolset_both
+        r = _toolset_both(collected)
+        c, x = r["contract"], r["extras"]
+        out["toolset_digest"] = {
+            "profile": "mcp-tool-set-digest/1",
+            "contract": c.get("digest"),
+            "contract_hex": c.get("hex"),
+            "extras": x.get("digest"),
+            "extras_hex": x.get("hex"),
+            "error": c.get("error") or x.get("error"),
+            "pages": pages,
+            "authorized": False,
+            "tools": out["tool_count"],
+        }
+    except Exception as e:  # never let digesting break the probe
+        out["toolset_digest"] = {"profile": "mcp-tool-set-digest/1",
+                                 "error": type(e).__name__, "pages": pages}
+
     out["outcome"] = "alive"
     return out

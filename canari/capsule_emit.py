@@ -62,6 +62,22 @@ def build_parity_capsule(entry, probe, limitation=None):
         observed["tool_count"] = probe["tool_count"]
     if probe.get("error"):
         observed["error"] = probe["error"]
+    # What the endpoint actually served, hashed with the published standard so a
+    # third party can recompute it without our code. Absent when pagination did
+    # not complete: a truncated list has no digest, and recording one would make
+    # a reader compare two different things.
+    ts = probe.get("toolset_digest")
+    if ts and ts.get("contract"):
+        observed["toolset_digest"] = {
+            "profile": ts.get("profile"),
+            "contract": ts.get("contract"),
+            "extras": ts.get("extras"),
+            "pages": ts.get("pages"),
+            "tools": ts.get("tools"),
+            "authorized": ts.get("authorized"),
+        }
+    elif ts and ts.get("error"):
+        observed["toolset_digest_error"] = ts["error"]
 
     if state == "CONSISTENT":
         differential = {"differs": None,
@@ -78,6 +94,9 @@ def build_parity_capsule(entry, probe, limitation=None):
     if limitation:
         limitations.append(limitation)
     limitations.append("one attempt from one location at %s" % probe.get("checked_at"))
+    if (probe.get("toolset_digest") or {}).get("contract"):
+        limitations.append("the tool-set digest covers the declaration only; "
+                           "handler-side validation was not observed")
     if state == "UNCHECKABLE":
         limitations.append("the endpoint refused or failed; this capsule records "
                            "that the declaration could not be checked, not that "
@@ -106,6 +125,7 @@ def build_parity_capsule(entry, probe, limitation=None):
         "sources": {
             "registry_entry": _digest_json(entry),
             "initialize_response": probe.get("initialize_response_sha256"),
+            "toolset": (probe.get("toolset_digest") or {}).get("contract"),
         },
         # self-disclosure the draft asks for: who measured
         "measured_by": "canari-probe/0.1",
