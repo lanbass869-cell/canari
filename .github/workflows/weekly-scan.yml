@@ -108,12 +108,18 @@ jobs:
       - name: Rebuild the bundled snapshot (guarded)
         run: python scripts/build_snapshot.py
 
+      - name: Publish the stable pointer index
+        # Filenames carry timestamps, so a consumer cannot pin a bundle URL.
+        # docs/latest.json maps each component to its current record; that is the
+        # URL a publisher puts in server.json _meta.
+        run: python scripts/build_latest_index.py
+
       - name: Commit the refreshed dataset and snapshot
         if: github.event_name == 'schedule' || !inputs.smoke
         run: |
           git config user.name  "canari-scan"
           git config user.email "scan@users.noreply.github.com"
-          git add dataset canari/_snapshot
+          git add dataset canari/_snapshot docs/latest.json
           if git diff --cached --quiet; then
             echo "no data change"
           else
