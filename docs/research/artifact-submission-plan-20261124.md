@@ -73,3 +73,34 @@
 
 - 若 JOSS 以"out of scope / 已有同类工具"拒稿 → 说明这个工具有替代品，本线停。
 - 若 WARDEN PR 最终未合并 → MSR/FSE 那条也失去支点，只剩 JOSS。
+
+---
+
+## 5. 2026-11-24 实测更新：JOSS 已加硬门槛，我们当前不合格（结论前置）
+
+**Zenodo 归档已完成**：DOI **10.5281/zenodo.24494977**（concept 10.5281/zenodo.24494976），
+record 24494977，文件 `canari-0.1.7.zip`（24,983,717 B，md5 8ab925671e446df21f658cd300eee1b7），
+公开可匿名读取（`credentials:"omit"` 实测 200），license Apache-2.0，resource type Software。
+
+**但 JOSS 2026 版预审门槛（实取 joss.readthedocs.io/en/latest/submitting.html）已经变了**，
+上面第 2 节写的"只要功能完整 + 有科研用途"是旧口径。现行四条 Must-meet 里我们至少踩两条：
+
+| JOSS 门槛（原文） | 我们的实测值 | 判定 |
+|---|---|---|
+| 仓库公开**超过 6 个月**且期间持续开发 | GitHub 仓库 created **2026-11-08**（16 天） | ❌ 硬失败 |
+| **已证实的科研影响**（至少作者自用，最好他人使用；"aspirational statements about future use are not sufficient"） | 0 star / 0 fork / 无引用 / 无公开研究使用记录 | ❌ 硬失败 |
+| 良好开源实践（issue/PR/CI/文档/CONTRIBUTING） | CI ✅ 测试 ✅ 文档 ✅；无 CONTRIBUTING、无外部 issue | ⚠️ 部分 |
+| 迭代式开发（非一次性爆发） | 317 commits / 16 天，集中在两周内 | ⚠️ 风险 |
+
+**因此：现在提交 = 必定 desk rejection，且会在 openjournals/joss-reviews 留下公开拒稿记录。**
+本会话据此**没有提交**。最早可提交时间：**2027-05-08**（满 6 个月）之后，
+且届时必须先补上"demonstrated research impact"证据（论文引用 / 外部集成合并 / 研究组采用）。
+
+**这 6 个月该攒什么（按 JOSS 门槛逐条对靶）**：
+1. 让 WARDEN PR 合并，并争取第二个外部集成 → 直接对应门槛 2；
+2. CONTRIBUTING.md + 定期 release + 持续 commit 分布 → 对应门槛 3/4；
+3. 数据集攒到 3–6 个月连续覆盖 → 同时服务 C 路线（数据集论文）。
+
+**JOSS 提交入口不是 GitHub issue**：`openjournals/joss-reviews` 的 issue 全部由期刊系统生成，
+仓库里那张 `no-manual-issues-in-this-repo.md` 明确写"不要在这里开 issue"。
+真正的入口是 https://joss.theoj.org/papers/new，且**必须用 ORCID 登录**（我们目前没有 ORCID iD）。

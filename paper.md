@@ -147,4 +147,7 @@ by the WARDEN project; this work implements that specification rather than
 defining one. Conformance vectors are redistributed unmodified under their
 licence.
 
+The archived release described here is deposited at Zenodo under DOI
+`10.5281/zenodo.24494977` (source archive of tag `v0.1.7`).
+
 # References
