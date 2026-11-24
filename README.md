@@ -31,6 +31,14 @@ Named after the canary in the coal mine: the first to detect that something went
    [Which checks come from which entry point](#which-checks-come-from-which-entry-point).
 7. **Consumer install gate** with policies: `canari-verify bundle.json --key pub.json --gate --gate-policy paranoid`
 
+### Consumed by other tools
+
+- **WARDEN** (MCP security firewall) ships a dependency-free adapter that reads a
+  Canari record and refuses the tool set when the signature or the artifact hash
+  does not verify: [`integrations/canari/`](https://github.com/alexar76/warden/tree/main/integrations/canari)
+  (upstream pull request #15, merged by the WARDEN maintainer, with the
+  maintainer's own 31-test suite passing in their CI).
+
 ## Install
 
 ```

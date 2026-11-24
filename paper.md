@@ -133,9 +133,11 @@ and tool poisoning has been measured across frameworks [@shaikh2026poisoning], a
 registry exist as ad-hoc repositories. A verifiable substrate makes such work
 re-runnable rather than merely reproducible in principle.
 
-Realised external use so far is one integration under review: a dependency-free
-adapter that lets WARDEN consume a signed record, with 31 regression tests
-written by that project's maintainer, all passing. That is early, and the
+Realised external use so far is one merged integration: the WARDEN project
+accepted a dependency-free adapter that lets its firewall consume a signed
+record (upstream pull request #15, merged by the WARDEN maintainer; the tests
+that accompanied it were written by that maintainer and applied to this
+software's output format, 31 of 31 passing). That is early, and the
 statement is sized accordingly: the near-term significance is that the records
 can be checked by someone who does not trust the recorder, which is the property
 empirical work on this ecosystem needs and currently lacks.

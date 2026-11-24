@@ -104,3 +104,20 @@ record 24494977，文件 `canari-0.1.7.zip`（24,983,717 B，md5 8ab925671e446df
 **JOSS 提交入口不是 GitHub issue**：`openjournals/joss-reviews` 的 issue 全部由期刊系统生成，
 仓库里那张 `no-manual-issues-in-this-repo.md` 明确写"不要在这里开 issue"。
 真正的入口是 https://joss.theoj.org/papers/new，且**必须用 ORCID 登录**（我们目前没有 ORCID iD）。
+
+## 6. 2026-11-24 15:52 更新：WARDEN PR 已合并（research-impact 第一条真证据）
+
+`alexar76/warden` **pull request #15 已被仓库维护者本人合并**（merged_at 2026-11-24T07:52:25Z，
+merged_by `alexar76`，2 commits / 8 files / +545 -0）。落地路径：
+`integrations/canari/`（verify-attestation.mjs 223 行、test 168 行、两个 fixture bundle + 公钥、
+run-tests.sh，并把 canari 集成加进对方 ci.yml）。
+
+**这条为什么重要**：JOSS 门槛 2 要的是"已证实的科研影响"，我们此前唯一能说的是"一个 PR 在审"。
+现在是"外部维护者合并了我们的集成，并在他们自己的 CI 里跑测试"——这是可核验的外部采用，
+不是自我声明。仍然不够单独过门槛（对方仓库 0 star、无论文引用），但性质变了：
+从 aspirational 变成 documented adoption。
+
+**下一步最省力的杠杆**（按性价比）：
+1. 在 WARDEN 合并后的仓库里要一个 release/tag，让 `integrations/canari/` 进入可引用版本；
+2. 找第二个消费者（agentgate / mcpcheckup 任一），把"被两个独立项目消费"变成事实；
+3. 把这次合并写进数据集 README 与 GitHub Release notes，供 JOSS 2027-05 提交时引用。
