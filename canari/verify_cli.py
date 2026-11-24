@@ -234,7 +234,12 @@ def verify_bundle(bundle_path: str, key_path: str, verbose: bool = False,
     print("-" * 60)
     print("checks: %d total | PASS %d | FAIL %d | SKIP %d | N/A %d | UNSUP %d | ERROR %d"
           % (len(checks), n_pass, n_fail, n_skip, n_na, n_unsupported, n_error))
-    print("run verdict: %s | gate: %s"
+    # Two different predicates are reported below: is_gate_passing() answers
+    # "does the signed record establish anything installable" (pass-with-findings
+    # counts), while the policy gate further escalates findings to REVIEW. They
+    # used to share the word "gate", so a record printed "gate: ALLOW" and then
+    # "policy gate [default]: REVIEW" - read as a contradiction.
+    print("run verdict: %s | verdict-gate: %s"
           % (payload.get("verdict"), "ALLOW" if is_gate_passing(payload) else "BLOCK"))
 
     # G3: full policy-gate evaluation (signature + freshness + key registry +

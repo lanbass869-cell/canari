@@ -28,9 +28,10 @@ import os
 import sys
 
 from canari.signing import (
+    export_public_key,
     load_or_generate_keypair,
-    sign_attestation,
     payload_digest,
+    sign_attestation,
 )
 
 ATTESTATION_TYPE = "https://agentcheck.dev/attestation/v0.1"
@@ -344,10 +345,21 @@ def ingest(sarif_path, name, registry, artifact_sha256, key_path, out_dir,
         report = json.load(f)
     att = build_attestation(report, name, registry, artifact_sha256,
                             version=version, expires_in_days=expires_in_days)
-    signer, _pub, _is_new = load_or_generate_keypair(key_path)
-    signed = sign_attestation(att, signer)
-
+    # The output directory must exist before the keypair helper writes priv.pem
+    # into it: `canari-ingest-sarif --out <new dir>` used to die with
+    # FileNotFoundError after reading the report (measured 2026-11-24).
     os.makedirs(out_dir, exist_ok=True)
+    signer, pub, is_new = load_or_generate_keypair(key_path)
+    signed = sign_attestation(att, signer)
+    # Published key next to the bundle. Without it the operator just produced a
+    # signed attestation they cannot verify: ingest() creates the keypair on a
+    # fresh run but used to return only the bundle (measured 2026-11-24 - the
+    # output directory held priv.pem and a bundle, and `canari-verify` failed
+    # with "cannot read public key").
+    pub_path = os.path.join(out_dir, "public_key.json")
+    if not os.path.exists(pub_path):
+        with open(pub_path, "w", encoding="utf-8") as f:
+            f.write(export_public_key(pub))
     safe = "".join(c if (c.isalnum() or c in "-._") else "_" for c in name)[:60]
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S")
     digest = payload_digest(signed["predicate"])[:8]
