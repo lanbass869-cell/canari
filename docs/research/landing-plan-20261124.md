@@ -79,6 +79,19 @@
 - Pages 404 → 先修托管，别的都停
 - `_meta` 片段被拒 → 退回阶段 B，并把反例贴进 #1404
 
+### 已落地（2026-11-24，不是计划，是已完成）
+
+- `scripts/build_latest_index.py` 生成 `docs/latest.json`：**897 个组件、0 条过期**，每条含 `file / url / expires_at / verdict / artifact_sha256`
+- 已接入 `.github/workflows/weekly-scan.yml`（第 10 步），每周自动重建并提交
+- **端到端实测通过**（只用公开 HTTPS）：
+  1. `GET raw.githubusercontent.com/.../docs/latest.json` → 200，897 条
+  2. 取 `pypi:mcp-server-12306` 的 `url` → 200，5332 字节
+  3. 取 `public_key` → 200
+  4. `canari-verify <bundle> --key <key> --gate` → **ALLOW，exit 0**
+- Pages 镜像同一份：`lanbass869-cell.github.io/canari/latest.json` → 200（比 raw 晚一个构建周期）
+
+**所以阶段 0 的"分发"已经打通**：现在只需要一个发布者愿意在自己 `server.json` 里贴那 6 行。
+
 ### 为什么这条最关键
 
 它不是"求采纳"，而是**给发布者一个立刻可用的东西**：在自己 `server.json` 里加 6 行，就多出一份别人能离线验的凭证。我们不需要被谁"收录"，只需要有一个发布者愿意贴。
