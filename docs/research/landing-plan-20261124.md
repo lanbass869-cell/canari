@@ -136,7 +136,7 @@
 
 ---
 
-### 阶段 B（第 2 周）：把我们的存证映射成 `#1404` receipt
+### 阶段 B（已完成 2026-11-24）：存证映射成 `#1404` receipt
 
 **为什么**：注册表不采纳我们的格式没关系——只要我们的输出**能被按他们的字段读取**，任何实现 `#1404` 的读者都能消费我们，不需要认识我们。
 
@@ -173,7 +173,7 @@
 
 ---
 
-### 阶段 C（第 3 周）：补上 26% 的盲区（没有制品的服务器）
+### 阶段 C（已完成 2026-11-24）：补上 26% 的盲区（没有制品的服务器）
 
 **为什么**：registry 里 26% 的服务器没有制品，且集中在 `com.*` 商业命名空间（60.3% 不透明）。只做"制品字节"就等于放弃最值钱的那块。但**不能假装验过**——要用 `scan_scope` 说清楚验了什么。
 
@@ -225,6 +225,23 @@
 **验收**：连续 8 周无中断；dataset 从 6,958 增至 ≥7,800。
 
 **失败判据**：任何一次中断 > 2 周 → TTR 归零，前功尽弃。
+
+---
+
+## 3.5 交付状态（可复核）
+
+| 交付物 | 状态 | 证据 |
+|---|---|---|
+| `canari/toolset_digest.py` | 完成 | 92/92 官方向量；300 组随机差分 0 不一致 |
+| `canari-toolset-digest` CLI | 完成 | 对 SPEC 第 8 节示例输出 `sha256-pUO5TdOt…` / `sha256-Kmdz0r/…`，与规范一致 |
+| `canari/receipt.py` + `canari-receipt` | 完成 | 真实 bundle → `verdict=clean`、`scan_scope=artifact_bytes`；7 条测试含"零摘要不得 clean" |
+| 端点 digest（分页） | 完成 | 真实端点：`ac.mizan/registry` 5 工具、`ac.tandem/docs-mcp` 13 工具；2 个 auth-gated 正确无 digest |
+| capsule 携带 digest | 完成 | `observed.toolset_digest` + `sources.toolset` + 限制声明 |
+| 每周 CI 稳定性指针 | 完成 | `docs/latest.json` 897 条，公网端到端 ALLOW |
+
+代码已推送到 `lanbass869-cell/canari` main：`99fb145`（digest）、`bf8d90a`（receipt）、`ae5dd97`（端点 digest）。
+
+**尚未开始**：阶段 D（给 WARDEN / agentgate 提 PR——这是对外动作，需要先确认）、阶段 E（持续，已在跑）。
 
 ---
 
