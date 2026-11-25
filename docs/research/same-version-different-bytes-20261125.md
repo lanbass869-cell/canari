@@ -65,3 +65,55 @@ scripts/same_version_bytes.py（新增，零依赖）：遍历 dataset/attestati
 ## 7. Kill criterion
 
 到 2027-02-23：若分母 < 1,000，这条线关掉，不硬写。
+
+## 8. 先例核查（2026-11-25，arXiv + Semantic Scholar 实查）
+
+查这个测量有没有人做过，结果分三类：
+
+**最近邻（必须引用，且它帮我们）**
+
+arXiv 2605.03309《Cryptographic Registry Provenance: Structural Defense Against Dependency
+Confusion in AI Package Ecosystems》（2026-05-05）主张：每个 registry 持有 Ed25519 密钥、
+签发它分发的每个制品，发布者签 + registry 联署，消费者钉住 registry 指纹，
+并横比 npm / Cargo / Hex / PyPI / Go / OCI / NuGet / Maven 八个生态，结论是没有任何生态
+同时具备"强制发布者签名 + registry 身份 + 强制联署 + 消费者侧强制校验"。
+
+这对我们有两个含义：
+1. 好的一面：我们的方向（#1404 里要求第三方背书必须可验签）不是孤立的，有论文在推同一个结论，可以引。
+2. 不好的一面：**"registry 应该签名"这件事不是我们的新颖点**，别把它当成贡献。
+
+**没有先例的部分（我们查到的）**
+
+| 查询（arXiv 全库） | 命中 |
+|---|---|
+| `"version immutability"` | 0 |
+| `"artifact immutability"` | 0 |
+| `"registry mutability"` | 0 |
+| `"package registry" AND tamper` | 0 |
+| `"dependency confusion"` | 4（全是防御设计，无测量） |
+| `"malicious package" AND npm` | 27（全是检测，无不可变性测量） |
+
+Semantic Scholar 查 "npm package version immutability"，返回的全是技术滞后（technical lag）研究，
+没有一篇测"同版本字节是否变化"。
+
+**措辞警告**：检索为零只说明"这些词没人这么写"，不等于"没人做过"。换成别的词（例如 package
+tampering / registry enforcement）可能命中。所以这条只能写成"我们没找到"，不能写成"没人做过"。
+
+## 9. 政策与实测的落差（这才是可写的那句话）
+
+npm 官方 Unpublish Policy 原文（2026-11-25 实取）：
+
+> "Registry data is immutable, meaning once published, a package cannot change."
+
+同一页紧接着写：发布不足 72 小时的包可以 unpublish；超过 72 小时只在特定条件下列除。
+
+于是出现一个消费者看不见的落差：**文档承诺"不可变"，机制里存在一个 72 小时的下架窗口。**
+下架后同名同版本能否重新发布、是否受额外时限约束，各 registry 不同（**待核**，需要实测而非读文档）。
+
+这给出的不是"又一个漏洞"，而是一句可以测的话：
+
+> 版本固定所提供的安全保障强度 = 该 registry 的不可变性执行强度，
+> 而这个强度对消费者不可见，也不能从文档推断。
+
+如果 90 天数据支持它（npm 上出现同版本字节变化、PyPI 上不出现），这句话就有实证支撑；
+如果不支持，那也是一个有用的负面结论：文档承诺在这几个生态里兑现了。
