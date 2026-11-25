@@ -1564,9 +1564,11 @@ def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
         # starts from a fresh checkout: out/ is not committed, so a cursor kept
         # there resets to 0 every night and the window never moves. Keep it in
         # the committed dataset/ instead (env override for local experiments).
-        state_path = os.environ.get("CANARI_ROTATION_STATE") or (
-            os.path.join("dataset", "npm_rotation.json")
-            if os.path.isdir("dataset") else os.path.join(out_dir, "npm_rotation.json"))
+        # docs/metrics/ rather than dataset/: the dataset is the published,
+        # CC-BY artifact and its MANIFEST lists every file in it, while this is
+        # operational state that changes every run.
+        state_path = os.environ.get("CANARI_ROTATION_STATE") or os.path.join(
+            "docs", "metrics", "npm_rotation.json")
         offset = 0
         if os.path.isfile(state_path):
             try:
