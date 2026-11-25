@@ -139,10 +139,29 @@ jobs:
           git add dataset canari/_snapshot docs/latest.json
           if git diff --cached --quiet; then
             echo "no data change"
-          else
-            git commit -m "data: attestation scan $(date -u +%F)"
-            git push
+            exit 0
           fi
+          git commit -m "data: attestation scan $(date -u +%F)"
+          # A scan holds the checkout for ~15 minutes. A single human push in that
+          # window used to make this step die on a non-fast-forward (2026-11-25:
+          # the scan succeeded, produced 1,379 fresh records, and none of them
+          # landed). For a job whose only product is continuity, "someone pushed
+          # while it ran" must never cost a day of history - rebase and retry.
+          pushed=0
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push; then
+              echo "pushed on attempt $i"
+              pushed=1
+              break
+            fi
+            echo "push attempt $i failed, retrying"
+            sleep 10
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::dataset was built but could not be pushed after 3 attempts"
+            exit 1
+          fi
+          git log --oneline -1
 
       - name: Assert the result is actually fresh
         if: github.event_name == 'schedule' || !inputs.smoke
