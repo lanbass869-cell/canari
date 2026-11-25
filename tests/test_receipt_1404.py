@@ -101,3 +101,22 @@ def test_attestation_is_carried_verbatim():
     r = receipt_from_payload(payload(), bundle=bundle)
     assert r["attestation"] in ("publisher-asserted", "registry-attested", "third-party-attested")
     assert r["attestation_envelope"] == bundle
+
+
+def test_registry_immutability_is_stated_per_ecosystem():
+    # The tier comes from docs/research/immutability-matrix-20261125.md, where each
+    # value is backed by that registry's own code or published policy.
+    expected = {
+        "pypi": "immutable",
+        "mcp-registry": "immutable",
+        "npm": "name-recreatable",
+        "dsh": "unknown",
+    }
+    for registry, tier in expected.items():
+        r = receipt_from_payload(payload(registry=registry))
+        assert r["registry_immutability"] == tier, (registry, r["registry_immutability"])
+
+
+def test_an_unknown_registry_is_not_assumed_immutable():
+    r = receipt_from_payload(payload(registry="some-future-registry"))
+    assert r["registry_immutability"] == "unknown"

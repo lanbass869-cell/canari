@@ -21,6 +21,20 @@ PROFILE = "registry-1404/v1"
 # relative to the publisher: third-party-attested is the honest value.
 ATTESTATION_KIND = "third-party-attested"
 
+# How strongly does this registry bind a coordinate to one set of bytes? Three tiers,
+# each verified against that registry's own code or policy on 2026-11-25:
+#   immutable          the bytes behind (name, version) can never change
+#   version-removable  the version can be unpublished and re-created later
+#   name-recreatable   the whole package can be removed, then re-created
+#   unknown            not documented and not measured
+# See docs/research/immutability-matrix-20261125.md for the evidence per ecosystem.
+IMMUTABILITY = {
+    "pypi": "immutable",
+    "mcp-registry": "immutable",
+    "npm": "name-recreatable",
+    "dsh": "unknown",
+}
+
 # Canari verdict -> receipt verdict.
 VERDICT_MAP = {
     "pass": "clean",
@@ -95,7 +109,10 @@ def receipt_from_payload(payload, bundle=None, policy="default"):
         "freshness_expires_at": _s(payload.get("expires_at")),
         "evidence_ref": ",".join(payload.get("evidence_refs") or []) or None,
         "evidence_digest": _payload_digest(payload),
-        "attestation": "third-party-attested",
+        "attestation": ATTESTATION_KIND,
+        # What does pinning this version actually guarantee? A consumer cannot tell from
+        # a package.json or a requirements.txt, so the receipt has to say it.
+        "registry_immutability": IMMUTABILITY.get(subject.get("registry") or "", "unknown"),
     }
     if scope != SCOPE_ARTIFACT:
         # Make the gap machine-readable instead of leaving it to prose

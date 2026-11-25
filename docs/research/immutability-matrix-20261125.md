@@ -133,3 +133,15 @@ func (db *PostgreSQL) CheckVersionExists(ctx context.Context, tx pgx.Tx, serverN
 
 这就把"钉版本"这条通行建议，从一个二元事实变成一个有等级的属性——而这正是现有 SBOM / 漏洞匹配 /
 receipt 格式都没有表达的维度。
+
+## 10. dsh.so 补记（2026-11-25）
+
+dsh.so 没有公开的发布/删除规则文档，但我们的摄取层已经有一条实测路径：
+
+`canari/baseline.py` 里对 `dsh_enumerate` 返回 `absent` 的条目有专门分支（注释标为 BUG-101），
+把"已不在 dsh.so 市场索引里"显式记成一条新记录并 supersede 旧结论，而不是让旧的 pass 站着。
+
+含义：**dsh 的条目会从市场索引消失**（这是行为，不是推测）。消失之后同名同版本能否重现、
+重现时字节是否相同——没有公开规则可查，也没有足够的历史数据。
+
+定档：`unknown`（可消失已证，消失后的坐标语义未证）。
