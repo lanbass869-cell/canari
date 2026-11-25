@@ -1507,7 +1507,8 @@ def metadata_scan(registry="npm", limit=5000, out_dir=None):
 def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
                             pypi_meta=5000, dsh_meta=10000, dsh_refresh=None,
                             signer=None, pub_key=None, out_dir=None,
-                            dsh_full=False, dsh_enrich=750, pypi_extra=None):
+                            dsh_full=False, dsh_enrich=750, pypi_extra=None,
+                            mcp_limit=100):
     """Two-tier scan: deep attestation for top packages, metadata for all.
     
     Tier 1 (deep): download tarball + sha256 + signed attestation
@@ -1547,7 +1548,7 @@ def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
 
     # Tier 1: deep scan (existing run_multi logic, reduced limits)
     deep_result = run_multi(npm_limit=npm_deep, pypi_limit=pypi_deep,
-                            registry_limit=100, dsh_limit=0,
+                            registry_limit=mcp_limit, dsh_limit=0,
                             dsh_names=dsh_names, dsh_inventory=dsh_inventory,
                             pypi_names=pypi_extra,
                             signer=signer, pub_key=pub_key, out_dir=out_dir)

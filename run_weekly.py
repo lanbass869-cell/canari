@@ -51,7 +51,12 @@ try:
         # of those exact projects, bypassing the (possibly stale) simple index.
         # Body: comma or whitespace separated names.
         pypi_extra=[n for n in os.environ.get("CANARI_PYPI_EXTRA", "")
-                    .replace(",", " ").split() if n])
+                    .replace(",", " ").split() if n],
+        # Registry page size is 100, so this is really "how many version
+        # records to read". 100 covers ~66-75 servers and, measured 2026-11-25,
+        # contained zero deprecated entries while the wider window had 7 of 466;
+        # raise it when the point of the run is to exercise that path.
+        mcp_limit=int(os.environ.get("CANARI_MCP_LIMIT", "100")))
     _log("deep: %d | metadata: npm=%d pypi=%d dsh=%d" % (
         result["deep_scan"]["total"],
         result["metadata_scan"]["npm"],
