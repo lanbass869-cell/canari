@@ -99,4 +99,5 @@ def test_meta_block_uses_the_reverse_dns_namespace():
 def test_attestation_is_carried_verbatim():
     bundle = {"envelope": {"payload": "x"}, "payload": {"verdict": "pass"}}
     r = receipt_from_payload(payload(), bundle=bundle)
-    assert r["attestation"] == bundle
+    assert r["attestation"] in ("publisher-asserted", "registry-attested", "third-party-attested")
+    assert r["attestation_envelope"] == bundle

@@ -17,6 +17,10 @@ import json
 SCANNER = "canari"
 PROFILE = "registry-1404/v1"
 
+# #1404 enum values. We produce a signed record ourselves, so we are a third party
+# relative to the publisher: third-party-attested is the honest value.
+ATTESTATION_KIND = "third-party-attested"
+
 # Canari verdict -> receipt verdict.
 VERDICT_MAP = {
     "pass": "clean",
@@ -91,7 +95,7 @@ def receipt_from_payload(payload, bundle=None, policy="default"):
         "freshness_expires_at": _s(payload.get("expires_at")),
         "evidence_ref": ",".join(payload.get("evidence_refs") or []) or None,
         "evidence_digest": _payload_digest(payload),
-        "attestation": bundle if bundle else None,
+        "attestation": "third-party-attested",
     }
     if scope != SCOPE_ARTIFACT:
         # Make the gap machine-readable instead of leaving it to prose
@@ -99,6 +103,9 @@ def receipt_from_payload(payload, bundle=None, policy="default"):
         receipt["scope_excludes_handler_validation"] = True
         receipt["inconclusive_reason"] = ("no artifact bytes hashed; only %s checks ran"
                                           % scope)
+    if bundle:
+        receipt["attestation_envelope"] = bundle
+        receipt["attestation_envelope_encoding"] = "dsse-envelope+in-toto-statement/v1"
     return receipt
 
 
