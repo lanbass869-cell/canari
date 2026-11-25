@@ -55,11 +55,11 @@ def main():
             components.add((subject.get("registry"), subject.get("name")))
 
     total = sum(registry_counts.values())
-    check("signed attestations (5170)", 5170, total, "dataset/attestations/*.json")
-    check("(registry,name) pairs (1417)", 1417, len(components), "same")
-    check("distinct names (1415)", 1415, len({n for _, n in components}), "same")
-    for registry, want in (("pypi", 2051), ("dsh-registry", 1590),
-                           ("npm", 1064), ("mcp-registry", 465)):
+    check("signed attestations (11092)", 11092, total, "dataset/attestations/*.json")
+    check("(registry,name) pairs (1477)", 1477, len(components), "same")
+    check("distinct names (1474)", 1474, len({n for _, n in components}), "same")
+    for registry, want in (("pypi", 5207), ("dsh-registry", 3031),
+                           ("npm", 2064), ("mcp-registry", 790)):
         check("%s records (%d)" % (registry, want), want, registry_counts[registry],
               "same")
 
@@ -110,7 +110,7 @@ def main():
     pyproject = open(os.path.join(ROOT, "pyproject.toml"), encoding="utf-8").read()
     cli = [line for line in pyproject.splitlines()
            if line.startswith("canari-") and "=" in line]
-    check("console entry points (12)", 12, len(cli), "pyproject.toml [project.scripts]")
+    check("console entry points (15)", 15, len(cli), "pyproject.toml [project.scripts]")
 
     # --- the summary must actually SAY each figure.
     #
@@ -120,18 +120,18 @@ def main():
     # the exact phrase it appears in, so editing the number breaks the phrase.
     text = open(DOC, encoding="utf-8").read()
     phrases = [
-        ("5170", "5,170 signed attestations"),
-        ("1417", "1,417 `(registry, name)` pairs"),
-        ("1415", "(1,415 distinct names)"),
-        ("2051", "pypi 2,051"),
-        ("1590", "dsh 1,590"),
-        ("1064", "npm 1,064"),
-        ("465", "mcp-registry 465"),
+        ("11092", "11,092 signed attestations"),
+        ("1477", "1,477 `(registry, name)` pairs"),
+        ("1474", "(1,474 distinct names)"),
+        ("5207", "pypi 5,207"),
+        ("3031", "dsh 3,031"),
+        ("2064", "npm 2,064"),
+        ("790", "mcp-registry 790"),
         ("267", "**267** (219 package gone, 48 version absent), 1.19%"),
         ("40", "**39/40 = 97.5%**"),
         ("218", "median **218 days**"),
         ("49.5", "median **49.5 downloads/month**"),
-        ("12", "12 CLI entry points"),
+        ("15", "15 CLI entry points"),
         ("989", "989 tests"),
         ("86.87", "86.87% line coverage"),
         ("100%", "mutation kill rate 100%"),

@@ -5,6 +5,7 @@
     canari-receipt --registry npm --name express        # newest record
     canari-receipt --registry npm --name express --version 5.0.0
     canari-receipt --registry npm --name express --meta # server.json _meta
+    canari-receipt --registry dsh-registry --name aegis --population dsh.jsonl.gz
 
 The output uses the field names from modelcontextprotocol/registry #1404, so a
 consumer that implements that proposal can read us without knowing Canari.
@@ -65,6 +66,8 @@ def main(argv=None):
     ap.add_argument("--version", help="pin to one version (default: newest record)")
     ap.add_argument("--store", help="ledger directory holding attestations/ "
                                     "(default: $CANARI_STORE, ./out, bundled snapshot)")
+    ap.add_argument("--population", help="a canari-population index (.jsonl.gz) to answer from; "
+                                         "covers a whole ecosystem without the ledger")
     ap.add_argument("--policy", default="default",
                     help="gate policy label to record (default/strict/...)")
     ap.add_argument("--meta", action="store_true",
@@ -78,6 +81,30 @@ def main(argv=None):
     if not a.bundle and not (a.registry and a.name):
         print("need a bundle path, or --registry together with --name", file=sys.stderr)
         return 2
+    if a.population and a.bundle:
+        print("--population answers by coordinate; drop the bundle path", file=sys.stderr)
+        return 2
+
+    if a.population:
+        from canari import population
+        try:
+            _header, index = population.load(a.population)
+        except (OSError, ValueError) as e:
+            print("cannot read population index: %s" % e, file=sys.stderr)
+            return 2
+        out = population.lookup(index, a.registry, a.name, a.version)
+        if out is None:
+            want = "%s:%s%s" % (a.registry, a.name,
+                               ("@" + a.version) if a.version else "")
+            print("no record for %s in %s" % (want, a.population), file=sys.stderr)
+            return 2
+        if a.policy != "default":
+            out["policy_profile"] = a.policy
+        out = registry_meta([out]) if a.meta else out
+        print(json.dumps(out, ensure_ascii=False,
+                         separators=(",", ":")) if a.json
+              else json.dumps(out, ensure_ascii=False, indent=1))
+        return 0
 
     if a.bundle:
         bundle, err = load_bundle(a.bundle)

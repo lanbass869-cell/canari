@@ -131,13 +131,20 @@ jobs:
         # URL a publisher puts in server.json _meta.
         run: python scripts/build_latest_index.py
 
+      - name: Publish the population index
+        # One compressed line per component in the #1404 receipt shape, with the
+        # digest of the bundle behind it. Measured 2026-11-25: 16,256 dsh records
+        # are 78.3 MB as bundles and 2.29 MB as this index, which is the only
+        # reason a whole ecosystem can be answered by a consumer at all.
+        run: python scripts/build_population.py --store out --out docs/population/all.jsonl.gz
+
       - run: python scripts/ledger_metrics.py --append docs/metrics/ledger-metrics.jsonl
       - name: Commit the refreshed dataset and snapshot
         if: github.event_name == 'schedule' || !inputs.smoke
         run: |
           git config user.name  "canari-scan"
           git config user.email "scan@users.noreply.github.com"
-          git add dataset canari/_snapshot docs/latest.json docs/metrics
+          git add dataset canari/_snapshot docs/latest.json docs/metrics docs/population
           if git diff --cached --quiet; then
             echo "no data change"
             exit 0

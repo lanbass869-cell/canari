@@ -173,12 +173,27 @@ canari-gate --store out --registry dsh-registry --name aegis --policy paranoid -
 canari-gate --store out --list
 ```
 
+### 2. Ask about a component without the ledger
+
+```
+# a population index answers by coordinate; no store, no clone
+canari-receipt --registry dsh-registry --name aegis --population docs/population/all.jsonl.gz
+```
+
+`docs/population/all.jsonl.gz` is one compressed line per component in the
+registry #1404 receipt shape, plus the sha256 of the bundle behind it (231 KB
+for 1,477 components; a full dsh sweep of 16,256 records is 78.3 MB as bundles
+and 2.29 MB as this index). The index carries a pointer, not the proof: a
+receipt served from it has `attestation_envelope_digest` instead of an inline
+`attestation_envelope`, and you fetch that one bundle when you want to verify.
+
 > **What this gate actually covers.** It is a verdict lookup, not a universal
 > installer check: a component we have never scanned is `not found`, and the
 > default policy turns that into BLOCK (fail-closed). The reference store holds
-> **1,437 components** -- 66 of the MCP Registry's 22,384 servers (0.29%), plus
-> 239 npm and 611 PyPI packages out of ecosystems orders of magnitude larger.
-> In practice it behaves as a **1,437-entry allowlist**: anything outside it is
+> **1,477 components** -- 75 of the MCP Registry's 22,384 servers (0.34%), 249
+> npm and 632 PyPI packages, and 521 dsh plugins out of ecosystems orders of
+> magnitude larger.
+> In practice it behaves as a **1,477-entry allowlist**: anything outside it is
 > refused rather than cleared. Treat BLOCK on an uncovered package as "unknown",
 > not as "unsafe", and scan it yourself before concluding anything.
 

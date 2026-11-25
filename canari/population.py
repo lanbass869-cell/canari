@@ -1,0 +1,145 @@
+# -*- coding: utf-8 -*-
+"""population.py - a whole ecosystem in one file, answerable without our ledger.
+
+The problem this solves: attestation beats sampling, but a full dsh sweep is
+78.3 MB of signed bundles (16,256 records, measured 2026-11-25). Shipping that
+inside the wheel makes every `pip install` pay for coverage it may never ask
+about, and asking a consumer to clone the repo to get an answer is not a
+product.
+
+So the population ships as one compressed index: one line per component in the
+#1404 receipt shape, plus the digest of the bundle that backs it. A consumer
+that wants an answer reads 1-2 MB. A consumer that wants proof fetches that one
+bundle by digest - the index tells it which bytes to expect.
+
+Honesty rules:
+- every row is derived from a SIGNED bundle (consumer.iter_bundles skips
+  unsigned files), so the index cannot contain a claim we never signed
+- the row carries `bundle_sha256`, so the pointer is verifiable, not decorative
+- the index is NOT the evidence: a receipt served from here has
+  `attestation_envelope` absent and `attestation_envelope_digest` present. We
+  say that explicitly rather than letting a reader assume the proof is inline.
+"""
+import gzip
+import hashlib
+import io
+import json
+import os
+import time
+
+FORMAT = "canari-population/v1"
+
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _rows_from_store(store, registry=None):
+    """Newest signed record per (registry, name), derived through the same path
+    the gate uses. Returns a list of rows, sorted for deterministic hashing."""
+    from canari.consumer import iter_bundles
+    from canari.receipt import receipt_from_payload
+
+    newest = {}
+    for fp, payload in iter_bundles(store):
+        s = payload.get("subject") or {}
+        reg, name = s.get("registry"), s.get("name")
+        if not reg or not name:
+            continue
+        if registry and reg != registry:
+            continue
+        key = (reg, name)
+        gen = payload.get("generated_at", "")
+        if key in newest and gen < newest[key][0]:
+            continue
+        newest[key] = (gen, fp, payload)
+
+    rows = []
+    for (reg, name), (gen, fp, payload) in sorted(newest.items()):
+        rows.append({
+            "registry": reg,
+            "name": name,
+            "version": (payload.get("subject") or {}).get("version", ""),
+            "generated_at": gen,
+            "expires_at": payload.get("expires_at", ""),
+            "verdict": payload.get("verdict", ""),
+            "receipt": receipt_from_payload(payload),
+            "bundle_name": os.path.basename(fp),
+            "bundle_sha256": _sha256_file(fp),
+        })
+    return rows
+
+
+def build(store, out_path, registry=None, compress=True):
+    """Write the population index. Returns the header dict."""
+    rows = _rows_from_store(store, registry=registry)
+    counts = {}
+    for r in rows:
+        counts[r["registry"]] = counts.get(r["registry"], 0) + 1
+    header = {"format": FORMAT, "generated_at": _now(), "count": len(rows),
+              "counts": counts, "source": os.path.basename(os.path.abspath(store))}
+
+    blob = io.StringIO()
+    blob.write(json.dumps(header, ensure_ascii=False, sort_keys=True) + "\n")
+    for r in rows:
+        blob.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
+    data = blob.getvalue().encode("utf-8")
+
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".", exist_ok=True)
+    if compress:
+        # mtime=0 makes the artifact byte-identical for identical input, so the
+        # published digest means something.
+        with open(out_path, "wb") as f:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0) as gz:
+                gz.write(data)
+    else:
+        with open(out_path, "wb") as f:
+            f.write(data)
+    header["bytes_written"] = os.path.getsize(out_path)
+    header["sha256"] = _sha256_file(out_path)
+    return header
+
+
+def load(path):
+    """Read a population index. Returns (header, {(registry, name): row})."""
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as f:
+        first = f.readline()
+        if not first.strip():
+            raise ValueError("empty population index")
+        header = json.loads(first)
+        if header.get("format") != FORMAT:
+            raise ValueError("not a %s file (got %r)" % (FORMAT, header.get("format")))
+        out = {}
+        for line in f:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            out[(row["registry"], row["name"])] = row
+    return header, out
+
+
+def lookup(index, registry, name, version=None):
+    """Receipt-shaped answer for one component, or None.
+
+    The returned dict says where the proof lives (`attestation_envelope_digest`
+    and `evidence_bundle`), because this file only carries the pointer.
+    """
+    row = index.get((registry, name))
+    if row is None:
+        return None
+    if version and row.get("version") != version:
+        return None
+    out = dict(row["receipt"])
+    out["population_ref"] = {"format": FORMAT, "component": "%s:%s" % (registry, name)}
+    out["attestation_envelope_digest"] = "sha256:" + row["bundle_sha256"]
+    out["evidence_bundle"] = row["bundle_name"]
+    return out
+
+
+def _now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
