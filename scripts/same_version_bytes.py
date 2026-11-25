@@ -34,6 +34,7 @@ def scan(store):
     # Returns (files, per_version_records, parse_errors).
     files = sorted(glob.glob(os.path.join(store, "*.bundle.json")))
     per_version = {}
+    commits = set()
     parse_errors = 0
     for path in files:
         try:
@@ -50,8 +51,29 @@ def scan(store):
         if not all(key):
             continue
         per_version.setdefault(key, []).append(real_digest(subject.get("artifact_sha256")))
-    return files, per_version, parse_errors
+        blob = json.dumps(payload.get("evidence_refs") or []) + json.dumps(payload.get("checks") or [])
+        if "commit=" in blob:
+            commits.add(key)
+    return files, per_version, commits, parse_errors
 
+
+def summarise_by_registry(per_version, commits=None):
+    commits = commits or set()
+    # Same question, per ecosystem: how many versions do we hold, how many carry
+    # at least one real digest, and how many carry more than one.
+    rows = {}
+    for key in per_version:
+        reg = key[0] or '?'
+        row = rows.setdefault(reg, {'versions': 0, 'bound': 0, 'multi': 0, 'commit': 0})
+        if key in commits:
+            row['commit'] += 1
+        row['versions'] += 1
+        real = set(d for d in per_version[key] if d)
+        if len(real) >= 1:
+            row['bound'] += 1
+        if len(real) > 1:
+            row['multi'] += 1
+    return rows
 
 def summarise(per_version):
     # Split "no digest earlier, digest later" from "two real digests".
@@ -75,10 +97,12 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
-    files, per_version, parse_errors = scan(args.store)
+    files, per_version, commits, parse_errors = scan(args.store)
     eligible, upgrades, changes = summarise(per_version)
 
+    by_reg = summarise_by_registry(per_version, commits)
     report = {
+        "by_registry": by_reg,
         "bundles": len(files),
         "parse_errors": parse_errors,
         "component_versions": len(per_version),
@@ -101,6 +125,11 @@ def main(argv=None):
     print("  pinned AND bound           %d" % report["pinned_and_bound"])
     print("  binding upgrades           %d" % report["binding_upgrades"])
     print("same version, different bytes %d" % report["same_version_different_bytes"])
+    print()
+    print("registry".ljust(16) + "versions  bound  multi  commit")
+    for reg in sorted(by_reg):
+        row = by_reg[reg]
+        print(reg.ljust(16) + str(row["versions"]).rjust(8) + str(row["bound"]).rjust(7) + str(row["multi"]).rjust(7) + str(row["commit"]).rjust(8))
     for ex in report["examples"]:
         print("   %s  %s" % (ex["component"], ex["digests"]))
     return 0
