@@ -141,7 +141,12 @@ Realised external use so far is one merged integration: the WARDEN project
 accepted a dependency-free adapter that lets its firewall consume a signed
 record (upstream pull request #15, merged by the WARDEN maintainer; the tests
 that accompanied it were written by that maintainer and applied to this
-software's output format, 37 of 37 passing in their CI on Node 20, 22 and 24). That is early, and the
+software's output format, 37 of 37 passing in their CI on Node 20, 22 and 24).
+A second, different kind of use: an audit of the official MCP Registry produced
+with this pipeline -- 274 entries pointing at a package version that could not be
+installed -- was credited by the registry maintainers as the basis for a daily
+upstream existence sweep across npm, PyPI, NuGet and crates.io, and for catalogue
+remediation of the affected entries. That is early, and the
 statement is sized accordingly: the near-term significance is that the records
 can be checked by someone who does not trust the recorder, which is the property
 empirical work on this ecosystem needs and currently lacks.
