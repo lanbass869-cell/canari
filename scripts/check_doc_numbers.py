@@ -55,11 +55,11 @@ def main():
             components.add((subject.get("registry"), subject.get("name")))
 
     total = sum(registry_counts.values())
-    check("signed attestations (11092)", 11092, total, "dataset/attestations/*.json")
-    check("(registry,name) pairs (1477)", 1477, len(components), "same")
-    check("distinct names (1474)", 1474, len({n for _, n in components}), "same")
-    for registry, want in (("pypi", 5207), ("dsh-registry", 3031),
-                           ("npm", 2064), ("mcp-registry", 790)):
+    check("signed attestations (12693)", 12693, total, "dataset/attestations/*.json")
+    check("(registry,name) pairs (1504)", 1504, len(components), "same")
+    check("distinct names (1501)", 1501, len({n for _, n in components}), "same")
+    for registry, want in (("pypi", 5234), ("dsh-registry", 4073),
+                           ("npm", 2464), ("mcp-registry", 922)):
         check("%s records (%d)" % (registry, want), want, registry_counts[registry],
               "same")
 
@@ -120,13 +120,13 @@ def main():
     # the exact phrase it appears in, so editing the number breaks the phrase.
     text = open(DOC, encoding="utf-8").read()
     phrases = [
-        ("11092", "11,092 signed attestations"),
-        ("1477", "1,477 `(registry, name)` pairs"),
-        ("1474", "(1,474 distinct names)"),
-        ("5207", "pypi 5,207"),
-        ("3031", "dsh 3,031"),
-        ("2064", "npm 2,064"),
-        ("790", "mcp-registry 790"),
+        ("12693", "12,693 signed attestations"),
+        ("1504", "1,504 `(registry, name)` pairs"),
+        ("1501", "(1,501 distinct names)"),
+        ("5234", "pypi 5,234"),
+        ("4073", "dsh 4,073"),
+        ("2464", "npm 2,464"),
+        ("922", "mcp-registry 922"),
         ("267", "**267** (219 package gone, 48 version absent), 1.19%"),
         ("40", "**39/40 = 97.5%**"),
         ("218", "median **218 days**"),
