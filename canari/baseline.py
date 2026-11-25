@@ -1172,13 +1172,25 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
                        "tool": "dsh-so-ref/0.1",
                        "evidence_ref": "reference-verdict only: artifact bytes were not "
                                        "fetched or hashed by Canari"})
+        # dsh publishes a git commit per version. That is a content address, just
+        # not an artifact hash: the commit addresses the source tree, not the
+        # packaged bytes. Record it when present so a later snapshot can tell
+        # whether the same version still points at the same tree.
+        src_commit = (pkg.get("source_commit") or "").strip().lower()
+        if len(src_commit) == 40:
+            checks.append({"id": "L0.2_DECLARED_COMMIT", "verdict": "pass",
+                           "tool": "dsh-so-ref/0.1",
+                           "evidence_ref": "dsh-so:commit=" + src_commit})
         substantive = [c for c in checks if c["id"] != "L1.1_REGISTRY_PRESENT"]
         evidence_checks = [c for c in substantive if c["id"] != "L2.0_ARTIFACT_UNVERIFIED"]
         if verdict != "fail" and evidence_checks and all(
                 c["verdict"] == "unsupported" for c in evidence_checks):
             verdict = "unsupported"
+        refs = ["dsh-so:" + name]
+        if src_commit:
+            refs.append("dsh-so:commit=" + src_commit)
         att = _make_att(name, pkg.get("version", ""), "dsh-registry", "", "dsh-plugin",
-                        checks, verdict, ["dsh-so-referenced"], ["dsh-so:" + name])
+                        checks, verdict, ["dsh-so-referenced"], refs)
         bpath = _save_att(att, "dsh", name, prev_state=_prev("dsh-registry", name))
         # BUG-100: same defect as the MCP branch - the run feed must carry the
         # verdict that the signed bundle actually recorded.

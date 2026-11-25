@@ -469,13 +469,40 @@ def dsh_enumerate(limit=500, with_security=True, names=None):
         if not name:  # skip entries with no name (schema requires minLength=1)
             continue
         author = p.get("author", "")
-        versions = p.get("versions") or {}
+        # The market index ships versions as a LIST of objects:
+        #   {"version": "2.9.0", "publishTimestamp": 1795426894,
+        #    "source": {"type": "git", "url": ..., "commit": "<40 hex>"}}
+        # Reading it as a dict silently produced an empty version for every dsh
+        # record, which in turn made the whole ecosystem look unbound.
+        versions = p.get("versions") or []
+        latest_version = ""
+        published_at = 0
+        source_commit = ""
+        source_url = ""
+        if isinstance(versions, dict):  # legacy shape, keep working
+            latest_version = versions.get("latest", "")
+        else:
+            latest = None
+            for v in versions:
+                if not isinstance(v, dict):
+                    continue
+                if latest is None or (v.get("publishTimestamp") or 0) >= (latest.get("publishTimestamp") or 0):
+                    latest = v
+            if latest is not None:
+                latest_version = latest.get("version", "") or ""
+                published_at = latest.get("publishTimestamp") or 0
+                src = latest.get("source") or {}
+                source_commit = (src.get("commit") or "").lower()
+                source_url = src.get("url") or ""
         entry = {
             "name": name,
             "author": author,
-            "version": versions.get("latest", "") if isinstance(versions, dict) else "",
+            "version": latest_version,
             "registry": "dsh-registry",
             "repository": p.get("repository", ""),
+            "source_commit": source_commit,
+            "source_url": source_url,
+            "published_at": published_at,
         }
         if with_security and author and name:
             import time as _t
