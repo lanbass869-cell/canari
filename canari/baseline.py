@@ -31,7 +31,8 @@ from canari.schema import _PREDICATE_TYPE
 from canari.signing import (generate_keypair, sign_attestation, export_public_key,
                             load_or_generate_keypair, create_key_registry_entry,
                             save_key_registry, load_key_registry, is_key_valid,
-                            save_private_key, read_signed_payload, payload_digest)
+                            save_private_key, read_signed_payload, payload_digest,
+                            facts_digest)
 from canari.state import FileLock, StateStore
 from canari.dead_letter import DeadLetterLog
 from canari.npm_enum import (enumerate_top, fetch_packument, latest_version_info,
@@ -149,6 +150,31 @@ ATTESTATION_TTL_DAYS = 14
 def _expiry():
     return (datetime.datetime.now(datetime.timezone.utc)
             + datetime.timedelta(days=ATTESTATION_TTL_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# Incremental re-attestation (2026-11-25).
+#
+# A record's freshness is bounded by expires_at, not by the day it was written.
+# Re-signing an identical record every day adds a timestamp and no information,
+# and it is what made full-population coverage unaffordable: dsh alone has
+# 16,256 plugins at ~3.2 KB per bundle, i.e. ~52 MB per day of git history for
+# zero new knowledge. Policy: verify every run, re-sign only when the facts
+# changed or the standing signature is within the renewal window. The default
+# leaves 4 days of margin on a 14-day TTL, so a skipped run cannot expire the
+# ledger.
+RENEW_AFTER_DAYS = int(os.environ.get("CANARI_RENEW_AFTER_DAYS", "10"))
+
+
+def _record_due_for_renewal(entry):
+    """True when the standing record must be re-signed regardless of content."""
+    ts = (entry or {}).get("attested_at") or ""
+    try:
+        when = datetime.datetime.strptime(ts.replace("Z", ""), "%Y-%m-%dT%H:%M:%S")
+    except (ValueError, TypeError):
+        return True                      # unknown age == cannot vouch for it
+    age = datetime.datetime.now(datetime.timezone.utc) - when.replace(
+        tzinfo=datetime.timezone.utc)
+    return age.total_seconds() >= RENEW_AFTER_DAYS * 86400
 
 
 def _sha512_integrity_to_hex(integrity: str):
@@ -700,8 +726,37 @@ def _prev_from(state, registry, name):
     return legacy
 
 
+def _dsh_full_inventory(enrich_limit, tracked_names):
+    """Every plugin in the dsh market, enriched where we already have history.
+
+    Two tiers, because the per-plugin enrichment endpoint is the expensive part:
+    measured 2026-11-25, dsh_enumerate(with_security=True) sleeps 0.2 s per
+    plugin and makes two HTTP calls, so enriching all 16,256 would take hours.
+    The index itself is one 12 MB fetch for the entire population, so the bulk
+    tier is free; enrichment stays bounded to the components we already track.
+    """
+    from canari.npm_enum import dsh_enumerate
+    bulk = dsh_enumerate(limit=None, with_security=False)
+    by_name = {p["name"]: p for p in bulk if p.get("name")}
+    targets = list(tracked_names or [])[:int(enrich_limit)] if enrich_limit else []
+    if targets:
+        try:
+            for p in dsh_enumerate(names=targets, with_security=True):
+                if p.get("absent") or not p.get("name"):
+                    continue
+                by_name[p["name"]] = p     # the enriched record replaces the bulk one
+        except Exception as _e:
+            print("[dsh] enrichment pass failed:", str(_e)[:80])
+    # Tracked names that left the index stay in the inventory so the scan
+    # records the disappearance (the BUG-101 branch) instead of dropping them.
+    for n in (tracked_names or []):
+        by_name.setdefault(n, {"name": n, "absent": True})
+    return list(by_name.values())
+
+
 def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
-              signer=None, pub_key=None, out_dir=None, dsh_names=None):
+              signer=None, pub_key=None, out_dir=None, dsh_names=None,
+              dsh_inventory=None):
     """Multi-registry scan: npm + PyPI + MCP Registry + dsh.so -> unified attestations + feed."""
     out_dir = out_dir or OUT_DIR
     att_dir = os.path.join(out_dir, "attestations")
@@ -763,6 +818,15 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
         return att
 
     def _save_att(att, prefix, name, prev_state=None):
+        # Incremental: if the facts are unchanged and the standing record is
+        # still comfortably fresh, keep that record instead of minting a
+        # duplicate. The caller has already re-verified everything; only the
+        # signature would be new.
+        _fd = facts_digest(att)
+        if prev_state and _fd and prev_state.get("facts_digest") == _fd:
+            _old = prev_state.get("bundle")
+            if _old and os.path.isfile(_old) and not _record_due_for_renewal(prev_state):
+                return _old
         # supersession: if we have a previous attestation for this component,
         # compute its digest and set supersedes pointer
         if prev_state and prev_state.get("attestation_digest"):
@@ -1095,17 +1159,23 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
                             "verdict": att["verdict"], "bundle": bpath})
 
     # dsh.so (reference, not re-scan)
-    print("[multi] dsh.so (%d)..." % dsh_limit)
-    try:
-        # only pass names when a target set was requested: keeps the historic
-        # dsh_enumerate(limit, with_security) call shape for existing callers
-        if dsh_names is None:
-            dsh_pkgs = dsh_enumerate(limit=dsh_limit)
-        else:
-            dsh_pkgs = dsh_enumerate(limit=dsh_limit, names=dsh_names)
-    except Exception as _e:
-        print("[multi] dsh.so enumerate failed:", str(_e)[:80])
-        dsh_pkgs = []
+    print("[multi] dsh.so (%s)..." % ("all" if dsh_limit is None else dsh_limit))
+    if dsh_inventory is not None:
+        # Caller already built the inventory (full-population mode merges a
+        # whole-index pass with a bounded enrichment pass; see
+        # _dsh_full_inventory). Re-enumerating here would repeat the 12 MB fetch.
+        dsh_pkgs = dsh_inventory
+    else:
+        try:
+            # only pass names when a target set was requested: keeps the historic
+            # dsh_enumerate(limit, with_security) call shape for existing callers
+            if dsh_names is None:
+                dsh_pkgs = dsh_enumerate(limit=dsh_limit)
+            else:
+                dsh_pkgs = dsh_enumerate(limit=dsh_limit, names=dsh_names)
+        except Exception as _e:
+            print("[multi] dsh.so enumerate failed:", str(_e)[:80])
+            dsh_pkgs = []
     for pkg in dsh_pkgs:
         name = pkg.get("name", "")
         if pkg.get("absent"):
@@ -1253,7 +1323,10 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
                                     r.get("version", ""),
                                     (_pred or {}).get("subject", {}).get("artifact_sha256", ""),
                                     payload_digest,
-                                    meta=_meta_of(_reg, r["name"]))
+                                    meta=_meta_of(_reg, r["name"]),
+                                    facts_digest=facts_digest(_pred),
+                                    attested_at=(_pred or {}).get("generated_at", ""),
+                                    bundle=r["bundle"])
             except Exception:
                 pass
     state.save()
@@ -1350,7 +1423,8 @@ def metadata_scan(registry="npm", limit=5000, out_dir=None):
 
 def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
                             pypi_meta=5000, dsh_meta=10000, dsh_refresh=None,
-                            signer=None, pub_key=None, out_dir=None):
+                            signer=None, pub_key=None, out_dir=None,
+                            dsh_full=False, dsh_enrich=750):
     """Two-tier scan: deep attestation for top packages, metadata for all.
     
     Tier 1 (deep): download tarball + sha256 + signed attestation
@@ -1372,12 +1446,26 @@ def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
                        if k.startswith("dsh-registry:"))
     if dsh_refresh is not None:
         dsh_names = dsh_names[:int(dsh_refresh)]
-    print("[dsh] refreshing %d tracked component(s)" % len(dsh_names))
+    # dsh_full turns "re-check what we already track" into "attest the whole
+    # marketplace". The index is one 12 MB fetch and the checks are
+    # reference-only, so this is cheap to verify (measured 2026-11-25: 16,256
+    # entries in 3.7 s, 0.26 ms per DSSE signature). What used to make it
+    # unaffordable was writing a fresh copy of every record every day; the
+    # incremental rule in _save_att removes that.
+    if dsh_full:
+        print("[dsh] full population mode: whole market index + %d enriched"
+              % min(int(dsh_enrich or 0), len(dsh_names)))
+        dsh_inventory = _dsh_full_inventory(dsh_enrich, dsh_names)
+        print("[dsh] inventory: %d plugin(s)" % len(dsh_inventory))
+        dsh_limit, dsh_names = 0, None
+    else:
+        dsh_inventory = None
+        print("[dsh] refreshing %d tracked component(s)" % len(dsh_names))
 
     # Tier 1: deep scan (existing run_multi logic, reduced limits)
     deep_result = run_multi(npm_limit=npm_deep, pypi_limit=pypi_deep,
                             registry_limit=100, dsh_limit=0,
-                            dsh_names=dsh_names,
+                            dsh_names=dsh_names, dsh_inventory=dsh_inventory,
                             signer=signer, pub_key=pub_key, out_dir=out_dir)
 
     # 2026-11-23: run_multi() owns its own StateStore and saves state.json when

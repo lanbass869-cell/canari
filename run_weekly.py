@@ -37,7 +37,11 @@ try:
         dsh_meta=int(os.environ.get("CANARI_DSH_META", "10000")),
         # re-verify this many tracked dsh components each run (0 = skip, unset = all)
         dsh_refresh=(int(os.environ["CANARI_DSH_REFRESH"])
-                     if os.environ.get("CANARI_DSH_REFRESH") else None))
+                     if os.environ.get("CANARI_DSH_REFRESH") else None),
+        # CANARI_DSH_FULL=1 attests the entire dsh market index instead of the
+        # tracked subset. Off by default: it is a coverage decision (one big
+        # commit the first time), not something a routine run should flip.
+        dsh_full=os.environ.get("CANARI_DSH_FULL") == "1")
     _log("deep: %d | metadata: npm=%d pypi=%d dsh=%d" % (
         result["deep_scan"]["total"],
         result["metadata_scan"]["npm"],

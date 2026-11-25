@@ -213,6 +213,28 @@ def payload_digest(predicate: dict) -> str:
     return hashlib_sha256(json.dumps(body, ensure_ascii=False, sort_keys=True))
 
 
+# Fields that are fresh by construction: they say WHEN a record was made, not
+# WHAT was found. Two runs that observed identical facts differ only in these.
+_TIMESTAMP_FIELDS = ("generated_at", "expires_at")
+
+
+def facts_digest(predicate: dict) -> str:
+    """Digest of the verified FACTS, ignoring when they were observed.
+
+    payload_digest() cannot serve this purpose: it includes generated_at and
+    expires_at, so it changes on every run even when nothing was learned.
+
+    Use: an incremental scanner verifies every run, but only re-signs when the
+    facts moved (or the standing record is about to expire). Without a
+    time-independent digest, "did anything change?" has no answer, and covering
+    a whole marketplace at daily cadence costs one full copy per day
+    (measured 2026-11-25: dsh has 16,256 plugins, ~52 MB/day).
+    """
+    body = {k: v for k, v in (predicate or {}).items()
+            if k != "signature" and k != "supersedes" and k not in _TIMESTAMP_FIELDS}
+    return hashlib_sha256(json.dumps(body, ensure_ascii=False, sort_keys=True))
+
+
 def hashlib_sha256(text: str) -> str:
     import hashlib
     return hashlib.sha256(text.encode("utf-8")).hexdigest()

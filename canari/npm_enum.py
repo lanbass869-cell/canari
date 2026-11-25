@@ -448,22 +448,36 @@ def dsh_enumerate(limit=500, with_security=True, names=None):
     References existing L1-L5 conclusions, does not re-scan.
 
     limit : take the first ``limit`` entries of the index (rank order).
+            None takes the entire index, which is the only way to make a
+            population claim instead of a sample claim.
     names : when given, ignore ``limit`` and return only these exact names.
             This is what the weekly refresh uses - it re-checks the components
             already in our ledger instead of a shifting prefix of the index.
     """
-    if not names and limit <= 0:
+    # limit=None means "the whole index". 0 still means "skip" - callers use 0
+    # to disable the deep tier, and silently turning that into a full sweep
+    # would be a surprising amount of work.
+    if not names and limit is not None and limit <= 0:
         return []
     req = urllib.request.Request(DSH_MARKET_INDEX, headers={"User-Agent": UA})
     with _opener().open(req, timeout=60) as r:
         d = json.loads(r.read().decode("utf-8"))
     plugins = d.get("plugins", [])
+    absent_names = []
     if names:
         wanted = set(names)
+        present = {p.get("name") for p in plugins}
+        # ★2026-11-25: a requested name that is no longer in the index used to
+        # vanish silently. baseline.py has a whole branch for pkg["absent"]
+        # (BUG-101, "record the disappearance instead of letting the old pass
+        # stand"), but nothing ever set that key - the branch was unreachable and
+        # the documented behaviour could not happen. Emit the stub here so the
+        # branch actually runs.
+        absent_names = sorted(n for n in wanted if n and n not in present)
         plugins = [p for p in plugins if p.get("name") in wanted]
-    else:
+    elif limit is not None:
         plugins = plugins[:limit]
-    results = []
+    results = [{"name": n, "absent": True} for n in absent_names]
     for p in plugins:
         name = p.get("name", "")
         if not name:  # skip entries with no name (schema requires minLength=1)

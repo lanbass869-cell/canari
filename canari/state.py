@@ -63,10 +63,25 @@ class StateStore:
         os.replace(tmp, self.path)
     def get_component(self, name):
         return self._data.get('components', {}).get(name)
-    def set_component(self, name, version, sha256, digest, meta=None):
+    def set_component(self, name, version, sha256, digest, meta=None,
+                      facts_digest=None, attested_at=None, bundle=None):
+        """Record what the last scan concluded about one component.
+
+        facts_digest / attested_at / bundle exist for incremental re-attestation:
+        a scanner that re-verifies every run but only re-signs when the facts
+        moved needs to know (a) what the standing record's facts were, (b) how
+        old the signature is, and (c) which file to keep pointing at. Old state
+        files simply lack the keys, and a missing key means "re-sign".
+        """
         entry = {'version': version, 'sha256': sha256, 'attestation_digest': digest}
         if meta:
             entry['meta'] = meta  # maintainers/homepage snapshot for H2 anomaly (BUG-75)
+        if facts_digest:
+            entry['facts_digest'] = facts_digest
+        if attested_at:
+            entry['attested_at'] = attested_at
+        if bundle:
+            entry['bundle'] = bundle
         self._data.setdefault('components', {})[name] = entry
         return entry
     def diff(self, current, prev=None):
