@@ -139,7 +139,8 @@ re-runnable rather than merely reproducible in principle.
 
 Realised external use so far is one merged integration: the WARDEN project
 accepted a dependency-free adapter that lets its firewall consume a signed
-record (upstream pull request #15, merged by the WARDEN maintainer; the tests
+record (upstream pull request #15, merged by the WARDEN maintainer and shipped in
+its v0.39.0 release; the tests
 that accompanied it were written by that maintainer and applied to this
 software's output format, 37 of 37 passing in their CI on Node 20, 22 and 24).
 A second, different kind of use: an audit of the official MCP Registry produced
