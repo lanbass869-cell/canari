@@ -44,6 +44,16 @@ def collect(store):
     out['commit_series'] = len(series)
     out['commit_observations'] = observations
     out['commit_changes'] = len(cc_changes)
+    # How was the PyPI name list obtained this run? A stale cache means the
+    # denominator froze, so a coverage percentage computed from it describes an
+    # older day. Absent on runs that did not enumerate PyPI.
+    state_path = os.path.join(store, '..', 'pypi_index_state.json')
+    if os.path.exists(state_path):
+        try:
+            with open(state_path, encoding='utf-8') as f:
+                out['pypi_index'] = json.load(f)
+        except (OSError, ValueError):
+            pass
     return out
 
 

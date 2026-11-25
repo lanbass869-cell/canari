@@ -142,6 +142,15 @@ PYPI_SIMPLE = "https://pypi.org/simple"
 TOP_PYPI_JSON = "https://hugovk.github.io/top-pypi-packages/top-pypi-packages-30-days.min.json"
 PYPI_JSON = "https://pypi.org/pypi"
 
+# Provenance of the last simple-index read. The enumerator falls back to a stale
+# cache when PyPI throttles, which is the right trade for availability but means
+# coverage can silently freeze (measured 2026-11-25: the local cache was 15 days
+# old, so a project deleted from PyPI was still being counted in the denominator).
+# Recording which path was taken is the difference between "we scanned 637
+# projects" and "we scanned the 637 projects we knew about on 11-10".
+LAST_INDEX_STATE = {}
+
+
 def fetch_simple_index(cache_path=None, ttl_hours=24, max_bytes=80 * 1024 * 1024,
                        timeout=120, total_budget_s=120):
     """Return the PyPI simple index HTML, or None.
@@ -173,6 +182,8 @@ def fetch_simple_index(cache_path=None, ttl_hours=24, max_bytes=80 * 1024 * 1024
                 fresh = age_h < ttl_hours
                 if fresh:
                     print("[pypi] simple index from cache (%.1fh old): %s" % (age_h, cache_path))
+                    LAST_INDEX_STATE.update({"source": "cache-fresh", "age_hours": round(age_h, 1),
+                                             "bytes": len(stale)})
                     return stale
                 print("[pypi] cached index is %.1fh old; refreshing with a %ds budget"
                       % (age_h, total_budget_s))
@@ -216,6 +227,8 @@ def fetch_simple_index(cache_path=None, ttl_hours=24, max_bytes=80 * 1024 * 1024
                     f.write(html)
             except OSError:
                 pass
+        LAST_INDEX_STATE.update({"source": "network", "age_hours": 0.0,
+                                 "bytes": len(html), "over_cap": over_cap})
         if over_cap:
             print("[pypi] simple index exceeded the %d-byte cap (%d bytes read); "
                   "keeping the whole body so the name list stays complete"
@@ -225,7 +238,14 @@ def fetch_simple_index(cache_path=None, ttl_hours=24, max_bytes=80 * 1024 * 1024
     if stale is not None:
         print("[pypi] falling back to the STALE cached index (%d bytes) - "
               "enumeration stays possible, freshness is degraded" % len(stale))
+        try:
+            age_h = round((_t.time() - _os.path.getmtime(cache_path)) / 3600.0, 1)
+        except OSError:
+            age_h = None
+        LAST_INDEX_STATE.update({"source": "cache-stale", "age_hours": age_h,
+                                 "bytes": len(stale)})
         return stale
+    LAST_INDEX_STATE.update({"source": "unavailable"})
     return None
 
 

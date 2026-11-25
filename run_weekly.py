@@ -30,7 +30,12 @@ try:
         npm_deep=int(os.environ.get("CANARI_NPM_DEEP", "200")),
     # PyPI exposes no download ranking, so a small cap turns into alphabetical
     # truncation (measured 2026-11-12: mcp-server-fetch, position 177 of 620,
-    # had never been scanned). The default now covers every "mcp-server-*".
+    # had never been scanned). The default is meant to cover the whole
+    # "mcp-server-*" namespace, and 2026-11-25 measured how close it gets:
+    # 610 of 637 in the then-current index (95.8%), not all of them. The gap is
+    # partly real (mcp-server-snowflake, mcp-server-browser-use) and partly the
+    # index being 370 h stale, which is why out/pypi_index_state.json now
+    # records which name list the run actually used.
     pypi_deep=int(os.environ.get("CANARI_PYPI_DEEP", "700")),
         npm_meta=int(os.environ.get("CANARI_NPM_META", "5000")),
         pypi_meta=int(os.environ.get("CANARI_PYPI_META", "5000")),

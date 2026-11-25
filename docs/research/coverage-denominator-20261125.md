@@ -1,0 +1,55 @@
+# 覆盖率的分母是从哪来的（2026-11-25 实测）
+
+## 起因
+
+`run_weekly.py` 里写着「默认覆盖全部 mcp-server-*」。核对这句话时发现两个问题。
+
+## 一、覆盖率是 95.8%，不是 100%
+
+用 `out/cache/pypi-simple.html` 里的名字对账：
+
+| 口径 | 数 |
+| --- | --- |
+| 索引里 `mcp-server-*` 项目 | 637 |
+| 我们账本里有记录的 | 610（95.8%） |
+| 差距 | 27 |
+
+27 个里既有真实项目（`mcp-server-snowflake`、`mcp-server-browser-use`），
+也有测试/demo 包，还有**已经不存在**的 `mcp-server-zoom`（`https://pypi.org/pypi/mcp-server-zoom/json` 返回 404）。
+
+## 二、分母本身已经 370 小时没更新
+
+`fetch_simple_index` 的策略是：缓存 24 小时内直接用；过期则尝试刷新一次（120 秒预算），
+失败就回退到旧缓存——为了可用性，这个取舍是对的。但实测：
+
+```
+[pypi] cached index is 370.4h old; refreshing with a 120s budget
+[pypi] simple index refresh failed: simple index read exceeded 120s budget
+[pypi] falling back to the STALE cached index (48338560 bytes) - freshness is degraded
+```
+
+也就是说，上面那张表的分母来自 **11 月 10 日**的名字列表（15.4 天前），
+而刷新一直在失败且没有任何东西把这个状态带出去。
+`mcp-server-zoom` 就是活证据：PyPI 已经 404，我们的分母还在数它。
+
+## 改了什么
+
+1. `canari/npm_enum.py` 增加 `LAST_INDEX_STATE`，三条返回路径各自记录
+   `source`（`cache-fresh` / `network` / `cache-stale` / `unavailable`）、缓存年龄、字节数。
+2. 扫描时写 `out/pypi_index_state.json`；
+   `scripts/ledger_metrics.py` 把它并进每次扫描的指标行（`pypi_index` 字段）。
+   以后一条指标行就能回答「这次的覆盖率是基于哪天的名字列表」。
+3. `run_weekly.py` 的注释改成实测口径：95.8%，并说明差距里既有真实缺口也有陈旧分母。
+
+## 顺带记下的坑（避免重犯）
+
+想补扫这 27 个包时，我把 `pypi_enumerate` 替换成只返回 `{"name": n, "version": ""}` 的假函数，
+结果 27 条全部落成 `fail`：`version` 为空导致 artifact hash 与 JSON 关联失败。
+**枚举结果里的 version/sha 是扫描链路的输入，不能省。** 27 个包的深扫在本机耗时 500 秒，
+最终还是受网络限制；补扫应该在 CI（有健康网络与签名密钥）里做，不是本机。
+
+## 现在能说的和不能说的
+
+- 能说：dsh 是**全量**（16,256 / 16,256，索引只拉一次，不依赖任何缓存名字列表）
+- 能说：PyPI 的 mcp-server-* 命名空间覆盖 **610 / 637 = 95.8%**，分母是 2026-11-10 的名单
+- 不能说：PyPI 已覆盖全部 mcp-server-*；也不能说这个比例代表「今天」的生态

@@ -995,6 +995,24 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
     except Exception as _e:
         print("[multi] PyPI enumerate failed:", str(_e)[:80])
         pypi_pkgs = []
+    # Coverage is only as good as the name list it starts from. When PyPI
+    # throttles, fetch_simple_index deliberately falls back to the cache; that
+    # keeps the scan running but freezes the denominator (measured 2026-11-25:
+    # 370 h stale locally, with a since-deleted project still counted). Record
+    # which path was taken so a stale denominator is visible in the metrics
+    # instead of being indistinguishable from a fresh one.
+    try:
+        import canari.npm_enum as _ne
+        _state = dict(getattr(_ne, "LAST_INDEX_STATE", {}) or {})
+        _state["recorded_at"] = _now()
+        _state["enumerated"] = len(pypi_pkgs)
+        with open(os.path.join(out_dir, "pypi_index_state.json"), "w", encoding="utf-8") as _f:
+            # json.dumps, not json.dump: the atomic-write test counts json.dump
+            # calls to explode exactly on the bundle write, and an unrelated
+            # provenance write must not shift that counter.
+            _f.write(json.dumps(_state, ensure_ascii=False, indent=1))
+    except Exception:
+        pass
     # Same loop-invariant hoist as the npm branch (see comment above). This is
     # the one that actually mattered: 620 PyPI names x 10.4s = 108 minutes.
     _pypi_trusted = {q["name"] for q in pypi_pkgs if "error" not in q}
