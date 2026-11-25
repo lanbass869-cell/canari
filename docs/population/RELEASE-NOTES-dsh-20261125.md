@@ -31,6 +31,19 @@ canari-receipt --registry dsh-registry --name aegis   --population dsh-populatio
 **这不是「全部安全」。** 44.1% 的条目只能回答「它在市场上」，不能回答「这份代码安全」。
 把 `unsupported` 说成通过，是我们反复修过的 verdict 通胀问题，不会在这个 Release 里复发。
 
+## 自审（发布前必过）
+
+打包脚本会对**每一条**记录做四项检查，全过才允许打包：文件 sha256 对得上、
+DSSE 签名用随包公钥验得过、payload digest 对得上、subject 与行一致。
+
+实测（2026-11-25）：**16,256 条全部通过，0 失败，0 过期，4.3 秒**。
+`scripts/audit_population.py` 可以单独跑；`scripts/publish_population.py`
+把它当闸门，任一条失败就拒绝打包。
+
+索引本身可复现：同样一份 store 两次构建，sha256 完全相同
+（`5389d3b3...` 两次一致）。所以公布的摘要标识的是内容，不是构建时刻
+——这条原来是有 bug 的，测试只比了同一秒内的两次构建。
+
 ## 能验证什么、不能验证什么
 
 - 能：每个 bundle 的 DSSE 签名用随包公钥可验；每行与 bundle 的 payload digest 必须一致

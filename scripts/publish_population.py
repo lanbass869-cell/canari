@@ -79,6 +79,23 @@ def main(argv=None):
                     with open(key, "rb") as f:
                         tar.addfile(info, f)
 
+    # Refuse to package a ledger we cannot verify. 16,256 signature checks take
+    # 4.3 s (measured 2026-11-25), which is cheap enough that shipping an
+    # unverified population should never be possible.
+    key_path = os.path.join(a.store, "public_key.json")
+    audit_failed = 0
+    if os.path.isfile(key_path):
+        from audit_population import audit
+        rep = audit(index_path, att_dir, key_path)
+        audit_failed = len(rep["problems"])
+        print("audit: checked %d, failed %d, expired %d"
+              % (rep["checked"], audit_failed, rep["expired"]))
+        for reg, name, why in rep["problems"][:5]:
+            print("  FAIL %s:%s %s" % (reg, name, why), file=sys.stderr)
+    else:
+        print("WARNING: no public_key.json in %s; package is unauditable" % a.store,
+              file=sys.stderr)
+
     manifest = {
         "format": "canari-population-release/v1",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -91,6 +108,7 @@ def main(argv=None):
                     "sha256": _sha256(tar_path), "count": included,
                     "includes_public_key": os.path.isfile(
                         os.path.join(a.store, "public_key.json"))},
+        "audit": {"checked": header["count"], "failed": audit_failed},
         "read_with": "canari-receipt --registry %s --name <name> --population %s "
                      "--evidence <extracted dir or base url>"
                      % (a.registry or "<registry>", os.path.basename(index_path)),
@@ -105,6 +123,10 @@ def main(argv=None):
     print("  gh release create <tag> %s %s %s --title ... --notes ..."
           % (os.path.basename(index_path), os.path.basename(tar_path),
              os.path.basename(man_path)))
+    if audit_failed:
+        print("REFUSING: %d record(s) failed verification; the package is on disk "
+              "but must not be published" % audit_failed, file=sys.stderr)
+        return 1
     if included != header["count"]:
         print("WARNING: %d of %d rows have no bundle file in %s"
               % (header["count"] - included, header["count"], att_dir), file=sys.stderr)

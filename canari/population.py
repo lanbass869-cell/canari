@@ -80,7 +80,13 @@ def build(store, out_path, registry=None, compress=True):
     counts = {}
     for r in rows:
         counts[r["registry"]] = counts.get(r["registry"], 0) + 1
-    header = {"format": FORMAT, "generated_at": _now(), "count": len(rows),
+    # generated_at is the newest record's timestamp, NOT the build time. Using
+    # the clock made two builds of an unchanged store differ, which quietly
+    # broke the promise that a published sha256 identifies the content
+    # (caught 2026-11-25: the determinism test only compared two builds in the
+    # same second, so it passed while the artifact was not reproducible).
+    newest = max((r["generated_at"] for r in rows), default="")
+    header = {"format": FORMAT, "generated_at": newest, "count": len(rows),
               "counts": counts, "source": os.path.basename(os.path.abspath(store))}
 
     blob = io.StringIO()

@@ -104,12 +104,20 @@ def test_version_pin_and_miss(tmp_path):
     assert population.lookup(index, "npm", "absent") is None
 
 
-def test_the_artifact_is_byte_deterministic(tmp_path):
+def test_the_artifact_is_byte_deterministic_across_clock_ticks(tmp_path, monkeypatch):
+    """Two builds a minute apart must be identical.
+
+    The first version of this test built twice inside one second and passed
+    while the header carried the wall clock - so a published sha256 identified
+    a moment, not the content. Force distinct clocks to keep that bug dead.
+    """
     store = make_store(tmp_path, [("a.bundle.json", payload(name="a"))])
     one, two = tmp_path / "1.jsonl.gz", tmp_path / "2.jsonl.gz"
+    ticks = iter(["2026-01-01T00:00:00Z", "2026-01-01T00:00:01Z"])
+    monkeypatch.setattr(population, "_now", lambda: next(ticks))
     h1 = population.build(str(store), str(one))
     h2 = population.build(str(store), str(two))
-    assert h1["sha256"] == h2["sha256"], "a published digest has to be reproducible"
+    assert h1["sha256"] == h2["sha256"], "a published digest has to identify content"
 
 
 def test_a_file_that_is_not_ours_is_refused(tmp_path):
