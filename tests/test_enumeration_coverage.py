@@ -79,6 +79,8 @@ class TestPypiDefault:
     def test_weekly_job_default_covers_population(self):
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         src = open(os.path.join(root, "run_weekly.py"), encoding="utf-8").read()
-        assert 'CANARI_PYPI_DEEP", "700"' in src, (
+        # Guarded form: an empty dispatch input must not become int("").
+        assert ('CANARI_PYPI_DEEP") or "700"' in src
+                or 'CANARI_PYPI_DEEP", "700"' in src), (
             "run_weekly must default to a cap that covers every mcp-server-* "
             "package, otherwise the ledger goes back to alphabetical truncation")

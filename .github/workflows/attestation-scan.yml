@@ -33,6 +33,14 @@ on:
         description: "How many MCP registry version records to read (100 per page); empty = default 100"
         type: string
         default: ""
+      npm_full:
+        description: "Rotate through every npm package tagged modelcontextprotocol (advances out/npm_rotation.json)"
+        type: boolean
+        default: false
+      npm_deep:
+        description: "Deep-scan window size for this run; empty = default 200"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -136,6 +144,8 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.pypi_extra == ''
         env:
           CANARI_MCP_LIMIT: ${{ inputs.mcp_limit }}
+          CANARI_NPM_DEEP: ${{ inputs.npm_deep }}
+          CANARI_NPM_FULL: ${{ inputs.npm_full && '1' || '0' }}
         run: python run_weekly.py
 
       - name: Publish dataset/ from the working store

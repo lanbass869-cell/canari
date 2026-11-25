@@ -27,7 +27,7 @@ try:
     from canari.baseline import deep_scan_with_metadata
     _log("starting weekly scan...")
     result = deep_scan_with_metadata(
-        npm_deep=int(os.environ.get("CANARI_NPM_DEEP", "200")),
+        npm_deep=int(os.environ.get("CANARI_NPM_DEEP") or "200"),
     # PyPI exposes no download ranking, so a small cap turns into alphabetical
     # truncation (measured 2026-11-12: mcp-server-fetch, position 177 of 620,
     # had never been scanned). The default is meant to cover the whole
@@ -36,10 +36,10 @@ try:
     # partly real (mcp-server-snowflake, mcp-server-browser-use) and partly the
     # index being 370 h stale, which is why out/pypi_index_state.json now
     # records which name list the run actually used.
-    pypi_deep=int(os.environ.get("CANARI_PYPI_DEEP", "700")),
-        npm_meta=int(os.environ.get("CANARI_NPM_META", "5000")),
-        pypi_meta=int(os.environ.get("CANARI_PYPI_META", "5000")),
-        dsh_meta=int(os.environ.get("CANARI_DSH_META", "10000")),
+    pypi_deep=int(os.environ.get("CANARI_PYPI_DEEP") or "700"),
+        npm_meta=int(os.environ.get("CANARI_NPM_META") or "5000"),
+        pypi_meta=int(os.environ.get("CANARI_PYPI_META") or "5000"),
+        dsh_meta=int(os.environ.get("CANARI_DSH_META") or "10000"),
         # re-verify this many tracked dsh components each run (0 = skip, unset = all)
         dsh_refresh=(int(os.environ["CANARI_DSH_REFRESH"])
                      if os.environ.get("CANARI_DSH_REFRESH") else None),
@@ -58,7 +58,12 @@ try:
         # raise it when the point of the run is to exercise that path.
         # `or "100"`: a workflow that sets the variable to an empty string (the
         # default of a string input) must not turn into int("").
-        mcp_limit=int(os.environ.get("CANARI_MCP_LIMIT") or "100"))
+        mcp_limit=int(os.environ.get("CANARI_MCP_LIMIT") or "100"),
+        # CANARI_NPM_FULL=1 rotates through every npm package tagged
+        # `modelcontextprotocol` (3,147 on 2026-11-25), npm_deep per run, and
+        # advances out/npm_rotation.json. Off by default: it turns a ~10 min
+        # scan into a ~20-40 min one.
+        npm_full=os.environ.get("CANARI_NPM_FULL") == "1")
     _log("deep: %d | metadata: npm=%d pypi=%d dsh=%d" % (
         result["deep_scan"]["total"],
         result["metadata_scan"]["npm"],
@@ -94,9 +99,9 @@ try:
         from canari.monitor_cli import weekly_step
         doc = weekly_step(
             os.path.join(HERE, "out"),
-            limit=int(os.environ.get("CANARI_MON_LIMIT", "600")),
-            max_probe=int(os.environ.get("CANARI_MON_PROBE", "40")),
-            timeout=int(os.environ.get("CANARI_MON_TIMEOUT", "12")),
+            limit=int(os.environ.get("CANARI_MON_LIMIT") or "600"),
+            max_probe=int(os.environ.get("CANARI_MON_PROBE") or "40"),
+            timeout=int(os.environ.get("CANARI_MON_TIMEOUT") or "12"),
         )
         _log("endpoint monitor: observed=%d confirmed=%d counts=%s" % (
             doc["endpoints_observed"], doc["confirmed_findings"],

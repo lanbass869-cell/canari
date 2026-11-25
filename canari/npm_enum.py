@@ -353,6 +353,53 @@ def _fetch_pypi_meta_bulk(names, workers=None):
         return list(pool.map(_fetch_one_pypi_meta, names))
 
 
+def npm_mcp_enumerate(page_size=250, max_pages=40, timeout=60):
+    """Every npm package that labels itself `modelcontextprotocol`.
+
+    The npm deep tier used to start from enumerate_top(), and the result was
+    unrelated to the MCP ecosystem: measured 2026-11-25, of 3,147 packages
+    carrying the `modelcontextprotocol` keyword, our 249-package npm ledger
+    overlapped on 14. The denominator was never the thing we claimed to cover.
+
+    Search is paginated (250/page) and cheap: the whole 3,147 took 14 s. Each
+    row keeps weekly/monthly downloads so a deep tier can be ranked instead of
+    taken in whatever order the registry returns.
+
+    Returns rows sorted by weekly downloads, descending.
+    """
+    out = {}
+    from_ = 0
+    for _ in range(max_pages):
+        q = "text=keywords:%s&size=%d&from=%d" % (
+            urllib.parse.quote("modelcontextprotocol"), page_size, from_)
+        url = SEARCH_URL + "?" + q
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with _opener().open(req, timeout=timeout) as r:
+                d = json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            print("[npm-mcp] search stopped at offset %d: %s" % (from_, str(e)[:80]))
+            break
+        objs = d.get("objects") or []
+        if not objs:
+            break
+        for o in objs:
+            p = o.get("package") or {}
+            name = p.get("name")
+            if not name:
+                continue
+            dl = o.get("downloads") or {}
+            out[name] = {"name": name, "version": p.get("version", ""),
+                         "weekly_downloads": int(dl.get("weekly") or 0),
+                         "monthly_downloads": int(dl.get("monthly") or 0),
+                         "updated": o.get("updated", ""),
+                         "registry": "npm"}
+        from_ += page_size
+        if len(objs) < page_size:
+            break
+    return sorted(out.values(), key=lambda r: (-r["weekly_downloads"], r["name"]))
+
+
 def pypi_by_names(names):
     """Enumerate an explicit list of PyPI projects.
 

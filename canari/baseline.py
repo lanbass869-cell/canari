@@ -757,7 +757,7 @@ def _dsh_full_inventory(enrich_limit, tracked_names):
 
 def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
               signer=None, pub_key=None, out_dir=None, dsh_names=None,
-              dsh_inventory=None, pypi_names=None):
+              dsh_inventory=None, pypi_names=None, npm_rows=None):
     """Multi-registry scan: npm + PyPI + MCP Registry + dsh.so -> unified attestations + feed."""
     out_dir = out_dir or OUT_DIR
     att_dir = os.path.join(out_dir, "attestations")
@@ -862,11 +862,16 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
 
     # npm
     print("[multi] npm (%d)..." % npm_limit)
-    try:
-        npm_pkgs = enumerate_top(limit=npm_limit)
-    except Exception as _e:
-        print("[multi] npm enumerate failed:", str(_e)[:80])
-        npm_pkgs = []
+    if npm_rows is not None:
+        # Caller chose the window (the MCP-keyword inventory, rotated). It only
+        # has to carry names: the branch fetches each packument anyway.
+        npm_pkgs = list(npm_rows)
+    else:
+        try:
+            npm_pkgs = enumerate_top(limit=npm_limit)
+        except Exception as _e:
+            print("[multi] npm enumerate failed:", str(_e)[:80])
+            npm_pkgs = []
     # H3 typosquatting judges a package against the ENTIRE co-enumerated
     # namespace, so its result is loop-invariant. Recomputing it per package
     # made the sweep O(n^3): measured 2026-11-16, 620 names cost 10.4s per
@@ -1508,7 +1513,7 @@ def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
                             pypi_meta=5000, dsh_meta=10000, dsh_refresh=None,
                             signer=None, pub_key=None, out_dir=None,
                             dsh_full=False, dsh_enrich=750, pypi_extra=None,
-                            mcp_limit=100):
+                            mcp_limit=100, npm_full=False):
     """Two-tier scan: deep attestation for top packages, metadata for all.
     
     Tier 1 (deep): download tarball + sha256 + signed attestation
@@ -1547,10 +1552,39 @@ def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
         print("[dsh] refreshing %d tracked component(s)" % len(dsh_names))
 
     # Tier 1: deep scan (existing run_multi logic, reduced limits)
-    deep_result = run_multi(npm_limit=npm_deep, pypi_limit=pypi_deep,
+    npm_rows = None
+    if npm_full:
+        # Rotate through every npm package that labels itself
+        # `modelcontextprotocol`, npm_deep at a time. Without the rotation the
+        # daily job would re-scan the same head of the ranking forever, which is
+        # how the ledger ended up covering 14 of 3,147 keyword-tagged packages.
+        from canari.npm_enum import npm_mcp_enumerate
+        inventory = npm_mcp_enumerate()
+        state_path = os.path.join(out_dir, "npm_rotation.json")
+        offset = 0
+        if os.path.isfile(state_path):
+            try:
+                offset = int(json.load(open(state_path, encoding="utf-8")).get("offset") or 0)
+            except (OSError, ValueError):
+                offset = 0
+        n = len(inventory)
+        if n:
+            offset %= n
+            window = [inventory[(offset + i) % n] for i in range(min(npm_deep, n))]
+            npm_rows = window
+            try:
+                with open(state_path, "w", encoding="utf-8") as f:
+                    f.write(json.dumps({"offset": (offset + len(window)) % n,
+                                        "inventory": n, "at": _now()}, indent=1))
+            except OSError:
+                pass
+            print("[npm] full mode: %d keyword-tagged packages, window %d..%d"
+                  % (n, offset, offset + len(window) - 1))
+    deep_result = run_multi(npm_limit=len(npm_rows) if npm_rows else npm_deep,
+                            pypi_limit=pypi_deep,
                             registry_limit=mcp_limit, dsh_limit=0,
                             dsh_names=dsh_names, dsh_inventory=dsh_inventory,
-                            pypi_names=pypi_extra,
+                            pypi_names=pypi_extra, npm_rows=npm_rows,
                             signer=signer, pub_key=pub_key, out_dir=out_dir)
 
     # 2026-11-23: run_multi() owns its own StateStore and saves state.json when
