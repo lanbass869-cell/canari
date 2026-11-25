@@ -93,3 +93,43 @@ if versionExists {
 | 坐标永久占用 | 删除后仍拒绝复用 | MCP registry（待核 WHERE） |
 | 文件名永久占用 | 删除后文件名仍进历史表 | PyPI（代码已证） |
 | 仅存在期间不可变 | 整包下架 24h 后可重建 | npm（文档已证） |
+
+## 7. MCP registry 定档：坐标永久占用（2026-11-25 补证）
+
+`internal/database/postgres.go`：
+
+```go
+func (db *PostgreSQL) CheckVersionExists(ctx context.Context, tx pgx.Tx, serverName, version string) (bool, error) {
+	...
+	query := `SELECT EXISTS(SELECT 1 FROM servers WHERE server_name = $1 AND version = $2)`
+	...
+}
+```
+
+**这条 SQL 没有 status 过滤。**
+
+配合两点：
+
+1. 迁移 009 给 servers 表加了 `status VARCHAR(50) DEFAULT 'active'`；
+2. 运行时删除走状态更新（`StatusDeleted` 在 postgres.go 出现 15 次；`DELETE FROM servers` 只出现在迁移、测试和 tools 里，不在运行时删除路径）
+
+结论：删掉的条目行还在，`versionExists` 仍然为真，因此**同名同版本永远无法重新发布**。
+
+→ MCP registry 定档：**坐标永久占用**（三档里最强的一档）。
+
+## 8. 矩阵定稿（3/4 已证）
+
+| registry | 档位 | 证据 |
+|---|---|---|
+| MCP registry | 坐标永久占用 | postgres.go 的 EXISTS 查询无 status 过滤 + 软删除 |
+| PyPI | 文件名永久占用 | forklift/legacy.py 的 Filename 历史表 |
+| npm | 仅存在期间不可变 | 官方文档：整包下架 24h 后可重建 |
+| dsh.so | 待核 | 无公开文档 |
+
+## 9. 这条线的价值（给论文用的那句话）
+
+三个 registry 分属三档，而**消费者从 package.json / requirements.txt / server.json 上完全看不出差别**。
+同一个 `==1.2.3`，在 PyPI 上意味着"字节永久绑定"，在 npm 上意味着"只要没人整包下架，字节绑定"。
+
+这就把"钉版本"这条通行建议，从一个二元事实变成一个有等级的属性——而这正是现有 SBOM / 漏洞匹配 /
+receipt 格式都没有表达的维度。
