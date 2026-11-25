@@ -1,5 +1,5 @@
 {
- "components": 1896,
+ "components": 2282,
  "compared": 1484,
  "verdict_flips": [
   {
@@ -48,6 +48,51 @@
   }
  ],
  "silent_changes": [
+  {
+   "registry": "dsh-registry",
+   "name": "dsh-hyperframes",
+   "old_version": "0.14.3",
+   "new_version": "0.14.3",
+   "old_generated_at": "2026-11-25T15:40:02Z",
+   "new_generated_at": "2026-11-25T16:18:29Z",
+   "same_version": true,
+   "checks_changed": {
+    "L2.8_PLUGIN_INSTALL_REF": [
+     "pass",
+     "unsupported"
+    ]
+   }
+  },
+  {
+   "registry": "dsh-registry",
+   "name": "dsh-pause",
+   "old_version": "0.1.8",
+   "new_version": "0.1.8",
+   "old_generated_at": "2026-11-25T15:40:02Z",
+   "new_generated_at": "2026-11-25T16:18:29Z",
+   "same_version": true,
+   "checks_changed": {
+    "L2.7_PLUGIN_SECURITY_REF": [
+     "pass",
+     "unsupported"
+    ]
+   }
+  },
+  {
+   "registry": "dsh-registry",
+   "name": "dsh-plugin-manager",
+   "old_version": "0.1.0",
+   "new_version": "0.1.0",
+   "old_generated_at": "2026-11-25T15:40:02Z",
+   "new_generated_at": "2026-11-25T16:18:29Z",
+   "same_version": true,
+   "checks_changed": {
+    "L2.7_PLUGIN_SECURITY_REF": [
+     "pass",
+     "unsupported"
+    ]
+   }
+  },
   {
    "registry": "mcp-registry",
    "name": "ai.aard/aard",
@@ -144,6 +189,14 @@
  "version_bumps": [
   {
    "registry": "mcp-registry",
+   "name": "agency.lona/trading",
+   "old_version": "2.0.0",
+   "new_version": "2.4.0",
+   "old_generated_at": "2026-11-25T15:35:18Z",
+   "new_generated_at": "2026-11-25T16:08:33Z"
+  },
+  {
+   "registry": "mcp-registry",
    "name": "ai.achromat/mcp-server",
    "old_version": "0.1.5",
    "new_version": "0.1.7",
@@ -192,6 +245,48 @@
   }
  ],
  "check_changes": [
+  {
+   "registry": "dsh-registry",
+   "name": "dsh-hyperframes",
+   "old_version": "0.14.3",
+   "new_version": "0.14.3",
+   "old_generated_at": "2026-11-25T15:40:02Z",
+   "new_generated_at": "2026-11-25T16:18:29Z",
+   "checks": {
+    "L2.8_PLUGIN_INSTALL_REF": [
+     "pass",
+     "unsupported"
+    ]
+   }
+  },
+  {
+   "registry": "dsh-registry",
+   "name": "dsh-pause",
+   "old_version": "0.1.8",
+   "new_version": "0.1.8",
+   "old_generated_at": "2026-11-25T15:40:02Z",
+   "new_generated_at": "2026-11-25T16:18:29Z",
+   "checks": {
+    "L2.7_PLUGIN_SECURITY_REF": [
+     "pass",
+     "unsupported"
+    ]
+   }
+  },
+  {
+   "registry": "dsh-registry",
+   "name": "dsh-plugin-manager",
+   "old_version": "0.1.0",
+   "new_version": "0.1.0",
+   "old_generated_at": "2026-11-25T15:40:02Z",
+   "new_generated_at": "2026-11-25T16:18:29Z",
+   "checks": {
+    "L2.7_PLUGIN_SECURITY_REF": [
+     "pass",
+     "unsupported"
+    ]
+   }
+  },
   {
    "registry": "mcp-registry",
    "name": "ai.aard/aard",
