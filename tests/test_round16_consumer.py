@@ -124,7 +124,8 @@ class TestMCPServer:
     def test_tools_list(self, tmp_path):
         r = self._call({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, str(tmp_path))
         names = {t["name"] for t in r["result"]["tools"]}
-        assert names == {"gate_check", "verify_bundle", "store_summary"}
+        assert names == {"gate_check", "verify_bundle", "store_summary",
+                         "receipt_lookup"}
 
     def test_tools_call_gate(self, tmp_path):
         _mk_bundle(tmp_path, "pkg", "1.0.0", "pass", fname="a.bundle.json")

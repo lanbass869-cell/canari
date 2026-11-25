@@ -89,7 +89,7 @@ def test_ping_and_list_are_answered():
     assert srv._handle({"jsonrpc": "2.0", "id": 1, "method": "ping"}, "x", None)["result"] == {}
     listed = srv._handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, "x", None)
     names = [t["name"] for t in listed["result"]["tools"]]
-    assert names == ["gate_check", "verify_bundle", "store_summary"]
+    assert names == ["gate_check", "verify_bundle", "store_summary", "receipt_lookup"]
 
 
 def test_initialized_notification_returns_nothing():

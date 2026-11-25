@@ -52,6 +52,20 @@ TOOLS = [
      "description": "Coverage summary of the local ledger store plus the latest "
                     "drift headline (verdict flips / silent changes).",
      "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "receipt_lookup",
+     "description": "Ask the project's PUBLISHED index about a component "
+                    "(registry+name[,version]) - no local store needed. Returns the "
+                    "#1404 receipt shape; evidence is fetched and both digests "
+                    "checked when evidence=true.",
+     "inputSchema": {"type": "object",
+                     "properties": {"registry": {"type": "string",
+                                                 "enum": ["npm", "pypi",
+                                                          "mcp-registry", "dsh-registry"]},
+                                    "name": {"type": "string"},
+                                    "version": {"type": "string"},
+                                    "evidence": {"type": "boolean",
+                                                 "description": "also fetch and verify the bundle"}},
+                     "required": ["registry", "name"]}},
 ]
 
 
@@ -164,6 +178,32 @@ def _tool_store_summary(args, store, key):
                       "findings_removed": len(rep["findings_removed"])}}
 
 
+def _tool_receipt_lookup(args, store, key):
+    from canari import population
+    idx_url, ev_url = population.published_refs()
+    try:
+        _header, index = population.load(idx_url)
+    except Exception as e:
+        return {"found": False, "error": "cannot read published index: %s" % e}
+    row = index.get((args.get("registry", ""), args.get("name", "")))
+    if row is None:
+        return {"found": False,
+                "reason": "no record for %s:%s in the published index"
+                          % (args.get("registry"), args.get("name"))}
+    if args.get("version") and row.get("version") != args["version"]:
+        return {"found": False,
+                "reason": "published record is %s, not %s"
+                          % (row.get("version"), args["version"])}
+    out = population.lookup(index, args["registry"], args["name"], args.get("version"))
+    if args.get("evidence"):
+        try:
+            out["attestation_envelope"] = population.fetch_evidence(ev_url, row)
+            out.pop("attestation_envelope_digest", None)
+        except Exception as e:
+            return {"found": True, "receipt": out, "evidence_error": str(e)}
+    return {"found": True, "receipt": out}
+
+
 def _handle(msg, store, key):
     method = msg.get("method", "")
     mid = msg.get("id")
@@ -189,6 +229,8 @@ def _handle(msg, store, key):
                 res = _tool_verify_bundle(args, store, key)
             elif name == "store_summary":
                 res = _tool_store_summary(args, store, key)
+            elif name == "receipt_lookup":
+                res = _tool_receipt_lookup(args, store, key)
             else:
                 return {"jsonrpc": "2.0", "id": mid,
                         "error": {"code": -32602, "message": "unknown tool: %s" % name}}
