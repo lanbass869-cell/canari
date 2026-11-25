@@ -49,3 +49,21 @@
 全量回填。粗算 6–9 万条记录、每条 bundle 约 3 KB ≈ 200 MB 量级，
 比 dsh 的 78 MB 更重。在「发布资产还是进仓库」这件事拍板前不动它——
 能力和测量都放在这里了，`canari.population` 那条路对 MCP 一样适用。
+
+
+## 五、端到端验证（2026-11-25 晚）
+
+两次 CI 实跑之后，账本里 mcp-registry 共 **1,454 条**记录：
+
+| 分类 | 条数 |
+| --- | --- |
+| 旧记录（本次改动前写入，无 L1.2 行） | 922 |
+| `registry status: active` | 525 |
+| **`finding: registry status deprecated since …`** | **7** |
+
+7 条真实的 deprecated 记录（`ai.agentgates/mcp`、`ai.agentlookups/greenlight`、
+`ai.aimentiontracker/mcp` 等）证明这条路径不只是单测通过，而是在真实数据上跑通了。
+
+顺带一个教训：默认窗口 100 条版本记录（约 66–75 个服务端）里**一条 deprecated 都没有**，
+而 1,000 条窗口里有 7/466。窗口太窄会让「新增的状态字段」看起来毫无作用——
+这就是 `CANARI_MCP_LIMIT` 存在的理由。
