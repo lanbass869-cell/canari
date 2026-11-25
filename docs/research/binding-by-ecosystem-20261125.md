@@ -46,3 +46,31 @@ MCP registry 是条目注册表）。所以在那两个生态里，**"clean" 从
 - **就算关于字节，这个 registry 的字节能不能变？**（registry_immutability）
 
 两者缺一，clean 都会被高估。现在两者都有了。
+
+## 5. 为什么 MCP registry 是 0%：结构性原因，不是我们漏了
+
+假设：MCP registry 的条目如果声明了它背后的 npm/PyPI 包，我们就能顺着包把字节接上。
+
+实测（2026-11-25，抽样 60 个 ledger 里的 mcp-registry 名称，逐个查官方 registry API）：
+
+| 项 | 数量 |
+|---|---|
+| 抽样 | 60 |
+| 成功取到条目 | 59（1 个查询失败） |
+| 声明 packages | 3 |
+| 只声明 remotes（端点） | 56 |
+| 能接上我们已有摘要的 | 0 |
+
+结论：MCP registry 的绝大多数条目是远端端点声明，背后根本没有可哈希的制品。
+
+所以 0% 不是覆盖不足，是那个生态里没有字节这个东西可绑。
+
+推论：想通过顺着包接字节来提高 MCP registry 的绑定率，上限只有约 5%，实际为 0。这条路走不通，记下来避免以后再试。
+
+## 6. 那么这两个生态的 clean 该怎么说
+
+- 对 pypi / npm：clean 是关于这份字节的判断（绑定率 100% / 98.9%）
+- 对 mcp-registry：clean 只能意味着这个条目当时存在且端点可达
+- 对 dsh：clean 只能意味着这个插件当时在市场索引里
+
+这三种 clean 完全不是一件事，而它们在同一个字段里写着同样的值。这正是 receipt 必须同时带 scan_scope 和 registry_immutability 的原因。
