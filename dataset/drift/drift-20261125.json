@@ -1,6 +1,6 @@
 {
- "components": 2282,
- "compared": 1484,
+ "components": 3679,
+ "compared": 1487,
  "verdict_flips": [
   {
    "registry": "npm",
@@ -53,13 +53,13 @@
    "name": "dsh-hyperframes",
    "old_version": "0.14.3",
    "new_version": "0.14.3",
-   "old_generated_at": "2026-11-25T15:40:02Z",
-   "new_generated_at": "2026-11-25T16:18:29Z",
+   "old_generated_at": "2026-11-25T16:18:29Z",
+   "new_generated_at": "2026-11-25T17:00:33Z",
    "same_version": true,
    "checks_changed": {
     "L2.8_PLUGIN_INSTALL_REF": [
-     "pass",
-     "unsupported"
+     "unsupported",
+     "pass"
     ]
    }
   },
@@ -68,13 +68,13 @@
    "name": "dsh-pause",
    "old_version": "0.1.8",
    "new_version": "0.1.8",
-   "old_generated_at": "2026-11-25T15:40:02Z",
-   "new_generated_at": "2026-11-25T16:18:29Z",
+   "old_generated_at": "2026-11-25T16:18:29Z",
+   "new_generated_at": "2026-11-25T17:00:33Z",
    "same_version": true,
    "checks_changed": {
     "L2.7_PLUGIN_SECURITY_REF": [
-     "pass",
-     "unsupported"
+     "unsupported",
+     "pass"
     ]
    }
   },
@@ -83,13 +83,13 @@
    "name": "dsh-plugin-manager",
    "old_version": "0.1.0",
    "new_version": "0.1.0",
-   "old_generated_at": "2026-11-25T15:40:02Z",
-   "new_generated_at": "2026-11-25T16:18:29Z",
+   "old_generated_at": "2026-11-25T16:18:29Z",
+   "new_generated_at": "2026-11-25T17:00:33Z",
    "same_version": true,
    "checks_changed": {
     "L2.7_PLUGIN_SECURITY_REF": [
-     "pass",
-     "unsupported"
+     "unsupported",
+     "pass"
     ]
    }
   },
@@ -182,19 +182,56 @@
      "pass"
     ]
    }
+  },
+  {
+   "registry": "npm",
+   "name": "@waystation/mcp",
+   "old_version": "0.3.1",
+   "new_version": "0.3.1",
+   "old_generated_at": "2026-11-25T16:07:31Z",
+   "new_generated_at": "2026-11-25T16:38:02Z",
+   "same_version": true,
+   "checks_changed": {
+    "L2.5_METADATA_ANOMALY": [
+     "not_applicable",
+     "pass"
+    ]
+   }
+  },
+  {
+   "registry": "npm",
+   "name": "drillflow-mcp",
+   "old_version": "1.0.99",
+   "new_version": "1.0.99",
+   "old_generated_at": "2026-11-25T16:07:32Z",
+   "new_generated_at": "2026-11-25T16:38:02Z",
+   "same_version": true,
+   "checks_changed": {
+    "L2.5_METADATA_ANOMALY": [
+     "not_applicable",
+     "pass"
+    ]
+   }
+  },
+  {
+   "registry": "npm",
+   "name": "learn-mcp",
+   "old_version": "1.0.9",
+   "new_version": "1.0.9",
+   "old_generated_at": "2026-11-25T16:07:04Z",
+   "new_generated_at": "2026-11-25T16:38:05Z",
+   "same_version": true,
+   "checks_changed": {
+    "L2.5_METADATA_ANOMALY": [
+     "not_applicable",
+     "pass"
+    ]
+   }
   }
  ],
  "findings_added": [],
  "findings_removed": [],
  "version_bumps": [
-  {
-   "registry": "mcp-registry",
-   "name": "agency.lona/trading",
-   "old_version": "2.0.0",
-   "new_version": "2.4.0",
-   "old_generated_at": "2026-11-25T15:35:18Z",
-   "new_generated_at": "2026-11-25T16:08:33Z"
-  },
   {
    "registry": "mcp-registry",
    "name": "ai.achromat/mcp-server",
@@ -250,12 +287,12 @@
    "name": "dsh-hyperframes",
    "old_version": "0.14.3",
    "new_version": "0.14.3",
-   "old_generated_at": "2026-11-25T15:40:02Z",
-   "new_generated_at": "2026-11-25T16:18:29Z",
+   "old_generated_at": "2026-11-25T16:18:29Z",
+   "new_generated_at": "2026-11-25T17:00:33Z",
    "checks": {
     "L2.8_PLUGIN_INSTALL_REF": [
-     "pass",
-     "unsupported"
+     "unsupported",
+     "pass"
     ]
    }
   },
@@ -264,12 +301,12 @@
    "name": "dsh-pause",
    "old_version": "0.1.8",
    "new_version": "0.1.8",
-   "old_generated_at": "2026-11-25T15:40:02Z",
-   "new_generated_at": "2026-11-25T16:18:29Z",
+   "old_generated_at": "2026-11-25T16:18:29Z",
+   "new_generated_at": "2026-11-25T17:00:33Z",
    "checks": {
     "L2.7_PLUGIN_SECURITY_REF": [
-     "pass",
-     "unsupported"
+     "unsupported",
+     "pass"
     ]
    }
   },
@@ -278,12 +315,12 @@
    "name": "dsh-plugin-manager",
    "old_version": "0.1.0",
    "new_version": "0.1.0",
-   "old_generated_at": "2026-11-25T15:40:02Z",
-   "new_generated_at": "2026-11-25T16:18:29Z",
+   "old_generated_at": "2026-11-25T16:18:29Z",
+   "new_generated_at": "2026-11-25T17:00:33Z",
    "checks": {
     "L2.7_PLUGIN_SECURITY_REF": [
-     "pass",
-     "unsupported"
+     "unsupported",
+     "pass"
     ]
    }
   },
@@ -367,6 +404,48 @@
    "checks": {
     "L1.2_REGISTRY_STATUS": [
      null,
+     "pass"
+    ]
+   }
+  },
+  {
+   "registry": "npm",
+   "name": "@waystation/mcp",
+   "old_version": "0.3.1",
+   "new_version": "0.3.1",
+   "old_generated_at": "2026-11-25T16:07:31Z",
+   "new_generated_at": "2026-11-25T16:38:02Z",
+   "checks": {
+    "L2.5_METADATA_ANOMALY": [
+     "not_applicable",
+     "pass"
+    ]
+   }
+  },
+  {
+   "registry": "npm",
+   "name": "drillflow-mcp",
+   "old_version": "1.0.99",
+   "new_version": "1.0.99",
+   "old_generated_at": "2026-11-25T16:07:32Z",
+   "new_generated_at": "2026-11-25T16:38:02Z",
+   "checks": {
+    "L2.5_METADATA_ANOMALY": [
+     "not_applicable",
+     "pass"
+    ]
+   }
+  },
+  {
+   "registry": "npm",
+   "name": "learn-mcp",
+   "old_version": "1.0.9",
+   "new_version": "1.0.9",
+   "old_generated_at": "2026-11-25T16:07:04Z",
+   "new_generated_at": "2026-11-25T16:38:05Z",
+   "checks": {
+    "L2.5_METADATA_ANOMALY": [
+     "not_applicable",
      "pass"
     ]
    }
