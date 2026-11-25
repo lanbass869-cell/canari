@@ -29,6 +29,10 @@ on:
         description: "Extra PyPI projects to scan by name (comma separated), bypassing the simple index"
         type: string
         default: ""
+      mcp_limit:
+        description: "How many MCP registry version records to read (100 per page); empty = default 100"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -130,6 +134,8 @@ jobs:
 
       - name: Scan
         if: github.event_name != 'workflow_dispatch' || inputs.pypi_extra == ''
+        env:
+          CANARI_MCP_LIMIT: ${{ inputs.mcp_limit }}
         run: python run_weekly.py
 
       - name: Publish dataset/ from the working store
