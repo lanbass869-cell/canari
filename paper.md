@@ -7,8 +7,8 @@ tags:
   - attestation
   - agent
 authors:
-  - name: Canari contributors
-    orcid: ""
+  - name: Zijie Wang
+    orcid: "0009-0006-0462-0348"
     corresponding: true
     affiliation: "1"
 affiliations:
