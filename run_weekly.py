@@ -56,7 +56,9 @@ try:
         # records to read". 100 covers ~66-75 servers and, measured 2026-11-25,
         # contained zero deprecated entries while the wider window had 7 of 466;
         # raise it when the point of the run is to exercise that path.
-        mcp_limit=int(os.environ.get("CANARI_MCP_LIMIT", "100")))
+        # `or "100"`: a workflow that sets the variable to an empty string (the
+        # default of a string input) must not turn into int("").
+        mcp_limit=int(os.environ.get("CANARI_MCP_LIMIT") or "100"))
     _log("deep: %d | metadata: npm=%d pypi=%d dsh=%d" % (
         result["deep_scan"]["total"],
         result["metadata_scan"]["npm"],
