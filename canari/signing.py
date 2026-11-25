@@ -66,6 +66,48 @@ def _nfc_normalize(obj):
 
 
 # Credential shape detection (mcpcheckup credential-shapes.ts pattern)
+def _long_hex_run(s):
+    # 32+ hex characters bounded by non-alphanumerics: a bare blob looks like a
+    # secret, a labelled content address (already stripped) does not.
+    hexdigits = "0123456789abcdefABCDEF"
+    run = 0
+    for i, ch in enumerate(s):
+        if ch in hexdigits:
+            run += 1
+            if run >= 32:
+                nxt = s[i + 1] if i + 1 < len(s) else ""
+                prev = s[i - run] if i - run >= 0 else ""
+                if not nxt.isalnum() and not prev.isalnum():
+                    return True
+        else:
+            run = 0
+    return False
+
+def _strip_content_addresses(s):
+    # A labelled content address (commit=, sha256=, digest= ...) is a reference,
+    # not a secret. Removed before the credential rules run, so recording an
+    # upstream git commit does not look like leaking one. The label is required;
+    # an unlabelled hex blob is left alone and still trips the long-hex-run rule.
+    labels = ("commit=", "sha256=", "sha1=", "sha=", "digest=", "tree=", "revision=", "rev=")
+    hexdigits = "0123456789abcdefABCDEF"
+    out = s
+    for label in labels:
+        idx = 0
+        while True:
+            i = out.find(label, idx)
+            if i < 0:
+                break
+            j = i + len(label)
+            k = j
+            while k < len(out) and out[k] in hexdigits:
+                k += 1
+            if k - j >= 7:
+                out = out[:i] + " " + out[k:]
+                idx = i + 1
+            else:
+                idx = j
+    return out
+
 _CREDENTIAL_RULES = [
     ("jwt", lambda s: bool(re.match(r"eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*", s))),
     ("authorization header", lambda s: bool(re.search(r"(?i)\b(?:bearer|basic|token|dpop)\s+[A-Za-z0-9._~+/-]{8,}", s))),
@@ -85,7 +127,7 @@ _CREDENTIAL_RULES = [
         r"|pypi-[A-Za-z0-9_-]{40,}"
         r"|AKIA[0-9A-Z]{16}"
         r"|AIza[0-9A-Za-z_-]{20,}", s))),
-    ("long hex run", lambda s: bool(re.search(r"(?:^|[^0-9A-Za-z])[0-9a-fA-F]{32,}(?![0-9A-Za-z])", s))),
+    ("long hex run", _long_hex_run),
     ("high-entropy token", lambda s: any(
         len(p) >= 24 and any(c.isupper() for c in p) and any(c.islower() for c in p) and any(c.isdigit() for c in p)
         for p in re.split(r"[^A-Za-z0-9+/=_-]+", s)
@@ -135,9 +177,10 @@ def credential_shapes(value, path="") -> list:
         return []
     results = []
     if isinstance(value, str):
-        decoded = urllib.parse.unquote(value)
+        cleaned = _strip_content_addresses(value)
+        decoded = urllib.parse.unquote(cleaned)
         for name, matcher in _CREDENTIAL_RULES:
-            if matcher(value) or matcher(decoded):
+            if matcher(cleaned) or matcher(decoded):
                 results.append("%s: %s" % (path or "<root>", name))
     elif isinstance(value, list):
         for i, v in enumerate(value):
