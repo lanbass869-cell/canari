@@ -141,5 +141,58 @@ def lookup(index, registry, name, version=None):
     return out
 
 
+def _open_evidence(base, name):
+    """Open one evidence bundle from a directory or an http(s) base URL.
+
+    Deliberately dumb: a base URL plus a filename, no index walking, no
+    redirects to anywhere but the object we were told to hash. The caller has
+    already been told the exact bytes to expect.
+    """
+    if base.startswith("http://") or base.startswith("https://"):
+        import urllib.request
+        url = base.rstrip("/") + "/" + name
+        req = urllib.request.Request(url, headers={"User-Agent": "canari-population/1"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read()
+    path = os.path.join(base, name)
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def fetch_evidence(base, row):
+    """Download the bundle a row points at, and refuse it unless both hashes agree.
+
+    Two checks, because they catch different lies:
+      1. the file's sha256 must equal `bundle_sha256` - this is the pointer
+         being honest about which bytes it meant
+      2. the payload inside must re-derive `evidence_digest` - this is the
+         bundle actually containing the record the index claimed
+
+    A hash of a file we never inspected proves only that the file did not
+    change in transit. The second check is what ties this bundle to that row.
+    """
+    import hashlib
+    from canari.receipt import receipt_from_payload
+    from canari.signing import read_signed_payload
+
+    raw = _open_evidence(base, row["bundle_name"])
+    got = hashlib.sha256(raw).hexdigest()
+    if got != row["bundle_sha256"]:
+        raise ValueError("evidence digest mismatch for %s: index says %s, file is %s"
+                         % (row["bundle_name"], row["bundle_sha256"], got))
+    try:
+        bundle = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as e:
+        raise ValueError("evidence bundle is not JSON: %s" % e)
+    payload, err = read_signed_payload(bundle)
+    if payload is None:
+        raise ValueError("evidence bundle has no signed payload: %s" % err)
+    again = receipt_from_payload(payload, bundle=bundle)["evidence_digest"]
+    if again != row["receipt"]["evidence_digest"]:
+        raise ValueError("evidence does not match the row: payload digest %s vs %s"
+                         % (again, row["receipt"]["evidence_digest"]))
+    return bundle
+
+
 def _now():
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())

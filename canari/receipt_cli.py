@@ -68,6 +68,9 @@ def main(argv=None):
                                     "(default: $CANARI_STORE, ./out, bundled snapshot)")
     ap.add_argument("--population", help="a canari-population index (.jsonl.gz) to answer from; "
                                          "covers a whole ecosystem without the ledger")
+    ap.add_argument("--evidence", help="directory or http(s) base URL holding the bundles a "
+                                       "population row points at; the envelope is fetched and "
+                                       "checked against the row before it is inlined")
     ap.add_argument("--policy", default="default",
                     help="gate policy label to record (default/strict/...)")
     ap.add_argument("--meta", action="store_true",
@@ -80,6 +83,9 @@ def main(argv=None):
         return 2
     if not a.bundle and not (a.registry and a.name):
         print("need a bundle path, or --registry together with --name", file=sys.stderr)
+        return 2
+    if a.evidence and not a.population:
+        print("--evidence only applies to --population rows", file=sys.stderr)
         return 2
     if a.population and a.bundle:
         print("--population answers by coordinate; drop the bundle path", file=sys.stderr)
@@ -100,6 +106,16 @@ def main(argv=None):
             return 2
         if a.policy != "default":
             out["policy_profile"] = a.policy
+        if a.evidence:
+            try:
+                row = index[(a.registry, a.name)]
+                bundle = population.fetch_evidence(a.evidence, row)
+            except (OSError, ValueError) as e:
+                print("evidence not usable: %s" % e, file=sys.stderr)
+                return 2
+            out["attestation_envelope"] = bundle
+            out["attestation_envelope_encoding"] = "dsse-envelope+in-toto-statement/v1"
+            out.pop("attestation_envelope_digest", None)
         out = registry_meta([out]) if a.meta else out
         print(json.dumps(out, ensure_ascii=False,
                          separators=(",", ":")) if a.json
