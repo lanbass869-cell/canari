@@ -1,15 +1,24 @@
-name: Weekly attestation scan
+name: Attestation scan (daily)
 
 # The scan used to run only as a Windows scheduled task on one laptop. It died
 # twice in a week (once killed by a battery transition, once terminated) and the
 # shipped snapshot went past its TTL, so every gate_check answered BLOCK.
+#
+# Cadence: daily, not weekly. Measured on 2026-11-25, the committed dataset held
+# only six distinct scan days (2026-11-09..13 and 2026-11-23) across seventeen
+# days of calendar time - a ten-day hole between the last local run and the move
+# to CI. Continuous history is the one asset in this project that cannot be
+# backfilled, because registries delete packages and unpublished state is gone
+# for good; a weekly cadence also means a single missed run costs seven days of
+# history rather than one. A run costs a few minutes, so daily is affordable.
+#
 # This job is the durable host: it signs with CANARI_ATTEST_KEY_PEM, publishes
 # dataset/, rebuilds the bundled snapshot through the guarded path, and refuses
 # to finish if the result is not actually fresh.
 
 on:
   schedule:
-    - cron: "37 4 * * 1"   # Mondays 04:37 UTC
+    - cron: "37 4 * * *"   # daily 04:37 UTC
   workflow_dispatch:
     inputs:
       smoke:
@@ -21,7 +30,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: weekly-attestation-scan
+  group: attestation-scan
   cancel-in-progress: false
 
 jobs:
@@ -131,7 +140,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "no data change"
           else
-            git commit -m "data: weekly attestation scan $(date -u +%F)"
+            git commit -m "data: attestation scan $(date -u +%F)"
             git push
           fi
 
