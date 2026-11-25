@@ -1560,7 +1560,13 @@ def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
         # how the ledger ended up covering 14 of 3,147 keyword-tagged packages.
         from canari.npm_enum import npm_mcp_enumerate
         inventory = npm_mcp_enumerate()
-        state_path = os.path.join(out_dir, "npm_rotation.json")
+        # The rotation cursor must survive the process, and on CI every run
+        # starts from a fresh checkout: out/ is not committed, so a cursor kept
+        # there resets to 0 every night and the window never moves. Keep it in
+        # the committed dataset/ instead (env override for local experiments).
+        state_path = os.environ.get("CANARI_ROTATION_STATE") or (
+            os.path.join("dataset", "npm_rotation.json")
+            if os.path.isdir("dataset") else os.path.join(out_dir, "npm_rotation.json"))
         offset = 0
         if os.path.isfile(state_path):
             try:

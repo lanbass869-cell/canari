@@ -59,6 +59,7 @@ def test_the_rotation_advances_between_runs(tmp_path, monkeypatch):
     monkeypatch.setattr(npm_enum, "npm_mcp_enumerate", lambda **k: list(inventory))
     monkeypatch.setattr(bl, "run_multi", lambda **k: {"deep_scan": {}, "total": 0})
     monkeypatch.setattr(bl, "metadata_scan", lambda *a, **k: [])
+    monkeypatch.setenv("CANARI_ROTATION_STATE", str(tmp_path / "rot.json"))
     seen = []
 
     def fake_run_multi(**kw):
@@ -73,14 +74,15 @@ def test_the_rotation_advances_between_runs(tmp_path, monkeypatch):
                                dsh_meta=0, out_dir=str(tmp_path), npm_full=True)
     assert seen[0] == ["pkg0", "pkg1", "pkg2", "pkg3"]
     assert seen[1] == ["pkg4", "pkg5", "pkg6", "pkg7"]
-    st = json.load(open(tmp_path / "npm_rotation.json", encoding="utf-8"))
+    st = json.load(open(tmp_path / "rot.json", encoding="utf-8"))
     assert st["offset"] == 8
 
 
 def test_rotation_wraps_around_the_end(tmp_path, monkeypatch):
     inventory = [{"name": "pkg%d" % i, "version": "1.0.0"} for i in range(6)]
     monkeypatch.setattr(npm_enum, "npm_mcp_enumerate", lambda **k: list(inventory))
-    (tmp_path / "npm_rotation.json").write_text(json.dumps({"offset": 4}), encoding="utf-8")
+    monkeypatch.setenv("CANARI_ROTATION_STATE", str(tmp_path / "rot.json"))
+    (tmp_path / "rot.json").write_text(json.dumps({"offset": 4}), encoding="utf-8")
     got = {}
 
     def fake_run_multi(**kw):
