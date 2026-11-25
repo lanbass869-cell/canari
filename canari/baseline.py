@@ -1051,6 +1051,29 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
         if "error" in pkg:
             total_errors += 1
             dead.record("pypi_fetch", name, pkg.get("error", ""), "pypi")
+            # A project that PyPI answers 404 for has ceased to exist, and
+            # saying nothing about it leaves a consumer unable to tell "we never
+            # looked" from "it is gone". Record the disappearance - but only for
+            # 404: a timeout or a transient 5xx is not evidence of deletion, and
+            # turning network weather into a tombstone would be worse than
+            # silence. (Same reasoning as BUG-101 on the dsh side, which turned
+            # out to be unreachable code until 2026-11-25.)
+            if "404" in str(pkg.get("error", "")):
+                _gone = [{"id": "L1.1_REGISTRY_PRESENT", "verdict": "unsupported",
+                          "tool": "canari-m1/0.1",
+                          "evidence_ref": "pypi returned 404 for this project at %s; "
+                                          "it no longer exists" % _now()},
+                         {"id": "L2.0_ARTIFACT_UNVERIFIED", "verdict": "unsupported",
+                          "tool": "canari-m1/0.1",
+                          "evidence_ref": "no artifact to verify: project absent"}]
+                _att = _make_att(name, "", "pypi", "", "mcp", _gone, "unsupported",
+                                 ["canari-m1/0.1"], ["pypi-json:" + name])
+                try:
+                    _bp = _save_att(_att, "pypi", name, prev_state=_prev("pypi", name))
+                    all_results.append({"name": name, "registry": "pypi", "version": "",
+                                        "verdict": "unsupported", "bundle": _bp})
+                except Exception:
+                    pass
             continue
         sha = pkg.get("artifact_sha256", "")
         checks = [{"id": "L1.1_REGISTRY_PRESENT", "verdict": "pass", "tool": "canari-m1/0.1"},
