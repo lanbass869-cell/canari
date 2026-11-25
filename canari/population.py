@@ -110,10 +110,31 @@ def build(store, out_path, registry=None, compress=True):
     return header
 
 
+def _open_text(path_or_url):
+    """Open a local index or fetch one over http(s).
+
+    A published index is only useful if a consumer can point at a URL: cloning
+    the repo to read 231 KB is not an integration. Accepting both here keeps
+    one code path for the CLI, the tests and any host that embeds us.
+    """
+    if path_or_url.startswith("http://") or path_or_url.startswith("https://"):
+        import urllib.request
+        req = urllib.request.Request(path_or_url, headers={"User-Agent": "canari-population/1"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            raw = r.read()
+        if path_or_url.endswith(".gz"):
+            return io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(raw)), encoding="utf-8")
+        return io.StringIO(raw.decode("utf-8"))
+    opener = gzip.open if path_or_url.endswith(".gz") else open
+    return opener(path_or_url, "rt", encoding="utf-8")
+
+
 def load(path):
-    """Read a population index. Returns (header, {(registry, name): row})."""
-    opener = gzip.open if path.endswith(".gz") else open
-    with opener(path, "rt", encoding="utf-8") as f:
+    """Read a population index (path or http(s) URL).
+
+    Returns (header, {(registry, name): row}).
+    """
+    with _open_text(path) as f:
         first = f.readline()
         if not first.strip():
             raise ValueError("empty population index")

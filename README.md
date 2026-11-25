@@ -180,6 +180,21 @@ canari-gate --store out --list
 canari-receipt --registry dsh-registry --name aegis --population docs/population/all.jsonl.gz
 ```
 
+### 2b. No clone, no install
+
+```
+canari-receipt --registry pypi --name mcp-server-fetch \
+  --population https://lanbass869-cell.github.io/canari/population/all.jsonl.gz \
+  --evidence https://raw.githubusercontent.com/lanbass869-cell/canari/main/dataset/attestations
+```
+
+The index is rebuilt by the daily scan and served by GitHub Pages; the evidence
+base is the raw dataset. Measured 2026-11-26: 1.1 s for the index answer, 1.4 s
+with the envelope fetched and both digests checked. A stranger can then verify
+the signature offline against
+`https://raw.githubusercontent.com/lanbass869-cell/canari/main/dataset/public_key.json`
+(canari-verify reports `ALLOW`, 5/5 checks).
+
 `docs/population/all.jsonl.gz` is one compressed line per component in the
 registry #1404 receipt shape, plus the sha256 of the bundle behind it (231 KB
 for 1,477 components; a full dsh sweep of 16,256 records is 78.3 MB as bundles
