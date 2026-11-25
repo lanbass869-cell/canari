@@ -74,3 +74,42 @@ MCP registry 是条目注册表）。所以在那两个生态里，**"clean" 从
 - 对 dsh：clean 只能意味着这个插件当时在市场索引里
 
 这三种 clean 完全不是一件事，而它们在同一个字段里写着同样的值。这正是 receipt 必须同时带 scan_scope 和 registry_immutability 的原因。
+
+## 7. dsh 的 0% 其实是我们的覆盖缺口（2026-11-25 补测，推翻上文关于 dsh 的部分）
+
+上文说 dsh 绑定率 0%，并把它归为"生态里没有字节可绑"。补测后要修正：
+
+dsh 的市场索引 `https://cdn.dsh.so/market/index.json`（12.4 MB）里，每个插件带一个 `versions` 数组，
+每个版本对象长这样：
+
+```json
+{"version": "2.9.0",
+ "publishTimestamp": 1795426894,
+ "source": {"type": "git",
+            "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model",
+            "commit": "b8c029b85503e5de7783be76f801a98225ca6682"}}
+```
+
+**它带 git commit SHA——一个内容地址。**
+
+实测（2026-11-25 全量 16,256 个插件）：
+
+| 项 | 值 |
+|---|---|
+| 插件数 | 16,256 |
+| 版本条目 | 16,256 |
+| 带 40 位 hex commit | **9,088（55.9%）** |
+| 同 plugin+version 出现多个 commit | 0（单次快照内不可能有，需跨日比较） |
+
+结论修正：
+
+- dsh **不是**"没有可哈希制品"，它有 commit 级的内容地址，只是我们没采。
+- 我们的 dsh 记录因此是 0% 绑定，但那是我方缺口，不是生态性质。
+- commit 绑定比字节绑定弱一档（commit 指向源码树，不等于发布产物字节），所以要在
+  `scan_scope` 里作为独立等级表达，不能和 artifact_bytes 混为一谈。
+
+## 8. 下一步（明确的工程改动）
+
+1. `dsh_enumerate` 把 `source.commit` 带出来；
+2. 写进 attestation 的 evidence（不改 subject schema，用 `dsh-so:commit=<sha>` 这样的引用串）；
+3. 跨日比较同一 plugin+version 的 commit —— 这才是 dsh 版的"同版本换内容"检验。
