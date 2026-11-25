@@ -106,10 +106,14 @@ def test_attestation_is_carried_verbatim():
 def test_registry_immutability_is_stated_per_ecosystem():
     # The tier comes from docs/research/immutability-matrix-20261125.md, where each
     # value is backed by that registry's own code or published policy.
+    # ★2026-11-25: the keys are the exact strings the ingest layer writes. Real
+    # dsh bundles say "dsh-registry"; asserting only "dsh" let a dead mapping pass
+    # while all 5,548 dsh receipts fell through to the unknown default.
     expected = {
         "pypi": "immutable",
         "mcp-registry": "immutable",
         "npm": "name-recreatable",
+        "dsh-registry": "unknown",
         "dsh": "unknown",
     }
     for registry, tier in expected.items():

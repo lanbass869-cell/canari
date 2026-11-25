@@ -29,9 +29,14 @@ ATTESTATION_KIND = "third-party-attested"
 #   unknown            not documented and not measured
 # See docs/research/immutability-matrix-20261125.md for the evidence per ecosystem.
 IMMUTABILITY = {
+    # Keys must be the exact subject.registry strings written by the ingest layer.
+    # Real bundles say "dsh-registry" (5,548 of them on disk on 2026-11-25), never
+    # "dsh" - the old key was dead and every dsh receipt silently fell through to
+    # the unknown default. "dsh" is kept only for callers that already used it.
     "pypi": "immutable",
     "mcp-registry": "immutable",
     "npm": "name-recreatable",
+    "dsh-registry": "unknown",
     "dsh": "unknown",
 }
 

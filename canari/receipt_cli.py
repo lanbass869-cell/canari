@@ -2,10 +2,17 @@
 """receipt_cli.py - canari-receipt: emit a registry security-scan receipt.
 
     canari-receipt bundle.json --policy default
-    canari-receipt bundle.json --meta      # wrap in the server.json _meta block
+    canari-receipt --registry npm --name express        # newest record
+    canari-receipt --registry npm --name express --version 5.0.0
+    canari-receipt --registry npm --name express --meta # server.json _meta
 
 The output uses the field names from modelcontextprotocol/registry #1404, so a
 consumer that implements that proposal can read us without knowing Canari.
+
+★2026-11-25: the second entry form exists because of the devlab rejection
+(devlab-group/mcp-scanner #4). A scanner that wants a receipt should not have to
+know where Canari keeps its ledger; it should be able to ask by coordinate -
+the same key it already has from a package.json, a server.json or a lockfile.
 """
 import argparse
 import json
@@ -14,10 +21,50 @@ import sys
 from canari.receipt import receipt_from_payload, registry_meta
 
 
+def load_bundle(path):
+    """Read one bundle file. Returns (bundle, error)."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            bundle = json.load(f)
+    except (OSError, ValueError) as e:
+        return None, "cannot read bundle: %s" % e
+    if not isinstance(bundle, dict) or not isinstance(bundle.get("payload"), dict):
+        return None, "bundle has no payload"
+    return bundle, None
+
+
+def find_bundle(store, registry, name, version=None):
+    """Newest signed record for (registry, name[, version]) in a store.
+
+    Returns (path, bundle, error). `store` is the directory that contains
+    `attestations/` (the same value canari-gate takes), not the attestations
+    directory itself - one resolution rule for every CLI.
+    """
+    from canari.consumer import latest_attestation
+    hit = latest_attestation(store, registry, name, version=version)
+    if hit is None:
+        want = "%s:%s%s" % (registry, name, ("@" + version) if version else "")
+        return None, None, ("no attestation for %s in store %s "
+                            "(turn on the scanner, or point --store at a ledger)"
+                            % (want, store))
+    path, _payload = hit
+    bundle, err = load_bundle(path)
+    if err:
+        return None, None, err
+    return path, bundle, None
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="canari-receipt",
-                                 description="Project a Canari bundle into the registry #1404 receipt shape.")
-    ap.add_argument("bundle", help="path to a canari bundle JSON")
+    ap = argparse.ArgumentParser(
+        prog="canari-receipt",
+        description="Project a Canari bundle into the registry #1404 receipt shape.")
+    ap.add_argument("bundle", nargs="?",
+                    help="path to a canari bundle JSON (omit when using --registry/--name)")
+    ap.add_argument("--registry", help="registry to look up (npm, pypi, dsh-registry, ...)")
+    ap.add_argument("--name", help="package/component name to look up")
+    ap.add_argument("--version", help="pin to one version (default: newest record)")
+    ap.add_argument("--store", help="ledger directory holding attestations/ "
+                                    "(default: $CANARI_STORE, ./out, bundled snapshot)")
     ap.add_argument("--policy", default="default",
                     help="gate policy label to record (default/strict/...)")
     ap.add_argument("--meta", action="store_true",
@@ -25,19 +72,27 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true", help="compact single-line output")
     a = ap.parse_args(argv)
 
-    try:
-        with open(a.bundle, "r", encoding="utf-8") as f:
-            bundle = json.load(f)
-    except (OSError, ValueError) as e:
-        print("cannot read bundle: %s" % e, file=sys.stderr)
+    if a.bundle and (a.registry or a.name or a.version):
+        print("give a bundle path OR --registry/--name, not both", file=sys.stderr)
+        return 2
+    if not a.bundle and not (a.registry and a.name):
+        print("need a bundle path, or --registry together with --name", file=sys.stderr)
         return 2
 
-    payload = bundle.get("payload")
-    if not isinstance(payload, dict):
-        print("bundle has no payload", file=sys.stderr)
-        return 2
+    if a.bundle:
+        bundle, err = load_bundle(a.bundle)
+        if err:
+            print(err, file=sys.stderr)
+            return 2
+    else:
+        from canari.consumer import default_store
+        store = a.store or default_store()
+        _path, bundle, err = find_bundle(store, a.registry, a.name, a.version)
+        if err:
+            print(err, file=sys.stderr)
+            return 2
 
-    receipt = receipt_from_payload(payload, bundle=bundle, policy=a.policy)
+    receipt = receipt_from_payload(bundle["payload"], bundle=bundle, policy=a.policy)
     out = registry_meta([receipt]) if a.meta else receipt
     if a.json:
         print(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
