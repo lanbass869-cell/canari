@@ -29,6 +29,20 @@ import time
 
 FORMAT = "canari-population/v1"
 
+# Where the project publishes its index and evidence. Overridable so a fork or a
+# mirror can serve the same shapes without patching code.
+PUBLISHED_INDEX = os.environ.get(
+    "CANARI_PUBLISHED_INDEX",
+    "https://lanbass869-cell.github.io/canari/population/all.jsonl.gz")
+PUBLISHED_EVIDENCE = os.environ.get(
+    "CANARI_PUBLISHED_EVIDENCE",
+    "https://raw.githubusercontent.com/lanbass869-cell/canari/main/dataset/attestations")
+
+
+def published_refs():
+    """The default (index, evidence) pair, so `--published` needs no arguments."""
+    return PUBLISHED_INDEX, PUBLISHED_EVIDENCE
+
 
 def _sha256_file(path):
     h = hashlib.sha256()

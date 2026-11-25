@@ -71,12 +71,24 @@ def main(argv=None):
     ap.add_argument("--evidence", help="directory or http(s) base URL holding the bundles a "
                                        "population row points at; the envelope is fetched and "
                                        "checked against the row before it is inlined")
+    ap.add_argument("--published", action="store_true",
+                    help="use the project's published index and evidence (overrides nothing; "
+                         "explicit --population/--evidence still win)")
     ap.add_argument("--policy", default="default",
                     help="gate policy label to record (default/strict/...)")
     ap.add_argument("--meta", action="store_true",
                     help="emit the server.json _meta block instead of a bare receipt")
     ap.add_argument("--json", action="store_true", help="compact single-line output")
     a = ap.parse_args(argv)
+
+    if a.published:
+        from canari.population import published_refs
+        if not (a.registry and a.name):
+            print("--published still needs --registry and --name", file=sys.stderr)
+            return 2
+        _idx, _ev = published_refs()
+        a.population = a.population or _idx
+        a.evidence = a.evidence or _ev
 
     if a.bundle and (a.registry or a.name or a.version):
         print("give a bundle path OR --registry/--name, not both", file=sys.stderr)
