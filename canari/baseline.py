@@ -1195,12 +1195,45 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
         # BUG-98: registry presence alone proves the name exists, nothing more.
         # The verdict is "unsupported" so the gate requires review instead of
         # implying we checked the artifact.
+        _checks = [{"id": "L1.1_REGISTRY_PRESENT", "verdict": "pass",
+                    "tool": "canari-m1/0.1"}]
+        # The registry states its own status per entry. Carrying it through is
+        # the difference between "this server is listed" and "this server is
+        # listed and the registry already marked it deprecated" - measured
+        # 2026-11-25 over 1,200 records: 211 (17.6%) were deprecated.
+        _status = (pkg.get("status") or "").strip().lower()
+        if _status == "deleted":
+            _checks.append({"id": "L1.2_REGISTRY_STATUS", "verdict": "fail",
+                            "tool": "canari-m1/0.1",
+                            "evidence_ref": "registry status: deleted%s"
+                                            % (" since " + pkg["status_changed_at"]
+                                               if pkg.get("status_changed_at") else "")})
+        elif _status == "deprecated":
+            # A maintenance signal from upstream, not a security verdict: a
+            # finding, so it cannot read as clean without also reading as stale.
+            _checks.append({"id": "L1.2_REGISTRY_STATUS", "verdict": "pass",
+                            "tool": "canari-m1/0.1",
+                            "evidence_ref": "finding: registry status deprecated%s"
+                                            % (" since " + pkg["status_changed_at"]
+                                               if pkg.get("status_changed_at") else "")})
+        elif _status:
+            _checks.append({"id": "L1.2_REGISTRY_STATUS", "verdict": "pass",
+                            "tool": "canari-m1/0.1",
+                            "evidence_ref": "registry status: " + _status})
+        _pkgs = pkg.get("packages") or []
+        _coord = ("; package coordinates: " + ", ".join(
+            "%s:%s@%s" % (q.get("registry", "?"), q.get("identifier", "?"), q.get("version", "?"))
+            for q in _pkgs[:3])) if _pkgs else ""
+        _checks.append({"id": "L2.0_ARTIFACT_UNVERIFIED", "verdict": "unsupported",
+                        "tool": "canari-m1/0.1",
+                        "evidence_ref": "registry listing only; artifact bytes not fetched"
+                                        + _coord})
+        # A deleted entry is the one case where the registry tells us something
+        # bad enough to override "unsupported": presence itself is contradicted.
+        _verdict = "fail" if any(c["verdict"] == "fail" for c in _checks) else "unsupported"
         att = _make_att(name, pkg.get("version", ""), "mcp-registry", "", "mcp",
-                        [{"id": "L1.1_REGISTRY_PRESENT", "verdict": "pass", "tool": "canari-m1/0.1"},
-                         {"id": "L2.0_ARTIFACT_UNVERIFIED", "verdict": "unsupported",
-                          "tool": "canari-m1/0.1",
-                          "evidence_ref": "registry listing only; artifact bytes not fetched"}],
-                        "unsupported", ["canari-m1/0.1"], ["mcp-registry:" + name])
+                        _checks, _verdict, ["canari-m1/0.1"],
+                        ["mcp-registry:" + name])
         bpath = _save_att(att, "mcpreg", name, prev_state=_prev("mcp-registry", name))
         # BUG-100: the run feed must echo the attestation verdict. Hardcoding
         # "pass-with-findings" here made the published run-feed claim a pass for

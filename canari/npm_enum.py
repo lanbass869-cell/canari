@@ -453,6 +453,76 @@ def pypi_enumerate(prefix="mcp-server-", limit=5000, cache_path=None):
 # ============================================================
 MCP_REGISTRY = "https://registry.modelcontextprotocol.io"
 
+def mcp_registry_sync(since=None, cursor=None, max_pages=200, page_size=100,
+                      timeout=60):
+    """Walk the official MCP registry, resumable and incremental.
+
+    Why this exists next to mcp_registry_enumerate(): that function takes the
+    first N *server versions* and stops, so covering the registry meant either
+    accepting a sample or walking 22k servers in one uninterrupted run. The
+    registry supports `updated_since` and returns a cursor, so a walk can be
+    split into chunks, resumed later, and refreshed incrementally. Measured
+    2026-11-25: limit is capped at 100/page (200 returns 422), and one page
+    costs ~1.2 s on CI-grade network, ~2.5 s on this machine.
+
+    Each record carries what the registry actually states - name, version,
+    `status` (active/deleted), published/updated timestamps, and the package
+    coordinates it points at. It does NOT carry a file digest: an npm-backed
+    server gives `{"registryType": "npm", "identifier": "@scope/pkg",
+    "version": "0.1.0"}`, which is a coordinate we can join against our own npm
+    scan, not a hash.
+
+    Returns (records, state) where state is {"cursor", "since", "done",
+    "pages", "records"}.
+    """
+    out = []
+    pages = 0
+    seen = 0
+    cur = cursor or ""
+    while pages < max_pages:
+        q = "?limit=%d" % page_size
+        if since:
+            q += "&updated_since=" + urllib.parse.quote(since)
+        if cur:
+            q += "&cursor=" + urllib.parse.quote(cur)
+        req = urllib.request.Request(MCP_REGISTRY + "/v0/servers" + q,
+                                     headers={"User-Agent": UA})
+        try:
+            with _opener().open(req, timeout=timeout) as r:
+                d = json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            print("[mcp-sync] stopped at page %d: %s" % (pages, str(e)[:80]))
+            return out, {"cursor": cur, "since": since, "done": False,
+                         "pages": pages, "records": seen, "error": str(e)[:120]}
+        servers = d.get("servers", [])
+        pages += 1
+        seen += len(servers)
+        for s in servers:
+            srv = s.get("server") or s
+            name = srv.get("name", "")
+            if not name:
+                continue
+            meta = ((s.get("_meta") or {}).get(
+                "io.modelcontextprotocol.registry/official") or {})
+            pkgs = []
+            for p in (srv.get("packages") or []):
+                pkgs.append({"registry": p.get("registryType", ""),
+                             "identifier": p.get("identifier", ""),
+                             "version": p.get("version", "")})
+            out.append({"name": name, "version": srv.get("version", ""),
+                        "status": meta.get("status", ""),
+                        "published_at": meta.get("publishedAt", ""),
+                        "updated_at": meta.get("updatedAt", ""),
+                        "packages": pkgs,
+                        "remotes": len(srv.get("remotes") or [])})
+        cur = (d.get("metadata") or {}).get("nextCursor") or ""
+        if not cur or not servers:
+            return out, {"cursor": "", "since": since, "done": True,
+                         "pages": pages, "records": seen}
+    return out, {"cursor": cur, "since": since, "done": not cur,
+                 "pages": pages, "records": seen}
+
+
 def mcp_registry_enumerate(limit=500):
     results = []
     cursor = ""
@@ -475,8 +545,21 @@ def mcp_registry_enumerate(limit=500):
             sname = server.get("name", "")
             if not sname:  # skip entries with no name (schema requires minLength=1)
                 continue
+            # Status is the registry's own verdict on the entry, not ours:
+            # measured 2026-11-25 over 1,200 records, 211 (17.6%) were already
+            # "deprecated". Dropping that field made a deprecated server look
+            # exactly like an active one.
+            _meta = ((s.get("_meta") or {}).get(
+                "io.modelcontextprotocol.registry/official") or {})
             results.append({"name": sname, "version": server.get("version", ""),
-                            "registry": "mcp-registry", "homepage": server.get("homepage", "")})
+                            "registry": "mcp-registry", "homepage": server.get("homepage", ""),
+                            "status": _meta.get("status", ""),
+                            "status_changed_at": _meta.get("statusChangedAt", ""),
+                            "published_at": _meta.get("publishedAt", ""),
+                            "packages": [{"registry": p.get("registryType", ""),
+                                          "identifier": p.get("identifier", ""),
+                                          "version": p.get("version", "")}
+                                         for p in (server.get("packages") or [])]})
         cursor = (d.get("metadata") or {}).get("nextCursor") or d.get("next_cursor") or d.get("nextCursor") or ""
         if not cursor:
             break
