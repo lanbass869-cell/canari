@@ -46,7 +46,12 @@ try:
         # CANARI_DSH_FULL=1 attests the entire dsh market index instead of the
         # tracked subset. Off by default: it is a coverage decision (one big
         # commit the first time), not something a routine run should flip.
-        dsh_full=os.environ.get("CANARI_DSH_FULL") == "1")
+        dsh_full=os.environ.get("CANARI_DSH_FULL") == "1",
+        # CANARI_PYPI_EXTRA=mcp-server-zoom,mcp-server-snowflake forces a scan
+        # of those exact projects, bypassing the (possibly stale) simple index.
+        # Body: comma or whitespace separated names.
+        pypi_extra=[n for n in os.environ.get("CANARI_PYPI_EXTRA", "")
+                    .replace(",", " ").split() if n])
     _log("deep: %d | metadata: npm=%d pypi=%d dsh=%d" % (
         result["deep_scan"]["total"],
         result["metadata_scan"]["npm"],

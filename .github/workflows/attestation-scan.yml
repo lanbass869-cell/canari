@@ -25,6 +25,10 @@ on:
         description: "Tiny limits, do not commit (pipeline smoke test)"
         type: boolean
         default: false
+      pypi_extra:
+        description: "Extra PyPI projects to scan by name (comma separated), bypassing the simple index"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -116,7 +120,16 @@ jobs:
           echo "CANARI_DSH_META=50"  >> "$GITHUB_ENV"
           echo "CANARI_MON_PROBE=1"  >> "$GITHUB_ENV"
 
+      - name: Targeted scan (named projects)
+        if: github.event_name == 'workflow_dispatch' && inputs.pypi_extra != ''
+        env:
+          CANARI_PYPI_EXTRA: ${{ inputs.pypi_extra }}
+        run: |
+          echo "targeted PyPI scan: $CANARI_PYPI_EXTRA"
+          python run_weekly.py
+
       - name: Scan
+        if: github.event_name != 'workflow_dispatch' || inputs.pypi_extra == ''
         run: python run_weekly.py
 
       - name: Publish dataset/ from the working store

@@ -33,6 +33,7 @@ from canari.signing import (generate_keypair, sign_attestation, export_public_ke
                             save_key_registry, load_key_registry, is_key_valid,
                             save_private_key, read_signed_payload, payload_digest,
                             facts_digest)
+from canari.npm_enum import pypi_by_names
 from canari.state import FileLock, StateStore
 from canari.dead_letter import DeadLetterLog
 from canari.npm_enum import (enumerate_top, fetch_packument, latest_version_info,
@@ -756,7 +757,7 @@ def _dsh_full_inventory(enrich_limit, tracked_names):
 
 def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
               signer=None, pub_key=None, out_dir=None, dsh_names=None,
-              dsh_inventory=None):
+              dsh_inventory=None, pypi_names=None):
     """Multi-registry scan: npm + PyPI + MCP Registry + dsh.so -> unified attestations + feed."""
     out_dir = out_dir or OUT_DIR
     att_dir = os.path.join(out_dir, "attestations")
@@ -990,11 +991,19 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
 
     # PyPI
     print("[multi] PyPI (%d)..." % pypi_limit)
-    try:
-        pypi_pkgs = pypi_enumerate(limit=pypi_limit, cache_path=os.path.join(out_dir, "cache", "pypi-simple.html"))
-    except Exception as _e:
-        print("[multi] PyPI enumerate failed:", str(_e)[:80])
-        pypi_pkgs = []
+    if pypi_names:
+        # Explicit list: skip the name-list layer entirely (see pypi_by_names).
+        try:
+            pypi_pkgs = pypi_by_names(list(pypi_names))
+        except Exception as _e:
+            print("[multi] PyPI named scan failed:", str(_e)[:80])
+            pypi_pkgs = []
+    else:
+        try:
+            pypi_pkgs = pypi_enumerate(limit=pypi_limit, cache_path=os.path.join(out_dir, "cache", "pypi-simple.html"))
+        except Exception as _e:
+            print("[multi] PyPI enumerate failed:", str(_e)[:80])
+            pypi_pkgs = []
     # Coverage is only as good as the name list it starts from. When PyPI
     # throttles, fetch_simple_index deliberately falls back to the cache; that
     # keeps the scan running but freezes the denominator (measured 2026-11-25:
@@ -1442,7 +1451,7 @@ def metadata_scan(registry="npm", limit=5000, out_dir=None):
 def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
                             pypi_meta=5000, dsh_meta=10000, dsh_refresh=None,
                             signer=None, pub_key=None, out_dir=None,
-                            dsh_full=False, dsh_enrich=750):
+                            dsh_full=False, dsh_enrich=750, pypi_extra=None):
     """Two-tier scan: deep attestation for top packages, metadata for all.
     
     Tier 1 (deep): download tarball + sha256 + signed attestation
@@ -1484,6 +1493,7 @@ def deep_scan_with_metadata(npm_deep=200, pypi_deep=100, npm_meta=5000,
     deep_result = run_multi(npm_limit=npm_deep, pypi_limit=pypi_deep,
                             registry_limit=100, dsh_limit=0,
                             dsh_names=dsh_names, dsh_inventory=dsh_inventory,
+                            pypi_names=pypi_extra,
                             signer=signer, pub_key=pub_key, out_dir=out_dir)
 
     # 2026-11-23: run_multi() owns its own StateStore and saves state.json when

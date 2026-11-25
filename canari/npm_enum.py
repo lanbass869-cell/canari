@@ -353,6 +353,48 @@ def _fetch_pypi_meta_bulk(names, workers=None):
         return list(pool.map(_fetch_one_pypi_meta, names))
 
 
+def pypi_by_names(names):
+    """Enumerate an explicit list of PyPI projects.
+
+    Exists because the enumerator's output is a *name list*, and a name list can
+    be stale or truncated: measured 2026-11-25, 27 of 637 mcp-server-* projects
+    were missing from our ledger, and the local index backing that list was 370
+    hours old. A targeted re-scan has to start from names we already know are
+    missing, not from whatever the cache happened to contain.
+
+    Returns the same shape pypi_enumerate produces, including `_json` so the
+    scan loop does not fetch the same document twice. A 404 is an `error` entry,
+    not a silent skip: a project that no longer exists is a fact about it.
+    """
+    results = []
+    for name in names:
+        name = (name or "").strip()
+        if not name:
+            continue
+        url = PYPI_JSON + "/" + urllib.parse.quote(name, safe="") + "/json"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with _opener().open(req, timeout=45) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            info = d.get("info", {})
+            dists = d.get("urls", [])
+            sha256 = ""
+            if dists:
+                sha256 = (dists[0].get("digests") or {}).get("sha256", "")
+            results.append({"name": name, "version": info.get("version", ""),
+                            "description": (info.get("summary") or "")[:200],
+                            "registry": "pypi", "artifact_sha256": sha256,
+                            "tarball": dists[0].get("url", "") if dists else "",
+                            "maintainers": [info.get("author", "")
+                                            or info.get("author_email", "")],
+                            "links": {"homepage": info.get("home_page") or ""},
+                            "_json": d})
+        except Exception as e:
+            results.append({"name": name, "registry": "pypi",
+                            "error": "pypi json: %s" % str(e)[:100]})
+    return results
+
+
 def pypi_enumerate(prefix="mcp-server-", limit=5000, cache_path=None):
     if limit <= 0:
         return []
