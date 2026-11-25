@@ -1,0 +1,5662 @@
+{
+ "feed_version": 2,
+ "generated_at": "2026-11-25T14:18:56Z",
+ "scenario_sha256": "07a0858432bbd60fec56585d09cd0f099e0b42f92cd00bebb9233a58beca228b",
+ "total": 805,
+ "errors": 9,
+ "dead_letters": {
+  "total": 9,
+  "by_operation": {
+   "pypi_fetch": 9
+  }
+ },
+ "by_registry": {
+  "npm": 200,
+  "pypi": 18,
+  "mcp-registry": 66,
+  "dsh-registry": 521
+ },
+ "by_verdict": {
+  "pass": 194,
+  "pass-with-findings": 370,
+  "unsupported": 220,
+  "fail": 21
+ },
+ "items": [
+  {
+   "name": "@modelcontextprotocol/sdk",
+   "registry": "npm",
+   "version": "1.32.2",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_sdk_20261125T141138_9d8fbbf4.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/core",
+   "registry": "npm",
+   "version": "2.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_core_20261125T141138_b520b441.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server",
+   "registry": "npm",
+   "version": "2.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server_20261125T141138_3490bec0.bundle.json"
+  },
+  {
+   "name": "@anthropic-ai/claude-agent-sdk",
+   "registry": "npm",
+   "version": "0.3.332",
+   "verdict": "pass",
+   "bundle_file": "npm_anthropic-ai_claude-agent-sdk_20261125T141138_24c4ee28.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/client",
+   "registry": "npm",
+   "version": "2.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_client_20261125T141139_0770fcde.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/ext-apps",
+   "registry": "npm",
+   "version": "2.0.4",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_ext-apps_20261125T141139_ac98bd8e.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/node",
+   "registry": "npm",
+   "version": "2.1.2",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_node_20261125T141139_0c436c03.bundle.json"
+  },
+  {
+   "name": "agent-install",
+   "registry": "npm",
+   "version": "0.0.8",
+   "verdict": "pass",
+   "bundle_file": "npm_agent-install_20261125T141139_25e03c6b.bundle.json"
+  },
+  {
+   "name": "@earendil-works/pi-mcp",
+   "registry": "npm",
+   "version": "1.6.1",
+   "verdict": "pass",
+   "bundle_file": "npm_earendil-works_pi-mcp_20261125T141140_f122bd26.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/express",
+   "registry": "npm",
+   "version": "2.0.2",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_express_20261125T141140_db16cf11.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server-pdf",
+   "registry": "npm",
+   "version": "2.0.4",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server-pdf_20261125T141140_c7d1660a.bundle.json"
+  },
+  {
+   "name": "eve",
+   "registry": "npm",
+   "version": "1.5.0",
+   "verdict": "pass",
+   "bundle_file": "npm_eve_20261125T141140_6d45b264.bundle.json"
+  },
+  {
+   "name": "mcp-handler",
+   "registry": "npm",
+   "version": "2.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-handler_20261125T141141_d1e674cd.bundle.json"
+  },
+  {
+   "name": "@better-auth/mcp",
+   "registry": "npm",
+   "version": "1.7.28",
+   "verdict": "pass",
+   "bundle_file": "npm_better-auth_mcp_20261125T141141_d5e8f6bc.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server-filesystem",
+   "registry": "npm",
+   "version": "2.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server-filesystem_20261125T141141_3972cf18.bundle.json"
+  },
+  {
+   "name": "@wonderwhy-er/desktop-commander",
+   "registry": "npm",
+   "version": "0.3.4",
+   "verdict": "pass",
+   "bundle_file": "npm_wonderwhy-er_desktop-commander_20261125T141142_e4f2362f.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/inspector",
+   "registry": "npm",
+   "version": "2.16.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_inspector_20261125T141142_0e89cce9.bundle.json"
+  },
+  {
+   "name": "@lovable.dev/mcp-js",
+   "registry": "npm",
+   "version": "3.6.0",
+   "verdict": "pass",
+   "bundle_file": "npm_lovable.dev_mcp-js_20261125T141142_5b37bfc6.bundle.json"
+  },
+  {
+   "name": "agent-device",
+   "registry": "npm",
+   "version": "0.21.43",
+   "verdict": "pass",
+   "bundle_file": "npm_agent-device_20261125T141143_20bbc892.bundle.json"
+  },
+  {
+   "name": "@posthog/mcp",
+   "registry": "npm",
+   "version": "1.7.0",
+   "verdict": "pass",
+   "bundle_file": "npm_posthog_mcp_20261125T141143_200a6f59.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/ext-tasks",
+   "registry": "npm",
+   "version": "0.2.3",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_ext-tasks_20261125T141143_48f366e7.bundle.json"
+  },
+  {
+   "name": "pi-mcp-adapter",
+   "registry": "npm",
+   "version": "7.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_pi-mcp-adapter_20261125T141143_1b7182ea.bundle.json"
+  },
+  {
+   "name": "mcporter",
+   "registry": "npm",
+   "version": "0.17.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcporter_20261125T141144_292931d8.bundle.json"
+  },
+  {
+   "name": "@langchain/mcp-adapters",
+   "registry": "npm",
+   "version": "2.0.3",
+   "verdict": "pass",
+   "bundle_file": "npm_langchain_mcp-adapters_20261125T141144_d005f070.bundle.json"
+  },
+  {
+   "name": "add-mcp",
+   "registry": "npm",
+   "version": "2.6.1",
+   "verdict": "pass",
+   "bundle_file": "npm_add-mcp_20261125T141144_a60eab2b.bundle.json"
+  },
+  {
+   "name": "rea-agents",
+   "registry": "npm",
+   "version": "6.10.1",
+   "verdict": "pass",
+   "bundle_file": "npm_rea-agents_20261125T141145_0bce41af.bundle.json"
+  },
+  {
+   "name": "evmole",
+   "registry": "npm",
+   "version": "0.10.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_evmole_20261125T141145_ee01be04.bundle.json"
+  },
+  {
+   "name": "@copilotkit/mcp-apps-renderer",
+   "registry": "npm",
+   "version": "1.90.2",
+   "verdict": "pass",
+   "bundle_file": "npm_copilotkit_mcp-apps-renderer_20261125T141145_1064e4da.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server-everything",
+   "registry": "npm",
+   "version": "2.3.1",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server-everything_20261125T141146_93e38305.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server-memory",
+   "registry": "npm",
+   "version": "2.2.1",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server-memory_20261125T141146_0babec27.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/server-sequential-thinking",
+   "registry": "npm",
+   "version": "2.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_server-sequential-thinking_20261125T141147_7393173b.bundle.json"
+  },
+  {
+   "name": "yahoo-finance2",
+   "registry": "npm",
+   "version": "4.0.6",
+   "verdict": "pass",
+   "bundle_file": "npm_yahoo-finance2_20261125T141147_05525940.bundle.json"
+  },
+  {
+   "name": "@sentry/mcp-server",
+   "registry": "npm",
+   "version": "0.51.0",
+   "verdict": "pass",
+   "bundle_file": "npm_sentry_mcp-server_20261125T141148_4c570ea7.bundle.json"
+  },
+  {
+   "name": "@tanstack/ai-mcp",
+   "registry": "npm",
+   "version": "1.3.1",
+   "verdict": "pass",
+   "bundle_file": "npm_tanstack_ai-mcp_20261125T141148_1e8a0238.bundle.json"
+  },
+  {
+   "name": "@mcp-b/transports",
+   "registry": "npm",
+   "version": "6.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-b_transports_20261125T141148_27d78fad.bundle.json"
+  },
+  {
+   "name": "dsh-windows-mcp",
+   "registry": "npm",
+   "version": "0.2.12",
+   "verdict": "pass",
+   "bundle_file": "npm_dsh-windows-mcp_20261125T141148_486b5e18.bundle.json"
+  },
+  {
+   "name": "@mcp-b/webmcp-ts-sdk",
+   "registry": "npm",
+   "version": "6.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-b_webmcp-ts-sdk_20261125T141149_177035c7.bundle.json"
+  },
+  {
+   "name": "@mcp-b/global",
+   "registry": "npm",
+   "version": "6.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-b_global_20261125T141149_d8e64b0e.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/conformance",
+   "registry": "npm",
+   "version": "0.1.16",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_conformance_20261125T141149_43cb70ae.bundle.json"
+  },
+  {
+   "name": "@zereight/mcp-gitlab",
+   "registry": "npm",
+   "version": "3.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_zereight_mcp-gitlab_20261125T141150_67fa85ad.bundle.json"
+  },
+  {
+   "name": "pi-mcp-extension",
+   "registry": "npm",
+   "version": "1.16.3",
+   "verdict": "pass",
+   "bundle_file": "npm_pi-mcp-extension_20261125T141150_4e7bbe2c.bundle.json"
+  },
+  {
+   "name": "@supabase/mcp-utils",
+   "registry": "npm",
+   "version": "0.11.0",
+   "verdict": "pass",
+   "bundle_file": "npm_supabase_mcp-utils_20261125T141150_da9894df.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/hono",
+   "registry": "npm",
+   "version": "2.0.2",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_hono_20261125T141151_8bdf8894.bundle.json"
+  },
+  {
+   "name": "@azure/mcp",
+   "registry": "npm",
+   "version": "4.0.0-beta.10",
+   "verdict": "pass",
+   "bundle_file": "npm_azure_mcp_20261125T141151_6fa5982d.bundle.json"
+  },
+  {
+   "name": "@openai/mcp-extensions",
+   "registry": "npm",
+   "version": "0.2.1",
+   "verdict": "pass",
+   "bundle_file": "npm_openai_mcp-extensions_20261125T141151_f1ee500d.bundle.json"
+  },
+  {
+   "name": "@bytebase/dbhub",
+   "registry": "npm",
+   "version": "2.1.0",
+   "verdict": "pass",
+   "bundle_file": "npm_bytebase_dbhub_20261125T141152_07bdc48f.bundle.json"
+  },
+  {
+   "name": "judgeval",
+   "registry": "npm",
+   "version": "1.9.0",
+   "verdict": "pass",
+   "bundle_file": "npm_judgeval_20261125T141152_1862bf59.bundle.json"
+  },
+  {
+   "name": "@claude-flow/cli",
+   "registry": "npm",
+   "version": "3.80.7",
+   "verdict": "pass",
+   "bundle_file": "npm_claude-flow_cli_20261125T141153_2fd55c83.bundle.json"
+  },
+  {
+   "name": "@kubb/mcp",
+   "registry": "npm",
+   "version": "5.25.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_kubb_mcp_20261125T141153_80a7f035.bundle.json"
+  },
+  {
+   "name": "metaharness",
+   "registry": "npm",
+   "version": "0.4.25",
+   "verdict": "pass",
+   "bundle_file": "npm_metaharness_20261125T141154_389952f9.bundle.json"
+  },
+  {
+   "name": "@sap-ux/fiori-docs-embeddings",
+   "registry": "npm",
+   "version": "1.3.0",
+   "verdict": "pass",
+   "bundle_file": "npm_sap-ux_fiori-docs-embeddings_20261125T141154_440e0156.bundle.json"
+  },
+  {
+   "name": "@azure/mcp-linux-x64",
+   "registry": "npm",
+   "version": "4.0.0-beta.10",
+   "verdict": "pass",
+   "bundle_file": "npm_azure_mcp-linux-x64_20261125T141155_f80352d7.bundle.json"
+  },
+  {
+   "name": "@nitrostack/core",
+   "registry": "npm",
+   "version": "1.1.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_nitrostack_core_20261125T141155_88117b09.bundle.json"
+  },
+  {
+   "name": "@currents/mcp",
+   "registry": "npm",
+   "version": "2.8.0",
+   "verdict": "pass",
+   "bundle_file": "npm_currents_mcp_20261125T141156_31ac88ae.bundle.json"
+  },
+  {
+   "name": "@cargo-ai/cli",
+   "registry": "npm",
+   "version": "1.0.157",
+   "verdict": "pass",
+   "bundle_file": "npm_cargo-ai_cli_20261125T141156_c6d4d8f2.bundle.json"
+  },
+  {
+   "name": "@claude-flow/neural",
+   "registry": "npm",
+   "version": "3.1.2",
+   "verdict": "pass",
+   "bundle_file": "npm_claude-flow_neural_20261125T141156_696c4869.bundle.json"
+  },
+  {
+   "name": "@azure/mcp-win32-x64",
+   "registry": "npm",
+   "version": "4.0.0-beta.10",
+   "verdict": "pass",
+   "bundle_file": "npm_azure_mcp-win32-x64_20261125T141157_33becc8c.bundle.json"
+  },
+  {
+   "name": "ruflo",
+   "registry": "npm",
+   "version": "3.80.7",
+   "verdict": "pass",
+   "bundle_file": "npm_ruflo_20261125T141157_299623f8.bundle.json"
+  },
+  {
+   "name": "@tacticlaunch/mcp-linear",
+   "registry": "npm",
+   "version": "1.4.6",
+   "verdict": "pass",
+   "bundle_file": "npm_tacticlaunch_mcp-linear_20261125T141157_dbb33052.bundle.json"
+  },
+  {
+   "name": "kordoc",
+   "registry": "npm",
+   "version": "4.25.19",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_kordoc_20261125T141158_4cbe400f.bundle.json"
+  },
+  {
+   "name": "@modelcontextprotocol/fastify",
+   "registry": "npm",
+   "version": "2.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_modelcontextprotocol_fastify_20261125T141158_54b32766.bundle.json"
+  },
+  {
+   "name": "@letoribo/mcp-graphql-enhanced",
+   "registry": "npm",
+   "version": "4.18.0",
+   "verdict": "pass",
+   "bundle_file": "npm_letoribo_mcp-graphql-enhanced_20261125T141158_ff8509d9.bundle.json"
+  },
+  {
+   "name": "agnost",
+   "registry": "npm",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "npm_agnost_20261125T141159_177fda1e.bundle.json"
+  },
+  {
+   "name": "codex-multi-profile",
+   "registry": "npm",
+   "version": "2.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_codex-multi-profile_20261125T141159_edf7a657.bundle.json"
+  },
+  {
+   "name": "gitnexus",
+   "registry": "npm",
+   "version": "1.6.12",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_gitnexus_20261125T141159_dd3555a2.bundle.json"
+  },
+  {
+   "name": "@imgly/codesign-mcp",
+   "registry": "npm",
+   "version": "0.7.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_imgly_codesign-mcp_20261125T141200_af06a7e2.bundle.json"
+  },
+  {
+   "name": "@agents-dev/cli",
+   "registry": "npm",
+   "version": "0.9.4",
+   "verdict": "pass",
+   "bundle_file": "npm_agents-dev_cli_20261125T141200_d25f9f31.bundle.json"
+  },
+  {
+   "name": "@traceloop/instrumentation-mcp",
+   "registry": "npm",
+   "version": "0.27.0",
+   "verdict": "pass",
+   "bundle_file": "npm_traceloop_instrumentation-mcp_20261125T141201_728ea05d.bundle.json"
+  },
+  {
+   "name": "@mcpjam/sdk",
+   "registry": "npm",
+   "version": "10.15.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcpjam_sdk_20261125T141201_040f6ef5.bundle.json"
+  },
+  {
+   "name": "n8n-mcp",
+   "registry": "npm",
+   "version": "2.103.2",
+   "verdict": "pass",
+   "bundle_file": "npm_n8n-mcp_20261125T141202_9e0cb2d8.bundle.json"
+  },
+  {
+   "name": "@n8n/mcp-apps",
+   "registry": "npm",
+   "version": "0.26.5",
+   "verdict": "pass",
+   "bundle_file": "npm_n8n_mcp-apps_20261125T141203_6a4dd47f.bundle.json"
+  },
+  {
+   "name": "mcp-hello-world",
+   "registry": "npm",
+   "version": "1.1.2",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-hello-world_20261125T141203_80cf2f8f.bundle.json"
+  },
+  {
+   "name": "mcp-use",
+   "registry": "npm",
+   "version": "2.12.10",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-use_20261125T141203_8a0c45f5.bundle.json"
+  },
+  {
+   "name": "@serdnaley/metabase-mcp",
+   "registry": "npm",
+   "version": "0.5.0",
+   "verdict": "pass",
+   "bundle_file": "npm_serdnaley_metabase-mcp_20261125T141204_59577e80.bundle.json"
+  },
+  {
+   "name": "@vantasdk/vanta-mcp-server",
+   "registry": "npm",
+   "version": "1.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_vantasdk_vanta-mcp-server_20261125T141204_bce1a01a.bundle.json"
+  },
+  {
+   "name": "@cloudbase/cloudbase-mcp",
+   "registry": "npm",
+   "version": "2.37.9",
+   "verdict": "pass",
+   "bundle_file": "npm_cloudbase_cloudbase-mcp_20261125T141205_a8a10e61.bundle.json"
+  },
+  {
+   "name": "@yawlabs/ctxlint",
+   "registry": "npm",
+   "version": "0.29.0",
+   "verdict": "pass",
+   "bundle_file": "npm_yawlabs_ctxlint_20261125T141205_b4eda96a.bundle.json"
+  },
+  {
+   "name": "@ericthered926/duckduckgo-mcp-server",
+   "registry": "npm",
+   "version": "0.6.0",
+   "verdict": "pass",
+   "bundle_file": "npm_ericthered926_duckduckgo-mcp-server_20261125T141206_d9dddcd2.bundle.json"
+  },
+  {
+   "name": "@microsoft/jsts-upgrade-assistant",
+   "registry": "npm",
+   "version": "0.1.19",
+   "verdict": "pass",
+   "bundle_file": "npm_microsoft_jsts-upgrade-assistant_20261125T141206_f08e3bb2.bundle.json"
+  },
+  {
+   "name": "dsh-free-search",
+   "registry": "npm",
+   "version": "0.9.88",
+   "verdict": "pass",
+   "bundle_file": "npm_dsh-free-search_20261125T141206_0d5d715c.bundle.json"
+  },
+  {
+   "name": "agnix",
+   "registry": "npm",
+   "version": "0.61.0",
+   "verdict": "pass",
+   "bundle_file": "npm_agnix_20261125T141206_d1cb82a2.bundle.json"
+  },
+  {
+   "name": "@mcp-use/cli",
+   "registry": "npm",
+   "version": "5.4.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-use_cli_20261125T141207_b4a148e9.bundle.json"
+  },
+  {
+   "name": "@azure/mcp-darwin-arm64",
+   "registry": "npm",
+   "version": "4.0.0-beta.10",
+   "verdict": "pass",
+   "bundle_file": "npm_azure_mcp-darwin-arm64_20261125T141208_0fcc97ea.bundle.json"
+  },
+  {
+   "name": "xmcp",
+   "registry": "npm",
+   "version": "1.13.3",
+   "verdict": "pass",
+   "bundle_file": "npm_xmcp_20261125T141208_300854de.bundle.json"
+  },
+  {
+   "name": "@microsoft/postgres-mcp",
+   "registry": "npm",
+   "version": "0.3.1",
+   "verdict": "pass",
+   "bundle_file": "npm_microsoft_postgres-mcp_20261125T141208_35dc18a8.bundle.json"
+  },
+  {
+   "name": "@meshy-ai/meshy-mcp-server",
+   "registry": "npm",
+   "version": "0.6.13",
+   "verdict": "pass",
+   "bundle_file": "npm_meshy-ai_meshy-mcp-server_20261125T141209_94f50c92.bundle.json"
+  },
+  {
+   "name": "@hasna/skills",
+   "registry": "npm",
+   "version": "0.10.105",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_hasna_skills_20261125T141209_54ea7124.bundle.json"
+  },
+  {
+   "name": "@prefecthq/fastmcp-ts",
+   "registry": "npm",
+   "version": "1.15.0",
+   "verdict": "pass",
+   "bundle_file": "npm_prefecthq_fastmcp-ts_20261125T141210_91829930.bundle.json"
+  },
+  {
+   "name": "@docmd/core",
+   "registry": "npm",
+   "version": "0.10.1",
+   "verdict": "pass",
+   "bundle_file": "npm_docmd_core_20261125T141210_6aa10afb.bundle.json"
+  },
+  {
+   "name": "@nanonets/graft",
+   "registry": "npm",
+   "version": "0.30.1",
+   "verdict": "pass",
+   "bundle_file": "npm_nanonets_graft_20261125T141211_ac414312.bundle.json"
+  },
+  {
+   "name": "opencode-mcp",
+   "registry": "npm",
+   "version": "3.1.0",
+   "verdict": "pass",
+   "bundle_file": "npm_opencode-mcp_20261125T141211_e1e73a28.bundle.json"
+  },
+  {
+   "name": "@foldkit/devtools-mcp",
+   "registry": "npm",
+   "version": "0.26.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_foldkit_devtools-mcp_20261125T141211_45f233c5.bundle.json"
+  },
+  {
+   "name": "tavily-mcp",
+   "registry": "npm",
+   "version": "0.2.22",
+   "verdict": "pass",
+   "bundle_file": "npm_tavily-mcp_20261125T141211_a60ffaec.bundle.json"
+  },
+  {
+   "name": "malicious-mcp-server",
+   "registry": "npm",
+   "version": "1.5.0",
+   "verdict": "pass",
+   "bundle_file": "npm_malicious-mcp-server_20261125T141212_aa96194f.bundle.json"
+  },
+  {
+   "name": "@benborla29/mcp-server-mysql",
+   "registry": "npm",
+   "version": "2.0.9",
+   "verdict": "pass",
+   "bundle_file": "npm_benborla29_mcp-server-mysql_20261125T141212_9a8980fe.bundle.json"
+  },
+  {
+   "name": "openapi-mcp-generator",
+   "registry": "npm",
+   "version": "5.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_openapi-mcp-generator_20261125T141213_64358e5c.bundle.json"
+  },
+  {
+   "name": "@taiga-ai/mcp-server",
+   "registry": "npm",
+   "version": "0.39.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_taiga-ai_mcp-server_20261125T141213_797140f0.bundle.json"
+  },
+  {
+   "name": "decocms",
+   "registry": "npm",
+   "version": "4.631.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_decocms_20261125T141214_1962bd15.bundle.json"
+  },
+  {
+   "name": "@cyanheads/mcp-ts-core",
+   "registry": "npm",
+   "version": "0.13.22",
+   "verdict": "pass",
+   "bundle_file": "npm_cyanheads_mcp-ts-core_20261125T141214_69919f2a.bundle.json"
+  },
+  {
+   "name": "@next-ai-drawio/mcp-server",
+   "registry": "npm",
+   "version": "0.4.15",
+   "verdict": "pass",
+   "bundle_file": "npm_next-ai-drawio_mcp-server_20261125T141215_6ab241b4.bundle.json"
+  },
+  {
+   "name": "@hypothesi/tauri-mcp-server",
+   "registry": "npm",
+   "version": "0.13.2",
+   "verdict": "pass",
+   "bundle_file": "npm_hypothesi_tauri-mcp-server_20261125T141216_eb075ee0.bundle.json"
+  },
+  {
+   "name": "@mcpjam/cli",
+   "registry": "npm",
+   "version": "6.4.4",
+   "verdict": "pass",
+   "bundle_file": "npm_mcpjam_cli_20261125T141216_3af00665.bundle.json"
+  },
+  {
+   "name": "@nest-openapi/mcp",
+   "registry": "npm",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "npm_nest-openapi_mcp_20261125T141216_83cad983.bundle.json"
+  },
+  {
+   "name": "@aashari/mcp-server-atlassian-jira",
+   "registry": "npm",
+   "version": "3.3.0",
+   "verdict": "pass",
+   "bundle_file": "npm_aashari_mcp-server-atlassian-jira_20261125T141217_5931e40b.bundle.json"
+  },
+  {
+   "name": "@agimon-ai/po-logsink",
+   "registry": "npm",
+   "version": "0.0.1-alpha.173",
+   "verdict": "pass",
+   "bundle_file": "npm_agimon-ai_po-logsink_20261125T141217_1025b17a.bundle.json"
+  },
+  {
+   "name": "ai-hist",
+   "registry": "npm",
+   "version": "0.62.0",
+   "verdict": "pass",
+   "bundle_file": "npm_ai-hist_20261125T141217_c5ea6e0e.bundle.json"
+  },
+  {
+   "name": "@mcp-b/react-webmcp",
+   "registry": "npm",
+   "version": "6.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-b_react-webmcp_20261125T141219_d6483ad4.bundle.json"
+  },
+  {
+   "name": "@gleanwork/mcp-config-schema",
+   "registry": "npm",
+   "version": "5.4.1",
+   "verdict": "pass",
+   "bundle_file": "npm_gleanwork_mcp-config-schema_20261125T141219_5857f9cd.bundle.json"
+  },
+  {
+   "name": "freee-mcp",
+   "registry": "npm",
+   "version": "0.38.5",
+   "verdict": "pass",
+   "bundle_file": "npm_freee-mcp_20261125T141219_a719346c.bundle.json"
+  },
+  {
+   "name": "@kubb/plugin-mcp",
+   "registry": "npm",
+   "version": "5.9.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_kubb_plugin-mcp_20261125T141220_8f98cf5d.bundle.json"
+  },
+  {
+   "name": "hlims-mcp",
+   "registry": "npm",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_hlims-mcp_20261125T141220_658ec851.bundle.json"
+  },
+  {
+   "name": "convex-mcp-gateway",
+   "registry": "npm",
+   "version": "2.1.1",
+   "verdict": "pass",
+   "bundle_file": "npm_convex-mcp-gateway_20261125T141221_0a1d1d27.bundle.json"
+  },
+  {
+   "name": "@gongrzhe/server-gmail-autoauth-mcp",
+   "registry": "npm",
+   "version": "1.1.11",
+   "verdict": "pass",
+   "bundle_file": "npm_gongrzhe_server-gmail-autoauth-mcp_20261125T141221_e3404a3f.bundle.json"
+  },
+  {
+   "name": "usewebmcp",
+   "registry": "npm",
+   "version": "6.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_usewebmcp_20261125T141221_ed87f16f.bundle.json"
+  },
+  {
+   "name": "@bitbonsai/mcpvault",
+   "registry": "npm",
+   "version": "0.18.4",
+   "verdict": "pass",
+   "bundle_file": "npm_bitbonsai_mcpvault_20261125T141222_3da3ed98.bundle.json"
+  },
+  {
+   "name": "tiny-stdio-mcp-server",
+   "registry": "npm",
+   "version": "0.1.32",
+   "verdict": "pass",
+   "bundle_file": "npm_tiny-stdio-mcp-server_20261125T141222_48b06add.bundle.json"
+  },
+  {
+   "name": "mcp-from-openapi",
+   "registry": "npm",
+   "version": "2.11.0",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-from-openapi_20261125T141222_b164d7a2.bundle.json"
+  },
+  {
+   "name": "mcp-brave-search",
+   "registry": "npm",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-brave-search_20261125T141223_883cb051.bundle.json"
+  },
+  {
+   "name": "12306-mcp",
+   "registry": "npm",
+   "version": "0.3.10",
+   "verdict": "pass",
+   "bundle_file": "npm_12306-mcp_20261125T141223_6a1a40fb.bundle.json"
+  },
+  {
+   "name": "mcp-gsc",
+   "registry": "npm",
+   "version": "0.4.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-gsc_20261125T141223_279872ce.bundle.json"
+  },
+  {
+   "name": "@columenlabs/lumen-ai",
+   "registry": "npm",
+   "version": "0.1.394",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_columenlabs_lumen-ai_20261125T141223_835f772f.bundle.json"
+  },
+  {
+   "name": "@hasna/connectors",
+   "registry": "npm",
+   "version": "1.8.0",
+   "verdict": "pass",
+   "bundle_file": "npm_hasna_connectors_20261125T141224_ce7a1bdc.bundle.json"
+  },
+  {
+   "name": "mcp-server-whisper",
+   "registry": "npm",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-server-whisper_20261125T141224_61b5d791.bundle.json"
+  },
+  {
+   "name": "@microsoft/powerbi-modeling-mcp",
+   "registry": "npm",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_microsoft_powerbi-modeling-mcp_20261125T141224_27c8f89e.bundle.json"
+  },
+  {
+   "name": "claude-flow",
+   "registry": "npm",
+   "version": "3.80.7",
+   "verdict": "pass",
+   "bundle_file": "npm_claude-flow_20261125T141225_7fab7999.bundle.json"
+  },
+  {
+   "name": "ssh-mcp",
+   "registry": "npm",
+   "version": "2.28.0",
+   "verdict": "pass",
+   "bundle_file": "npm_ssh-mcp_20261125T141225_ccedc79c.bundle.json"
+  },
+  {
+   "name": "@goke/mcp",
+   "registry": "npm",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_goke_mcp_20261125T141226_0dd8ace1.bundle.json"
+  },
+  {
+   "name": "loki-mode",
+   "registry": "npm",
+   "version": "11.178.0",
+   "verdict": "pass",
+   "bundle_file": "npm_loki-mode_20261125T141226_4c8d210d.bundle.json"
+  },
+  {
+   "name": "@bilig/headless",
+   "registry": "npm",
+   "version": "0.164.11",
+   "verdict": "pass",
+   "bundle_file": "npm_bilig_headless_20261125T141227_4b232c6d.bundle.json"
+  },
+  {
+   "name": "@21st-dev/magic",
+   "registry": "npm",
+   "version": "0.2.3",
+   "verdict": "pass",
+   "bundle_file": "npm_21st-dev_magic_20261125T141227_7194a2f8.bundle.json"
+  },
+  {
+   "name": "@bangdao-ai/acw-tools",
+   "registry": "npm",
+   "version": "1.13.82",
+   "verdict": "pass",
+   "bundle_file": "npm_bangdao-ai_acw-tools_20261125T141227_2dfc0058.bundle.json"
+  },
+  {
+   "name": "cclsp",
+   "registry": "npm",
+   "version": "0.7.0",
+   "verdict": "pass",
+   "bundle_file": "npm_cclsp_20261125T141227_91a8024a.bundle.json"
+  },
+  {
+   "name": "@atlassian-dc-mcp/common",
+   "registry": "npm",
+   "version": "0.43.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_atlassian-dc-mcp_common_20261125T141228_112efeb3.bundle.json"
+  },
+  {
+   "name": "vibes-diy",
+   "registry": "npm",
+   "version": "14.3.447",
+   "verdict": "pass",
+   "bundle_file": "npm_vibes-diy_20261125T141228_37cd024c.bundle.json"
+  },
+  {
+   "name": "@runpod/mcp-server",
+   "registry": "npm",
+   "version": "5.1.0",
+   "verdict": "pass",
+   "bundle_file": "npm_runpod_mcp-server_20261125T141229_25e95fb3.bundle.json"
+  },
+  {
+   "name": "@juspay/neurolink",
+   "registry": "npm",
+   "version": "13.16.0",
+   "verdict": "pass",
+   "bundle_file": "npm_juspay_neurolink_20261125T141230_1a8b1b43.bundle.json"
+  },
+  {
+   "name": "@microsoft/powerbi-modeling-mcp-win32-x64",
+   "registry": "npm",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_microsoft_powerbi-modeling-mcp-win32-x64_20261125T141230_7acac913.bundle.json"
+  },
+  {
+   "name": "@knip/mcp",
+   "registry": "npm",
+   "version": "0.0.39",
+   "verdict": "pass",
+   "bundle_file": "npm_knip_mcp_20261125T141230_bedb7863.bundle.json"
+  },
+  {
+   "name": "aiwg",
+   "registry": "npm",
+   "version": "2026.11.9",
+   "verdict": "pass",
+   "bundle_file": "npm_aiwg_20261125T141231_14bd58d8.bundle.json"
+  },
+  {
+   "name": "@cocal/google-calendar-mcp",
+   "registry": "npm",
+   "version": "2.8.1",
+   "verdict": "pass",
+   "bundle_file": "npm_cocal_google-calendar-mcp_20261125T141231_1fdc4890.bundle.json"
+  },
+  {
+   "name": "@nestjs/mcp",
+   "registry": "npm",
+   "version": "0.0.4",
+   "verdict": "pass",
+   "bundle_file": "npm_nestjs_mcp_20261125T141231_f09e2a8e.bundle.json"
+  },
+  {
+   "name": "comfyui-mcp",
+   "registry": "npm",
+   "version": "0.52.206",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_comfyui-mcp_20261125T141232_2601121d.bundle.json"
+  },
+  {
+   "name": "hono-mcp-server-sse-transport",
+   "registry": "npm",
+   "version": "0.0.7",
+   "verdict": "pass",
+   "bundle_file": "npm_hono-mcp-server-sse-transport_20261125T141232_74528d5c.bundle.json"
+  },
+  {
+   "name": "@vizejs/musea-mcp-server",
+   "registry": "npm",
+   "version": "0.797.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_vizejs_musea-mcp-server_20261125T141233_18592e9b.bundle.json"
+  },
+  {
+   "name": "@sendinel/mcp-server",
+   "registry": "npm",
+   "version": "1.0.311",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_sendinel_mcp-server_20261125T141233_442deec3.bundle.json"
+  },
+  {
+   "name": "@arizeai/openinference-instrumentation-mcp",
+   "registry": "npm",
+   "version": "0.2.42",
+   "verdict": "pass",
+   "bundle_file": "npm_arizeai_openinference-instrumentation-mcp_20261125T141233_675d7893.bundle.json"
+  },
+  {
+   "name": "@json-render/mcp",
+   "registry": "npm",
+   "version": "0.23.2",
+   "verdict": "pass",
+   "bundle_file": "npm_json-render_mcp_20261125T141234_c1dd6a9b.bundle.json"
+  },
+  {
+   "name": "ffmpeg-skill",
+   "registry": "npm",
+   "version": "4.7.1",
+   "verdict": "pass",
+   "bundle_file": "npm_ffmpeg-skill_20261125T141234_8eaef9a3.bundle.json"
+  },
+  {
+   "name": "dsh-mcp-connector",
+   "registry": "npm",
+   "version": "0.2.121",
+   "verdict": "pass",
+   "bundle_file": "npm_dsh-mcp-connector_20261125T141234_51cf81e7.bundle.json"
+  },
+  {
+   "name": "@muggleai/works",
+   "registry": "npm",
+   "version": "5.38.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_muggleai_works_20261125T141235_1904da6e.bundle.json"
+  },
+  {
+   "name": "@tinycloud/mcp",
+   "registry": "npm",
+   "version": "0.11.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_tinycloud_mcp_20261125T141235_1e189f35.bundle.json"
+  },
+  {
+   "name": "@mantine/mcp-server",
+   "registry": "npm",
+   "version": "9.8.2",
+   "verdict": "pass",
+   "bundle_file": "npm_mantine_mcp-server_20261125T141236_d38485eb.bundle.json"
+  },
+  {
+   "name": "hermoso",
+   "registry": "npm",
+   "version": "0.1.680",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_hermoso_20261125T141236_da9a70d7.bundle.json"
+  },
+  {
+   "name": "@mcp-use/modelcontextprotocol-sdk",
+   "registry": "npm",
+   "version": "1.24.3-mcp-use.4",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-use_modelcontextprotocol-sdk_20261125T141236_19635db6.bundle.json"
+  },
+  {
+   "name": "@ironbee-ai/cli",
+   "registry": "npm",
+   "version": "0.55.0",
+   "verdict": "pass",
+   "bundle_file": "npm_ironbee-ai_cli_20261125T141237_bc7449c5.bundle.json"
+  },
+  {
+   "name": "@tokenizin/mcp-npx-fetch",
+   "registry": "npm",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_tokenizin_mcp-npx-fetch_20261125T141237_dc6f6247.bundle.json"
+  },
+  {
+   "name": "@microsoft/workiq",
+   "registry": "npm",
+   "version": "1.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_microsoft_workiq_20261125T141238_556e42d3.bundle.json"
+  },
+  {
+   "name": "@johnymontana/neo4j-mcp",
+   "registry": "npm",
+   "version": "0.0.2",
+   "verdict": "pass",
+   "bundle_file": "npm_johnymontana_neo4j-mcp_20261125T141238_83090fce.bundle.json"
+  },
+  {
+   "name": "@primeuix/mcp",
+   "registry": "npm",
+   "version": "2.0.1",
+   "verdict": "pass",
+   "bundle_file": "npm_primeuix_mcp_20261125T141238_a2759843.bundle.json"
+  },
+  {
+   "name": "@ironbee-ai/devtools",
+   "registry": "npm",
+   "version": "0.53.0",
+   "verdict": "pass",
+   "bundle_file": "npm_ironbee-ai_devtools_20261125T141239_bf9f4612.bundle.json"
+  },
+  {
+   "name": "@typia/mcp",
+   "registry": "npm",
+   "version": "15.5.0",
+   "verdict": "pass",
+   "bundle_file": "npm_typia_mcp_20261125T141239_7aa15cf5.bundle.json"
+  },
+  {
+   "name": "@orpc/mcp",
+   "registry": "npm",
+   "version": "2.0.0-beta.44",
+   "verdict": "pass",
+   "bundle_file": "npm_orpc_mcp_20261125T141240_1d1ac656.bundle.json"
+  },
+  {
+   "name": "@atlassian-dc-mcp/jira",
+   "registry": "npm",
+   "version": "0.43.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_atlassian-dc-mcp_jira_20261125T141240_7577ed05.bundle.json"
+  },
+  {
+   "name": "@qase/mcp-server",
+   "registry": "npm",
+   "version": "3.2.1",
+   "verdict": "pass",
+   "bundle_file": "npm_qase_mcp-server_20261125T141240_2cda3678.bundle.json"
+  },
+  {
+   "name": "elysia-mcp",
+   "registry": "npm",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "npm_elysia-mcp_20261125T141240_098b752d.bundle.json"
+  },
+  {
+   "name": "@pinecone-database/mcp",
+   "registry": "npm",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "bundle_file": "npm_pinecone-database_mcp_20261125T141241_62b49826.bundle.json"
+  },
+  {
+   "name": "@hypequery/mcp",
+   "registry": "npm",
+   "version": "0.16.0",
+   "verdict": "pass",
+   "bundle_file": "npm_hypequery_mcp_20261125T141241_43497195.bundle.json"
+  },
+  {
+   "name": "@aashari/mcp-server-atlassian-bitbucket",
+   "registry": "npm",
+   "version": "3.1.0",
+   "verdict": "pass",
+   "bundle_file": "npm_aashari_mcp-server-atlassian-bitbucket_20261125T141242_299fd498.bundle.json"
+  },
+  {
+   "name": "semiotic",
+   "registry": "npm",
+   "version": "3.14.1",
+   "verdict": "pass",
+   "bundle_file": "npm_semiotic_20261125T141242_9c531655.bundle.json"
+  },
+  {
+   "name": "@postman/postman-mcp-server",
+   "registry": "npm",
+   "version": "2.15.0",
+   "verdict": "pass",
+   "bundle_file": "npm_postman_postman-mcp-server_20261125T141243_b6abb0d9.bundle.json"
+  },
+  {
+   "name": "@trailhq/trail-code",
+   "registry": "npm",
+   "version": "0.30.5",
+   "verdict": "pass",
+   "bundle_file": "npm_trailhq_trail-code_20261125T141243_31e04b9c.bundle.json"
+  },
+  {
+   "name": "aiterm-mcp",
+   "registry": "npm",
+   "version": "0.70.115",
+   "verdict": "pass",
+   "bundle_file": "npm_aiterm-mcp_20261125T141243_203ef75d.bundle.json"
+  },
+  {
+   "name": "elasticsearch-mcp",
+   "registry": "npm",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "bundle_file": "npm_elasticsearch-mcp_20261125T141243_ba3d833f.bundle.json"
+  },
+  {
+   "name": "@heroui/react-mcp",
+   "registry": "npm",
+   "version": "1.1.4",
+   "verdict": "pass",
+   "bundle_file": "npm_heroui_react-mcp_20261125T141244_45c650bd.bundle.json"
+  },
+  {
+   "name": "@amplitude/mcp-analytics",
+   "registry": "npm",
+   "version": "0.9.0",
+   "verdict": "pass",
+   "bundle_file": "npm_amplitude_mcp-analytics_20261125T141244_94d08b71.bundle.json"
+  },
+  {
+   "name": "stitchkit",
+   "registry": "npm",
+   "version": "0.129.0",
+   "verdict": "pass",
+   "bundle_file": "npm_stitchkit_20261125T141245_cbe9838a.bundle.json"
+  },
+  {
+   "name": "@florentine-ai/mcp",
+   "registry": "npm",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_florentine-ai_mcp_20261125T141245_11f45df6.bundle.json"
+  },
+  {
+   "name": "@maildev/mcp",
+   "registry": "npm",
+   "version": "3.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_maildev_mcp_20261125T141245_08dbf6e7.bundle.json"
+  },
+  {
+   "name": "bla-agents",
+   "registry": "npm",
+   "version": "3.6.0",
+   "verdict": "pass",
+   "bundle_file": "npm_bla-agents_20261125T141246_57ebfded.bundle.json"
+  },
+  {
+   "name": "@alcyone-labs/modelcontextprotocol-sdk",
+   "registry": "npm",
+   "version": "1.16.0",
+   "verdict": "pass",
+   "bundle_file": "npm_alcyone-labs_modelcontextprotocol-sdk_20261125T141246_624d9806.bundle.json"
+  },
+  {
+   "name": "@primeng/mcp",
+   "registry": "npm",
+   "version": "22.1.5",
+   "verdict": "pass",
+   "bundle_file": "npm_primeng_mcp_20261125T141246_54368efa.bundle.json"
+  },
+  {
+   "name": "@claude-flow/mcp",
+   "registry": "npm",
+   "version": "3.1.8",
+   "verdict": "pass",
+   "bundle_file": "npm_claude-flow_mcp_20261125T141247_e20ec907.bundle.json"
+  },
+  {
+   "name": "@agimon-ai/po-mcp-proxy",
+   "registry": "npm",
+   "version": "0.0.1-alpha.170",
+   "verdict": "pass",
+   "bundle_file": "npm_agimon-ai_po-mcp-proxy_20261125T141247_8bb86037.bundle.json"
+  },
+  {
+   "name": "@mcp-use/client",
+   "registry": "npm",
+   "version": "2.4.6",
+   "verdict": "pass",
+   "bundle_file": "npm_mcp-use_client_20261125T141248_152ee53b.bundle.json"
+  },
+  {
+   "name": "@aashari/mcp-server-atlassian-confluence",
+   "registry": "npm",
+   "version": "3.3.0",
+   "verdict": "pass",
+   "bundle_file": "npm_aashari_mcp-server-atlassian-confluence_20261125T141248_cdaea04f.bundle.json"
+  },
+  {
+   "name": "@visa/cli",
+   "registry": "npm",
+   "version": "5.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_visa_cli_20261125T141249_4414d21f.bundle.json"
+  },
+  {
+   "name": "@21st-dev/cli",
+   "registry": "npm",
+   "version": "1.18.1",
+   "verdict": "pass",
+   "bundle_file": "npm_21st-dev_cli_20261125T141249_39681e8c.bundle.json"
+  },
+  {
+   "name": "@taiga-ui/mcp",
+   "registry": "npm",
+   "version": "0.4.1",
+   "verdict": "pass",
+   "bundle_file": "npm_taiga-ui_mcp_20261125T141250_dc36d2cc.bundle.json"
+  },
+  {
+   "name": "tlaplus-mcp",
+   "registry": "npm",
+   "version": "1.0.3",
+   "verdict": "pass",
+   "bundle_file": "npm_tlaplus-mcp_20261125T141250_522cd0a1.bundle.json"
+  },
+  {
+   "name": "davinci-resolve-mcp",
+   "registry": "npm",
+   "version": "5.5.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_davinci-resolve-mcp_20261125T141250_0a3ed3ab.bundle.json"
+  },
+  {
+   "name": "docusaurus-plugin-mcp-server",
+   "registry": "npm",
+   "version": "2.7.2",
+   "verdict": "pass",
+   "bundle_file": "npm_docusaurus-plugin-mcp-server_20261125T141250_0d836a4d.bundle.json"
+  },
+  {
+   "name": "@odgrim/mcp-datetime",
+   "registry": "npm",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "bundle_file": "npm_odgrim_mcp-datetime_20261125T141251_855aa507.bundle.json"
+  },
+  {
+   "name": "@nexus2520/bitbucket-mcp-server",
+   "registry": "npm",
+   "version": "4.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_nexus2520_bitbucket-mcp-server_20261125T141251_2e118287.bundle.json"
+  },
+  {
+   "name": "@agimon-ai/po-browse-tool",
+   "registry": "npm",
+   "version": "0.0.0-alpha.183",
+   "verdict": "pass",
+   "bundle_file": "npm_agimon-ai_po-browse-tool_20261125T141252_118e5a5e.bundle.json"
+  },
+  {
+   "name": "run402-mcp",
+   "registry": "npm",
+   "version": "4.161.0",
+   "verdict": "pass",
+   "bundle_file": "npm_run402-mcp_20261125T141252_08f70d5b.bundle.json"
+  },
+  {
+   "name": "@pushary/agent-hooks",
+   "registry": "npm",
+   "version": "1.9.254",
+   "verdict": "pass",
+   "bundle_file": "npm_pushary_agent-hooks_20261125T141253_4b75664c.bundle.json"
+  },
+  {
+   "name": "@jpisnice/shadcn-ui-mcp-server",
+   "registry": "npm",
+   "version": "3.0.0",
+   "verdict": "pass",
+   "bundle_file": "npm_jpisnice_shadcn-ui-mcp-server_20261125T141253_d878f1d8.bundle.json"
+  },
+  {
+   "name": "@kya-os/id",
+   "registry": "npm",
+   "version": "0.13.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_kya-os_id_20261125T141254_1b919768.bundle.json"
+  },
+  {
+   "name": "leadsradar-agent",
+   "registry": "npm",
+   "version": "1.0.159",
+   "verdict": "pass",
+   "bundle_file": "npm_leadsradar-agent_20261125T141254_f0326a3f.bundle.json"
+  },
+  {
+   "name": "@velaro/mcp-server",
+   "registry": "npm",
+   "version": "2.0.156",
+   "verdict": "pass-with-findings",
+   "bundle_file": "npm_velaro_mcp-server_20261125T141255_57feda81.bundle.json"
+  },
+  {
+   "name": "mcp-server",
+   "registry": "pypi",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server_20261125T141258_67eae512.bundle.json"
+  },
+  {
+   "name": "mcp-server-anas",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-anas_20261125T141258_f5c2a0b3.bundle.json"
+  },
+  {
+   "name": "mcp-server-browser-use",
+   "registry": "pypi",
+   "version": "0.1.9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-browser-use_20261125T141258_7f402800.bundle.json"
+  },
+  {
+   "name": "mcp-server-monday-osvaldo",
+   "registry": "pypi",
+   "version": "0.2.9",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-monday-osvaldo_20261125T141258_401072e5.bundle.json"
+  },
+  {
+   "name": "mcp-server-rag-minilm",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-rag-minilm_20261125T141258_5b0e0ee1.bundle.json"
+  },
+  {
+   "name": "mcp-server-shalini12345",
+   "registry": "pypi",
+   "version": "0.0.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-shalini12345_20261125T141258_c5ffbd2b.bundle.json"
+  },
+  {
+   "name": "mcp-server-snowflake",
+   "registry": "pypi",
+   "version": "0.3.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "pypi_mcp-server-snowflake_20261125T141258_1c426e3c.bundle.json"
+  },
+  {
+   "name": "mcp-server-time-test",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server-time-test_20261125T141258_c144a28f.bundle.json"
+  },
+  {
+   "name": "mcp-server1",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-server1_20261125T141259_46c68ff9.bundle.json"
+  },
+  {
+   "name": "mcp-serverchan-turbo",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-serverchan-turbo_20261125T141259_a1483ef6.bundle.json"
+  },
+  {
+   "name": "mcp-serverchan3",
+   "registry": "pypi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-serverchan3_20261125T141259_16c84918.bundle.json"
+  },
+  {
+   "name": "mcp-serverman",
+   "registry": "pypi",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-serverman_20261125T141259_1287aa2b.bundle.json"
+  },
+  {
+   "name": "mcp-servers",
+   "registry": "pypi",
+   "version": "0.1.10",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-servers_20261125T141259_761a460a.bundle.json"
+  },
+  {
+   "name": "mcp-servers-auto-test-secure",
+   "registry": "pypi",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-servers-auto-test-secure_20261125T141259_24ca440d.bundle.json"
+  },
+  {
+   "name": "mcp-servers-cli",
+   "registry": "pypi",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-servers-cli_20261125T141259_8d2aac41.bundle.json"
+  },
+  {
+   "name": "mcp-servers1234-demo",
+   "registry": "pypi",
+   "version": "0.1.10",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-servers1234-demo_20261125T141259_6866f158.bundle.json"
+  },
+  {
+   "name": "mcp-servers123456-demo",
+   "registry": "pypi",
+   "version": "0.1.14",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-servers123456-demo_20261125T141259_5b721f87.bundle.json"
+  },
+  {
+   "name": "mcp-serverz",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "bundle_file": "pypi_mcp-serverz_20261125T141300_bf4b3d1b.bundle.json"
+  },
+  {
+   "name": "ac.inference.sh/mcp",
+   "registry": "mcp-registry",
+   "version": "2.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ac.inference.sh_mcp_20261125T141300_17aa4c92.bundle.json"
+  },
+  {
+   "name": "ac.mizan/registry",
+   "registry": "mcp-registry",
+   "version": "1.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ac.mizan_registry_20261125T141300_b2128eb2.bundle.json"
+  },
+  {
+   "name": "ac.snag/snag",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ac.snag_snag_20261125T141300_76994735.bundle.json"
+  },
+  {
+   "name": "ac.tandem/docs-mcp",
+   "registry": "mcp-registry",
+   "version": "0.3.2",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ac.tandem_docs-mcp_20261125T141300_a82e0b7d.bundle.json"
+  },
+  {
+   "name": "academy.apexai/apex-ai-academy",
+   "registry": "mcp-registry",
+   "version": "1.0.2",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_academy.apexai_apex-ai-academy_20261125T141300_6cda7670.bundle.json"
+  },
+  {
+   "name": "academy.ase/periodic-system",
+   "registry": "mcp-registry",
+   "version": "2026.4.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_academy.ase_periodic-system_20261125T141300_7342d318.bundle.json"
+  },
+  {
+   "name": "academy.jasonlau/classes",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_academy.jasonlau_classes_20261125T141300_2ff2eb13.bundle.json"
+  },
+  {
+   "name": "academy.mycontent/google-ads",
+   "registry": "mcp-registry",
+   "version": "0.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_academy.mycontent_google-ads_20261125T141300_aec6ebd2.bundle.json"
+  },
+  {
+   "name": "academy.serviceengineer/se-ai",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_academy.serviceengineer_se-ai_20261125T141300_6a9a51bc.bundle.json"
+  },
+  {
+   "name": "ad.apogee/apogee",
+   "registry": "mcp-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.apogee_apogee_20261125T141300_00454627.bundle.json"
+  },
+  {
+   "name": "ad.getle/leads",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.getle_leads_20261125T141300_8b8c3902.bundle.json"
+  },
+  {
+   "name": "ad.inside/inside-ads",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.inside_inside-ads_20261125T141300_e78de62a.bundle.json"
+  },
+  {
+   "name": "ad.pantheon/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.pantheon_mcp_20261125T141300_87443265.bundle.json"
+  },
+  {
+   "name": "ad.tide/mcp",
+   "registry": "mcp-registry",
+   "version": "2.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.tide_mcp_20261125T141300_b3c30f20.bundle.json"
+  },
+  {
+   "name": "ad.tributs/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ad.tributs_mcp_20261125T141300_50ebc78f.bundle.json"
+  },
+  {
+   "name": "ae.alexeysound/alexey-sound",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.alexeysound_alexey-sound_20261125T141300_739503fc.bundle.json"
+  },
+  {
+   "name": "ae.beachclubs/mcp",
+   "registry": "mcp-registry",
+   "version": "0.3.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.beachclubs_mcp_20261125T141300_af95a2f0.bundle.json"
+  },
+  {
+   "name": "ae.brainy.tax/uae-tax-rules",
+   "registry": "mcp-registry",
+   "version": "0.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.brainy.tax_uae-tax-rules_20261125T141300_db5d3e1a.bundle.json"
+  },
+  {
+   "name": "ae.brainy.tipline/gta6",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.brainy.tipline_gta6_20261125T141300_e7859809.bundle.json"
+  },
+  {
+   "name": "ae.brainy/brainy-48",
+   "registry": "mcp-registry",
+   "version": "0.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.brainy_brainy-48_20261125T141300_31e7c423.bundle.json"
+  },
+  {
+   "name": "ae.brainy/grocery-prices",
+   "registry": "mcp-registry",
+   "version": "2.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.brainy_grocery-prices_20261125T141300_c085da09.bundle.json"
+  },
+  {
+   "name": "ae.datadubai/dubai-real-estate",
+   "registry": "mcp-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.datadubai_dubai-real-estate_20261125T141300_a0a96e67.bundle.json"
+  },
+  {
+   "name": "ae.discond/discond",
+   "registry": "mcp-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.discond_discond_20261125T141300_7d5e7704.bundle.json"
+  },
+  {
+   "name": "ae.easyvoice/tts",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.easyvoice_tts_20261125T141300_1957fba2.bundle.json"
+  },
+  {
+   "name": "ae.employerofrecord/moha",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.employerofrecord_moha_20261125T141300_d216f18d.bundle.json"
+  },
+  {
+   "name": "ae.employerofrecord/moha-account",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.employerofrecord_moha-account_20261125T141300_20b84291.bundle.json"
+  },
+  {
+   "name": "ae.framerfy/store-builder",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.framerfy_store-builder_20261125T141300_0e0b0234.bundle.json"
+  },
+  {
+   "name": "ae.genosys/genosys",
+   "registry": "mcp-registry",
+   "version": "1.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.genosys_genosys_20261125T141300_87c1da15.bundle.json"
+  },
+  {
+   "name": "ae.grovisor/grotax",
+   "registry": "mcp-registry",
+   "version": "1.3.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.grovisor_grotax_20261125T141300_5ba29044.bundle.json"
+  },
+  {
+   "name": "ae.mrk/dubai-property",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.mrk_dubai-property_20261125T141300_458239c4.bundle.json"
+  },
+  {
+   "name": "ae.plantguide/dubai-gardening",
+   "registry": "mcp-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.plantguide_dubai-gardening_20261125T141300_8642b84e.bundle.json"
+  },
+  {
+   "name": "ae.projectory/mcp",
+   "registry": "mcp-registry",
+   "version": "0.7.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.projectory_mcp_20261125T141300_a631080e.bundle.json"
+  },
+  {
+   "name": "ae.propick/propick",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.propick_propick_20261125T141300_dd686ae0.bundle.json"
+  },
+  {
+   "name": "ae.waggle/fenlight",
+   "registry": "mcp-registry",
+   "version": "0.3.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.waggle_fenlight_20261125T141300_2e649ce6.bundle.json"
+  },
+  {
+   "name": "ae.waggle/vera",
+   "registry": "mcp-registry",
+   "version": "0.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ae.waggle_vera_20261125T141300_83128491.bundle.json"
+  },
+  {
+   "name": "aero.avioverse/library",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_aero.avioverse_library_20261125T141300_6f13eba1.bundle.json"
+  },
+  {
+   "name": "aero.events/events",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_aero.events_events_20261125T141300_a7f082aa.bundle.json"
+  },
+  {
+   "name": "africa.divisi/divisi",
+   "registry": "mcp-registry",
+   "version": "26.11.20.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_africa.divisi_divisi_20261125T141300_07c79d27.bundle.json"
+  },
+  {
+   "name": "africa.lomi/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_africa.lomi_mcp_20261125T141300_bfbb344d.bundle.json"
+  },
+  {
+   "name": "africa.startuplist/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_africa.startuplist_mcp_20261125T141300_445e0f9e.bundle.json"
+  },
+  {
+   "name": "africa.ugc/ugc",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_africa.ugc_ugc_20261125T141300_5cd143f1.bundle.json"
+  },
+  {
+   "name": "ag.hood/name-service",
+   "registry": "mcp-registry",
+   "version": "0.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ag.hood_name-service_20261125T141300_66a1ec91.bundle.json"
+  },
+  {
+   "name": "agency.almostimpossible/site",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.almostimpossible_site_20261125T141300_65056657.bundle.json"
+  },
+  {
+   "name": "agency.extremely/agency",
+   "registry": "mcp-registry",
+   "version": "0.1.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.extremely_agency_20261125T141300_605b6918.bundle.json"
+  },
+  {
+   "name": "agency.goji/goji",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.goji_goji_20261125T141300_bb595065.bundle.json"
+  },
+  {
+   "name": "agency.granek.signal/signal",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.granek.signal_signal_20261125T141300_0e0cf5ac.bundle.json"
+  },
+  {
+   "name": "agency.justidea/justidea-agency",
+   "registry": "mcp-registry",
+   "version": "1.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.justidea_justidea-agency_20261125T141300_56676d0d.bundle.json"
+  },
+  {
+   "name": "agency.kesey/pretrip",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.kesey_pretrip_20261125T141300_ff6e1f68.bundle.json"
+  },
+  {
+   "name": "agency.lona/trading",
+   "registry": "mcp-registry",
+   "version": "2.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.lona_trading_20261125T141300_ec882317.bundle.json"
+  },
+  {
+   "name": "agency.ottobot/business-contact-finder",
+   "registry": "mcp-registry",
+   "version": "0.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.ottobot_business-contact-finder_20261125T141300_119f5e98.bundle.json"
+  },
+  {
+   "name": "agency.ottobot/contractor-license-changes",
+   "registry": "mcp-registry",
+   "version": "0.1.3",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.ottobot_contractor-license-changes_20261125T141300_d0e65f8f.bundle.json"
+  },
+  {
+   "name": "agency.shipmate/shipready-mcp",
+   "registry": "mcp-registry",
+   "version": "0.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.shipmate_shipready-mcp_20261125T141300_6d44739e.bundle.json"
+  },
+  {
+   "name": "agency.thebureauoflostcontext/bureau-public",
+   "registry": "mcp-registry",
+   "version": "3.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.thebureauoflostcontext_bureau-public_20261125T141300_4a994237.bundle.json"
+  },
+  {
+   "name": "agency.thirdhemisphere/ai-authority-index",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.thirdhemisphere_ai-authority-index_20261125T141300_5827318c.bundle.json"
+  },
+  {
+   "name": "agency.zoll/ausfuhr",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_agency.zoll_ausfuhr_20261125T141300_1405c868.bundle.json"
+  },
+  {
+   "name": "ai.0si/disclosures",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.0si_disclosures_20261125T141300_760cfe05.bundle.json"
+  },
+  {
+   "name": "ai.1325/mcp",
+   "registry": "mcp-registry",
+   "version": "0.1.3",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.1325_mcp_20261125T141300_45587e59.bundle.json"
+  },
+  {
+   "name": "ai.13f/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.13f_mcp_20261125T141300_2f53462e.bundle.json"
+  },
+  {
+   "name": "ai.1alexander/ai-visibility-tracker",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.1alexander_ai-visibility-tracker_20261125T141300_7444e3b7.bundle.json"
+  },
+  {
+   "name": "ai.1clickwebsite/mcp",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.1clickwebsite_mcp_20261125T141300_bd2d91c0.bundle.json"
+  },
+  {
+   "name": "ai.1court.state/court-directory",
+   "registry": "mcp-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.1court.state_court-directory_20261125T141300_7fcdadd8.bundle.json"
+  },
+  {
+   "name": "ai.28in28/agent-service-desk",
+   "registry": "mcp-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.28in28_agent-service-desk_20261125T141300_9b07dad4.bundle.json"
+  },
+  {
+   "name": "ai.2kw/mcp-server",
+   "registry": "mcp-registry",
+   "version": "8.0.3",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.2kw_mcp-server_20261125T141300_4a43d0d3.bundle.json"
+  },
+  {
+   "name": "ai.4ai/domains",
+   "registry": "mcp-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.4ai_domains_20261125T141300_d55ffcdf.bundle.json"
+  },
+  {
+   "name": "ai.69ai/69ai",
+   "registry": "mcp-registry",
+   "version": "1.5.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.69ai_69ai_20261125T141300_f76ad337.bundle.json"
+  },
+  {
+   "name": "ai.a1lane/a1lane",
+   "registry": "mcp-registry",
+   "version": "1.13.0",
+   "verdict": "unsupported",
+   "bundle_file": "mcpreg_ai.a1lane_a1lane_20261125T141300_1b9a7595.bundle.json"
+  },
+  {
+   "name": "@a1exsun/dsh-council",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_a1exsun_dsh-council_20261125T141855_2e20f955.bundle.json"
+  },
+  {
+   "name": "@dpskk2/dsh-chatsync",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dpskk2_dsh-chatsync_20261125T141855_be6d27ee.bundle.json"
+  },
+  {
+   "name": "@dsh-eac/skin-loader-pack",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-eac_skin-loader-pack_20261125T141855_a84d500c.bundle.json"
+  },
+  {
+   "name": "@dsh-external/dsh-automation",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-external_dsh-automation_20261125T141855_f4e4f285.bundle.json"
+  },
+  {
+   "name": "@dsh-plugin/disk-sentinel",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-plugin_disk-sentinel_20261125T141855_8652ab67.bundle.json"
+  },
+  {
+   "name": "@goodandready/dsh-russian-lang",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_goodandready_dsh-russian-lang_20261125T141855_199ba3b5.bundle.json"
+  },
+  {
+   "name": "@hiai-gg/dsh-docsmint",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_hiai-gg_dsh-docsmint_20261125T141855_ff928871.bundle.json"
+  },
+  {
+   "name": "@js2hou/dsh-mcp-manager",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_js2hou_dsh-mcp-manager_20261125T141855_69be16ef.bundle.json"
+  },
+  {
+   "name": "@phynez_1103/dsh-session-cost",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_phynez_1103_dsh-session-cost_20261125T141855_37ddc761.bundle.json"
+  },
+  {
+   "name": "@questmeet/opportunity-skill",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_questmeet_opportunity-skill_20261125T141855_f57159d9.bundle.json"
+  },
+  {
+   "name": "@ryubyte/dsh-a2a",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_ryubyte_dsh-a2a_20261125T141855_e9e27978.bundle.json"
+  },
+  {
+   "name": "@wsz987/dsh-channels",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_wsz987_dsh-channels_20261125T141855_c4cdb837.bundle.json"
+  },
+  {
+   "name": "@yh4922/dsh-workspace",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_yh4922_dsh-workspace_20261125T141855_3ad70582.bundle.json"
+  },
+  {
+   "name": "deepseek-manners",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_deepseek-manners_20261125T141855_f1ffa222.bundle.json"
+  },
+  {
+   "name": "dsh-api-dashboard",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-api-dashboard_20261125T141855_f9c31948.bundle.json"
+  },
+  {
+   "name": "dsh-armory",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-armory_20261125T141855_235d5583.bundle.json"
+  },
+  {
+   "name": "dsh-at-file",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-at-file_20261125T141855_4f846faa.bundle.json"
+  },
+  {
+   "name": "dsh-computer-use",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-computer-use_20261125T141855_ba592261.bundle.json"
+  },
+  {
+   "name": "dsh-dream-skin",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-dream-skin_20261125T141855_10866f00.bundle.json"
+  },
+  {
+   "name": "dsh-generative-ui-3",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-generative-ui-3_20261125T141855_17f78cff.bundle.json"
+  },
+  {
+   "name": "dsh-harmony-2",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-harmony-2_20261125T141855_a0f0260c.bundle.json"
+  },
+  {
+   "name": "dsh-import-agents",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-import-agents_20261125T141855_f58b4858.bundle.json"
+  },
+  {
+   "name": "dsh-in-hand",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-in-hand_20261125T141855_0e04fd64.bundle.json"
+  },
+  {
+   "name": "dsh-lan-access",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-lan-access_20261125T141855_88fa78ea.bundle.json"
+  },
+  {
+   "name": "dsh-lan-tool",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-lan-tool_20261125T141855_bbd79ba4.bundle.json"
+  },
+  {
+   "name": "dsh-live2d-pets",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-live2d-pets_20261125T141855_60396f5b.bundle.json"
+  },
+  {
+   "name": "dsh-network-settings",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-network-settings_20261125T141855_34befd1a.bundle.json"
+  },
+  {
+   "name": "dsh-open-in-vscode",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-open-in-vscode_20261125T141855_7a5e427a.bundle.json"
+  },
+  {
+   "name": "dsh-persona-dafeiyu",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-persona-dafeiyu_20261125T141855_14e8032e.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-animegarden",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-plugin-animegarden_20261125T141855_00b4321e.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-rea",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-plugin-rea_20261125T141855_3e5b8ff1.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-yolo",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-plugin-yolo_20261125T141855_2929f886.bundle.json"
+  },
+  {
+   "name": "dsh-provider-model-configurator",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-provider-model-configurator_20261125T141855_b4bde202.bundle.json"
+  },
+  {
+   "name": "dsh-skill-pack-security",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-skill-pack-security_20261125T141855_cf30e630.bundle.json"
+  },
+  {
+   "name": "dsh-ssh-ops",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-ssh-ops_20261125T141855_b8579626.bundle.json"
+  },
+  {
+   "name": "dsh-super-code",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-super-code_20261125T141855_2860f329.bundle.json"
+  },
+  {
+   "name": "dsh-toolbox-ui",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-toolbox-ui_20261125T141855_7caaa7af.bundle.json"
+  },
+  {
+   "name": "dsh-web-lan-access",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-web-lan-access_20261125T141855_8e0b73ad.bundle.json"
+  },
+  {
+   "name": "project-blueprint",
+   "registry": "dsh-registry",
+   "version": "",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_project-blueprint_20261125T141855_429430c0.bundle.json"
+  },
+  {
+   "name": "dsh-our-free-model",
+   "registry": "dsh-registry",
+   "version": "2.9.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-our-free-model_20261125T141855_b343f149.bundle.json"
+  },
+  {
+   "name": "billion-context",
+   "registry": "dsh-registry",
+   "version": "0.1.216",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_billion-context_20261125T141855_c42439cd.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-wallpaper-engine",
+   "registry": "dsh-registry",
+   "version": "1.4.3",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-plugin-wallpaper-engine_20261125T141855_df58426f.bundle.json"
+  },
+  {
+   "name": "dsh-whale-widget",
+   "registry": "dsh-registry",
+   "version": "0.4.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-whale-widget_20261125T141855_a56c5000.bundle.json"
+  },
+  {
+   "name": "dsh-pet",
+   "registry": "dsh-registry",
+   "version": "0.4.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-pet_20261125T141855_81eefaa6.bundle.json"
+  },
+  {
+   "name": "dsh-ops",
+   "registry": "dsh-registry",
+   "version": "0.5.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-ops_20261125T141855_78221e20.bundle.json"
+  },
+  {
+   "name": "dsh-purge",
+   "registry": "dsh-registry",
+   "version": "1.1.71",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-purge_20261125T141855_5c923a88.bundle.json"
+  },
+  {
+   "name": "dsh-context",
+   "registry": "dsh-registry",
+   "version": "0.87.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-context_20261125T141855_c14942ac.bundle.json"
+  },
+  {
+   "name": "dsh-better-sidebar",
+   "registry": "dsh-registry",
+   "version": "0.33.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-better-sidebar_20261125T141855_92fa4897.bundle.json"
+  },
+  {
+   "name": "@liustack/modlens",
+   "registry": "dsh-registry",
+   "version": "3.27.5",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_liustack_modlens_20261125T141855_e42b5d64.bundle.json"
+  },
+  {
+   "name": "@xmanrui/dsh-im",
+   "registry": "dsh-registry",
+   "version": "5.10.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_xmanrui_dsh-im_20261125T141855_43d68857.bundle.json"
+  },
+  {
+   "name": "ds-harness-remote",
+   "registry": "dsh-registry",
+   "version": "0.6.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_ds-harness-remote_20261125T141855_42fe39b8.bundle.json"
+  },
+  {
+   "name": "dsh-pocket",
+   "registry": "dsh-registry",
+   "version": "2.13.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-pocket_20261125T141855_9c409cad.bundle.json"
+  },
+  {
+   "name": "dsh-blender-plugin",
+   "registry": "dsh-registry",
+   "version": "3.0.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-blender-plugin_20261125T141855_8ddd9b36.bundle.json"
+  },
+  {
+   "name": "cc-safety-net",
+   "registry": "dsh-registry",
+   "version": "2.8.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_cc-safety-net_20261125T141855_adbf65d0.bundle.json"
+  },
+  {
+   "name": "dsh-connect-workbuddy",
+   "registry": "dsh-registry",
+   "version": "5.31.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-connect-workbuddy_20261125T141855_853fcd2a.bundle.json"
+  },
+  {
+   "name": "eac-design-world",
+   "registry": "dsh-registry",
+   "version": "0.6.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_eac-design-world_20261125T141855_54cd4688.bundle.json"
+  },
+  {
+   "name": "dsh-image-gen",
+   "registry": "dsh-registry",
+   "version": "0.12.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-image-gen_20261125T141855_f34f8774.bundle.json"
+  },
+  {
+   "name": "@vshulcz/deja-vu",
+   "registry": "dsh-registry",
+   "version": "0.25.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_vshulcz_deja-vu_20261125T141855_ac74bed6.bundle.json"
+  },
+  {
+   "name": "brooks-lint",
+   "registry": "dsh-registry",
+   "version": "2.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_brooks-lint_20261125T141855_6e2a6bef.bundle.json"
+  },
+  {
+   "name": "dsh-free-search",
+   "registry": "dsh-registry",
+   "version": "0.9.87",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-free-search_20261125T141855_9cdbad28.bundle.json"
+  },
+  {
+   "name": "@yunmiao/studymate",
+   "registry": "dsh-registry",
+   "version": "2.0.4",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_yunmiao_studymate_20261125T141855_9ec55183.bundle.json"
+  },
+  {
+   "name": "aegis",
+   "registry": "dsh-registry",
+   "version": "2.16.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_aegis_20261125T141855_3875fdd2.bundle.json"
+  },
+  {
+   "name": "dsh-vision-router",
+   "registry": "dsh-registry",
+   "version": "3.4.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-vision-router_20261125T141855_55a45c3e.bundle.json"
+  },
+  {
+   "name": "dsh-bili-whale",
+   "registry": "dsh-registry",
+   "version": "1.0.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-bili-whale_20261125T141855_10ef11af.bundle.json"
+  },
+  {
+   "name": "@changfenhuang/dsh-genui",
+   "registry": "dsh-registry",
+   "version": "0.17.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_changfenhuang_dsh-genui_20261125T141855_f870ed93.bundle.json"
+  },
+  {
+   "name": "@liustack/modsearch",
+   "registry": "dsh-registry",
+   "version": "5.10.14",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_liustack_modsearch_20261125T141855_29e4a388.bundle.json"
+  },
+  {
+   "name": "dsh-guizang-design",
+   "registry": "dsh-registry",
+   "version": "0.1.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-guizang-design_20261125T141855_0d3e4140.bundle.json"
+  },
+  {
+   "name": "dsh-memory-evolve",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-memory-evolve_20261125T141855_07e9b64e.bundle.json"
+  },
+  {
+   "name": "dsh-startup-screen",
+   "registry": "dsh-registry",
+   "version": "1.3.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-startup-screen_20261125T141855_0f6037ff.bundle.json"
+  },
+  {
+   "name": "dsh-drawai",
+   "registry": "dsh-registry",
+   "version": "0.4.10",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-drawai_20261125T141855_e032882a.bundle.json"
+  },
+  {
+   "name": "dsh-univer-office",
+   "registry": "dsh-registry",
+   "version": "0.6.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-univer-office_20261125T141855_174dbf44.bundle.json"
+  },
+  {
+   "name": "dsh-cost-meter",
+   "registry": "dsh-registry",
+   "version": "1.9.89",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-cost-meter_20261125T141855_ddfaf799.bundle.json"
+  },
+  {
+   "name": "dsh-synapse",
+   "registry": "dsh-registry",
+   "version": "0.5.11",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-synapse_20261125T141855_e7806b3d.bundle.json"
+  },
+  {
+   "name": "dsh-see-now",
+   "registry": "dsh-registry",
+   "version": "0.2.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-see-now_20261125T141855_fd3e976e.bundle.json"
+  },
+  {
+   "name": "@nagi-ovo/dsh-ads",
+   "registry": "dsh-registry",
+   "version": "0.1.6",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_nagi-ovo_dsh-ads_20261125T141855_7f733f6c.bundle.json"
+  },
+  {
+   "name": "fujiang-armor",
+   "registry": "dsh-registry",
+   "version": "0.4.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_fujiang-armor_20261125T141855_96ef2475.bundle.json"
+  },
+  {
+   "name": "@anysearch/anysearch-dsh",
+   "registry": "dsh-registry",
+   "version": "0.1.8",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_anysearch_anysearch-dsh_20261125T141855_09008c60.bundle.json"
+  },
+  {
+   "name": "dsh-claude-style",
+   "registry": "dsh-registry",
+   "version": "0.22.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-claude-style_20261125T141855_955a8506.bundle.json"
+  },
+  {
+   "name": "dsh-dafeiyu",
+   "registry": "dsh-registry",
+   "version": "0.1.23",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-dafeiyu_20261125T141855_9f1e851b.bundle.json"
+  },
+  {
+   "name": "@howmp/dsh-pentest",
+   "registry": "dsh-registry",
+   "version": "0.1.0-rc.37",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_howmp_dsh-pentest_20261125T141855_5f43446f.bundle.json"
+  },
+  {
+   "name": "@tencent-connect/dsh-qqbot",
+   "registry": "dsh-registry",
+   "version": "0.5.5",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_tencent-connect_dsh-qqbot_20261125T141855_0813aa5b.bundle.json"
+  },
+  {
+   "name": "dsh-meme",
+   "registry": "dsh-registry",
+   "version": "0.1.86",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-meme_20261125T141855_a1df782b.bundle.json"
+  },
+  {
+   "name": "dsh-xdpool",
+   "registry": "dsh-registry",
+   "version": "3.0.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-xdpool_20261125T141855_b198b11d.bundle.json"
+  },
+  {
+   "name": "dsh-video-storyboard",
+   "registry": "dsh-registry",
+   "version": "0.8.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-video-storyboard_20261125T141855_9609664d.bundle.json"
+  },
+  {
+   "name": "misakanet",
+   "registry": "dsh-registry",
+   "version": "3.21.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_misakanet_20261125T141855_56e5ffc8.bundle.json"
+  },
+  {
+   "name": "dsh-ego-browser",
+   "registry": "dsh-registry",
+   "version": "0.15.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-ego-browser_20261125T141855_29ad6abe.bundle.json"
+  },
+  {
+   "name": "dsh-plugin",
+   "registry": "dsh-registry",
+   "version": "2.4.3",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-plugin_20261125T141855_0233d76a.bundle.json"
+  },
+  {
+   "name": "dsh-fish-memory",
+   "registry": "dsh-registry",
+   "version": "1.6.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-fish-memory_20261125T141855_2931d1a8.bundle.json"
+  },
+  {
+   "name": "@zseven-w/dsh-ios",
+   "registry": "dsh-registry",
+   "version": "0.1.0-rc.12",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_zseven-w_dsh-ios_20261125T141855_4729cc60.bundle.json"
+  },
+  {
+   "name": "dsh-agent-compare",
+   "registry": "dsh-registry",
+   "version": "3.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-agent-compare_20261125T141855_f80411cf.bundle.json"
+  },
+  {
+   "name": "dsh-craft-anything",
+   "registry": "dsh-registry",
+   "version": "0.6.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-craft-anything_20261125T141855_cf80e785.bundle.json"
+  },
+  {
+   "name": "opencode2dsh",
+   "registry": "dsh-registry",
+   "version": "0.3.14",
+   "verdict": "fail",
+   "bundle_file": "dsh_opencode2dsh_20261125T141855_139e07bd.bundle.json"
+  },
+  {
+   "name": "meow-memory",
+   "registry": "dsh-registry",
+   "version": "0.33.3",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_meow-memory_20261125T141855_f4e1793d.bundle.json"
+  },
+  {
+   "name": "dsh-client-liang-intensity-skin",
+   "registry": "dsh-registry",
+   "version": "0.1.6",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-client-liang-intensity-skin_20261125T141855_8a7583d1.bundle.json"
+  },
+  {
+   "name": "dsh-mattpocock-skills-deck",
+   "registry": "dsh-registry",
+   "version": "1.9.0-beta.33",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-mattpocock-skills-deck_20261125T141855_1680cac7.bundle.json"
+  },
+  {
+   "name": "open-sea-skin",
+   "registry": "dsh-registry",
+   "version": "1.2.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_open-sea-skin_20261125T141855_5350e0e0.bundle.json"
+  },
+  {
+   "name": "dsh-harmony-next",
+   "registry": "dsh-registry",
+   "version": "1.3.44",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-harmony-next_20261125T141855_61d63a05.bundle.json"
+  },
+  {
+   "name": "dsh-config-manager",
+   "registry": "dsh-registry",
+   "version": "0.12.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-config-manager_20261125T141855_c0191e8e.bundle.json"
+  },
+  {
+   "name": "@zseven-w/dsh-android",
+   "registry": "dsh-registry",
+   "version": "0.1.0-rc.13",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_zseven-w_dsh-android_20261125T141855_7f911507.bundle.json"
+  },
+  {
+   "name": "@nagi-ovo/dsh-visualize",
+   "registry": "dsh-registry",
+   "version": "0.1.10",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_nagi-ovo_dsh-visualize_20261125T141855_c0ce498b.bundle.json"
+  },
+  {
+   "name": "dsh-remote",
+   "registry": "dsh-registry",
+   "version": "1.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-remote_20261125T141855_d91cfd4e.bundle.json"
+  },
+  {
+   "name": "dsh-skin-market",
+   "registry": "dsh-registry",
+   "version": "0.1.83",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-skin-market_20261125T141855_fe5deac2.bundle.json"
+  },
+  {
+   "name": "dsh-chat-import",
+   "registry": "dsh-registry",
+   "version": "0.26.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-chat-import_20261125T141855_69cd3c28.bundle.json"
+  },
+  {
+   "name": "dsh-bloom-theme",
+   "registry": "dsh-registry",
+   "version": "0.30.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-bloom-theme_20261125T141855_6eb38405.bundle.json"
+  },
+  {
+   "name": "dsh-jailbreak",
+   "registry": "dsh-registry",
+   "version": "1.3.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-jailbreak_20261125T141855_19a5629f.bundle.json"
+  },
+  {
+   "name": "dsh-prompt-rewriter",
+   "registry": "dsh-registry",
+   "version": "1.9.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-prompt-rewriter_20261125T141855_f785185a.bundle.json"
+  },
+  {
+   "name": "@ayanehana/dsh-reasoning-effort",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_ayanehana_dsh-reasoning-effort_20261125T141855_ea5d71aa.bundle.json"
+  },
+  {
+   "name": "dsh-codex-effort-slider",
+   "registry": "dsh-registry",
+   "version": "1.1.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-codex-effort-slider_20261125T141855_f9a12c08.bundle.json"
+  },
+  {
+   "name": "dsh-bili-humanism",
+   "registry": "dsh-registry",
+   "version": "1.11.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-bili-humanism_20261125T141855_b801aeae.bundle.json"
+  },
+  {
+   "name": "dsh-feiyu-mood",
+   "registry": "dsh-registry",
+   "version": "0.9.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-feiyu-mood_20261125T141855_333761ef.bundle.json"
+  },
+  {
+   "name": "dsh-jev-decision-model",
+   "registry": "dsh-registry",
+   "version": "0.1.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-jev-decision-model_20261125T141855_faab39f1.bundle.json"
+  },
+  {
+   "name": "dsh-connect-trae",
+   "registry": "dsh-registry",
+   "version": "4.18.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-connect-trae_20261125T141855_7e449cc2.bundle.json"
+  },
+  {
+   "name": "@wenbin_wb/dsh-bridge",
+   "registry": "dsh-registry",
+   "version": "2.17.10",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_wenbin_wb_dsh-bridge_20261125T141855_3f3a7b8d.bundle.json"
+  },
+  {
+   "name": "dsh-tts-bridge",
+   "registry": "dsh-registry",
+   "version": "1.3.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-tts-bridge_20261125T141855_7b109ef5.bundle.json"
+  },
+  {
+   "name": "@fylar/dsh-fylar-office-editor",
+   "registry": "dsh-registry",
+   "version": "0.1.6",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_fylar_dsh-fylar-office-editor_20261125T141855_100a0519.bundle.json"
+  },
+  {
+   "name": "@zseven-w/dsh-openpencil",
+   "registry": "dsh-registry",
+   "version": "0.1.0-rc.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_zseven-w_dsh-openpencil_20261125T141855_5e2df901.bundle.json"
+  },
+  {
+   "name": "dsh-auto-review",
+   "registry": "dsh-registry",
+   "version": "0.15.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-auto-review_20261125T141855_fbdbc93e.bundle.json"
+  },
+  {
+   "name": "dsh-550c-boot",
+   "registry": "dsh-registry",
+   "version": "0.5.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-550c-boot_20261125T141855_2c7ab01f.bundle.json"
+  },
+  {
+   "name": "dsh-status-rotator",
+   "registry": "dsh-registry",
+   "version": "0.38.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-status-rotator_20261125T141855_f0168cdf.bundle.json"
+  },
+  {
+   "name": "dsh-industry-research",
+   "registry": "dsh-registry",
+   "version": "0.3.29",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-industry-research_20261125T141855_af4496af.bundle.json"
+  },
+  {
+   "name": "dsh-whale-musume",
+   "registry": "dsh-registry",
+   "version": "2.5.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-whale-musume_20261125T141855_9eba8e01.bundle.json"
+  },
+  {
+   "name": "@zseven-w/dsh-crew",
+   "registry": "dsh-registry",
+   "version": "0.1.0-rc.15",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_zseven-w_dsh-crew_20261125T141855_12d502f1.bundle.json"
+  },
+  {
+   "name": "dsh-research-report",
+   "registry": "dsh-registry",
+   "version": "0.4.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-research-report_20261125T141855_6757fa60.bundle.json"
+  },
+  {
+   "name": "gal-view",
+   "registry": "dsh-registry",
+   "version": "0.3.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_gal-view_20261125T141855_660e885c.bundle.json"
+  },
+  {
+   "name": "@momasiku/dsh-pilot",
+   "registry": "dsh-registry",
+   "version": "0.7.4",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_momasiku_dsh-pilot_20261125T141855_1aa2c5eb.bundle.json"
+  },
+  {
+   "name": "dsh-engramory",
+   "registry": "dsh-registry",
+   "version": "2.1.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-engramory_20261125T141855_ea6703af.bundle.json"
+  },
+  {
+   "name": "dsh-startup-secret",
+   "registry": "dsh-registry",
+   "version": "1.5.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-startup-secret_20261125T141855_d70063f7.bundle.json"
+  },
+  {
+   "name": "dsh-undo-savepoint",
+   "registry": "dsh-registry",
+   "version": "0.5.2",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-undo-savepoint_20261125T141855_84c24f7d.bundle.json"
+  },
+  {
+   "name": "dsh-plugins-marketplace",
+   "registry": "dsh-registry",
+   "version": "1.7.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugins-marketplace_20261125T141855_937ce0a8.bundle.json"
+  },
+  {
+   "name": "dsh-client-auto-continue",
+   "registry": "dsh-registry",
+   "version": "0.20.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-client-auto-continue_20261125T141855_4975de5d.bundle.json"
+  },
+  {
+   "name": "@a9i5k4/dsh-auto-memory",
+   "registry": "dsh-registry",
+   "version": "3.4.4",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_a9i5k4_dsh-auto-memory_20261125T141855_739cd122.bundle.json"
+  },
+  {
+   "name": "dsh-tokenledger",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-tokenledger_20261125T141855_f3fdf377.bundle.json"
+  },
+  {
+   "name": "@dickpy/dsh-imagegen",
+   "registry": "dsh-registry",
+   "version": "1.21.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dickpy_dsh-imagegen_20261125T141855_46b59ddc.bundle.json"
+  },
+  {
+   "name": "dsh-builtin-browser",
+   "registry": "dsh-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-builtin-browser_20261125T141855_dd422e44.bundle.json"
+  },
+  {
+   "name": "dsh-web-mobile",
+   "registry": "dsh-registry",
+   "version": "3.3.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-web-mobile_20261125T141855_282d22ed.bundle.json"
+  },
+  {
+   "name": "@ychris12138/dsh-usage-stats",
+   "registry": "dsh-registry",
+   "version": "0.3.8",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_ychris12138_dsh-usage-stats_20261125T141855_1f6554e4.bundle.json"
+  },
+  {
+   "name": "@ssamurias/dsh-fish",
+   "registry": "dsh-registry",
+   "version": "1.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_ssamurias_dsh-fish_20261125T141855_682a4524.bundle.json"
+  },
+  {
+   "name": "dsh-theme-endfield",
+   "registry": "dsh-registry",
+   "version": "1.2.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-theme-endfield_20261125T141855_bb6212fb.bundle.json"
+  },
+  {
+   "name": "dsh-prompt",
+   "registry": "dsh-registry",
+   "version": "0.4.41",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-prompt_20261125T141855_07dd2ab5.bundle.json"
+  },
+  {
+   "name": "@changfenhuang/dsh-annotation",
+   "registry": "dsh-registry",
+   "version": "1.4.11",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_changfenhuang_dsh-annotation_20261125T141855_0bb933b8.bundle.json"
+  },
+  {
+   "name": "@daweifu/capability-menu",
+   "registry": "dsh-registry",
+   "version": "0.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_daweifu_capability-menu_20261125T141855_833f66af.bundle.json"
+  },
+  {
+   "name": "dsh-usage",
+   "registry": "dsh-registry",
+   "version": "0.4.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-usage_20261125T141855_25e58d08.bundle.json"
+  },
+  {
+   "name": "dsh-notify-me",
+   "registry": "dsh-registry",
+   "version": "1.25.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-notify-me_20261125T141855_f190f53f.bundle.json"
+  },
+  {
+   "name": "@zseven-w/dsh-noema",
+   "registry": "dsh-registry",
+   "version": "0.1.0-rc.6",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_zseven-w_dsh-noema_20261125T141855_20aebfe5.bundle.json"
+  },
+  {
+   "name": "dsh-memento",
+   "registry": "dsh-registry",
+   "version": "0.5.35",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-memento_20261125T141855_9271c917.bundle.json"
+  },
+  {
+   "name": "scientific-figure-library",
+   "registry": "dsh-registry",
+   "version": "0.8.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_scientific-figure-library_20261125T141855_e83007f9.bundle.json"
+  },
+  {
+   "name": "dsh-mcp-connector",
+   "registry": "dsh-registry",
+   "version": "0.2.120",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-mcp-connector_20261125T141855_d56ab367.bundle.json"
+  },
+  {
+   "name": "dsh-auto-memory",
+   "registry": "dsh-registry",
+   "version": "1.11.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-auto-memory_20261125T141855_200408d0.bundle.json"
+  },
+  {
+   "name": "dsh-video-skin",
+   "registry": "dsh-registry",
+   "version": "0.1.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-video-skin_20261125T141855_d0c6a30a.bundle.json"
+  },
+  {
+   "name": "@noob-stupid/dsh-plugin-console",
+   "registry": "dsh-registry",
+   "version": "0.5.115",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_noob-stupid_dsh-plugin-console_20261125T141855_7b2c639c.bundle.json"
+  },
+  {
+   "name": "dsh-easyrewrite",
+   "registry": "dsh-registry",
+   "version": "3.1.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-easyrewrite_20261125T141855_21ff8488.bundle.json"
+  },
+  {
+   "name": "dsh-session-manager",
+   "registry": "dsh-registry",
+   "version": "0.7.11",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-session-manager_20261125T141855_0edaea15.bundle.json"
+  },
+  {
+   "name": "@openmaic/dsh-openmaic",
+   "registry": "dsh-registry",
+   "version": "0.4.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_openmaic_dsh-openmaic_20261125T141855_5864d0ce.bundle.json"
+  },
+  {
+   "name": "dsh-tabbit",
+   "registry": "dsh-registry",
+   "version": "0.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-tabbit_20261125T141855_09c6ca68.bundle.json"
+  },
+  {
+   "name": "dsh-recall-unread",
+   "registry": "dsh-registry",
+   "version": "1.2.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-recall-unread_20261125T141855_ea98079b.bundle.json"
+  },
+  {
+   "name": "gongwen-skill",
+   "registry": "dsh-registry",
+   "version": "2.16.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_gongwen-skill_20261125T141855_142a435d.bundle.json"
+  },
+  {
+   "name": "dsh-personal-center",
+   "registry": "dsh-registry",
+   "version": "1.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-personal-center_20261125T141855_8878c197.bundle.json"
+  },
+  {
+   "name": "dsh-approval-gate",
+   "registry": "dsh-registry",
+   "version": "0.5.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-approval-gate_20261125T141855_eea57e76.bundle.json"
+  },
+  {
+   "name": "dsh-video-lens",
+   "registry": "dsh-registry",
+   "version": "0.3.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-video-lens_20261125T141855_382cb855.bundle.json"
+  },
+  {
+   "name": "dsh-prompt-market",
+   "registry": "dsh-registry",
+   "version": "0.1.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-prompt-market_20261125T141855_6d60c2fa.bundle.json"
+  },
+  {
+   "name": "dsh-knowledge",
+   "registry": "dsh-registry",
+   "version": "0.5.4",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-knowledge_20261125T141855_bdb17f4a.bundle.json"
+  },
+  {
+   "name": "dsh-opencode-palette",
+   "registry": "dsh-registry",
+   "version": "2.1.12",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-opencode-palette_20261125T141855_2835f84b.bundle.json"
+  },
+  {
+   "name": "dsh-douyin-browser-local",
+   "registry": "dsh-registry",
+   "version": "1.4.7",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-douyin-browser-local_20261125T141855_99cecf00.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-beyond-simulator",
+   "registry": "dsh-registry",
+   "version": "2.3.3",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-plugin-beyond-simulator_20261125T141855_57ea9214.bundle.json"
+  },
+  {
+   "name": "dsh-talk-map",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-talk-map_20261125T141855_9b78f712.bundle.json"
+  },
+  {
+   "name": "dsh-qwen-paint",
+   "registry": "dsh-registry",
+   "version": "0.1.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-qwen-paint_20261125T141855_e0c7f777.bundle.json"
+  },
+  {
+   "name": "dsh-smooth-stream",
+   "registry": "dsh-registry",
+   "version": "0.8.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-smooth-stream_20261125T141855_41ec5838.bundle.json"
+  },
+  {
+   "name": "dsh-whale-catch",
+   "registry": "dsh-registry",
+   "version": "0.6.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-whale-catch_20261125T141855_18d49b34.bundle.json"
+  },
+  {
+   "name": "dsh-mcp-panel",
+   "registry": "dsh-registry",
+   "version": "0.6.36",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-mcp-panel_20261125T141855_c5952bb7.bundle.json"
+  },
+  {
+   "name": "dsh-maze",
+   "registry": "dsh-registry",
+   "version": "2.4.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-maze_20261125T141855_fc6682a8.bundle.json"
+  },
+  {
+   "name": "@dmh2002/dsh-connect-qoder",
+   "registry": "dsh-registry",
+   "version": "1.27.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dmh2002_dsh-connect-qoder_20261125T141855_82ec5467.bundle.json"
+  },
+  {
+   "name": "dsh-strata",
+   "registry": "dsh-registry",
+   "version": "0.12.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-strata_20261125T141855_7f377e51.bundle.json"
+  },
+  {
+   "name": "dsh-whale-girl-live2d",
+   "registry": "dsh-registry",
+   "version": "0.4.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-whale-girl-live2d_20261125T141855_3cb8a25b.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-save-token",
+   "registry": "dsh-registry",
+   "version": "2.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-save-token_20261125T141855_172192ff.bundle.json"
+  },
+  {
+   "name": "dsh-taskboard",
+   "registry": "dsh-registry",
+   "version": "0.10.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-taskboard_20261125T141855_66af8686.bundle.json"
+  },
+  {
+   "name": "workbuddy-to-dsh",
+   "registry": "dsh-registry",
+   "version": "1.24.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_workbuddy-to-dsh_20261125T141855_ea740f57.bundle.json"
+  },
+  {
+   "name": "@nonamelego/dsh-catppuccin",
+   "registry": "dsh-registry",
+   "version": "0.7.5",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_nonamelego_dsh-catppuccin_20261125T141855_85d3b1f4.bundle.json"
+  },
+  {
+   "name": "dsh-purge-5",
+   "registry": "dsh-registry",
+   "version": "1.1.73",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-purge-5_20261125T141855_e44a12c8.bundle.json"
+  },
+  {
+   "name": "dsh-think-translate",
+   "registry": "dsh-registry",
+   "version": "1.2.26",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-think-translate_20261125T141855_ea5a301e.bundle.json"
+  },
+  {
+   "name": "qiaomu-ui-learn-dsh",
+   "registry": "dsh-registry",
+   "version": "0.1.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_qiaomu-ui-learn-dsh_20261125T141855_3ca4a1bb.bundle.json"
+  },
+  {
+   "name": "dsh-secure-audit",
+   "registry": "dsh-registry",
+   "version": "0.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-secure-audit_20261125T141855_267bc68c.bundle.json"
+  },
+  {
+   "name": "dsh-pet-live2d",
+   "registry": "dsh-registry",
+   "version": "3.7.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-pet-live2d_20261125T141855_48dbd9c3.bundle.json"
+  },
+  {
+   "name": "dsh-blender",
+   "registry": "dsh-registry",
+   "version": "0.2.4",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-blender_20261125T141855_f413a209.bundle.json"
+  },
+  {
+   "name": "dsh-boot-animation-pro",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-boot-animation-pro_20261125T141855_a8f2d878.bundle.json"
+  },
+  {
+   "name": "dsh-unlag",
+   "registry": "dsh-registry",
+   "version": "1.17.11",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-unlag_20261125T141855_494aab0c.bundle.json"
+  },
+  {
+   "name": "prts-terrarchive",
+   "registry": "dsh-registry",
+   "version": "0.2.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_prts-terrarchive_20261125T141855_7f056a57.bundle.json"
+  },
+  {
+   "name": "deepseek-harness-wallet",
+   "registry": "dsh-registry",
+   "version": "0.3.13",
+   "verdict": "fail",
+   "bundle_file": "dsh_deepseek-harness-wallet_20261125T141855_3c62e0ad.bundle.json"
+  },
+  {
+   "name": "dsh-claude-ux",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-claude-ux_20261125T141855_d7473e88.bundle.json"
+  },
+  {
+   "name": "dsh-krouter",
+   "registry": "dsh-registry",
+   "version": "2.1.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-krouter_20261125T141855_3b4e3f9d.bundle.json"
+  },
+  {
+   "name": "dsh-web-startup-auth",
+   "registry": "dsh-registry",
+   "version": "0.1.15",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-web-startup-auth_20261125T141855_62ad90ce.bundle.json"
+  },
+  {
+   "name": "zat-dsh-engine",
+   "registry": "dsh-registry",
+   "version": "0.8.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_zat-dsh-engine_20261125T141855_e1d05d19.bundle.json"
+  },
+  {
+   "name": "dsh-omi-voice",
+   "registry": "dsh-registry",
+   "version": "0.1.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-omi-voice_20261125T141855_95aca698.bundle.json"
+  },
+  {
+   "name": "dsh-model-fusion",
+   "registry": "dsh-registry",
+   "version": "0.2.11",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-model-fusion_20261125T141855_6e1b1513.bundle.json"
+  },
+  {
+   "name": "vram-switcher",
+   "registry": "dsh-registry",
+   "version": "2.0.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_vram-switcher_20261125T141855_a8bed940.bundle.json"
+  },
+  {
+   "name": "@angelky7/dsh-browser-control",
+   "registry": "dsh-registry",
+   "version": "1.7.15",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_angelky7_dsh-browser-control_20261125T141855_0962d896.bundle.json"
+  },
+  {
+   "name": "dsh-qoder-connect",
+   "registry": "dsh-registry",
+   "version": "0.2.16",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-qoder-connect_20261125T141855_8cf4f4a1.bundle.json"
+  },
+  {
+   "name": "dsh-fund-research",
+   "registry": "dsh-registry",
+   "version": "0.5.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-fund-research_20261125T141855_bcb42f4c.bundle.json"
+  },
+  {
+   "name": "dsh-godot-skill",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-godot-skill_20261125T141855_e2beb8e7.bundle.json"
+  },
+  {
+   "name": "dsh-deepread",
+   "registry": "dsh-registry",
+   "version": "1.0.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-deepread_20261125T141855_c0d0dd98.bundle.json"
+  },
+  {
+   "name": "dsh-game-daily",
+   "registry": "dsh-registry",
+   "version": "0.3.13",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-game-daily_20261125T141855_f2393dd5.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-guide",
+   "registry": "dsh-registry",
+   "version": "0.5.12",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-guide_20261125T141855_80a453fb.bundle.json"
+  },
+  {
+   "name": "dsh-agy",
+   "registry": "dsh-registry",
+   "version": "0.4.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-agy_20261125T141855_f058e993.bundle.json"
+  },
+  {
+   "name": "@hyzyn/dsh-plugin-kit",
+   "registry": "dsh-registry",
+   "version": "0.1.82",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_hyzyn_dsh-plugin-kit_20261125T141855_360a67e1.bundle.json"
+  },
+  {
+   "name": "dsh-better-reasoning-effort",
+   "registry": "dsh-registry",
+   "version": "0.5.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-better-reasoning-effort_20261125T141855_54e09551.bundle.json"
+  },
+  {
+   "name": "dsh-genui",
+   "registry": "dsh-registry",
+   "version": "0.3.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-genui_20261125T141855_45cf06eb.bundle.json"
+  },
+  {
+   "name": "dsh-qa-skills",
+   "registry": "dsh-registry",
+   "version": "0.6.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-qa-skills_20261125T141855_c2c67a0d.bundle.json"
+  },
+  {
+   "name": "dsh-sidebar-qa",
+   "registry": "dsh-registry",
+   "version": "1.2.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-sidebar-qa_20261125T141855_e4814564.bundle.json"
+  },
+  {
+   "name": "dsh-web-search-free",
+   "registry": "dsh-registry",
+   "version": "1.10.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-web-search-free_20261125T141855_6c9fc2cd.bundle.json"
+  },
+  {
+   "name": "@dhicoc/dsh-chinese-traditional-wisdom-skill",
+   "registry": "dsh-registry",
+   "version": "1.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dhicoc_dsh-chinese-traditional-wisdom-skill_20261125T141855_34293224.bundle.json"
+  },
+  {
+   "name": "dsh-pet-remielle",
+   "registry": "dsh-registry",
+   "version": "0.4.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-pet-remielle_20261125T141855_4447d47a.bundle.json"
+  },
+  {
+   "name": "meow-smooth",
+   "registry": "dsh-registry",
+   "version": "0.8.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_meow-smooth_20261125T141855_5f4b8fd2.bundle.json"
+  },
+  {
+   "name": "dsh-desktop-pet",
+   "registry": "dsh-registry",
+   "version": "0.1.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-desktop-pet_20261125T141855_1fbb86ca.bundle.json"
+  },
+  {
+   "name": "dsh-preset-enhance",
+   "registry": "dsh-registry",
+   "version": "0.3.7-rc.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-preset-enhance_20261125T141855_07b33c2a.bundle.json"
+  },
+  {
+   "name": "dsh-wechat",
+   "registry": "dsh-registry",
+   "version": "0.17.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-wechat_20261125T141855_582d86f1.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-tool-management",
+   "registry": "dsh-registry",
+   "version": "0.23.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-tool-management_20261125T141855_9208e9d2.bundle.json"
+  },
+  {
+   "name": "dsh-timeline",
+   "registry": "dsh-registry",
+   "version": "0.1.14",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-timeline_20261125T141855_fd4c7d8b.bundle.json"
+  },
+  {
+   "name": "dsh-bottom-info-bar",
+   "registry": "dsh-registry",
+   "version": "1.27.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-bottom-info-bar_20261125T141855_e61284a9.bundle.json"
+  },
+  {
+   "name": "dsh-cyrene-theme",
+   "registry": "dsh-registry",
+   "version": "0.5.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-cyrene-theme_20261125T141855_1f33d5ab.bundle.json"
+  },
+  {
+   "name": "search-boost",
+   "registry": "dsh-registry",
+   "version": "0.2.4",
+   "verdict": "fail",
+   "bundle_file": "dsh_search-boost_20261125T141855_80237a1a.bundle.json"
+  },
+  {
+   "name": "@hytime/dsh-thinking-effort",
+   "registry": "dsh-registry",
+   "version": "0.4.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_hytime_dsh-thinking-effort_20261125T141855_4e5629af.bundle.json"
+  },
+  {
+   "name": "@keleus/deepseek-pet",
+   "registry": "dsh-registry",
+   "version": "0.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_keleus_deepseek-pet_20261125T141855_3422b14b.bundle.json"
+  },
+  {
+   "name": "dsh-auto-collapse",
+   "registry": "dsh-registry",
+   "version": "0.2.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-auto-collapse_20261125T141855_11439ad1.bundle.json"
+  },
+  {
+   "name": "dsh-doublecheck",
+   "registry": "dsh-registry",
+   "version": "0.9.36",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-doublecheck_20261125T141855_6cd147b5.bundle.json"
+  },
+  {
+   "name": "dsh-gitbash-shell",
+   "registry": "dsh-registry",
+   "version": "0.55.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-gitbash-shell_20261125T141855_ce29e518.bundle.json"
+  },
+  {
+   "name": "dsh-token-pet",
+   "registry": "dsh-registry",
+   "version": "0.4.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-token-pet_20261125T141855_448234d4.bundle.json"
+  },
+  {
+   "name": "@dsh-external/dsh-client-ui-skin-denia",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-external_dsh-client-ui-skin-denia_20261125T141855_cb5d79b6.bundle.json"
+  },
+  {
+   "name": "dsh-message-edit",
+   "registry": "dsh-registry",
+   "version": "0.2.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-message-edit_20261125T141855_3bb25f80.bundle.json"
+  },
+  {
+   "name": "@jiyr0119/dsh-workspace-explorer",
+   "registry": "dsh-registry",
+   "version": "0.10.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_jiyr0119_dsh-workspace-explorer_20261125T141855_ce4f1965.bundle.json"
+  },
+  {
+   "name": "dsh-multitask",
+   "registry": "dsh-registry",
+   "version": "1.7.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-multitask_20261125T141855_6a67bea6.bundle.json"
+  },
+  {
+   "name": "dsh-data-quality",
+   "registry": "dsh-registry",
+   "version": "0.3.30",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-data-quality_20261125T141855_d6148ede.bundle.json"
+  },
+  {
+   "name": "dsh-splash-animation",
+   "registry": "dsh-registry",
+   "version": "0.4.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-splash-animation_20261125T141855_06ff86a0.bundle.json"
+  },
+  {
+   "name": "dsh-watch-together",
+   "registry": "dsh-registry",
+   "version": "0.3.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-watch-together_20261125T141855_762bf4d8.bundle.json"
+  },
+  {
+   "name": "dsh-recall-plugin",
+   "registry": "dsh-registry",
+   "version": "2.6.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-recall-plugin_20261125T141855_fe3d3254.bundle.json"
+  },
+  {
+   "name": "dsh-im-companion",
+   "registry": "dsh-registry",
+   "version": "0.2.27",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-im-companion_20261125T141855_e3ab8273.bundle.json"
+  },
+  {
+   "name": "dsh-remote-mobile",
+   "registry": "dsh-registry",
+   "version": "1.10.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-remote-mobile_20261125T141855_fd9c6707.bundle.json"
+  },
+  {
+   "name": "@huanlin/dsh-plugin-mineru",
+   "registry": "dsh-registry",
+   "version": "0.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_huanlin_dsh-plugin-mineru_20261125T141855_dac27ad6.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-eva-theme",
+   "registry": "dsh-registry",
+   "version": "0.52.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-eva-theme_20261125T141855_1467fa8e.bundle.json"
+  },
+  {
+   "name": "dsh-ai4scholar",
+   "registry": "dsh-registry",
+   "version": "0.7.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-ai4scholar_20261125T141855_0290eab3.bundle.json"
+  },
+  {
+   "name": "dsh-email",
+   "registry": "dsh-registry",
+   "version": "0.32.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-email_20261125T141855_51870bda.bundle.json"
+  },
+  {
+   "name": "dsh-novel-forge",
+   "registry": "dsh-registry",
+   "version": "1.10.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-novel-forge_20261125T141855_ed13929d.bundle.json"
+  },
+  {
+   "name": "dsh-origin-plugin",
+   "registry": "dsh-registry",
+   "version": "2.7.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-origin-plugin_20261125T141855_e6d37059.bundle.json"
+  },
+  {
+   "name": "dsh-think-zh",
+   "registry": "dsh-registry",
+   "version": "1.1.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-think-zh_20261125T141855_5cccd955.bundle.json"
+  },
+  {
+   "name": "dsh-vibe-math",
+   "registry": "dsh-registry",
+   "version": "2.8.5",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-vibe-math_20261125T141855_f1f7b3ef.bundle.json"
+  },
+  {
+   "name": "deep-read-summarize",
+   "registry": "dsh-registry",
+   "version": "0.6.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_deep-read-summarize_20261125T141855_63fa66b4.bundle.json"
+  },
+  {
+   "name": "dsh-better-edit",
+   "registry": "dsh-registry",
+   "version": "1.2.7",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-better-edit_20261125T141855_84024718.bundle.json"
+  },
+  {
+   "name": "dsh-knit",
+   "registry": "dsh-registry",
+   "version": "0.28.0",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-knit_20261125T141855_ef2077cd.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-writing-guard",
+   "registry": "dsh-registry",
+   "version": "2.0.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-writing-guard_20261125T141855_0367731a.bundle.json"
+  },
+  {
+   "name": "meow-cachebilling",
+   "registry": "dsh-registry",
+   "version": "0.8.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_meow-cachebilling_20261125T141855_a8247009.bundle.json"
+  },
+  {
+   "name": "@dely0/dsh-personal-workbench",
+   "registry": "dsh-registry",
+   "version": "1.17.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dely0_dsh-personal-workbench_20261125T141855_ce78b724.bundle.json"
+  },
+  {
+   "name": "@dsh-external/dsh-ui-whale",
+   "registry": "dsh-registry",
+   "version": "0.3.39",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-external_dsh-ui-whale_20261125T141855_5c0d4c08.bundle.json"
+  },
+  {
+   "name": "dsh-filesnap",
+   "registry": "dsh-registry",
+   "version": "0.4.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-filesnap_20261125T141855_29ff5616.bundle.json"
+  },
+  {
+   "name": "dsh-session-delete",
+   "registry": "dsh-registry",
+   "version": "0.5.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-session-delete_20261125T141855_f6f48c1d.bundle.json"
+  },
+  {
+   "name": "dsh-sticky-note",
+   "registry": "dsh-registry",
+   "version": "0.6.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-sticky-note_20261125T141855_87048b81.bundle.json"
+  },
+  {
+   "name": "@vlln/dsh-navbar",
+   "registry": "dsh-registry",
+   "version": "0.4.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_vlln_dsh-navbar_20261125T141855_b6a0a3bc.bundle.json"
+  },
+  {
+   "name": "@weibaohui/skills-management",
+   "registry": "dsh-registry",
+   "version": "0.9.3",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_weibaohui_skills-management_20261125T141855_c16ebc48.bundle.json"
+  },
+  {
+   "name": "dsh-qq-plugin",
+   "registry": "dsh-registry",
+   "version": "1.0.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-qq-plugin_20261125T141855_8ca534c0.bundle.json"
+  },
+  {
+   "name": "dsh-session-workbench",
+   "registry": "dsh-registry",
+   "version": "1.0.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-session-workbench_20261125T141855_31f6c3f4.bundle.json"
+  },
+  {
+   "name": "dsh-soul-md",
+   "registry": "dsh-registry",
+   "version": "0.12.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-soul-md_20261125T141855_c7f770bd.bundle.json"
+  },
+  {
+   "name": "dsh-models-config-plugin",
+   "registry": "dsh-registry",
+   "version": "2.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-models-config-plugin_20261125T141855_e55c5bff.bundle.json"
+  },
+  {
+   "name": "dsh-office-tools",
+   "registry": "dsh-registry",
+   "version": "1.0.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-office-tools_20261125T141855_a440aa7d.bundle.json"
+  },
+  {
+   "name": "dsh-cad",
+   "registry": "dsh-registry",
+   "version": "0.18.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-cad_20261125T141855_b9b9dc6f.bundle.json"
+  },
+  {
+   "name": "dsh-kimino-theme",
+   "registry": "dsh-registry",
+   "version": "68.4.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-kimino-theme_20261125T141855_1011fa62.bundle.json"
+  },
+  {
+   "name": "dsh-lark-bot",
+   "registry": "dsh-registry",
+   "version": "0.19.16",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-lark-bot_20261125T141855_1a6326b3.bundle.json"
+  },
+  {
+   "name": "dsh-lark-link",
+   "registry": "dsh-registry",
+   "version": "0.6.2",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-lark-link_20261125T141855_b288d03f.bundle.json"
+  },
+  {
+   "name": "dsh-oh-my-claude",
+   "registry": "dsh-registry",
+   "version": "1.7.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-oh-my-claude_20261125T141855_89afff4d.bundle.json"
+  },
+  {
+   "name": "dsh-prompt-enhance",
+   "registry": "dsh-registry",
+   "version": "0.3.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-prompt-enhance_20261125T141855_8d3555a8.bundle.json"
+  },
+  {
+   "name": "dsh-short-video-studio",
+   "registry": "dsh-registry",
+   "version": "1.19.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-short-video-studio_20261125T141855_61911944.bundle.json"
+  },
+  {
+   "name": "dsh-enhance-3",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-enhance-3_20261125T141855_bc624adf.bundle.json"
+  },
+  {
+   "name": "dsh-ultramath",
+   "registry": "dsh-registry",
+   "version": "0.6.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-ultramath_20261125T141855_affb5397.bundle.json"
+  },
+  {
+   "name": "dsh-web-tools",
+   "registry": "dsh-registry",
+   "version": "0.3.9",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-web-tools_20261125T141855_21a19f51.bundle.json"
+  },
+  {
+   "name": "dsh-whale-galgame",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-whale-galgame_20261125T141855_2c9fb25f.bundle.json"
+  },
+  {
+   "name": "tizhuang-agent-skills",
+   "registry": "dsh-registry",
+   "version": "1.0.3",
+   "verdict": "fail",
+   "bundle_file": "dsh_tizhuang-agent-skills_20261125T141855_75620783.bundle.json"
+  },
+  {
+   "name": "dsh-claude-desktop-theme",
+   "registry": "dsh-registry",
+   "version": "0.10.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-claude-desktop-theme_20261125T141855_6965b242.bundle.json"
+  },
+  {
+   "name": "dsh-share",
+   "registry": "dsh-registry",
+   "version": "0.5.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-share_20261125T141855_6e9d2811.bundle.json"
+  },
+  {
+   "name": "@linxin666/dsh-client-ui-skin-center",
+   "registry": "dsh-registry",
+   "version": "0.4.22",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_linxin666_dsh-client-ui-skin-center_20261125T141855_b3b8a6b8.bundle.json"
+  },
+  {
+   "name": "@mrweicodes/dsh-loop-guard",
+   "registry": "dsh-registry",
+   "version": "1.0.11",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_mrweicodes_dsh-loop-guard_20261125T141855_fce7d6be.bundle.json"
+  },
+  {
+   "name": "better-dsh-session-deletetool",
+   "registry": "dsh-registry",
+   "version": "0.7.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_better-dsh-session-deletetool_20261125T141855_27d61c40.bundle.json"
+  },
+  {
+   "name": "dsh-lsp-actions",
+   "registry": "dsh-registry",
+   "version": "0.5.24",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-lsp-actions_20261125T141855_15a933ab.bundle.json"
+  },
+  {
+   "name": "dsh-ppt",
+   "registry": "dsh-registry",
+   "version": "1.0.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-ppt_20261125T141855_85693e14.bundle.json"
+  },
+  {
+   "name": "dsh-session-sync",
+   "registry": "dsh-registry",
+   "version": "0.3.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-session-sync_20261125T141855_21926f18.bundle.json"
+  },
+  {
+   "name": "dsh-theme-cyberpunk2077",
+   "registry": "dsh-registry",
+   "version": "0.1.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-theme-cyberpunk2077_20261125T141855_60afdc6e.bundle.json"
+  },
+  {
+   "name": "dsh-memoir",
+   "registry": "dsh-registry",
+   "version": "0.9.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-memoir_20261125T141855_25691cd8.bundle.json"
+  },
+  {
+   "name": "dsh-progress-rules",
+   "registry": "dsh-registry",
+   "version": "0.2.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-progress-rules_20261125T141855_69604a49.bundle.json"
+  },
+  {
+   "name": "dsh-remotion",
+   "registry": "dsh-registry",
+   "version": "0.13.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-remotion_20261125T141855_788c283f.bundle.json"
+  },
+  {
+   "name": "dsh-sessions-manager",
+   "registry": "dsh-registry",
+   "version": "3.8.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-sessions-manager_20261125T141855_8605212b.bundle.json"
+  },
+  {
+   "name": "dsh-effort-slider",
+   "registry": "dsh-registry",
+   "version": "1.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-effort-slider_20261125T141855_a285e8c0.bundle.json"
+  },
+  {
+   "name": "dsh-mcp",
+   "registry": "dsh-registry",
+   "version": "1.15.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-mcp_20261125T141855_78d89e5a.bundle.json"
+  },
+  {
+   "name": "@feiyang666/dsh-usage-plugin",
+   "registry": "dsh-registry",
+   "version": "2.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_feiyang666_dsh-usage-plugin_20261125T141855_c448ac32.bundle.json"
+  },
+  {
+   "name": "dsh-save-money",
+   "registry": "dsh-registry",
+   "version": "1.4.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-save-money_20261125T141855_be377837.bundle.json"
+  },
+  {
+   "name": "@dsh-external/dsh-minigames",
+   "registry": "dsh-registry",
+   "version": "0.12.25",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-external_dsh-minigames_20261125T141855_ac616837.bundle.json"
+  },
+  {
+   "name": "@ftshare-lab/dsh-kline",
+   "registry": "dsh-registry",
+   "version": "0.6.12",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_ftshare-lab_dsh-kline_20261125T141855_42ddf794.bundle.json"
+  },
+  {
+   "name": "deepseek-harness-zh_pro",
+   "registry": "dsh-registry",
+   "version": "0.11.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_deepseek-harness-zh_pro_20261125T141855_f51fe8de.bundle.json"
+  },
+  {
+   "name": "dsh-hyperframes",
+   "registry": "dsh-registry",
+   "version": "0.14.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-hyperframes_20261125T141855_bba6ed5d.bundle.json"
+  },
+  {
+   "name": "dsh-theme-firefly",
+   "registry": "dsh-registry",
+   "version": "0.1.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-theme-firefly_20261125T141855_baef4e3b.bundle.json"
+  },
+  {
+   "name": "dsh-voice-scribe",
+   "registry": "dsh-registry",
+   "version": "0.5.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-voice-scribe_20261125T141855_a4121beb.bundle.json"
+  },
+  {
+   "name": "fnos-cli-skill",
+   "registry": "dsh-registry",
+   "version": "0.6.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_fnos-cli-skill_20261125T141855_1aac40e3.bundle.json"
+  },
+  {
+   "name": "@mofeng2223/dsh-claude-provider",
+   "registry": "dsh-registry",
+   "version": "0.6.11",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_mofeng2223_dsh-claude-provider_20261125T141855_9a02a348.bundle.json"
+  },
+  {
+   "name": "dsh-flow",
+   "registry": "dsh-registry",
+   "version": "0.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-flow_20261125T141855_72b55e81.bundle.json"
+  },
+  {
+   "name": "dsh-jev-interceptor",
+   "registry": "dsh-registry",
+   "version": "0.10.0",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-jev-interceptor_20261125T141855_9bf8f5be.bundle.json"
+  },
+  {
+   "name": "dsh-m",
+   "registry": "dsh-registry",
+   "version": "0.12.24",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-m_20261125T141855_86f58afc.bundle.json"
+  },
+  {
+   "name": "dsh-piggy",
+   "registry": "dsh-registry",
+   "version": "0.37.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-piggy_20261125T141855_6f8e4187.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-marketplace-3",
+   "registry": "dsh-registry",
+   "version": "0.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-marketplace-3_20261125T141855_f9e2e3be.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-miliastra-toolbox",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-miliastra-toolbox_20261125T141855_f0b0cf5d.bundle.json"
+  },
+  {
+   "name": "dsh-ui-ux-pro-max",
+   "registry": "dsh-registry",
+   "version": "1.5.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-ui-ux-pro-max_20261125T141855_ade2eeae.bundle.json"
+  },
+  {
+   "name": "dsh-voice-mode",
+   "registry": "dsh-registry",
+   "version": "0.7.45",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-voice-mode_20261125T141856_6626b993.bundle.json"
+  },
+  {
+   "name": "@dingyi222666/dsh-session-notification",
+   "registry": "dsh-registry",
+   "version": "0.2.8",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dingyi222666_dsh-session-notification_20261125T141856_22a3b1ab.bundle.json"
+  },
+  {
+   "name": "dsh-academic-research-skills",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-academic-research-skills_20261125T141856_4aacd4ae.bundle.json"
+  },
+  {
+   "name": "dsh-claude-move",
+   "registry": "dsh-registry",
+   "version": "0.4.23",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-claude-move_20261125T141856_b3435f0b.bundle.json"
+  },
+  {
+   "name": "dsh-ui-appearance",
+   "registry": "dsh-registry",
+   "version": "0.1.31",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-ui-appearance_20261125T141856_a816eca9.bundle.json"
+  },
+  {
+   "name": "dsh-anthropic-fonts",
+   "registry": "dsh-registry",
+   "version": "0.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-anthropic-fonts_20261125T141856_eb3b628d.bundle.json"
+  },
+  {
+   "name": "dsh-embedded-workbench",
+   "registry": "dsh-registry",
+   "version": "0.9.10",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-embedded-workbench_20261125T141856_606f371f.bundle.json"
+  },
+  {
+   "name": "dsh-usage-stats-3",
+   "registry": "dsh-registry",
+   "version": "1.0.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-usage-stats-3_20261125T141856_6edb590a.bundle.json"
+  },
+  {
+   "name": "dsh-web-ui-notify",
+   "registry": "dsh-registry",
+   "version": "0.1.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-web-ui-notify_20261125T141856_abbed54c.bundle.json"
+  },
+  {
+   "name": "novel-writer",
+   "registry": "dsh-registry",
+   "version": "1.0.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_novel-writer_20261125T141856_666a1dd9.bundle.json"
+  },
+  {
+   "name": "sage-mem",
+   "registry": "dsh-registry",
+   "version": "2.18.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_sage-mem_20261125T141856_9f71c659.bundle.json"
+  },
+  {
+   "name": "@dsh-external/dsh-qq2006",
+   "registry": "dsh-registry",
+   "version": "0.1.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-external_dsh-qq2006_20261125T141856_3d618a32.bundle.json"
+  },
+  {
+   "name": "@loongsuite/dsh-plugin",
+   "registry": "dsh-registry",
+   "version": "0.1.3",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_loongsuite_dsh-plugin_20261125T141856_375c38da.bundle.json"
+  },
+  {
+   "name": "@smanx/dsh-proxy",
+   "registry": "dsh-registry",
+   "version": "0.1.7",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_smanx_dsh-proxy_20261125T141856_3305f1a0.bundle.json"
+  },
+  {
+   "name": "@yolk_vat-y/dsh-project-memory",
+   "registry": "dsh-registry",
+   "version": "0.7.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_yolk_vat-y_dsh-project-memory_20261125T141856_9f0b7f50.bundle.json"
+  },
+  {
+   "name": "deepseek-harness-zh-cn",
+   "registry": "dsh-registry",
+   "version": "0.1.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_deepseek-harness-zh-cn_20261125T141856_bbf4a491.bundle.json"
+  },
+  {
+   "name": "dsh-novel-writer",
+   "registry": "dsh-registry",
+   "version": "8.3.0",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-novel-writer_20261125T141856_d2efb231.bundle.json"
+  },
+  {
+   "name": "dsh-wallpaper_share",
+   "registry": "dsh-registry",
+   "version": "26.10.13-D",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-wallpaper_share_20261125T141856_9c9654fa.bundle.json"
+  },
+  {
+   "name": "@ace-zone/dsh-market",
+   "registry": "dsh-registry",
+   "version": "0.1.67",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_ace-zone_dsh-market_20261125T141856_7706d566.bundle.json"
+  },
+  {
+   "name": "dsh-library",
+   "registry": "dsh-registry",
+   "version": "0.3.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-library_20261125T141856_66b523b4.bundle.json"
+  },
+  {
+   "name": "dsh-mcp-manager",
+   "registry": "dsh-registry",
+   "version": "0.18.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-mcp-manager_20261125T141856_28c00a7c.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-message-edit",
+   "registry": "dsh-registry",
+   "version": "1.6.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-message-edit_20261125T141856_ec2c311c.bundle.json"
+  },
+  {
+   "name": "mattpocock-skills-dsh",
+   "registry": "dsh-registry",
+   "version": "0.1.10",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_mattpocock-skills-dsh_20261125T141856_4c05f5f1.bundle.json"
+  },
+  {
+   "name": "project-karen",
+   "registry": "dsh-registry",
+   "version": "0.3.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_project-karen_20261125T141856_afa3b7ff.bundle.json"
+  },
+  {
+   "name": "@leetoners/dsh-ui-subagent-monitor",
+   "registry": "dsh-registry",
+   "version": "0.5.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_leetoners_dsh-ui-subagent-monitor_20261125T141856_bddc1cf7.bundle.json"
+  },
+  {
+   "name": "@zseven-w/dsh-harbor",
+   "registry": "dsh-registry",
+   "version": "0.1.0-rc.4",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_zseven-w_dsh-harbor_20261125T141856_b3b06928.bundle.json"
+  },
+  {
+   "name": "dsh-bigfish",
+   "registry": "dsh-registry",
+   "version": "0.6.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-bigfish_20261125T141856_3b8e7f0d.bundle.json"
+  },
+  {
+   "name": "dsh-dania-voice",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-dania-voice_20261125T141856_a2c8b1ed.bundle.json"
+  },
+  {
+   "name": "dsh-defend",
+   "registry": "dsh-registry",
+   "version": "0.3.31",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-defend_20261125T141856_5df26df1.bundle.json"
+  },
+  {
+   "name": "dsh-llm-codex",
+   "registry": "dsh-registry",
+   "version": "0.2.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-llm-codex_20261125T141856_864c8654.bundle.json"
+  },
+  {
+   "name": "dsh-mcp-manager-plus",
+   "registry": "dsh-registry",
+   "version": "0.5.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-mcp-manager-plus_20261125T141856_0bc0e4c7.bundle.json"
+  },
+  {
+   "name": "dsh-prime-memory",
+   "registry": "dsh-registry",
+   "version": "0.27.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-prime-memory_20261125T141856_550cdc7a.bundle.json"
+  },
+  {
+   "name": "dsh-whale-pet-2",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-whale-pet-2_20261125T141856_3b3ae64b.bundle.json"
+  },
+  {
+   "name": "oss-prompt-optimizer",
+   "registry": "dsh-registry",
+   "version": "1.13.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_oss-prompt-optimizer_20261125T141856_aeb36df4.bundle.json"
+  },
+  {
+   "name": "@liustack/pptwise",
+   "registry": "dsh-registry",
+   "version": "0.49.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_liustack_pptwise_20261125T141856_aa2654b7.bundle.json"
+  },
+  {
+   "name": "dsh-media-skills",
+   "registry": "dsh-registry",
+   "version": "0.7.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-media-skills_20261125T141856_8778ff56.bundle.json"
+  },
+  {
+   "name": "dsh-pause",
+   "registry": "dsh-registry",
+   "version": "0.1.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-pause_20261125T141856_49e9470f.bundle.json"
+  },
+  {
+   "name": "dsh-theme-plugin",
+   "registry": "dsh-registry",
+   "version": "0.3.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-theme-plugin_20261125T141856_c3905760.bundle.json"
+  },
+  {
+   "name": "dsh-workbuddy-panel",
+   "registry": "dsh-registry",
+   "version": "0.5.1",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-workbuddy-panel_20261125T141856_49c8ca0e.bundle.json"
+  },
+  {
+   "name": "ruic-dsh-purge",
+   "registry": "dsh-registry",
+   "version": "1.0.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_ruic-dsh-purge_20261125T141856_164fe914.bundle.json"
+  },
+  {
+   "name": "@goodandready/dsh-subscriptions",
+   "registry": "dsh-registry",
+   "version": "0.9.3",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_goodandready_dsh-subscriptions_20261125T141856_21dbf547.bundle.json"
+  },
+  {
+   "name": "@lemoncat7/dsh-knowledge",
+   "registry": "dsh-registry",
+   "version": "2.22.10",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_lemoncat7_dsh-knowledge_20261125T141856_ef5d840a.bundle.json"
+  },
+  {
+   "name": "@yejiming/dsh-museai-tavern",
+   "registry": "dsh-registry",
+   "version": "0.0.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_yejiming_dsh-museai-tavern_20261125T141856_d44c3310.bundle.json"
+  },
+  {
+   "name": "dsh-archify",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-archify_20261125T141856_74b7f0ca.bundle.json"
+  },
+  {
+   "name": "dsh-provider-qoder",
+   "registry": "dsh-registry",
+   "version": "0.6.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-provider-qoder_20261125T141856_fcd6a65c.bundle.json"
+  },
+  {
+   "name": "dsh-reference-anything",
+   "registry": "dsh-registry",
+   "version": "0.5.2",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-reference-anything_20261125T141856_cc15989f.bundle.json"
+  },
+  {
+   "name": "dsh-usage-statistics-panel",
+   "registry": "dsh-registry",
+   "version": "0.3.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-usage-statistics-panel_20261125T141856_740fb8a5.bundle.json"
+  },
+  {
+   "name": "zhihu-search",
+   "registry": "dsh-registry",
+   "version": "3.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_zhihu-search_20261125T141856_afd52a62.bundle.json"
+  },
+  {
+   "name": "dsh-anchored-standard",
+   "registry": "dsh-registry",
+   "version": "1.2.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-anchored-standard_20261125T141856_fc8cba3d.bundle.json"
+  },
+  {
+   "name": "dsh-click",
+   "registry": "dsh-registry",
+   "version": "0.3.34",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-click_20261125T141856_a36bb789.bundle.json"
+  },
+  {
+   "name": "dsh-delete-session",
+   "registry": "dsh-registry",
+   "version": "0.5.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-delete-session_20261125T141856_2ffebfd4.bundle.json"
+  },
+  {
+   "name": "dsh-design-skills",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-design-skills_20261125T141856_ad1e53eb.bundle.json"
+  },
+  {
+   "name": "dsh-font-probe",
+   "registry": "dsh-registry",
+   "version": "2.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-font-probe_20261125T141856_0114ca61.bundle.json"
+  },
+  {
+   "name": "dsh-memgas",
+   "registry": "dsh-registry",
+   "version": "0.2.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-memgas_20261125T141856_c10c4567.bundle.json"
+  },
+  {
+   "name": "dsh-streamfold",
+   "registry": "dsh-registry",
+   "version": "0.7.14",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-streamfold_20261125T141856_df085cf5.bundle.json"
+  },
+  {
+   "name": "dsh-tinyfish-search",
+   "registry": "dsh-registry",
+   "version": "0.23.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-tinyfish-search_20261125T141856_709f59b6.bundle.json"
+  },
+  {
+   "name": "dsh-zotero-local",
+   "registry": "dsh-registry",
+   "version": "0.4.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-zotero-local_20261125T141856_050aa539.bundle.json"
+  },
+  {
+   "name": "qiaomu-home-dsh",
+   "registry": "dsh-registry",
+   "version": "0.3.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_qiaomu-home-dsh_20261125T141856_516554b1.bundle.json"
+  },
+  {
+   "name": "@alpacachen/dsh-kanban",
+   "registry": "dsh-registry",
+   "version": "1.13.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_alpacachen_dsh-kanban_20261125T141856_343f18d5.bundle.json"
+  },
+  {
+   "name": "dsh-computer-use-codex-style",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-computer-use-codex-style_20261125T141856_06058b13.bundle.json"
+  },
+  {
+   "name": "dsh-kimi-ppt",
+   "registry": "dsh-registry",
+   "version": "1.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-kimi-ppt_20261125T141856_ce149a9c.bundle.json"
+  },
+  {
+   "name": "dsh-moe-clean",
+   "registry": "dsh-registry",
+   "version": "0.15.3",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-moe-clean_20261125T141856_193362df.bundle.json"
+  },
+  {
+   "name": "dsh-overall-mcp",
+   "registry": "dsh-registry",
+   "version": "1.0.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-overall-mcp_20261125T141856_45600326.bundle.json"
+  },
+  {
+   "name": "@dsh-external/dsh-stickers",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-external_dsh-stickers_20261125T141856_93f285bf.bundle.json"
+  },
+  {
+   "name": "@zoria-lind/dsh-token-optimizer",
+   "registry": "dsh-registry",
+   "version": "3.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_zoria-lind_dsh-token-optimizer_20261125T141856_d8a6e5e0.bundle.json"
+  },
+  {
+   "name": "dsh-background-by-model",
+   "registry": "dsh-registry",
+   "version": "0.12.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-background-by-model_20261125T141856_8f50a245.bundle.json"
+  },
+  {
+   "name": "dsh-find-plugins",
+   "registry": "dsh-registry",
+   "version": "0.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-find-plugins_20261125T141856_ae2b6389.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-lookatstudy",
+   "registry": "dsh-registry",
+   "version": "0.31.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-lookatstudy_20261125T141856_7616d0da.bundle.json"
+  },
+  {
+   "name": "dsh-posterflow-ai",
+   "registry": "dsh-registry",
+   "version": "0.1.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-posterflow-ai_20261125T141856_cc8eea5a.bundle.json"
+  },
+  {
+   "name": "oh-my-knowledge",
+   "registry": "dsh-registry",
+   "version": "1.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_oh-my-knowledge_20261125T141856_21a1611d.bundle.json"
+  },
+  {
+   "name": "@dsh-external/dsh-client-ui-skin-hakurei-shrine",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-external_dsh-client-ui-skin-hakurei-shrine_20261125T141856_7beea840.bundle.json"
+  },
+  {
+   "name": "dsh-diff-viewer",
+   "registry": "dsh-registry",
+   "version": "0.2.0",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-diff-viewer_20261125T141856_da307502.bundle.json"
+  },
+  {
+   "name": "dsh-ontology",
+   "registry": "dsh-registry",
+   "version": "0.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-ontology_20261125T141856_e5c25366.bundle.json"
+  },
+  {
+   "name": "dsh-read-url",
+   "registry": "dsh-registry",
+   "version": "1.9.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-read-url_20261125T141856_3b354796.bundle.json"
+  },
+  {
+   "name": "dsh-recommend",
+   "registry": "dsh-registry",
+   "version": "0.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-recommend_20261125T141856_2e20a935.bundle.json"
+  },
+  {
+   "name": "dsh-tool-antigravity",
+   "registry": "dsh-registry",
+   "version": "0.6.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-tool-antigravity_20261125T141856_fd7edb2d.bundle.json"
+  },
+  {
+   "name": "dsh-zh-thinking-3",
+   "registry": "dsh-registry",
+   "version": "0.1.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-zh-thinking-3_20261125T141856_9949f7f8.bundle.json"
+  },
+  {
+   "name": "@mrweicodes/dsh-permgate",
+   "registry": "dsh-registry",
+   "version": "2.2.3",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_mrweicodes_dsh-permgate_20261125T141856_3e856be8.bundle.json"
+  },
+  {
+   "name": "dsh-memos-bridge",
+   "registry": "dsh-registry",
+   "version": "0.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-memos-bridge_20261125T141856_20737b4e.bundle.json"
+  },
+  {
+   "name": "dsh-mermaid",
+   "registry": "dsh-registry",
+   "version": "0.5.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-mermaid_20261125T141856_f8947abe.bundle.json"
+  },
+  {
+   "name": "dsh-official-homepage-theme",
+   "registry": "dsh-registry",
+   "version": "1.0.13",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-official-homepage-theme_20261125T141856_c3c8f281.bundle.json"
+  },
+  {
+   "name": "dsh-rotakit",
+   "registry": "dsh-registry",
+   "version": "2.3.24",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-rotakit_20261125T141856_2c521f70.bundle.json"
+  },
+  {
+   "name": "dsh-token-metrics",
+   "registry": "dsh-registry",
+   "version": "0.4.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-token-metrics_20261125T141856_c4957d07.bundle.json"
+  },
+  {
+   "name": "dsh-update-checker",
+   "registry": "dsh-registry",
+   "version": "1.7.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-update-checker_20261125T141856_7d62f2fd.bundle.json"
+  },
+  {
+   "name": "dsh-ux-plus",
+   "registry": "dsh-registry",
+   "version": "0.5.22",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-ux-plus_20261125T141856_d81fcae1.bundle.json"
+  },
+  {
+   "name": "empty-fort-strategy",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_empty-fort-strategy_20261125T141856_cc56d7e3.bundle.json"
+  },
+  {
+   "name": "canvas-workbench",
+   "registry": "dsh-registry",
+   "version": "1.9.63",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_canvas-workbench_20261125T141856_08b905c2.bundle.json"
+  },
+  {
+   "name": "dsh-hdc-bridge",
+   "registry": "dsh-registry",
+   "version": "0.10.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-hdc-bridge_20261125T141856_49a24ff7.bundle.json"
+  },
+  {
+   "name": "dsh-setting-restart",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-setting-restart_20261125T141856_a98a586f.bundle.json"
+  },
+  {
+   "name": "dsh-talk",
+   "registry": "dsh-registry",
+   "version": "0.3.32",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-talk_20261125T141856_03308927.bundle.json"
+  },
+  {
+   "name": "dsh-theme-mineradio",
+   "registry": "dsh-registry",
+   "version": "3.0.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-theme-mineradio_20261125T141856_1c392ff5.bundle.json"
+  },
+  {
+   "name": "dsh-workbuddy-expert",
+   "registry": "dsh-registry",
+   "version": "0.2.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-workbuddy-expert_20261125T141856_124310d1.bundle.json"
+  },
+  {
+   "name": "@gausszhou/dsh-opencode-session-id",
+   "registry": "dsh-registry",
+   "version": "0.1.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_gausszhou_dsh-opencode-session-id_20261125T141856_e1a6146f.bundle.json"
+  },
+  {
+   "name": "deepseek-harness-hello-kitty-suite",
+   "registry": "dsh-registry",
+   "version": "1.0.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_deepseek-harness-hello-kitty-suite_20261125T141856_bf06e322.bundle.json"
+  },
+  {
+   "name": "dsh-composer-history",
+   "registry": "dsh-registry",
+   "version": "0.8.19",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-composer-history_20261125T141856_a8c10222.bundle.json"
+  },
+  {
+   "name": "dsh-drag-and-drop",
+   "registry": "dsh-registry",
+   "version": "0.1.7",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-drag-and-drop_20261125T141856_55dbc98e.bundle.json"
+  },
+  {
+   "name": "dsh-github-flow",
+   "registry": "dsh-registry",
+   "version": "0.7.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-github-flow_20261125T141856_3f94f8e2.bundle.json"
+  },
+  {
+   "name": "dsh-knowledge-canvas",
+   "registry": "dsh-registry",
+   "version": "0.4.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-knowledge-canvas_20261125T141856_167496f8.bundle.json"
+  },
+  {
+   "name": "dsh-llm-verifier",
+   "registry": "dsh-registry",
+   "version": "0.21.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-llm-verifier_20261125T141856_8cf7ad37.bundle.json"
+  },
+  {
+   "name": "dsh-net-proxy",
+   "registry": "dsh-registry",
+   "version": "0.8.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-net-proxy_20261125T141856_86d34fdf.bundle.json"
+  },
+  {
+   "name": "dsh-ponytail-skills",
+   "registry": "dsh-registry",
+   "version": "0.1.9",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-ponytail-skills_20261125T141856_1016378d.bundle.json"
+  },
+  {
+   "name": "@agent-stash/init",
+   "registry": "dsh-registry",
+   "version": "1.5.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_agent-stash_init_20261125T141856_1a8554b0.bundle.json"
+  },
+  {
+   "name": "@aiwayds/dsh-dcp",
+   "registry": "dsh-registry",
+   "version": "0.14.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_aiwayds_dsh-dcp_20261125T141856_eef8196e.bundle.json"
+  },
+  {
+   "name": "@baihejiangnan/dsh-session-context-menu",
+   "registry": "dsh-registry",
+   "version": "0.2.14",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_baihejiangnan_dsh-session-context-menu_20261125T141856_8bfbfb68.bundle.json"
+  },
+  {
+   "name": "@dingyi222666/dsh-focus-chat",
+   "registry": "dsh-registry",
+   "version": "0.7.15",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dingyi222666_dsh-focus-chat_20261125T141856_a1c523bf.bundle.json"
+  },
+  {
+   "name": "@huliux/dsh-asr-plugin",
+   "registry": "dsh-registry",
+   "version": "0.1.6",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_huliux_dsh-asr-plugin_20261125T141856_ac7dc4e0.bundle.json"
+  },
+  {
+   "name": "@txc2768651338/dsh-effort-slider",
+   "registry": "dsh-registry",
+   "version": "0.5.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_txc2768651338_dsh-effort-slider_20261125T141856_ab30cf27.bundle.json"
+  },
+  {
+   "name": "cyber-particle",
+   "registry": "dsh-registry",
+   "version": "0.2.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_cyber-particle_20261125T141856_f37c3914.bundle.json"
+  },
+  {
+   "name": "dsh-agent-persona",
+   "registry": "dsh-registry",
+   "version": "0.2.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-agent-persona_20261125T141856_4facc973.bundle.json"
+  },
+  {
+   "name": "dsh-artifact-2",
+   "registry": "dsh-registry",
+   "version": "2.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-artifact-2_20261125T141856_0aa1c9a0.bundle.json"
+  },
+  {
+   "name": "dsh-background-agents",
+   "registry": "dsh-registry",
+   "version": "0.10.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-background-agents_20261125T141856_52b447dd.bundle.json"
+  },
+  {
+   "name": "dsh-bg-new",
+   "registry": "dsh-registry",
+   "version": "0.7.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-bg-new_20261125T141856_7082b34f.bundle.json"
+  },
+  {
+   "name": "dsh-cyrene",
+   "registry": "dsh-registry",
+   "version": "0.7.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-cyrene_20261125T141856_fe4c0d10.bundle.json"
+  },
+  {
+   "name": "dsh-fs-encoding",
+   "registry": "dsh-registry",
+   "version": "1.5.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-fs-encoding_20261125T141856_3b653b33.bundle.json"
+  },
+  {
+   "name": "dsh-galgame-generator",
+   "registry": "dsh-registry",
+   "version": "0.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-galgame-generator_20261125T141856_49a0fd89.bundle.json"
+  },
+  {
+   "name": "dsh-improved-inline-edit",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-improved-inline-edit_20261125T141856_d6f25af8.bundle.json"
+  },
+  {
+   "name": "dsh-search-boost",
+   "registry": "dsh-registry",
+   "version": "0.1.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-search-boost_20261125T141856_8c38134d.bundle.json"
+  },
+  {
+   "name": "dsh-speak",
+   "registry": "dsh-registry",
+   "version": "1.8.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-speak_20261125T141856_ba5a968f.bundle.json"
+  },
+  {
+   "name": "dsh-workspace-mover",
+   "registry": "dsh-registry",
+   "version": "2.4.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-workspace-mover_20261125T141856_06553939.bundle.json"
+  },
+  {
+   "name": "@jiangzhenguo/dsh-codegraph",
+   "registry": "dsh-registry",
+   "version": "1.2.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_jiangzhenguo_dsh-codegraph_20261125T141856_67276908.bundle.json"
+  },
+  {
+   "name": "dsh-cache-billing",
+   "registry": "dsh-registry",
+   "version": "0.1.6",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-cache-billing_20261125T141856_96600a75.bundle.json"
+  },
+  {
+   "name": "dsh-hub",
+   "registry": "dsh-registry",
+   "version": "0.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-hub_20261125T141856_4db05786.bundle.json"
+  },
+  {
+   "name": "dsh-mask",
+   "registry": "dsh-registry",
+   "version": "0.2.29",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-mask_20261125T141856_95ab17ac.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-risk-rule-design",
+   "registry": "dsh-registry",
+   "version": "1.0.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-risk-rule-design_20261125T141856_d635fbc9.bundle.json"
+  },
+  {
+   "name": "dsh-power-menu",
+   "registry": "dsh-registry",
+   "version": "0.1.23",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-power-menu_20261125T141856_ac007864.bundle.json"
+  },
+  {
+   "name": "dsh-tavern-comfy",
+   "registry": "dsh-registry",
+   "version": "3.0.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-tavern-comfy_20261125T141856_11aa9db7.bundle.json"
+  },
+  {
+   "name": "agent-body",
+   "registry": "dsh-registry",
+   "version": "0.1.2",
+   "verdict": "fail",
+   "bundle_file": "dsh_agent-body_20261125T141856_5aec81ea.bundle.json"
+  },
+  {
+   "name": "dsh-composer-assist",
+   "registry": "dsh-registry",
+   "version": "0.1.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-composer-assist_20261125T141856_499d7b34.bundle.json"
+  },
+  {
+   "name": "dsh-global-rules",
+   "registry": "dsh-registry",
+   "version": "0.2.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-global-rules_20261125T141856_d101e504.bundle.json"
+  },
+  {
+   "name": "dsh-gui-customization",
+   "registry": "dsh-registry",
+   "version": "0.6.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-gui-customization_20261125T141856_9d41bcfe.bundle.json"
+  },
+  {
+   "name": "dsh-memory-board",
+   "registry": "dsh-registry",
+   "version": "1.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-memory-board_20261125T141856_d1a36300.bundle.json"
+  },
+  {
+   "name": "dsh-mobile-hanui",
+   "registry": "dsh-registry",
+   "version": "0.2.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-mobile-hanui_20261125T141856_878d4a60.bundle.json"
+  },
+  {
+   "name": "dsh-playwright-browser",
+   "registry": "dsh-registry",
+   "version": "0.1.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-playwright-browser_20261125T141856_e49340e3.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-codegraph",
+   "registry": "dsh-registry",
+   "version": "0.6.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-codegraph_20261125T141856_6f78a5e9.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-structured-prompt",
+   "registry": "dsh-registry",
+   "version": "0.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-structured-prompt_20261125T141856_97269198.bundle.json"
+  },
+  {
+   "name": "dsh-qol",
+   "registry": "dsh-registry",
+   "version": "1.0.13",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-qol_20261125T141856_4663554e.bundle.json"
+  },
+  {
+   "name": "dsh-session-recycle-bin",
+   "registry": "dsh-registry",
+   "version": "0.5.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-session-recycle-bin_20261125T141856_25feac92.bundle.json"
+  },
+  {
+   "name": "dsh-think-bounce-pet",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-think-bounce-pet_20261125T141856_25fb3c80.bundle.json"
+  },
+  {
+   "name": "@fang2hou/dsh-locale-ja",
+   "registry": "dsh-registry",
+   "version": "0.7.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_fang2hou_dsh-locale-ja_20261125T141856_0c2c690a.bundle.json"
+  },
+  {
+   "name": "@goodandready/dsh-cron",
+   "registry": "dsh-registry",
+   "version": "0.3.52",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_goodandready_dsh-cron_20261125T141856_cfa6a809.bundle.json"
+  },
+  {
+   "name": "@goodandready/dsh-voice",
+   "registry": "dsh-registry",
+   "version": "0.9.60",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_goodandready_dsh-voice_20261125T141856_79192de6.bundle.json"
+  },
+  {
+   "name": "@mingozhou/dsh-replay",
+   "registry": "dsh-registry",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_mingozhou_dsh-replay_20261125T141856_ae09c9ba.bundle.json"
+  },
+  {
+   "name": "@sunjuntao/dsh-prompt-library",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_sunjuntao_dsh-prompt-library_20261125T141856_fc34f531.bundle.json"
+  },
+  {
+   "name": "@weibaohui/dsh-sync",
+   "registry": "dsh-registry",
+   "version": "0.4.12",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_weibaohui_dsh-sync_20261125T141856_df9b2ea0.bundle.json"
+  },
+  {
+   "name": "dsh-agent-skills",
+   "registry": "dsh-registry",
+   "version": "0.1.15",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-agent-skills_20261125T141856_2928490b.bundle.json"
+  },
+  {
+   "name": "dsh-cursor-subscription",
+   "registry": "dsh-registry",
+   "version": "0.6.12",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-cursor-subscription_20261125T141856_fca27bc4.bundle.json"
+  },
+  {
+   "name": "dsh-custom-mode",
+   "registry": "dsh-registry",
+   "version": "2.3.1",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-custom-mode_20261125T141856_d78ed88d.bundle.json"
+  },
+  {
+   "name": "dsh-history-tree",
+   "registry": "dsh-registry",
+   "version": "1.0.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-history-tree_20261125T141856_310acd88.bundle.json"
+  },
+  {
+   "name": "dsh-lovelyaudit",
+   "registry": "dsh-registry",
+   "version": "0.2.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-lovelyaudit_20261125T141856_b06fcc94.bundle.json"
+  },
+  {
+   "name": "dsh-niulai-pet",
+   "registry": "dsh-registry",
+   "version": "0.4.15",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-niulai-pet_20261125T141856_1ea3d913.bundle.json"
+  },
+  {
+   "name": "dsh-observe",
+   "registry": "dsh-registry",
+   "version": "0.2.31",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-observe_20261125T141856_7829f6cc.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-memory-6",
+   "registry": "dsh-registry",
+   "version": "0.7.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-memory-6_20261125T141856_e6ba6471.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-whale-fenggu",
+   "registry": "dsh-registry",
+   "version": "1.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-whale-fenggu_20261125T141856_64858b76.bundle.json"
+  },
+  {
+   "name": "dsh-router-core",
+   "registry": "dsh-registry",
+   "version": "0.4.10",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-router-core_20261125T141856_bfca719e.bundle.json"
+  },
+  {
+   "name": "dsh-sgme",
+   "registry": "dsh-registry",
+   "version": "0.6.4",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-sgme_20261125T141856_4d0dbe70.bundle.json"
+  },
+  {
+   "name": "dsh-vision-proxy",
+   "registry": "dsh-registry",
+   "version": "0.4.1",
+   "verdict": "fail",
+   "bundle_file": "dsh_dsh-vision-proxy_20261125T141856_3a8db3e6.bundle.json"
+  },
+  {
+   "name": "@dsh-external/dsh-side-panel",
+   "registry": "dsh-registry",
+   "version": "0.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-external_dsh-side-panel_20261125T141856_b5a19fc4.bundle.json"
+  },
+  {
+   "name": "@lyhue1991/dsh-soup",
+   "registry": "dsh-registry",
+   "version": "0.7.6",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_lyhue1991_dsh-soup_20261125T141856_3f91ae84.bundle.json"
+  },
+  {
+   "name": "@sakura12/oh-my-deepseekharness",
+   "registry": "dsh-registry",
+   "version": "0.8.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_sakura12_oh-my-deepseekharness_20261125T141856_9e515b33.bundle.json"
+  },
+  {
+   "name": "dsh-delete-chat",
+   "registry": "dsh-registry",
+   "version": "0.1.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-delete-chat_20261125T141856_c5cc5bf0.bundle.json"
+  },
+  {
+   "name": "dsh-diff-approval",
+   "registry": "dsh-registry",
+   "version": "0.37.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-diff-approval_20261125T141856_bff33d65.bundle.json"
+  },
+  {
+   "name": "dsh-live2d-companion",
+   "registry": "dsh-registry",
+   "version": "1.2.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-live2d-companion_20261125T141856_8ec28a62.bundle.json"
+  },
+  {
+   "name": "dsh-node-flow",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-node-flow_20261125T141856_c6e8d70d.bundle.json"
+  },
+  {
+   "name": "dsh-opencode-session",
+   "registry": "dsh-registry",
+   "version": "0.1.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-opencode-session_20261125T141856_68167c6d.bundle.json"
+  },
+  {
+   "name": "dsh-opencode-session-header",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-opencode-session-header_20261125T141856_49f40b3e.bundle.json"
+  },
+  {
+   "name": "dsh-plan-graph",
+   "registry": "dsh-registry",
+   "version": "0.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plan-graph_20261125T141856_bc5934ee.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-capabilities",
+   "registry": "dsh-registry",
+   "version": "0.4.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-capabilities_20261125T141856_026b7b7d.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-manager",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-plugin-manager_20261125T141856_d0721972.bundle.json"
+  },
+  {
+   "name": "dsh-tool-autoexpand",
+   "registry": "dsh-registry",
+   "version": "0.3.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-tool-autoexpand_20261125T141856_5d35bf8a.bundle.json"
+  },
+  {
+   "name": "multiple-chat-panels",
+   "registry": "dsh-registry",
+   "version": "0.2.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_multiple-chat-panels_20261125T141856_170b6c58.bundle.json"
+  },
+  {
+   "name": "@goodandready/dsh-image-gen",
+   "registry": "dsh-registry",
+   "version": "0.12.38",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_goodandready_dsh-image-gen_20261125T141856_893631ce.bundle.json"
+  },
+  {
+   "name": "@lujianjun19/dsh-llm-github-copilot",
+   "registry": "dsh-registry",
+   "version": "0.4.13",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_lujianjun19_dsh-llm-github-copilot_20261125T141856_9e3fd766.bundle.json"
+  },
+  {
+   "name": "@lyhalal/dsh-notification-center",
+   "registry": "dsh-registry",
+   "version": "0.1.35",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_lyhalal_dsh-notification-center_20261125T141856_34c91d21.bundle.json"
+  },
+  {
+   "name": "@pakiknowledge/dsh-client-ui-skin-claude",
+   "registry": "dsh-registry",
+   "version": "0.2.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_pakiknowledge_dsh-client-ui-skin-claude_20261125T141856_b27e94b3.bundle.json"
+  },
+  {
+   "name": "@smalltailqwq/dsh-client-ui-skin-deepcel",
+   "registry": "dsh-registry",
+   "version": "0.0.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_smalltailqwq_dsh-client-ui-skin-deepcel_20261125T141856_e295faeb.bundle.json"
+  },
+  {
+   "name": "@y9931666/dsh-plugin-roundtable",
+   "registry": "dsh-registry",
+   "version": "1.0.0-rc.11",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_y9931666_dsh-plugin-roundtable_20261125T141856_dd876f16.bundle.json"
+  },
+  {
+   "name": "dafy-whale-theme",
+   "registry": "dsh-registry",
+   "version": "1.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dafy-whale-theme_20261125T141856_84bb58d0.bundle.json"
+  },
+  {
+   "name": "dsh-all-usage",
+   "registry": "dsh-registry",
+   "version": "1.2.4",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-all-usage_20261125T141856_3258d619.bundle.json"
+  },
+  {
+   "name": "dsh-auto-approval-llm",
+   "registry": "dsh-registry",
+   "version": "0.0.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-auto-approval-llm_20261125T141856_33cff563.bundle.json"
+  },
+  {
+   "name": "dsh-auto-retry",
+   "registry": "dsh-registry",
+   "version": "0.3.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-auto-retry_20261125T141856_cc37c9cf.bundle.json"
+  },
+  {
+   "name": "dsh-chat-tree",
+   "registry": "dsh-registry",
+   "version": "0.2.2",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-chat-tree_20261125T141856_28ff03ce.bundle.json"
+  },
+  {
+   "name": "dsh-client-ui-skins",
+   "registry": "dsh-registry",
+   "version": "0.1.16",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-client-ui-skins_20261125T141856_f0f0f40a.bundle.json"
+  },
+  {
+   "name": "dsh-obsidian-mem",
+   "registry": "dsh-registry",
+   "version": "2.2.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-obsidian-mem_20261125T141856_37ba9bed.bundle.json"
+  },
+  {
+   "name": "dsh-plugin-zen-useragent",
+   "registry": "dsh-registry",
+   "version": "1.6.0",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-plugin-zen-useragent_20261125T141856_a1ec277a.bundle.json"
+  },
+  {
+   "name": "dsh-score",
+   "registry": "dsh-registry",
+   "version": "0.2.31",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-score_20261125T141856_de39adef.bundle.json"
+  },
+  {
+   "name": "dsh-skill-mcp-manager",
+   "registry": "dsh-registry",
+   "version": "1.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-skill-mcp-manager_20261125T141856_fcc59816.bundle.json"
+  },
+  {
+   "name": "dsh-skills",
+   "registry": "dsh-registry",
+   "version": "0.1.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-skills_20261125T141856_d650787c.bundle.json"
+  },
+  {
+   "name": "dsh-task-dag",
+   "registry": "dsh-registry",
+   "version": "1.4.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-task-dag_20261125T141856_9d67759e.bundle.json"
+  },
+  {
+   "name": "dsh-test-drive",
+   "registry": "dsh-registry",
+   "version": "0.3.29",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-test-drive_20261125T141856_0d9d9368.bundle.json"
+  },
+  {
+   "name": "@cocofhu/skillhub",
+   "registry": "dsh-registry",
+   "version": "0.2.17",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_cocofhu_skillhub_20261125T141856_efa3cd85.bundle.json"
+  },
+  {
+   "name": "@huanlin/dsh-plugin-ya-workspace-sidebar",
+   "registry": "dsh-registry",
+   "version": "0.9.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_huanlin_dsh-plugin-ya-workspace-sidebar_20261125T141856_afe6557b.bundle.json"
+  },
+  {
+   "name": "@max-null/dsh-chinese-thinking",
+   "registry": "dsh-registry",
+   "version": "0.3.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_max-null_dsh-chinese-thinking_20261125T141856_83ef40da.bundle.json"
+  },
+  {
+   "name": "@moguiyu/dsh-tavily",
+   "registry": "dsh-registry",
+   "version": "0.3.9",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_moguiyu_dsh-tavily_20261125T141856_e5a6b036.bundle.json"
+  },
+  {
+   "name": "dsh-gemini-eyes-bundle",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-gemini-eyes-bundle_20261125T141856_bf4dee71.bundle.json"
+  },
+  {
+   "name": "dsh-union-workspace",
+   "registry": "dsh-registry",
+   "version": "0.6.2",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_dsh-union-workspace_20261125T141856_2fc24f9f.bundle.json"
+  },
+  {
+   "name": "dsh-usage-panel",
+   "registry": "dsh-registry",
+   "version": "0.2.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-usage-panel_20261125T141856_3d743fa1.bundle.json"
+  },
+  {
+   "name": "dsh-wallpaper-engine",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-wallpaper-engine_20261125T141856_a29be7a7.bundle.json"
+  },
+  {
+   "name": "pet-whale",
+   "registry": "dsh-registry",
+   "version": "1.2.8",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_pet-whale_20261125T141856_9c2f4df9.bundle.json"
+  },
+  {
+   "name": "wallpaper-plugin",
+   "registry": "dsh-registry",
+   "version": "1.0.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_wallpaper-plugin_20261125T141856_cf1244dc.bundle.json"
+  },
+  {
+   "name": "@ai-galaxy/dsh-sound",
+   "registry": "dsh-registry",
+   "version": "0.4.1",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_ai-galaxy_dsh-sound_20261125T141856_7c5603c7.bundle.json"
+  },
+  {
+   "name": "@dsh-external/dsh-plannotator",
+   "registry": "dsh-registry",
+   "version": "0.1.3",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-external_dsh-plannotator_20261125T141856_98d525d5.bundle.json"
+  },
+  {
+   "name": "better-model-provider",
+   "registry": "dsh-registry",
+   "version": "0.0.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_better-model-provider_20261125T141856_262d56fa.bundle.json"
+  },
+  {
+   "name": "dsh-chat-keeper",
+   "registry": "dsh-registry",
+   "version": "0.6.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-chat-keeper_20261125T141856_43016d2a.bundle.json"
+  },
+  {
+   "name": "dsh-client-ui-mobile-adapt",
+   "registry": "dsh-registry",
+   "version": "0.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-client-ui-mobile-adapt_20261125T141856_a251b478.bundle.json"
+  },
+  {
+   "name": "dsh-jev-tools",
+   "registry": "dsh-registry",
+   "version": "0.1.13",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-jev-tools_20261125T141856_ff91f80d.bundle.json"
+  },
+  {
+   "name": "dsh-one-gateway",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-one-gateway_20261125T141856_c2870e2c.bundle.json"
+  },
+  {
+   "name": "dsh-router-flash",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-router-flash_20261125T141856_7ed037a6.bundle.json"
+  },
+  {
+   "name": "dsh-timer-agent",
+   "registry": "dsh-registry",
+   "version": "0.8.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-timer-agent_20261125T141856_9b766721.bundle.json"
+  },
+  {
+   "name": "dsh-whale-meter",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-whale-meter_20261125T141856_b551aec1.bundle.json"
+  },
+  {
+   "name": "reasoning-slider",
+   "registry": "dsh-registry",
+   "version": "0.0.7",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_reasoning-slider_20261125T141856_f89709a7.bundle.json"
+  },
+  {
+   "name": "@machine-126/dsh-alert-sound",
+   "registry": "dsh-registry",
+   "version": "0.3.17",
+   "verdict": "unsupported",
+   "bundle_file": "dsh_machine-126_dsh-alert-sound_20261125T141856_dba26b1d.bundle.json"
+  },
+  {
+   "name": "dsh-x-opencode-session",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-x-opencode-session_20261125T141856_27ca8428.bundle.json"
+  },
+  {
+   "name": "@dsh-external/dsh-plugin-local-ai-tts",
+   "registry": "dsh-registry",
+   "version": "0.1.12-rc.5",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-external_dsh-plugin-local-ai-tts_20261125T141856_739f09f3.bundle.json"
+  },
+  {
+   "name": "dsh-prompt-enhancer",
+   "registry": "dsh-registry",
+   "version": "0.1.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-prompt-enhancer_20261125T141856_86f2110e.bundle.json"
+  },
+  {
+   "name": "dsh-skill-manager",
+   "registry": "dsh-registry",
+   "version": "0.3.0",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-skill-manager_20261125T141856_111dde7a.bundle.json"
+  },
+  {
+   "name": "dsh-liquid-glass",
+   "registry": "dsh-registry",
+   "version": "0.7.1",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-liquid-glass_20261125T141856_6052379b.bundle.json"
+  },
+  {
+   "name": "dsh-translate",
+   "registry": "dsh-registry",
+   "version": "0.3.8",
+   "verdict": "pass-with-findings",
+   "bundle_file": "dsh_dsh-translate_20261125T141856_7661f2be.bundle.json"
+  }
+ ]
+}
