@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Canari, please cite this archive."
+title: "Canari: signed, offline-verifiable evidence for AI agent components"
+abstract: >-
+  Canari records what was observed about an AI agent component (MCP server,
+  agent skill, plugin), signs the record with Ed25519 in a DSSE/in-toto
+  envelope, and lets anyone verify it offline with a published public key.
+  Records bind to the artifact SHA-256, expire, and are superseded rather than
+  overwritten.
+authors:
+  - family-names: Wang
+    given-names: Zijie
+    orcid: "https://orcid.org/0009-0006-0462-0348"
+version: 0.1.7
+date-released: 2026-11-24
+license: Apache-2.0
+repository-code: "https://github.com/lanbass869-cell/canari"
+doi: 10.5281/zenodo.24494977
+keywords:
+  - attestation
+  - supply chain security
+  - MCP
+  - AI agents
+  - offline verification
+type: software
