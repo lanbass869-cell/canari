@@ -118,7 +118,13 @@ each vantage has a self-consistent result set, and they differ from each other.
 B2 is therefore worse than truncation: any single machine validates its own
 pagination, and only a second vantage reveals that the denominator moved. The
 observable set should be written $U^*(e)$, with the environment explicit.
-Detection: run the enumeration from two networks and compare \texttt{total}.
+The CI figure has a traceable origin: that run's npm metadata tier (limit 5{,}000,
+not hit) reported \texttt{npm=2750} from the same endpoint. And the instrument
+also rate-limits the measurer: the first probe attempt in that same run returned
+HTTP 429, because the runner had already paged through 2{,}400 packages that day.
+So the observable set is $U^*(e, t, b)$ --- vantage, time, and the budget you
+have left. Detection: run the enumeration from two networks and compare
+\texttt{total}.
 
 \paragraph{B3 --- selection bias changes the measured object.}
 Our dsh scanner originally tracked 521 plugins, chosen by the market index's own
