@@ -199,15 +199,41 @@ jobs:
           # the scan succeeded, produced 1,379 fresh records, and none of them
           # landed). For a job whose only product is continuity, "someone pushed
           # while it ran" must never cost a day of history - rebase and retry.
+          # A scan holds the checkout for ~15 minutes, and a workflow_dispatch
+          # checks out the sha from dispatch time - so a scheduled run that lands
+          # in that window leaves this runner behind. Rebasing regenerated
+          # artifacts (a 1 MB binary index, an append-only metrics file, feeds)
+          # cannot work: 2026-11-26 run 18 died exactly that way.
+          #
+          # So on rejection we do not rebase. We move to the newest main, merge
+          # the two stores (out/ keeps what this run scanned; dataset/ brings
+          # whatever landed while we were busy), and re-derive every artifact
+          # from the union before pushing again.
           pushed=0
           for i in 1 2 3; do
-            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push; then
+            if git push; then
               echo "pushed on attempt $i"
               pushed=1
               break
             fi
-            echo "push attempt $i failed, retrying"
-            sleep 10
+            echo "push attempt $i rejected; re-deriving on top of origin/main"
+            git fetch origin
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            mkdir -p out/attestations
+            cp -a dataset/attestations/. out/attestations/ 2>/dev/null || true
+            python scripts/sync_dataset.py
+            python scripts/build_snapshot.py
+            python scripts/build_latest_index.py
+            python scripts/build_population.py --store out --out docs/population/all.jsonl.gz
+            python scripts/ledger_metrics.py --append docs/metrics/ledger-metrics.jsonl
+            git add dataset canari/_snapshot docs/latest.json docs/metrics docs/population
+            if git diff --cached --quiet; then
+              echo "nothing new after re-deriving"
+              pushed=1
+              break
+            fi
+            git commit -m "data: attestation scan $(date -u +%F) (re-derived)"
+            sleep 5
           done
           if [ "$pushed" != "1" ]; then
             echo "::error::dataset was built but could not be pushed after 3 attempts"
