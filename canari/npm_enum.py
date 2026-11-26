@@ -369,18 +369,24 @@ def npm_mcp_enumerate(page_size=250, max_pages=40, timeout=60):
     """
     out = {}
     from_ = 0
-    for _ in range(max_pages):
+    total = None
+    pages = 0
+    while pages < max_pages:
+        pages += 1
         q = "text=keywords:%s&size=%d&from=%d" % (
             urllib.parse.quote("modelcontextprotocol"), page_size, from_)
         url = SEARCH_URL + "?" + q
+        objs = []
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with _opener().open(req, timeout=timeout) as r:
                 d = json.loads(r.read().decode("utf-8"))
+            objs = d.get("objects") or []
+            if total is None:
+                total = int(d.get("total") or 0)
         except Exception as e:
             print("[npm-mcp] search stopped at offset %d: %s" % (from_, str(e)[:80]))
             break
-        objs = d.get("objects") or []
         if not objs:
             break
         for o in objs:
@@ -395,7 +401,12 @@ def npm_mcp_enumerate(page_size=250, max_pages=40, timeout=60):
                          "updated": o.get("updated", ""),
                          "registry": "npm"}
         from_ += page_size
-        if len(objs) < page_size:
+        # ★2026-11-26: a short page used to mean "end of results". In CI a
+        # single short page truncated the inventory at 2,500 while the same
+        # query yields 3,147 here, which quietly changed the denominator of
+        # every coverage percentage. Keep walking until the API's own `total`
+        # says we are done, or a page is genuinely empty.
+        if total and from_ >= total:
             break
     return sorted(out.values(), key=lambda r: (-r["weekly_downloads"], r["name"]))
 

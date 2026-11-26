@@ -94,3 +94,27 @@ def test_rotation_wraps_around_the_end(tmp_path, monkeypatch):
     bl.deep_scan_with_metadata(npm_deep=4, pypi_deep=0, npm_meta=0, pypi_meta=0,
                                dsh_meta=0, out_dir=str(tmp_path), npm_full=True)
     assert got["names"] == ["pkg4", "pkg5", "pkg0", "pkg1"]
+
+def test_a_short_page_does_not_end_the_walk(monkeypatch):
+    """CI truncated the inventory at 2,500 because one page came back short.
+
+    The same query yields 3,147 names here, so a short page was silently
+    changing the denominator of every coverage number.
+    """
+    pages = [
+        {"objects": [_obj("a", 10)], "total": 3},
+        {"objects": [_obj("b", 5)], "total": 3},
+        {"objects": [_obj("c", 1)], "total": 3},
+    ]
+    state = {"i": 0}
+
+    class Op:
+        def open(self, req, timeout=0):
+            i = min(state["i"], len(pages) - 1)
+            state["i"] += 1
+            return _Resp(json.dumps(pages[i]).encode("utf-8"))
+
+    op = Op()
+    monkeypatch.setattr(npm_enum, "_opener", lambda: op)
+    rows = npm_enum.npm_mcp_enumerate(page_size=1)
+    assert [r["name"] for r in rows] == ["a", "b", "c"]
