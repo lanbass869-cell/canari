@@ -118,10 +118,23 @@ We cite only what we verified, and we describe each by what its abstract states.
 
 - **MCP census.** *Same Name, Different Server: A Security Census of Silent Drift
   in the Model Context Protocol Ecosystem* (arXiv:2609.14119, 2026) harvests the
-  full public MCP registry (21,643 servers, 72,606 versions) and studies silent
-  drift. Our dsh census is smaller but covers an ecosystem where the registry
-  publishes a source commit instead of an artifact digest, which is what makes
-  the commit-as-content-address treatment necessary.
+  full public MCP registry (21,643 servers, 72,606 version records), fetches
+  source for 14,353 servers, and corrects each threat class by its measured
+  scanner precision (11.14% observed high-severity -> ~7.6% corrected). It also
+  reports that 40.6% of multi-version servers changed what they advertise
+  silently.
+
+  It is the closest work to this note and the one a reviewer will compare us to
+  first. On denominators it does one of the three things we argue for: servers
+  whose code could not be fetched are excluded from every denominator rather
+  than assumed clean, and the paper states that if closed-source servers differ
+  systematically, full-registry prevalence differs from the scan population.
+  That is the B1/A problem named as a limitation in a sentence. What it does not
+  do - on the published text, where "coverage", "selection bias" and "prefix"
+  do not appear - is treat the denominator as a quantity to be measured, or deal
+  with interface caps (B2) and rank-prefix sampling (B3). Our census is smaller
+  and covers a registry that publishes a source commit instead of an artifact
+  digest, which is what makes the commit-as-content-address treatment necessary.
 - **Signing prevalence.** *Signing in Four Public Software Package Registries*
   (arXiv:2401.14635, 2024) measures how much of four registries is signed and
   whether the signatures are well formed. Our "binding rate" is the same kind of
@@ -144,8 +157,13 @@ We cite only what we verified, and we describe each by what its abstract states.
   on content-addressed registry metadata as a defense against dependency
   confusion.
 
-None of these, on its abstract, treats the denominator as an instrument with a
-measurable error term; that is the gap this note addresses.
+To be precise about the gap: 2609.14119 already excludes unscanned servers from
+its denominators and flags the resulting bias qualitatively, and 2401.14635 and
+2606.22593 measure how much evidence exists at all. What is missing is treating
+the denominator as an instrument with separable error terms - dead entries,
+interface caps, selection - measuring each across ecosystems, and reporting the
+provenance needed to recompute the number. That, narrowly, is what this note
+adds.
 
 ## 6. Threats to validity
 
