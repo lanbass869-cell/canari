@@ -207,6 +207,15 @@ show that npm popularity metrics disagree with one another. We add the
 consequence: drawing $S$ by any one of them selects a different population, and
 rates computed on it do not transfer.
 
+\emph{Evidence freshness.} Our records expire, which raises the obvious question
+of whether the freshness side is new. Ding et al.~\cite{ding2026acle} sign
+capability leases with expiry for remote MCP tool calls, explicitly to defeat
+stale appraisal state, and Nikou et al.~\cite{nikou2026mission} formalise
+attestation as a contract that holds only while integrity is valid, evidence is
+fresh, and the deadline is met. Against those, a TTL plus renewal rule is an
+instance, not a contribution --- which is why this paper argues about
+denominators and not about freshness.
+
 \emph{Further context.} Ourari~\cite{ourari2026agenda} sets out a research
 agenda for measuring the evolving supply chain; Solarin et al.~\cite{solarin2026verifiability}
 ask whether artifacts can be \emph{verified} rather than merely rebuilt; McCann
@@ -267,6 +276,12 @@ P.~Amusuo. Reproducibility is Not Enough: Artifact Verifiability in
 Decentralized-Build Package Ecosystems. arXiv:2608.18180, 2026.
 \bibitem{mccann2026provenance} A.~L. McCann. Cryptographic Registry Provenance:
 Structural Defense Against Dependency Confusion. arXiv:2605.03309, 2026.
+\bibitem{ding2026acle} Z.~Ding, Y.~Luo, G.~Chen, et al. ACLE-MCP: Attested
+Capability Leases for Execution-Time Trust in Remote LLM Tool Use.
+arXiv:2609.02690, 2026.
+\bibitem{nikou2026mission} D.~Nikou, N.~Kekatos, S.~Petridou, et al.
+Mission-Aware Attestation Envelopes for Time-Critical Autonomous Action.
+arXiv:2610.08771, 2026.
 \bibitem{zahan2021weak} N.~Zahan, T.~Zimmermann, P.~Godefroid, B.~Murphy,
 C.~Maddila, L.~Williams. What are Weak Links in the npm Supply Chain?
 arXiv:2112.10165, 2021.
