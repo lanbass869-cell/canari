@@ -42,13 +42,13 @@ publisher is careful*.
 | **Read** | offline verifier, install gate with a policy engine, drift report, identity clustering |
 | **Publish** | append-only signed log (RFC 9162 Merkle, inclusion + consistency proofs), anchored to Bitcoin via OpenTimestamps, browser verifier with no install and no upload |
 
-**Current state**: 27,489 signed attestations over 4,600 `(registry, name)` pairs
-(4,595 distinct names) — pypi 9,721 / dsh 7,720 / npm 8,264 / mcp-registry 1,784 —
+**Current state**: 28,917 signed attestations over 4,600 `(registry, name)` pairs
+(4,595 distinct names) — pypi 10,362 / dsh 8,241 / npm 8,464 / mcp-registry 1,850 —
 15 CLI entry points, 989 tests, 86.87% line coverage, mutation kill rate 100% over 52
 mutants.
 
 ```
-canari-verify --chain dataset/attestations   # 26061 bundles, 3924 chains, all valid
+canari-verify --chain dataset/attestations   # 28917 bundles, 3925 chains, all valid
 python scripts/quality_gate.py               # lint -> tests+coverage -> number provenance -> mutation
 ```
 
