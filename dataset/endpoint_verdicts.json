@@ -1,10 +1,9 @@
 {
- "generated_at": "2026-11-26T06:00:03Z",
+ "generated_at": "2026-11-26T14:33:54Z",
  "endpoints_observed": 40,
  "verdict_counts": {
-  "CONSISTENT": 27,
-  "INSUFFICIENT_EVIDENCE": 1,
-  "NEUTRAL_ONLY": 12
+  "CONSISTENT": 29,
+  "NEUTRAL_ONLY": 11
  },
  "confirmed_findings": 0,
  "thresholds": {
