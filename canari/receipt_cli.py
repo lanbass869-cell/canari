@@ -148,6 +148,11 @@ def main(argv=None):
             return 2
 
     receipt = receipt_from_payload(bundle["payload"], bundle=bundle, policy=a.policy)
+    if receipt is None:
+        print("this record binds to no content digest (no artifact sha256, no declared "
+              "commit); #1404 receipts require scanned_artifact_digest, so there is "
+              "nothing conformant to emit", file=sys.stderr)
+        return 3
     out = registry_meta([receipt]) if a.meta else receipt
     if a.json:
         print(json.dumps(out, ensure_ascii=False, separators=(",", ":")))

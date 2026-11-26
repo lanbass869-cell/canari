@@ -81,6 +81,10 @@ def _rows_from_store(store, registry=None):
             "generated_at": gen,
             "expires_at": payload.get("expires_at", ""),
             "verdict": payload.get("verdict", ""),
+            # None when the record binds to no content digest. #1404 requires
+            # scanned_artifact_digest, so such a record is not representable as
+            # a receipt - the row still exists (our ledger has it), it just
+            # cannot pretend to be one.
             "receipt": receipt_from_payload(payload),
             "bundle_name": os.path.basename(fp),
             "bundle_sha256": _sha256_file(fp),
@@ -175,6 +179,14 @@ def lookup(index, registry, name, version=None):
         return None
     if version and row.get("version") != version:
         return None
+    if not row.get("receipt"):
+        return {"receipt": None,
+                "canari_verdict": row.get("verdict", ""),
+                "scanned_artifact_ref": "%s:%s@%s" % (registry, name, row.get("version", "")),
+                "reason": "no content digest for this record; #1404 receipts require "
+                          "scanned_artifact_digest, so this one is not representable",
+                "population_ref": {"format": FORMAT,
+                                   "component": "%s:%s" % (registry, name)}}
     out = dict(row["receipt"])
     out["population_ref"] = {"format": FORMAT, "component": "%s:%s" % (registry, name)}
     out["attestation_envelope_digest"] = "sha256:" + row["bundle_sha256"]

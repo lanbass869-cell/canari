@@ -32,17 +32,33 @@ canari-receipt --registry pypi --name mcp-server-fetch \
 | 字段 | 含义 |
 | --- | --- |
 | `scanned_artifact_ref` | `registry:name@version` |
-| `verdict` | `clean` / `findings` / `unsafe` / `error` / `inconclusive` |
-| `scan_scope` | `artifact_bytes` / `endpoint_only` / `metadata_only` |
-| `scanned_artifact_digest` | 我们实际哈希的字节摘要；`null` 表示没哈希 |
+| `verdict` | `clean` / `warnings` / `findings` / `inconclusive`（#1404 的枚举） |
+| `scan_scope` | **数组**，如 `["package"]`、`["source"]`、`["endpoint"]` |
+| `scanned_artifact_digest` | **必有**，`算法:十六进制`；`sha256:` 是字节，`git:` 是声明 commit |
+| `receipt` | 可能是 `null`——见下面的「哪些记录没有 receipt」 |
 | `freshness_expires_at` | 这条结论的有效期（默认 14 天） |
 | `registry_immutability` | 该生态能否把版本重指向别的字节 |
 | `attestation_envelope_digest` | 证据 bundle 的 sha256 |
 | `evidence_bundle` | 证据文件名 |
 
-**读的时候请守住一条**：`verdict=clean` 只有在 `scan_scope=artifact_bytes` 且
-`scanned_artifact_digest` 非空时才可信。我们不会在没哈希字节的情况下输出 clean，
-但别人可能会。
+**读的时候请守住一条**：`verdict=clean` 只有在 `scanned_artifact_digest` 与你要装的
+那份字节能对上时才可信；对不上就是 inconclusive（这是 #1404 明确要求客户端做的）。
+
+### 哪些记录没有 receipt
+
+`receipt` 为 `null` 的意思是：这条记录绑不到任何内容地址（既没有哈希过字节，
+也没有声明 commit）。#1404 把 `scanned_artifact_digest` 定为必填，所以这种记录
+**不能**包装成 receipt——我们宁可不发，也不填占位符。当前 4,600 个组件里：
+
+| 生态 | 有 receipt | 没有 receipt |
+| --- | --- | --- |
+| npm | 2,953 | 0 |
+| pypi | 650 | 9（已 404 的墓碑） |
+| dsh-registry | 117 | 404（无 commit 声明） |
+| mcp-registry | 0 | 467（注册表不给摘要） |
+
+这些行仍然在索引里（名字、版本、我们的判决、时间都在），只是不会被说成
+「#1404 receipt」。
 
 ## 3. 取证据并验签
 
@@ -72,9 +88,17 @@ canari-verify <evidence_bundle> --key public_key.json
 }
 ```
 
-这个形状已对官方 schema 校验通过：
-`static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json`
-（`ServerDetail._meta` 允许未知反向域名 key）。
+这个形状已对 **#1404 PR 自己的 draft schema** 校验通过
+（`docs/reference/server-json/draft/server.schema.json` @ `9c9b76e1`，
+副本在 `tests/fixtures/pr1404-server.schema.json`）：
+
+- `_meta` 的值是**数组**，不是 `{profile, receipts}` 包装对象
+- `scan_scope` 是数组、`scanned_artifact_digest` 必填
+- `verdict` 只用 `clean/warnings/findings/inconclusive`
+- `inconclusive` 必须带五个机器可读原因之一
+
+2026-11-26 之前的实现这几条**全都违反**，那时说「实现 #1404 的消费者能直接读我们」
+是假的。现在是逐字段对着 schema 校验的。
 
 ## 5. 现在的覆盖（口径）
 

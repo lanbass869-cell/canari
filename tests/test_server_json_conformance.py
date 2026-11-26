@@ -60,7 +60,8 @@ def test_our_meta_block_keeps_server_json_valid():
     jsonschema.validate(doc, schema)
     key = "io.modelcontextprotocol.registry/security-scan"
     assert key in doc["_meta"]
-    assert doc["_meta"][key]["receipts"][0]["scanner"] == "canari"
+    assert isinstance(doc["_meta"][key], list)
+    assert doc["_meta"][key][0]["scanner"] == "canari"
 
 
 def test_the_schema_still_allows_unknown_reverse_dns_keys():

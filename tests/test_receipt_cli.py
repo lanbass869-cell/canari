@@ -119,7 +119,9 @@ def test_meta_blocks_wraps_under_the_reverse_dns_key(tmp_path, capsys):
     out = json.loads(capsys.readouterr().out)
     key = "io.modelcontextprotocol.registry/security-scan"
     assert key in out
-    assert out[key]["receipts"][0]["scanned_artifact_ref"] == "npm:demo@1.0.0"
+    # #1404 defines the value as a plain array of receipts.
+    assert isinstance(out[key], list)
+    assert out[key][0]["scanned_artifact_ref"] == "npm:demo@1.0.0"
 
 
 def test_both_entry_forms_at_once_is_an_error(tmp_path, capsys):
