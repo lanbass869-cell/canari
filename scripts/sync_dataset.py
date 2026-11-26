@@ -70,6 +70,13 @@ def sync():
     drift_src = os.path.join(OUT, "drift")
     if os.path.isdir(drift_src):
         _merge_tree(drift_src, os.path.join(DS, "drift"))
+    # The endpoint monitor writes this next to the working store, so it had
+    # never left this laptop - the summary quotes its numbers (60 observed,
+    # 38 CONSISTENT) while the file backing them was uncommitted and therefore
+    # invisible to anyone checking. Publish it like the drift report.
+    verdict_src = os.path.join(OUT, "endpoint_verdicts.json")
+    if os.path.exists(verdict_src):
+        shutil.copy2(verdict_src, os.path.join(DS, "endpoint_verdicts.json"))
     for name in ("public_key.json", "public_key_20261108.json"):
         src = os.path.join(OUT, name)
         if os.path.exists(src):

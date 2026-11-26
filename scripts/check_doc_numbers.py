@@ -95,6 +95,10 @@ def main():
 
     # --- the live endpoint monitor report, if this checkout has one
     verdict_path = os.path.join(OUT, "endpoint_verdicts.json")
+    if not os.path.exists(verdict_path):
+        # The published copy: a fresh checkout has no out/, and a claim that
+        # silently disappears from the check in CI is not a check.
+        verdict_path = os.path.join(ROOT, "dataset", "endpoint_verdicts.json")
     if os.path.exists(verdict_path):
         report = json.load(open(verdict_path, encoding="utf-8"))
         counts = report.get("verdict_counts") or {}

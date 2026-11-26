@@ -1,0 +1,16 @@
+{
+ "generated_at": "2026-11-19T07:26:02Z",
+ "endpoints_observed": 60,
+ "verdict_counts": {
+  "CONSISTENT": 38,
+  "FLAPPING": 1,
+  "INSUFFICIENT_EVIDENCE": 1,
+  "NEUTRAL_ONLY": 20
+ },
+ "confirmed_findings": 0,
+ "thresholds": {
+  "min_observations": 2,
+  "min_gap_seconds": 21600
+ },
+ "findings": []
+}
