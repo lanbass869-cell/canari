@@ -107,11 +107,18 @@ name.
 environment.}
 The same npm keyword search (\texttt{modelcontextprotocol}) reports
 \texttt{total=2750} from a GitHub Actions runner and \texttt{total=3148} from a
-laptop. Our ledger holds 2{,}717 of those names, so the identical work is
-98.8\% or 86.3\% coverage depending on where you count. Neither environment is
-wrong; the interface's result set is itself truncated, and the truncation point
-is not part of the contract. Detection: run the enumeration twice from different
-networks and compare \texttt{total}.
+laptop (3{,}152 when re-measured later the same day). Our ledger holds 2{,}717
+of those names, so the identical work is 98.8\% or 86.3\% coverage depending on
+where you count.
+
+The mechanism is not a page cap. On the laptop the total is internally
+consistent: five page sizes (1/10/50/100/250) all report 3{,}152, and paging to
+\texttt{from=3150} returns the last 2 records with \texttt{from=3200} empty. So
+each vantage has a self-consistent result set, and they differ from each other.
+B2 is therefore worse than truncation: any single machine validates its own
+pagination, and only a second vantage reveals that the denominator moved. The
+observable set should be written $U^*(e)$, with the environment explicit.
+Detection: run the enumeration from two networks and compare \texttt{total}.
 
 \paragraph{B3 --- selection bias changes the measured object.}
 Our dsh scanner originally tracked 521 plugins, chosen by the market index's own
