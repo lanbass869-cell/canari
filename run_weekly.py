@@ -81,7 +81,21 @@ try:
             _f.write(_json2.dumps(_probe, ensure_ascii=False, indent=1))
         _log("npm search probe: total=%s at %s" % (_probe["total"], _probe["fetched_at"]))
     except Exception as _e:
+        # Record the failure as data. An absent field is indistinguishable from
+        # "we never probed", which is how several provenance bugs started.
         _log("npm search probe failed: %s" % str(_e)[:120])
+        try:
+            import json as _json3
+            import datetime as _dt
+            with open(os.path.join(HERE, "out", "npm_search_state.json"), "w",
+                      encoding="utf-8") as _f:
+                _f.write(_json3.dumps({
+                    "query": "keywords:modelcontextprotocol", "total": None,
+                    "error": str(_e)[:120],
+                    "fetched_at": _dt.datetime.now(_dt.timezone.utc)
+                                  .strftime("%Y-%m-%dT%H:%M:%SZ")}, ensure_ascii=False, indent=1))
+        except Exception:
+            pass
 
     # canonical component-level feed (what consumers read)
     try:

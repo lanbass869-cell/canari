@@ -353,7 +353,8 @@ def _fetch_pypi_meta_bulk(names, workers=None):
         return list(pool.map(_fetch_one_pypi_meta, names))
 
 
-def npm_search_total(text="keywords:modelcontextprotocol", timeout=40):
+def npm_search_total(text="keywords:modelcontextprotocol", timeout=40,
+                     retries=2, backoff=6):
     """One search call, only to record what `total` the interface reports here.
 
     Exists because the same query returned total=2750 from a CI runner and
@@ -363,13 +364,26 @@ def npm_search_total(text="keywords:modelcontextprotocol", timeout=40):
     it is a measurement of the instrument, not of the ecosystem.
     """
     import datetime
+    import time as _t
     q = "text=%s&size=1&from=0" % urllib.parse.quote(text)
-    req = urllib.request.Request(SEARCH_URL + "?" + q, headers={"User-Agent": UA})
-    with _opener().open(req, timeout=timeout) as r:
-        d = json.loads(r.read().decode("utf-8"))
-    return {"query": text, "total": d.get("total"),
-            "fetched_at": datetime.datetime.now(datetime.timezone.utc)
-                          .strftime("%Y-%m-%dT%H:%M:%SZ")}
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(SEARCH_URL + "?" + q, headers={"User-Agent": UA})
+            with _opener().open(req, timeout=timeout) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            return {"query": text, "total": d.get("total"),
+                    "fetched_at": datetime.datetime.now(datetime.timezone.utc)
+                                  .strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "attempts": attempt + 1}
+        except Exception as e:
+            # A runner IP can be rate limited (measured 2026-11-26: HTTP 429 on
+            # the first try). Retry briefly; if it still fails, the caller
+            # records the error rather than a silent absence.
+            last = e
+            if attempt < retries:
+                _t.sleep(backoff * (attempt + 1))
+    raise last
 
 
 def npm_mcp_enumerate(page_size=250, max_pages=40, timeout=60):

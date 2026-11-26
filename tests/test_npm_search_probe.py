@@ -70,3 +70,39 @@ def test_the_probe_lands_in_the_metrics_line(tmp_path, monkeypatch):
     out = ledger_metrics.collect(str(store))
     assert out["npm_search"]["total"] == 3152
     assert out["npm_search"]["query"].startswith("keywords:")
+
+def test_a_429_is_retried_then_reported(monkeypatch):
+    """CI hit HTTP 429 on the first attempt (2026-11-26). One retry is worth the
+    six seconds; after that the caller must record the error, not silence."""
+    import canari.npm_enum as ne
+    calls = {"n": 0}
+
+    class Flaky:
+        def open(self, req, timeout=0):
+            calls["n"] += 1
+            if calls["n"] < 2:
+                raise OSError("HTTP Error 429: Too Many Requests")
+            return _Resp(json.dumps({"total": 3152, "objects": []}).encode("utf-8"))
+
+    monkeypatch.setattr(ne, "_opener", lambda: Flaky())
+    got = ne.npm_search_total(backoff=0)
+    assert got["total"] == 3152 and got["attempts"] == 2
+
+
+def test_persistent_failure_raises_after_the_last_attempt(monkeypatch):
+    import canari.npm_enum as ne
+    calls = {"n": 0}
+
+    class Always:
+        def open(self, req, timeout=0):
+            calls["n"] += 1
+            raise OSError("HTTP Error 429: Too Many Requests")
+
+    monkeypatch.setattr(ne, "_opener", lambda: Always())
+    try:
+        ne.npm_search_total(retries=1, backoff=0)
+    except OSError as e:
+        assert "429" in str(e)
+    else:
+        raise AssertionError("must raise after the last attempt")
+    assert calls["n"] == 2
