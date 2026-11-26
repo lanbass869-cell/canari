@@ -69,6 +69,20 @@ try:
         result["metadata_scan"]["npm"],
         result["metadata_scan"]["pypi"],
         result["metadata_scan"]["dsh"]))
+    # Record what the npm search interface reports for a fixed query. The same
+    # query returned different totals from two environments on 2026-11-26 while
+    # both paginated consistently; one probe per run turns that into a series.
+    try:
+        from canari.npm_enum import npm_search_total
+        import json as _json2
+        _probe = npm_search_total()
+        with open(os.path.join(HERE, "out", "npm_search_state.json"), "w",
+                  encoding="utf-8") as _f:
+            _f.write(_json2.dumps(_probe, ensure_ascii=False, indent=1))
+        _log("npm search probe: total=%s at %s" % (_probe["total"], _probe["fetched_at"]))
+    except Exception as _e:
+        _log("npm search probe failed: %s" % str(_e)[:120])
+
     # canonical component-level feed (what consumers read)
     try:
         from canari.feed import write_feed

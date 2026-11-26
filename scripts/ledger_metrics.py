@@ -52,6 +52,16 @@ def collect(store):
     # provenance never reached a single metrics line (measured 2026-11-26:
     # every line had an empty pypi_index). Try every place it can legitimately
     # be, relative to the repo root as well as the store.
+    for _cand in (os.path.join(store, '..', 'npm_search_state.json'),
+                  os.path.join('out', 'npm_search_state.json'),
+                  os.path.join(HERE, 'out', 'npm_search_state.json')):
+        if _cand and os.path.exists(_cand):
+            try:
+                with open(_cand, encoding='utf-8') as f:
+                    out['npm_search'] = json.load(f)
+                break
+            except (OSError, ValueError):
+                continue
     for _cand in (os.path.join(store, '..', 'pypi_index_state.json'),
                   os.path.join('out', 'pypi_index_state.json'),
                   os.path.join(HERE, 'out', 'pypi_index_state.json')):
