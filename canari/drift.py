@@ -58,6 +58,17 @@ def _load_bundles(store_dir):
     return out
 
 
+def _change_kind(before, after):
+    """Why did one check change value? Only V over F is an artifact signal."""
+    if before is None or after is None:
+        return "instrument_added"      # the check did not exist in the older record
+    if before == "not_applicable" or after == "not_applicable":
+        return "instrument_matured"    # a baseline appeared, so it could run
+    if before == "unsupported" or after == "unsupported":
+        return "evidence_appeared"     # upstream started (or stopped) publishing
+    return "verdict_moved"             # pass <-> fail: this is the real thing
+
+
 def compute_drift(store_dir, since=None, max_items=200):
     """Compare the newest attestation of each component against the previous one.
 
@@ -70,7 +81,7 @@ def compute_drift(store_dir, since=None, max_items=200):
         groups.setdefault((b["registry"], b["name"]), []).append(b)
 
     report = {"components": len(groups), "compared": 0,
-              "verdict_flips": [], "silent_changes": [],
+              "verdict_flips": [], "silent_changes": [], "instrument_changes": [],
               "findings_added": [], "findings_removed": [],
               "version_bumps": [], "check_changes": []}
 
@@ -99,14 +110,31 @@ def compute_drift(store_dir, since=None, max_items=200):
             report["verdict_flips"].append(dict(ref, old_verdict=ov, new_verdict=nv,
                                                 same_version=new["version"] == old["version"]))
         if new["version"] == old["version"] and (nh != oh or nc != oc) and nv == ov:
-            detail = dict(ref, same_version=True)
-            if nh != oh:
-                detail["hash_changed"] = True
             changed = {k: (oc.get(k), nc.get(k)) for k in set(oc) | set(nc)
                        if oc.get(k) != nc.get(k)}
-            if changed:
-                detail["checks_changed"] = changed
-            report["silent_changes"].append(detail)
+            kinds = {k: _change_kind(oc.get(k), nc.get(k)) for k in changed}
+            # ★2026-11-26: "silent change" used to include ANY difference in the
+            # checks map. Measured on drift-20261126: 200 of 200 were our own
+            # instrument moving - 193 npm rows went not_applicable -> pass the
+            # moment a metadata baseline existed, 6 mcp rows went null -> pass
+            # when L1.2 was added, 1 dsh row went unsupported -> pass when
+            # upstream published a security record. None of them was an
+            # artifact changing under a fixed version, which is what the word
+            # means. Only a moved verdict (pass<->fail) or a changed hash counts
+            # now; the rest is reported as instrument/evidence movement.
+            genuine = (nh != oh) or any(v == "verdict_moved" for v in kinds.values())
+            if genuine:
+                detail = dict(ref, same_version=True)
+                if nh != oh:
+                    detail["hash_changed"] = True
+                if changed:
+                    detail["checks_changed"] = changed
+                    detail["change_kinds"] = kinds
+                report["silent_changes"].append(detail)
+            elif changed:
+                report["instrument_changes"].append(
+                    dict(ref, same_version=True, checks_changed=changed,
+                         change_kinds=kinds))
         added = sorted(set(nf) - set(of))
         removed = sorted(set(of) - set(nf))
         if added:
@@ -121,7 +149,7 @@ def compute_drift(store_dir, since=None, max_items=200):
             if changed and nv == ov and nh == oh:
                 report["check_changes"].append(dict(ref, checks=changed))
 
-    for key in ("verdict_flips", "silent_changes", "findings_added",
+    for key in ("verdict_flips", "silent_changes", "instrument_changes", "findings_added",
                 "findings_removed", "version_bumps", "check_changes"):
         report[key] = report[key][:max_items]
     return report
@@ -145,6 +173,10 @@ def format_report(rep):
                 i["registry"], i["name"], i["new_version"] or "-",
                 "hash+checks" if i.get("hash_changed") and i.get("checks_changed")
                 else ("hash" if i.get("hash_changed") else "checks")))
+    section("instrument / upstream evidence moved (not an artifact change)",
+            rep.get("instrument_changes") or [],
+            lambda i: "%s:%s %s" % (i["registry"], i["name"],
+                                    ",".join(sorted(set(i.get("change_kinds", {}).values())))))
     section("findings added", rep["findings_added"],
             lambda i: "%s:%s %s" % (i["registry"], i["name"], ",".join(i["checks"])))
     section("findings removed", rep["findings_removed"],

@@ -86,8 +86,9 @@ try:
         fp = os.path.join(drift_dir, "drift-%s.json" % datetime.date.today().strftime("%Y%m%d"))
         with open(fp, "w", encoding="utf-8") as f:
             _json.dump(rep, f, ensure_ascii=False, indent=1)
-        _log("drift: compared=%d flips=%d silent=%d findings+%d findings-%d -> %s" % (
+        _log("drift: compared=%d flips=%d silent=%d instrument=%d findings+%d findings-%d -> %s" % (
             rep["compared"], len(rep["verdict_flips"]), len(rep["silent_changes"]),
+            len(rep.get("instrument_changes") or []),
             len(rep["findings_added"]), len(rep["findings_removed"]), fp))
     except Exception as e:
         _log("drift report failed: %s" % e)
