@@ -3,6 +3,7 @@
 \usepackage{times}
 \usepackage{microtype}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage[hidelinks]{hyperref}
@@ -117,7 +118,8 @@ Our dsh scanner originally tracked 521 plugins, chosen by the market index's own
 order. Among those, 117 declare a source commit: 22.5\%. Across the full
 marketplace --- 16{,}256 plugins, all of them, one index fetch --- 9{,}088
 declare one: 55.9\%. The tracked figure is $2.49\times$ low, and it was not an
-arithmetic error; it was a different population.
+arithmetic error; it was a different population. Figure~\ref{fig:convergence}
+shows the same effect as a curve rather than a pair of numbers.
 
 \begin{table}[h]
 \centering
@@ -133,10 +135,21 @@ before & 249 & 14 & 0.4\% \\
 +2{,}000 & 2{,}952 & 2{,}717 & 86.3\% \\
 \bottomrule
 \end{tabular}
+\label{tab:convergence}
 \caption{The convergence curve that makes B3 checkable. A single point from this
 curve is a statement about the window; only the curve is a statement about the
 ecosystem.}
 \end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.80\linewidth]{fig-convergence.pdf}
+\caption{The same curve as Table~\ref{tab:convergence}, plotted. The dashed line
+is the last point measured against the other denominator the interface reported
+(2{,}750 names from CI versus 3{,}148 from the laptop): a 12.5~pp difference in
+the same work, which is B2 drawn on top of B3.}
+\label{fig:convergence}
+\end{figure}
 
 \section{What to report instead}
 \begin{enumerate}

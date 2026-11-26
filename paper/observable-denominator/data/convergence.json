@@ -1,0 +1,49 @@
+{
+ "measured": "2026-11-26",
+ "registry": "npm",
+ "query": "keywords:modelcontextprotocol",
+ "denominator_local": 3148,
+ "denominator_ci": 2750,
+ "points": [
+  {
+   "label": "before",
+   "components": 249,
+   "overlap": 14,
+   "window": 0,
+   "source": "ledger before rotation",
+   "coverage_pct": 0.4
+  },
+  {
+   "label": "+400",
+   "components": 635,
+   "overlap": 400,
+   "window": 400,
+   "source": "run 45650733889",
+   "coverage_pct": 12.7
+  },
+  {
+   "label": "+1400",
+   "components": 2032,
+   "overlap": 1797,
+   "window": 1400,
+   "source": "run 45655738611",
+   "coverage_pct": 57.1
+  },
+  {
+   "label": "+1400",
+   "components": 2722,
+   "overlap": 2487,
+   "window": 1400,
+   "source": "run 45738026900",
+   "coverage_pct": 79.0
+  },
+  {
+   "label": "+2000",
+   "components": 2952,
+   "overlap": 2717,
+   "window": 2000,
+   "source": "run 45742406761",
+   "coverage_pct": 86.3
+  }
+ ]
+}
