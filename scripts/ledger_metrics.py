@@ -47,13 +47,22 @@ def collect(store):
     # How was the PyPI name list obtained this run? A stale cache means the
     # denominator froze, so a coverage percentage computed from it describes an
     # older day. Absent on runs that did not enumerate PyPI.
-    state_path = os.path.join(store, '..', 'pypi_index_state.json')
-    if os.path.exists(state_path):
-        try:
-            with open(state_path, encoding='utf-8') as f:
-                out['pypi_index'] = json.load(f)
-        except (OSError, ValueError):
-            pass
+    # The scan writes this next to its working store (out/), while the metrics
+    # step reads the COMMITTED dataset. Looking only in one place meant the
+    # provenance never reached a single metrics line (measured 2026-11-26:
+    # every line had an empty pypi_index). Try every place it can legitimately
+    # be, relative to the repo root as well as the store.
+    for _cand in (os.path.join(store, '..', 'pypi_index_state.json'),
+                  os.path.join('out', 'pypi_index_state.json'),
+                  os.path.join(HERE, 'out', 'pypi_index_state.json')):
+        if _cand and os.path.exists(_cand):
+            try:
+                with open(_cand, encoding='utf-8') as f:
+                    out['pypi_index'] = json.load(f)
+                out['pypi_index']['read_from'] = os.path.normpath(_cand)
+                break
+            except (OSError, ValueError):
+                continue
     return out
 
 

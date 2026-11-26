@@ -45,3 +45,16 @@ def test_a_missing_state_file_is_not_an_error(tmp_path):
     store.mkdir(parents=True)
     out = ledger_metrics.collect(str(store))
     assert "pypi_index" not in out
+
+def test_the_scan_state_file_is_found_next_to_out(tmp_path, monkeypatch):
+    """The scan writes out/pypi_index_state.json; the metrics step used to look
+    only beside the dataset, so no metrics line ever carried the provenance."""
+    monkeypatch.chdir(tmp_path)
+    store = tmp_path / "out" / "attestations"
+    store.mkdir(parents=True)
+    (tmp_path / "out" / "pypi_index_state.json").write_text(
+        json.dumps({"source": "network", "age_hours": 0.0, "enumerated": 700}),
+        encoding="utf-8")
+    out = ledger_metrics.collect(str(store))
+    assert out["pypi_index"]["source"] == "network"
+    assert out["pypi_index"]["read_from"].endswith("pypi_index_state.json")
