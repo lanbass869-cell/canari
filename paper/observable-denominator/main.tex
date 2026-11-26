@@ -1,0 +1,248 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=2pt}
+\title{The denominator is an instrument:\\ three biases in ecosystem coverage claims}
+\author{Zijie Wang\\\small draft, 2026-11-26 --- not submitted}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Security papers routinely report that a scanner, a crawler, or a registry
+``covers $X\%$ of ecosystem $E$''. The numerator is usually described in
+detail; the denominator is a number someone got from an API. We show that this
+denominator is an instrument with three independent failure modes --- dead
+entries, interface caps, and selection bias --- and that each moves the reported
+figure by a measurable amount in real ecosystems. Using a signed census of
+16{,}256 dsh.so plugins, a complete sweep of 637 PyPI \texttt{mcp-server-*}
+projects, and a rotated sample of the 3{,}147 npm packages tagged
+\texttt{modelcontextprotocol}, we measure a $2.49\times$ gap between a rate on
+our tracked subset and the same rate on the full population, a 12.5~pp swing in
+one coverage figure depending on which environment asked, and a listing in which
+9 of 637 names no longer exist. We give a three-term decomposition, three
+reporting rules, and the scripts. The decomposition is a set identity; the
+contribution is procedural, and we say so.
+\end{abstract}
+
+\section{The problem}
+A coverage claim has the form $|S \cap U| \,/\, |U|$, where $S$ is what you
+scanned and $U$ is the ecosystem. In practice nobody observes $U$. They observe
+$O$, what an enumeration interface returns at time $t$ in environment $e$, and
+then they report $|S \cap O| \,/\, |O|$ and call it coverage of the ecosystem.
+
+Two things follow that are rarely stated. First, $O \neq U$: it contains entries
+that no longer exist (registries keep the names of deleted projects) and omits
+entries the interface will not page to (caps, rate limits, ranking cut-offs).
+Second, even when $O = U$, $S$ may not be a sample of it: a scanner that starts
+from a popularity ranking and takes the first $N$ measures a different population
+than the one it names in the abstract.
+
+\section{Setup}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+symbol & meaning \\
+\midrule
+$U$ & true set of coordinates that exist at time $t$ \\
+$O$ & observable set: what the interface returns for $(e,t)$ \\
+$S$ & scanned set (tracked); $S \subseteq O$ in all our runs \\
+$D = O \setminus U$ & dead entries: listed, artifact no longer exists \\
+$A = U \setminus O$ & invisible entries: exist, never returned \\
+\bottomrule
+\end{tabular}
+\caption{Notation.}
+\end{table}
+With $D \subseteq O$ and $A \cap O = \emptyset$,
+\begin{align}
+C &= \frac{|S \cap U|}{|U|}
+   = \frac{|S \cap O| - |S \cap D|}{|O| - |D| + |A|}, \label{eq:true}\\
+\hat{C} &= \frac{|S \cap O|}{|O|}. \label{eq:reported}
+\end{align}
+Equation~\eqref{eq:true} is a set identity, not a result. It is useful because
+it names the three quantities a coverage claim silently assumes: $|D| = 0$,
+$|A| = 0$, and $S$ uniform over $U$. Each can be measured, and each fails in
+practice.
+
+\section{Three biases, measured}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{2.3cm}p{4.6cm}p{3.5cm}p{3.0cm}@{}}
+\toprule
+bias & mechanism & reported & measured \\
+\midrule
+B1 dead entries & interface keeps names of deleted projects &
+  $637/637 = 100\%$ & 628 live, 9 names 404 today \\
+B2 interface cap & same query, different \texttt{total} per environment &
+  $2717/2750 = 98.8\%$ & $2717/3148 = 86.3\%$ \\
+B3 selection & $S$ drawn from a ranking, not from $U$ &
+  $117/521 = 22.5\%$ & $9088/16256 = 55.9\%$ \\
+\bottomrule
+\end{tabular}
+\caption{The three failure modes with the instances measured on 2026-11-26.}
+\end{table}
+
+\paragraph{B1 --- dead entries inflate the denominator.}
+PyPI's simple index keeps the names of projects it no longer serves. Of the 637
+\texttt{mcp-server-*} names in the index our scan used, 9 return HTTP 404 today
+(\texttt{mcp-server-zoom}, \texttt{mcp-server-domainwatch},
+\texttt{mcp-server-pak}, and six more). We hold records for all 637, so the
+reported figure is $637/637 = 100\%$; the live population is 628, and coverage
+of it is also $100\%$. Both numbers are true and they answer different
+questions, which is why ``we cover 100\% of \texttt{mcp-server-*}'' is not a
+reportable sentence without saying which. Detection is one request per sampled
+name.
+
+\paragraph{B2 --- the interface caps the denominator, differently per
+environment.}
+The same npm search query (\texttt{text=keywords:modelcontextprotocol}) reports
+\texttt{total=2750} from a GitHub Actions runner and \texttt{total=3148} from a
+laptop. Our ledger holds 2{,}717 of those names, so the identical work is
+98.8\% or 86.3\% coverage depending on where you count. Neither environment is
+wrong; the interface's result set is itself truncated, and the truncation point
+is not part of the contract. Detection: run the enumeration twice from different
+networks and compare \texttt{total}.
+
+\paragraph{B3 --- selection bias changes the measured object.}
+Our dsh scanner originally tracked 521 plugins, chosen by the market index's own
+order. Among those, 117 declare a source commit: 22.5\%. Across the full
+marketplace --- 16{,}256 plugins, all of them, one index fetch --- 9{,}088
+declare one: 55.9\%. The tracked figure is $2.49\times$ low, and it was not an
+arithmetic error; it was a different population.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+window & npm components & overlap with 3{,}147 & coverage \\
+\midrule
+before & 249 & 14 & 0.4\% \\
++400 & 635 & 400 & 12.7\% \\
++1{,}400 & 2{,}032 & 1{,}797 & 57.1\% \\
++1{,}400 & 2{,}722 & 2{,}487 & 79.0\% \\
++2{,}000 & 2{,}952 & 2{,}717 & 86.3\% \\
+\bottomrule
+\end{tabular}
+\caption{The convergence curve that makes B3 checkable. A single point from this
+curve is a statement about the window; only the curve is a statement about the
+ecosystem.}
+\end{table}
+
+\section{What to report instead}
+\begin{enumerate}
+\item \textbf{R1} State how $S$ was drawn. A rank-ordered prefix may not
+  represent $U$; either scan the population or report the draw.
+\item \textbf{R2} Compute coverage against the live observable set: estimate
+  $|D|$ by probing a sample of $O$, and remove dead entries from numerator and
+  denominator.
+\item \textbf{R3} Persist the interface provenance --- cap, total, listing age
+  --- next to the number. Our scan writes
+  \texttt{\{"source":"network","bytes":49055674,"enumerated":641\}} for the
+  PyPI listing and the interface \texttt{total} for npm, so every coverage
+  figure we publish can be traced to a specific list.
+\end{enumerate}
+
+\section{Related work}
+We cite only work whose metadata we verified on 2026-11-26, and describe each by
+what its text states.
+
+\emph{MCP census.} Kraishan~\cite{kraishan2026mcp} harvests the full public MCP
+registry (21{,}643 servers, 72{,}606 version records), fetches source for 14{,}353
+servers, and corrects each threat class by measured scanner precision (11.14\%
+observed high-severity prevalence to roughly 7.6\%). It reports that 40.6\% of
+multi-version servers changed what they advertise silently. It is the closest
+work to this note. On denominators it does one of the three things we argue for:
+servers whose code could not be fetched are excluded from every denominator
+rather than assumed clean, and the paper states that if closed-source servers
+differ systematically, full-registry prevalence differs from the scan population.
+That is the $|D|/|A|$ problem named as a limitation in a sentence. What it does
+not do is treat the denominator as a quantity to be measured, or address
+interface caps (B2) and rank-prefix sampling (B3).
+
+\emph{Evidence attached to a version.} Schorlemmer et al.~\cite{schorlemmer2024signing}
+measure how much of four registries is signed and whether the signatures are
+well formed. Santos-Grueiro~\cite{santos2026difference} evaluates an opt-in
+policy that refuses releases carrying weaker provenance than an earlier one.
+Both study the same vertical as our ``binding rate'' --- whether a version can be
+tied to evidence --- from the supply side rather than as a coverage measurement.
+
+\emph{Popularity as a sampling frame.} Zerouali et al.~\cite{zerouali2019diversity}
+show that npm popularity metrics disagree with one another. We add the
+consequence: drawing $S$ by any one of them selects a different population, and
+rates computed on it do not transfer.
+
+\emph{Further context.} Ourari~\cite{ourari2026agenda} sets out a research
+agenda for measuring the evolving supply chain; Solarin et al.~\cite{solarin2026verifiability}
+ask whether artifacts can be \emph{verified} rather than merely rebuilt; McCann
+\cite{mccann2026provenance} treats content-addressed registry provenance as a
+structural defence; Zahan et al.~\cite{zahan2021weak} map the weak links in the
+npm supply chain.
+
+To be precise about the gap: \cite{kraishan2026mcp} already excludes unscanned
+servers from its denominators and flags the resulting bias, and
+\cite{schorlemmer2024signing,santos2026difference} measure how much evidence
+exists at all. What is missing is treating the denominator as an instrument with
+separable error terms --- dead entries, interface caps, selection --- measuring
+each across ecosystems, and reporting the provenance needed to recompute the
+number.
+
+\section{Threats to validity}
+One operator, one machine, and a client whose network is slow and partly
+throttled; \texttt{updated\_since} and \texttt{total} behaviour may differ
+elsewhere. Our ecosystems are MCP-adjacent: PyPI and npm are represented by a
+namespace slice and a keyword slice, not their full populations. $|D|$ estimates
+use small samples in general (the PyPI figure is exact because every name was
+probed, which will not scale). The dsh census is a single day; the 22.5\% versus
+55.9\% gap is stable across the five npm windows we ran, but one day is one day.
+
+\section{What this is not}
+It is not a new algorithm or a theorem. Equation~\eqref{eq:true} is a set
+identity. The contribution, if any, is procedural: a decomposition that names
+what a coverage claim assumes, three instances where the assumptions fail by
+measurable amounts, and rules that make the failure visible in someone else's
+paper.
+
+\section{Reproducibility}
+\texttt{python scripts/coverage\_bias.py -{}-population <published .jsonl.gz>}
+reproduces every figure here from the released census
+(16{,}256 signed records, each audited: file hash, DSSE signature, payload
+digest, subject). The same numbers come out of a local bundle store, which is
+the point: the full-population rate is recoverable from a public index because
+each row carries its content address.
+
+\begin{thebibliography}{9}
+\bibitem{kraishan2026mcp} O.~Kraishan. Same Name, Different Server: A Security
+Census of Silent Drift in the Model Context Protocol Ecosystem. arXiv:2609.14119,
+2026.
+\bibitem{schorlemmer2024signing} T.~R. Schorlemmer, K.~G. Kalu, L.~Chigges,
+K.~M. Ko, E.~Abu Isghair, S.~Baghi, et al. Signing in Four Public Software
+Package Registries: Quantity, Quality, and Influencing Factors. arXiv:2401.14635,
+2024.
+\bibitem{santos2026difference} I.~Santos-Grueiro. A Difference Without a
+Distinction: A Measurement Study of Release Trust Evidence in Package
+Registries. arXiv:2606.22593, 2026.
+\bibitem{zerouali2019diversity} A.~Zerouali, T.~Mens, G.~Robles,
+J.~M. Gonzalez-Barahona. On the Diversity of Software Package Popularity
+Metrics: An Empirical Study of npm. arXiv:1901.04217, 2019.
+\bibitem{ourari2026agenda} S.~M. Ourari. Measuring the Security of the Evolving
+Software Supply Chain: a Research Agenda. arXiv:2609.08810, 2026.
+\bibitem{solarin2026verifiability} O.~Solarin, K.~Kalu, J.~C. Davis,
+P.~Amusuo. Reproducibility is Not Enough: Artifact Verifiability in
+Decentralized-Build Package Ecosystems. arXiv:2608.18180, 2026.
+\bibitem{mccann2026provenance} A.~L. McCann. Cryptographic Registry Provenance:
+Structural Defense Against Dependency Confusion. arXiv:2605.03309, 2026.
+\bibitem{zahan2021weak} N.~Zahan, T.~Zimmermann, P.~Godefroid, B.~Murphy,
+C.~Maddila, L.~Williams. What are Weak Links in the npm Supply Chain?
+arXiv:2112.10165, 2021.
+\end{thebibliography}
+\end{document}

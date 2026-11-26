@@ -1,0 +1,31 @@
+name: Paper build
+
+# The paper is LaTeX and this machine has no TeX, so the only honest way to claim
+# "it compiles" is to compile it somewhere. This job is that somewhere: it fails
+# on any LaTeX error, and the artifact is the PDF it produced.
+on:
+  push:
+    paths:
+      - "paper/**"
+      - ".github/workflows/paper.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: paper/observable-denominator
+          root_file: main.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: observable-denominator-pdf
+          path: paper/observable-denominator/main.pdf
