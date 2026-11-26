@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 
 from canari import population
-from canari.receipt import receipt_from_payload
+from canari.receipt import _payload_digest
 from canari.signing import verify_signed
 
 
@@ -60,8 +60,11 @@ def audit(index_path, evidence_base, key_path, limit=None):
         if not ok:
             problems.append((reg, name, "signature: %s" % err))
             continue
-        again = receipt_from_payload(payload)["evidence_digest"]
-        if again != row["receipt"]["evidence_digest"]:
+        # The row's payload digest is carried independently of the #1404
+        # receipt, because a record with no content digest has no receipt but
+        # must still bind to its bundle.
+        again = _payload_digest(payload)
+        if again != row.get("evidence_digest"):
             problems.append((reg, name, "payload digest mismatch"))
             continue
         s = payload.get("subject") or {}

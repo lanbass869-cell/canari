@@ -56,7 +56,7 @@ def _rows_from_store(store, registry=None):
     """Newest signed record per (registry, name), derived through the same path
     the gate uses. Returns a list of rows, sorted for deterministic hashing."""
     from canari.consumer import iter_bundles
-    from canari.receipt import receipt_from_payload
+    from canari.receipt import receipt_from_payload, _payload_digest
 
     newest = {}
     for fp, payload in iter_bundles(store):
@@ -85,6 +85,9 @@ def _rows_from_store(store, registry=None):
             # scanned_artifact_digest, so such a record is not representable as
             # a receipt - the row still exists (our ledger has it), it just
             # cannot pretend to be one.
+            # The row must bind to its bundle even when the record has no
+            # #1404 receipt, so the payload digest is always carried.
+            "evidence_digest": _payload_digest(payload),
             "receipt": receipt_from_payload(payload),
             "bundle_name": os.path.basename(fp),
             "bundle_sha256": _sha256_file(fp),
@@ -181,6 +184,8 @@ def lookup(index, registry, name, version=None):
         return None
     if not row.get("receipt"):
         return {"receipt": None,
+                "evidence_digest": row.get("evidence_digest", ""),
+                "evidence_bundle": row.get("bundle_name", ""),
                 "canari_verdict": row.get("verdict", ""),
                 "scanned_artifact_ref": "%s:%s@%s" % (registry, name, row.get("version", "")),
                 "reason": "no content digest for this record; #1404 receipts require "

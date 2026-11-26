@@ -122,6 +122,16 @@ jobs:
           PY
           chmod 600 out/private_key.pem
 
+      - name: Scheduled defaults
+        # The npm rotation only advances when it runs, and a fresh checkout
+        # loses nothing because the cursor lives in docs/metrics/. Scheduling it
+        # is the difference between "3,147 packages reachable in 8 days" and
+        # "reachable only when a human dispatches a run".
+        if: github.event_name == 'schedule'
+        run: |
+          echo "CANARI_NPM_FULL=1" >> "$GITHUB_ENV"
+          echo "CANARI_NPM_DEEP=400" >> "$GITHUB_ENV"
+
       - name: Smoke limits
         if: github.event_name == 'workflow_dispatch' && inputs.smoke
         run: |
@@ -143,6 +153,9 @@ jobs:
       - name: Scan
         if: github.event_name != 'workflow_dispatch' || inputs.pypi_extra == ''
         env:
+          # Step-level env would shadow the smoke limits written to GITHUB_ENV,
+          # so only the dispatch override lives here; the scheduled defaults are
+          # appended to GITHUB_ENV by their own step.
           CANARI_MCP_LIMIT: ${{ inputs.mcp_limit }}
           CANARI_NPM_DEEP: ${{ inputs.npm_deep }}
           CANARI_NPM_FULL: ${{ inputs.npm_full && '1' || '0' }}
