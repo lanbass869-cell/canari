@@ -88,3 +88,26 @@ def test_npm_reports_both_denominators(tmp_path):
     out = cb.main.__globals__["NPM_MEASURED"]
     assert out["ci_total"] < out["local_total"], (
         "the recorded case is exactly that the same query returns different totals")
+
+def test_the_full_rate_is_recoverable_from_the_published_index(tmp_path):
+    """A reviewer has the release, not our disk: the index carries the content
+    address per row, so both figures must come out of it."""
+    from canari import population
+    from canari.signing import export_public_key
+    signer, pub, _n = load_or_generate_keypair(str(tmp_path / "k.pem"))
+    store = tmp_path / "store"
+    att = store / "attestations"
+    att.mkdir(parents=True)
+    _write(att, "dsh_a.bundle.json", _att("a", commit="e" * 40), signer)
+    _write(att, "dsh_b.bundle.json", _att("b", commit=""), signer)
+    (store / "public_key.json").write_text(export_public_key(pub), encoding="utf-8")
+    idx = tmp_path / "pop.jsonl.gz"
+    population.build(str(store), str(idx))
+
+    ds = tmp_path / "ds"
+    ds.mkdir()
+    _write(ds, "dsh_t.json", _att("t", commit="f" * 40), signer)
+
+    out = cb.dsh_rates_from_population(str(idx), str(ds))
+    assert out["full_n"] == 2 and out["full_commit_pct"] == 50.0
+    assert out["tracked_n"] == 1 and out["tracked_commit_pct"] == 100.0

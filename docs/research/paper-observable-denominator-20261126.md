@@ -185,9 +185,20 @@ and rules that make the failure visible in someone else's paper.
 
 ## 8. Reproducibility
 
+Two ways, and the second one needs nothing from our disk:
+
 ```
+# from the signed census we published (16,256 bundles)
 python scripts/coverage_bias.py --full-dsh-store <dir with 16,256 dsh bundles>
+
+# from the published index alone - a reviewer has the release, not our store
+python scripts/coverage_bias.py --population \
+  https://github.com/lanbass869-cell/canari/releases/download/dsh-population-20261126/dsh-population-20261126.jsonl.gz
 ```
+
+Both produce the same figures (16,256 / 55.9% / 521 / 22.5% / 2.49x), which is
+the point: the full-population rate is recoverable from the index because each
+row carries its content address.
 
 The census itself is published as signed bundles:
 https://github.com/lanbass869-cell/canari/releases/tag/dsh-population-20261126

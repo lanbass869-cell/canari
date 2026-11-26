@@ -82,14 +82,50 @@ def pypi_live(listing_cache, dataset="dataset/attestations"):
             "reported_pct": round(100.0 * len(tracked & listed) / max(1, len(listed)), 1)}
 
 
+def dsh_rates_from_population(index_path_or_url, dataset="dataset/attestations"):
+    """Same two figures, computed from the published index instead of a store.
+
+    A reviewer has the release, not our disk. The index already carries the
+    content address per row, so the full-population rate is recoverable from it.
+    """
+    from canari import population
+    _h, index = population.load(index_path_or_url)
+    rows = [r for (reg, _n), r in index.items() if reg == "dsh-registry"]
+    full_commit = sum(1 for r in rows
+                      if str((r.get("receipt") or {}).get("scanned_artifact_digest", ""))
+                      .startswith("git:"))
+    tracked = {}
+    for f in glob.glob(os.path.join(dataset, "dsh_*.json")):
+        p = _load(f)
+        if not p:
+            continue
+        n = (p.get("subject") or {}).get("name")
+        if not n:
+            continue
+        if n not in tracked or p.get("generated_at", "") >= tracked[n].get("generated_at", ""):
+            tracked[n] = p
+    tr_commit = sum(1 for p in tracked.values() if _commit_of(p))
+    fr = 100.0 * full_commit / max(1, len(rows))
+    tr = 100.0 * tr_commit / max(1, len(tracked))
+    return {"full_n": len(rows), "full_commit_pct": round(fr, 1),
+            "tracked_n": len(tracked), "tracked_commit_pct": round(tr, 1),
+            "amplification": round(fr / tr, 2) if tr else None}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="coverage_bias")
-    ap.add_argument("--full-dsh-store", required=True)
+    ap.add_argument("--full-dsh-store")
+    ap.add_argument("--population", help="published .jsonl.gz (path or URL) to use instead of a store")
     ap.add_argument("--pypi-cache", default="out/cache/pypi-simple.html")
     ap.add_argument("--dataset", default="dataset/attestations")
     a = ap.parse_args(argv)
 
-    out = {"dsh": dsh_rates(a.full_dsh_store, a.dataset)}
+    if a.population:
+        out = {"dsh": dsh_rates_from_population(a.population, a.dataset)}
+    elif a.full_dsh_store:
+        out = {"dsh": dsh_rates(a.full_dsh_store, a.dataset)}
+    else:
+        ap.error("give --full-dsh-store or --population")
     if os.path.exists(a.pypi_cache):
         out["pypi"] = pypi_live(a.pypi_cache, a.dataset)
     out["npm"] = {
