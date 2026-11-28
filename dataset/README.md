@@ -56,10 +56,35 @@ verification conclude, when, under which scenario, and what came before?*
 | `key_registry.json` | key lifecycle (valid_from / valid_until / revoked_at) |
 | `MANIFEST.json` | sha256 of every file in this dataset |
 
-**Scale of this snapshot:** 5170 attestations over 1417 components across four
-registries (npm 225 / PyPI 611 / MCP Registry 60 / dsh.so 521 components;
-1064 / 2051 / 465 / 1590 records respectively), 2402 chained attestations,
-6 multi feeds + 10 run feeds, 5196 hashed files.
+**Scale of this snapshot (2026-11-28):** 33,203 attestations over 4,603
+components across four registries (npm 2,955 / PyPI 659 / MCP Registry 468 /
+dsh.so 521 components; 9,064 / 12,285 / 2,050 / 9,804 records respectively),
+1,472 chained components, 44 feeds, 33,261 hashed files.
+
+The counts move daily. Every number here is re-derivable from `MANIFEST.json`
+and the bundles themselves; the file that is *not* re-derivable is history -
+registries delete packages, and an unpublished version cannot be re-observed.
+
+## Layout on Hugging Face
+
+Hugging Face caps a directory at 10,000 files, and this ledger passed that in
+its third week, so the mirror does not keep `attestations/` flat. Three things
+differ from the Git checkout you may also be reading:
+
+| Path | What it is |
+| --- | --- |
+| `bundles/part-NNNN.jsonl.gz` | up to 5,000 records per part; one line per bundle |
+| `INDEX.json` | part list, record count, each part's sha256 over the concatenated bundle bytes |
+| `MANIFEST.json` | unchanged: sha256 of every bundle under its **original** flat path |
+
+A line in a part is `{"path": "attestations/<file>.bundle.json", "sha256":
+"<sha256 of that file>", "bundle": {...}}`. Extract a line to
+`attestations/<basename of path>` and the digest matches `MANIFEST.json`, so the
+verification story is the same as in the repository - the packing only changes
+how the bytes travel.
+
+Everything else (feed, drift, schema, keys) is small enough to stay as plain
+files. The record format below applies to the `bundle` object.
 
 ## Record format
 
