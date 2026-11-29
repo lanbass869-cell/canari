@@ -39,7 +39,7 @@
 
 ## 3. 我们已有的证据（今天刚算出来，可复现）
 
-命令：`python scripts/verdict_churn.py`，产物 `docs/metrics/verdict-churn.json`。
+命令：`python scripts/verdict_churn.py`，产物 `docs/metrics/verdict-churn.json`。口径固定到 **2026-11-28T23:59:59Z**（论文语料窗口），日更不会改变这些数字；窗口外要看周更，用 `--until`。
 
 | 指标 | 数值 | 口径 |
 |---|---|---|

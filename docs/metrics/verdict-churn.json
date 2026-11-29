@@ -34,5 +34,6 @@
   "fail->pass-with-findings": 1,
   "pass->fail": 1,
   "pass->unsupported": 1
- }
+ },
+ "window_until": "2026-11-28T23:59:59Z"
 }

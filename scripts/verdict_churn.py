@@ -38,13 +38,16 @@ from canari.signing import read_signed_payload  # noqa: E402
 # heuristics npm had been missing). Records on both sides of this date with the
 # same checker label are the demonstration that a label is not a version.
 DEFAULT_RULE_CHANGE = "2026-11-14"
+# The paper's corpus window. The store keeps growing, so a count without a
+# window is not reproducible; the default pins the window the paper cites.
+DEFAULT_UNTIL = "2026-11-28T23:59:59Z"
 
 
 def parse_ts(s):
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
-def collect(store):
+def collect(store, until=None):
     by_coord = collections.defaultdict(list)
     for fp in glob.glob(os.path.join(store, "attestations", "*.bundle.json")):
         b = json.load(open(fp, encoding="utf-8"))
@@ -54,11 +57,14 @@ def collect(store):
         s = p.get("subject") or {}
         if not s.get("name") or not s.get("version"):
             continue
+        at = parse_ts(p.get("generated_at"))
+        if until is not None and at > until:
+            continue
         ck = p.get("checker") or {}
         ident = (ck.get("kind"), ck.get("id"), tuple(ck.get("tools") or []))
         pol = ck.get("policy_digest") or ""
         by_coord[(s.get("registry"), s.get("name"), s.get("version"))].append({
-            "at": parse_ts(p.get("generated_at")),
+            "at": at,
             "verdict": p.get("verdict"),
             "sha": str(s.get("artifact_sha256") or "").lower(),
             "ident": ident,
@@ -128,10 +134,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="verdict-churn")
     ap.add_argument("--store", default=os.path.join(ROOT, "dataset"))
     ap.add_argument("--rule-change", default=DEFAULT_RULE_CHANGE)
+    ap.add_argument("--until", default=DEFAULT_UNTIL,
+                    help="last record timestamp to include (default: paper window)")
     ap.add_argument("--out", default=os.path.join(ROOT, "docs", "metrics",
                                                   "verdict-churn.json"))
     a = ap.parse_args(argv)
-    out = summarise(collect(a.store), a.rule_change)
+    until = parse_ts(a.until) if a.until else None
+    out = summarise(collect(a.store, until), a.rule_change)
+    out["window_until"] = a.until
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
