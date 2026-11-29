@@ -24,25 +24,26 @@
 \maketitle
 
 \begin{abstract}
-An agent that installs a package acts on a conclusion someone else reached:
-``this component is clean''. That conclusion travels as prose, as a badge, or as
-an unsigned JSON field, and it does not say what it is about. We take the
-question literally and measure three bindings a conclusion needs: to the
-\emph{bytes} it evaluated, to the \emph{set} of records it belongs to, and to
-\emph{time}. Across 34{,}632 signed records over four registries, byte binding is
-99.8\% on npm and 99.1\% on PyPI but \emph{0\%} on the MCP Registry and on a
-plugin marketplace, for structural reasons rather than coverage gaps; the same
-coverage claim moves by 12.5 percentage points depending on which machine asked;
-and a scan of 637 names reports 100\% coverage of a population in which nine
-names no longer exist. We then describe a ledger that makes each binding explicit
-and checkable offline: a DSSE/in-toto record per verdict, a signed Merkle head
-over the record set, and a checkpoint cosigned by independent witnesses.
-Verification costs 0.215\,ms and 5.3\,KB per record with two direct dependencies,
-against 4.3\,MB of metadata for a comparable TUF repository and a 6.1\,KB
-Sigstore bundle plus an 8.2\,KB trust root. In an adversarial evaluation the
-record layer stops all nine forgery variants we tried, and the set layer stops
-four rollback variants that \emph{all succeeded} before we added it. Three
-independent witnesses cosigned a checkpoint that commits the entire set.
+An agent that installs a package acts on a conclusion someone else reached: this
+component is clean. That conclusion travels as prose, as a badge, or as an
+unsigned JSON field, and it says nothing about what it is about. We take the
+question literally and measure the three bindings a conclusion needs: to the
+bytes it evaluated, to the set of records it belongs to, and to time. Over
+34{,}632 signed records from four registries, byte binding is 99.8\% on npm and
+99.1\% on PyPI but \emph{0\%} on the MCP Registry and on a plugin marketplace,
+for structural reasons rather than coverage gaps; one coverage claim moves by
+12.5 percentage points depending on which machine asked; and a 637-name scan
+reports 100\% coverage of a population in which nine names no longer exist. We
+then describe a ledger that makes each binding explicit and checkable offline: a
+DSSE/in-toto record per verdict, a signed Merkle head over the record set, and a
+checkpoint cosigned by independent witnesses. Verification costs 0.215\,ms and
+5.3\,KB per record with two direct dependencies, against 4.3\,MB of metadata for
+a comparable TUF repository and a 6.1\,KB Sigstore bundle plus an 8.2\,KB trust
+root. Adversarially, the record layer stops all nine forgery variants we tried,
+and the set layer stops four rollback variants that \emph{all succeeded} before
+we added it. Three independent witnesses have cosigned a checkpoint that commits
+the entire set.
+
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -52,81 +53,81 @@ reproducibility, MCP, agent tooling
 
 \section{Introduction}
 
-A coding agent is asked to add a database driver. It reads a recommendation,
-finds a package, and runs \texttt{npx}. Between the recommendation and the
-\texttt{npx} there is supposed to be a check: a scanner concluded this component
-is acceptable. The agent does not know who concluded it, what the scanner looked
-at, or whether a newer conclusion exists that says the opposite.
+For an agent, installing a component is a one-line decision: run \texttt{npx},
+import a module, launch a server. Behind that line sits a conclusion the agent
+did not reach --- some scanner decided this component was acceptable. The
+conclusion reaches the agent as prose in a README, as a badge, or as a boolean
+in a JSON blob. It does not say who reached it, what it was computed over, or
+whether a newer conclusion exists that says the opposite.
 
-This paper is about that conclusion. We call it a \emph{verdict} and we ask
-three questions of it, each of which has an answer that a consumer can check:
+This paper is about that conclusion. We call it a \emph{verdict} and ask three
+questions of it, each of which has an answer a consumer can check.
 
 \begin{description}[leftmargin=0.9em,style=nextline]
 \item[B1 --- bytes.] Is the verdict about a specific artifact, or about a
-registry entry that may point somewhere else tomorrow? A conclusion computed
-from a README is not the same object as a conclusion computed from a tarball,
-and a format that does not distinguish them converts one into the other
-silently.
-\item[B2 --- set.] Is this record the newest one the publisher produced for this
-component? A signed record proves who said it; nothing about it says whether a
-newer record was removed.
+registry entry that may point elsewhere tomorrow? A conclusion drawn from a
+README is not the same object as one drawn from a tarball, and a format that
+does not distinguish them converts one into the other silently.
+\item[B2 --- set.] Is this the newest record the publisher produced for this
+component? A signature proves who said it; nothing in it says whether a newer
+record was removed.
 \item[B3 --- time.] Does the conclusion still hold? Packages disappear,
-coordinates get recreated, and a verdict that was accurate when written can be
+coordinates are recreated, and a verdict that was accurate when written can be
 false when read.
 \end{description}
 
 None of the three is exotic. Each is a design question that existing formats
-answer implicitly, and implicit answers are where trust quietly leaks. We spent
-two months building a ledger that answers all three explicitly, scanning four
+answer implicitly, and implicit answers are where trust leaks. We spent two
+months building a ledger that answers all three explicitly, scanning four
 ecosystems daily, and then attacking our own implementation. This paper reports
 the measurement that motivated the design, the design itself, and an evaluation
-that includes a vulnerability we shipped and fixed.
+that includes a vulnerability we shipped and then fixed.
 
 \subsection{Three findings that shape the design}
 
-\emph{Half the sample cannot bind bytes at all.} Of 34{,}632 records, every npm
-and PyPI record that has a digest has a real one (99.8\% and 99.1\% of records),
-while \emph{no} record on the MCP Registry or on the plugin marketplace does:
-those ecosystems expose endpoints and listings, not artifacts. The zero is not a
-coverage shortfall, it is what those registries are. A consumer rule such as
-``install only what has a passing verdict'' is enforceable on two of the four
-ecosystems and meaningless on the other two, and only the record can say which
-case applies.
+\emph{Half the corpus cannot bind bytes at all.} Of 34{,}632 records, npm and
+PyPI carry a real artifact digest in 99.8\% and 99.1\% of cases, while \emph{no}
+record on the MCP Registry or on the plugin marketplace does: those ecosystems
+expose endpoints and listings, not artifacts. The zero is not a coverage
+shortfall; it is what those registries are. A rule such as ``install only what
+has a passing verdict'' is enforceable on two of the four ecosystems and
+meaningless on the other two, and only the record can say which case applies.
 
-\emph{Denominators move.} The same npm keyword search reported
+\emph{Denominators move.} The same npm keyword search returned
 \texttt{total=2{,}750} from a CI runner and \texttt{total=3{,}148} from a laptop
-on the same day, each internally consistent under every page size we tried.
-With 2{,}717 names in the ledger, identical work is 98.8\% or 86.3\% coverage
-depending on where it was counted. A separate scan of 637 names reports 100\%
+on the same day, each internally consistent under every page size we tried. With
+2{,}717 names in the ledger, identical work is 98.8\% or 86.3\% coverage
+depending on where it was counted. Separately, a scan of 637 names reports 100\%
 coverage of a set in which nine names now return 404.
 
-\emph{Signatures do not protect sets.} Our gate verified every record it read
-and still answered \textsc{allow} to four different rollback attacks, because
-deleting the newest record leaves every remaining record correctly signed. This
-is the finding we are least proud of and the one we lead with in
-Section~\ref{sec:attacks}: the record layer was right, and the system was wrong.
+\emph{Signatures do not protect sets.} Every record our gate read verified, and
+it still answered \textsc{allow} to four rollback attacks: deleting the newest
+record leaves every surviving record correctly signed. This is the finding we
+are least proud of, and the one we lead with in Section~\ref{sec:attacks}. The
+record layer was right; the system was wrong.
 
 \subsection{Contributions}
 
 \begin{itemize}[leftmargin=1.2em]
 \item A measurement of B1--B3 across four registries (34{,}632 records, 4{,}605
-components), with the corpus, the scripts and the per-file digest manifest
-released (Section~\ref{sec:measure}).
+components), with corpus, scripts and per-file digest manifest released
+(Section~\ref{sec:measure}).
 \item A record and ledger design that makes each binding explicit, including a
 signed set head that closes rollback and a checkpoint that independent witnesses
 cosign (Section~\ref{sec:design}).
-\item An evaluation with three parts that are usually asserted rather than
-measured: cost against TUF and Sigstore on one machine; an adversarial
-evaluation of both layers; and witness cosignatures verified against keys pinned
-before the request (Section~\ref{sec:eval}).
-\item A negative result about our own gate, kept as a regression test rather
-than a footnote.
+\item An evaluation with three parts usually asserted rather than measured: cost
+against TUF and Sigstore on one machine, an adversarial evaluation of both layers,
+and witness cosignatures verified against keys pinned before the request
+(Section~\ref{sec:eval}).
+\item A negative result about our own gate, kept as a regression test rather than
+a footnote.
 \end{itemize}
 
-We do not claim a new cryptographic primitive or a theory. DSSE, in-toto
-statements, Merkle trees and cosigned checkpoints all predate this work. The
-contribution is the binding discipline, the measurement of where it fails, and
-evidence about what it costs.
+We claim no new cryptographic primitive and no theory. DSSE, in-toto statements,
+Merkle trees and cosigned checkpoints all predate this work. The contribution is
+the binding discipline, the measurement of where it fails, and evidence about
+what it costs.
+
 \section{Background and requirements}
 \label{sec:req}
 
@@ -177,11 +178,11 @@ refuses. Our ``partial'' auditability is three volunteer witnesses
 
 \subsection{Three consumers, three different questions}
 
-The same record is read by three parties who need different things from it, and
-a design that serves only one is usually the design that ships.
+The same record is read by three parties who need different things from it; a
+design that serves only one is usually the design that ships.
 
 \emph{The installer.} A launch wrapper is about to exec \texttt{npx pkg}. It has
-milliseconds, possibly no network, and one question: may I. It needs the record
+milliseconds, possibly no network, and one question: may I run it. It needs the record
 for exactly this component, a signature it can check with a key it already has,
 a verdict it can map to allow or block, and an expiry it can compare to now. It
 does not need history and it must not need a server.
@@ -278,8 +279,7 @@ carry findings and 3.9\% fail.}
 
 \subsection{B1: is the verdict about bytes?}
 
-Two ecosystems bind and two do not, and the split is structural rather than a
-matter of effort. npm and PyPI serve tarballs, so the scanner downloads, hashes
+Two ecosystems bind and two cannot, and the split is structural. npm and PyPI serve tarballs, so the scanner downloads, hashes
 and records the digest: 99.8\% and 99.1\% of their records carry a real digest.
 The remainder are records written before the digest field existed, or downloads
 that failed and were recorded as failures rather than as passes.
@@ -300,16 +300,16 @@ there are no bytes, the checks that would justify a plain pass are recorded as
 unsupported rather than skipped, and the verdict distribution carries that fact
 even to a reader who never looks at the scope field.
 
-The consequence is direct and testable. A policy that requires a passing verdict
-before installation can be enforced byte-wise on npm and PyPI and cannot be
-enforced byte-wise on the other two; a consumer that does not read the scope
-field will believe it enforced something it did not.
+The consequence is sharpest at the policy layer. A rule that requires a passing
+verdict before installation can be enforced byte-wise on npm and PyPI and cannot
+be enforced byte-wise on the other two; a consumer that ignores the scope field
+will believe it enforced something it did not.
 
 \subsection{B2: is the denominator observable?}
 
-Coverage claims need a denominator, and the denominator comes from an
-enumeration interface that has its own failure modes. We measured three, each
-with the detection method that a sceptical reader can repeat.
+A coverage claim needs a denominator, and the denominator comes from an
+enumeration interface with failure modes of its own. We measured three, each
+with a detection method a sceptical reader can repeat.
 
 \emph{Dead entries.} Of 637 \texttt{mcp-server-*} names held by the ledger, nine
 return HTTP 404 today. ``637/637 = 100\%'' and ``628/628 = 100\%'' are both true
@@ -350,7 +350,7 @@ the same quantity.}
 \label{tab:bias}
 \end{table}
 
-\subsection{B3: does a version pin pin bytes?}
+\subsection{B3: does pinning a version pin bytes?}
 
 ``Pin the version'' assumes that a (registry, name, version) coordinate denotes
 immutable bytes. Measured across four registries, the guarantee lives at
@@ -457,8 +457,10 @@ the unsigned copy, so editing one field turned \texttt{unsupported} into
 
 Supersession is a pointer, not an overwrite. A component that flips from
 \texttt{pass} to \texttt{fail} keeps both records, and the newer one names the
-older. That is what makes the flip auditable: the history is a chain, not a
-mutation.
+one it replaces, so the flip is auditable rather than a mutation. The pointer is
+also not a chain: in 277 of the 800 components that use it, some record has more
+than one successor (Section~\ref{sec:measure}). ``Newest'' is therefore resolved
+from the set, never by walking pointers.
 
 \subsection{Set integrity}
 
@@ -658,10 +660,10 @@ job now re-derives the artefacts after a rejected push instead of rebasing, so
 the published bytes always correspond to the scan that produced them.
 
 None of these four was found by a test; all were found by noticing that two
-published numbers disagreed. The lesson we took is that the publish path needs
-assertions --- \emph{this manifest must list every file that is about to ship},
-\emph{this checkpoint must match the head}, \emph{this store must match its head}
---- because the failure mode is never an exception, it is a plausible-looking
+published numbers disagreed. The lesson is that the publish path needs assertions
+--- \emph{this manifest must list every file about to ship}, \emph{this
+checkpoint must match the head}, \emph{this store must match its head} ---
+because the failure mode is never an exception; it is a plausible-looking
 artefact.
 
 \section{Evaluation}
@@ -727,8 +729,8 @@ repository channel, which we do not do.}
 \end{table}
 
 Table~\ref{tab:cost} puts this next to the two systems a reviewer will ask
-about. Three readings matter. Per-artifact evidence is comparable across all
-three (5--6\,KB), so the choice is not about storage. TUF's 157\,ms is paid once
+about. Three readings follow. Per-artifact evidence is comparable across all three
+(5--6\,KB), so the choice is not about storage. TUF's 157\,ms is paid once
 per refresh and amortises to near zero per lookup, whereas ours is paid per
 record: the regimes differ and neither dominates. And Sigstore's dependency
 closure includes TUF, because Sigstore distributes its trust root with TUF ---
@@ -882,7 +884,7 @@ number of unsealed entries. None of the four requires network access.
 
 \section{Lessons}
 
-Five things we would tell a team building the same thing.
+Five things we would tell a team building this.
 
 \begin{enumerate}[leftmargin=1.2em]
 \item \emph{Sign the set, not only the members.} Per-record signatures create a
