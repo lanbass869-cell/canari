@@ -130,6 +130,43 @@ def main(argv=None):
     else:
         rec("C6 artifact self-audit", True, "skipped")
 
+    # C8 claimed record fields exist in the corpus
+    # 2026-11-29: the paper described a `scope` and an `immutability` field that
+    # no record contained -- 0 of 34,632. The rule below is the cheap guard: if the
+    # paper names a field as something records carry, the corpus must have it, or
+    # the text must say when it started to.
+    import glob as _glob
+    claimed = ["scope", "immutability", "supersedes", "native_provenance"]
+    counts = {k: 0 for k in claimed}
+    for _fp in _glob.glob(os.path.join(ROOT, "dataset", "attestations", "*.bundle.json")):
+        try:
+            _b = json.load(open(_fp, encoding="utf-8"))
+        except Exception:                                     # noqa: BLE001
+            continue
+        _env = _b.get("envelope") or {}
+        _payload = _b.get("payload") or {}
+        _keys = set(_payload) | set((_payload.get("predicate") or {}))
+        for _k in claimed:
+            if _k in _keys:
+                counts[_k] += 1
+    problems = []
+    for _k in claimed:
+        if _k not in src:
+            continue                      # paper does not claim it
+        if counts[_k] > 0:
+            continue
+        # zero records: acceptable only if the text dates the field's introduction
+        near = False
+        for _m in re.finditer(re.escape(_k), src):
+            if "2026-11-29" in src[max(0, _m.start() - 400): _m.start() + 400]:
+                near = True
+                break
+        if not near:
+            problems.append("%s (0 records, no introduction date in text)" % _k)
+    rec("C8 claimed fields exist", not problems,
+        ", ".join("%s=%d" % (k, v) for k, v in counts.items()) if not problems
+        else "; ".join(problems))
+
     # C7 bibliography closed
     cites = {k.strip() for m in re.finditer(r"\\cite\{([^}]+)\}", src) for k in m.group(1).split(",")}
     bibs = set(re.findall(r"\\bibitem\{([^}]+)\}", src))
