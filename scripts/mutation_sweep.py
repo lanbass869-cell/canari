@@ -17,8 +17,8 @@ PY = sys.executable
 # (label, file, old, new, test targets)
 MUTATIONS = [
     ("signing.sort_keys", "canari/signing.py",
-     'payload_bytes = json.dumps(a, ensure_ascii=False, sort_keys=True).encode("utf-8")',
-     'payload_bytes = json.dumps(a, ensure_ascii=False, sort_keys=False).encode("utf-8")',
+     'payload_bytes = json.dumps(stmt, ensure_ascii=False, sort_keys=True).encode("utf-8")',
+     'payload_bytes = json.dumps(stmt, ensure_ascii=False, sort_keys=False).encode("utf-8")',
      ["tests/test_signing.py", "tests/test_deep_adversarial.py", "tests/test_deep_props.py"]),
     ("signing.verify_always_true", "canari/signing.py",
      '        return False, None, "%s: %s" % (type(e).__name__, str(e)[:200])',

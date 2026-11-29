@@ -599,9 +599,9 @@ after, because an expired record is a decision input rather than an error.
 
 \section{Implementation}
 
-The reference implementation is 41 Python modules and roughly 9{,}000 lines,
-with 1{,}244 tests, a mutation sweep of 53 seeded regressions (all
-non-equivalent mutants killed), and CI on three Python versions. It ships the
+The reference implementation is 48 Python modules and roughly 12{,}800 lines,
+with 1{,}385 tests, a mutation sweep of 53 seeded regressions (51 non-equivalent
+mutants, all killed), and CI on three Python versions. It ships the
 library, fifteen CLIs and an MCP server.
 
 A record, stripped to the fields that matter:
@@ -855,9 +855,13 @@ decentralisation.
 
 GuardDog~\cite{guarddog} takes the same input we do --- a package name and
 version --- and answers a different question: whether the package looks
-malicious under static heuristics. Running it over a stratified sample of 44 of
-our component-versions (41 scored; three failed on a Windows path-length limit)
-gives Table~\ref{tab:guarddog}.
+malicious under static heuristics. We ran it once per record over 130 PyPI and
+npm component-versions: 50 drawn from each of \texttt{pass} and
+\texttt{pass-with-findings}, and every \texttt{unsupported} (28) and
+\texttt{fail} (2) record that carries a version. Six runs failed with a Windows
+sharing violation (WinError~32) while GuardDog unpacked the distribution; these
+are reported as unscored, not as agreement. Table~\ref{tab:guarddog} gives the
+124 that ran.
 
 \begin{table}[t]
 \centering
@@ -867,9 +871,9 @@ gives Table~\ref{tab:guarddog}.
 \toprule
 our verdict & scored & GuardDog flagged & share \\
 \midrule
-\texttt{pass} & 12 & 1 & 8.3\% \\
-\texttt{pass-with-findings} & 14 & 2 & 14.3\% \\
-\texttt{unsupported} & 13 & 3 & 23.1\% \\
+\texttt{pass} & 49 & 4 & 8.2\% \\
+\texttt{pass-with-findings} & 50 & 7 & 14.0\% \\
+\texttt{unsupported} & 23 & 5 & 21.7\% \\
 \texttt{fail} & 2 & 1 & 50.0\% \\
 \bottomrule
 \end{tabular}
@@ -881,14 +885,19 @@ observation, not a rate.}
 
 Two readings. The ordering is monotone --- the more sceptical our own verdict,
 the more likely an independent scanner flags the package --- which is what one
-would hope for from two instruments that are not measuring the same thing. And
-the disagreements are concrete enough to inspect: the single \texttt{pass} that
-GuardDog flags is a \texttt{deceptive\_author} hit, a metadata rule we do not
-run, and one npm package we call \texttt{pass-with-findings} draws seven
-GuardDog rules including an install script. Neither tool is wrong in either
-case; they are answering different questions about the same bytes, which is the
-paper's point rather than a defect in it. The sample is small and is reported as
-a pilot.
+would hope for from two instruments that are not measuring the same thing. The
+disagreements are inspectable rather than mysterious: the four \texttt{pass}
+records GuardDog flags are metadata and packaging rules we do not run
+(\texttt{deceptive\_author}, \texttt{shady-links},
+\texttt{empty\_information}), and three of the seven flagged
+\texttt{pass-with-findings} rows are three versions of one npm package, each
+drawing the same seven findings across three rules, one of them an install
+script. Neither tool is wrong in these cases; they answer different questions
+about the same bytes, which is the paper's point rather than a defect in it.
+Fourteen of the 124 rows are additional versions of nine packages; keeping one row per
+package moves the shares to 8.5, 10.9, 20.0 and 50.0\%, so the ordering does
+not depend on that repetition. The \texttt{fail} row is two records, and the
+sample is reported as a pilot rather than a rate.
 
 \subsection{Scaling}
 

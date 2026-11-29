@@ -1,0 +1,57 @@
+mutant                           verdict   note
+signing.sort_keys                KILLED    ..\tbdig\canari\tests\test_deep_props.py:44: AssertionError
+signing.verify_always_true       KILLED    ..\tbdig\canari\tests\test_signing.py:58: AssertionError
+gate.skip_signature              KILLED    ..\tbdig\canari\tests\test_gate.py:108: AssertionError
+gate.skip_verdict_block          KILLED    FAILED tests/test_gate.py::TestGateBlock::test_fail_blocks - AssertionError: ...
+gate.allow_findings_off          KILLED    ..\tbdig\canari\tests\test_gate.py:116: AssertionError
+gate.freshness_off               KILLED    FAILED tests/test_gate.py::TestGateBlock::test_stale_blocks - AssertionError:...
+verify.chain_first_child_only    KILLED    chain errors (1):
+verify.canonical_off             KILLED    ..\tbdig\canari\tests\test_deep_props.py:66: AssertionError
+consumer.picks_oldest            KILLED    ..\tbdig\canari\tests\test_round16_consumer.py:49: AssertionError
+guard.block_ignored              KILLED    ..\tbdig\canari\tests\test_round17_guard.py:61: AssertionError
+guard.review_ignored             KILLED    ..\tbdig\canari\tests\test_round17_guard.py:67: AssertionError
+drift.same_version_flip          KILLED    ..\tbdig\canari\tests\test_round16_consumer.py:100: AssertionError
+drift.no_verdict_flip            KILLED    ..\tbdig\canari\tests\test_round16_consumer.py:90: AssertionError
+typosquat.threshold              KILLED    ..\tbdig\canari\tests\test_round14_fixes.py:36: AssertionError
+cadence.dormancy_threshold       KILLED    ..\tbdig\canari\tests\test_round13_fixes.py:61: AssertionError
+cadence.field_fallback_removed   KILLED    ..\tbdig\canari\tests\test_round13_fixes.py:61: TypeError
+baseline.atomic_off              KILLED    ..\tbdig\canari\tests\test_deep_adversarial.py:145: AssertionError
+baseline.supersedes_guard_off(EQUIV) SURVIVED  
+pypi_native.latest_url           KILLED    ..\tbdig\canari\tests\test_round13_fixes.py:115: AssertionError
+schema.gate_pass_set             KILLED    ..\tbdig\canari\tests\test_schema_and_gate.py:86: AssertionError
+cadence.burst_threshold          KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:35: AssertionError
+cadence.accel_window             KILLED    ..\tbdig\canari\tests\test_round13_fixes.py:88: AssertionError
+cadence.upload_time_pref         KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:35: TypeError
+cadence.min_to_max               KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:57: AssertionError
+anomaly.maintainer_compare       KILLED    ..\tbdig\canari\tests\test_covx_mod.py:37: AssertionError
+anomaly.repo_overlap             KILLED    ..\tbdig\canari\tests\test_covx_mod.py:43: AssertionError
+typosquat.threshold              KILLED    ..\tbdig\canari\tests\test_round14_fixes.py:36: AssertionError
+typosquat.wrapper_suppress       KILLED    ..\tbdig\canari\tests\test_round14_fixes.py:26: AssertionError
+consumer.latest_pick             KILLED    ..\tbdig\canari\tests\test_round16_consumer.py:49: AssertionError
+consumer.missing_allows          KILLED    ..\tbdig\canari\tests\test_round16_consumer.py:61: AssertionError
+consumer.head_check_skipped      KILLED    ..\tbdig\canari\tests\test_store_head.py:187: AssertionError
+drift.verdict_flip               KILLED    ..\tbdig\canari\tests\test_round16_consumer.py:90: AssertionError
+drift.silent_condition           KILLED    ..\tbdig\canari\tests\test_round16_consumer.py:100: AssertionError
+hlp.drift.findings_delta         KILLED    ..\tbdig\canari\tests\test_round16_consumer.py:110: AssertionError
+feed.latest_pick                 KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:97: AssertionError
+feed.corrupt_crash               KILLED    C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\json\decoder.py:361
+deadletter.summary               KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:117: AssertionError
+score.expired_always_fresh       KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:153: AssertionError
+score.sig_pass_inflate           KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:145: AssertionError
+schema.gate_live_statuses        KILLED    ..\tbdig\canari\tests\test_schema_and_gate.py:90: AssertionError
+signing.nfc_removed              KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:175: AssertionError
+signing.key_regen_always         KILLED    ..\tbdig\canari\tests\test_round13_fixes.py:99: AssertionError
+state.diff_sha_compare           KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:185: AssertionError
+scanner.critical_pass            KILLED    ..\tbdig\canari\tests\test_scanner_adapter.py:66: AssertionError
+scanner.error_not_error          KILLED    FAILED tests/test_covx_mutkill.py::TestScannerKill::test_error_path_is_error
+native.v1_always_true            KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:205: AssertionError
+pypi_tools.none_bypass           KILLED    canari\pypi_native.py:98: TypeError
+mcp.gate_policy_ignored          KILLED    ..\tbdig\canari\tests\test_covx_mutkill.py:216: AssertionError
+gatecli.exit_map                 KILLED    ..\tbdig\canari\tests\test_round16_consumer.py:81: AssertionError
+driftcli.no_write                KILLED    ..\tbdig\canari\tests\test_cov_cli2.py:41: AssertionError
+verify.independent_always_true   KILLED    ..\tbdig\canari\tests\test_deep_props.py:66: AssertionError
+verify.single_guard_removed      KILLED    FAILED tests/test_covx_verify2.py::TestChainBranches::test_single_self_pointer_errors
+baseline.timeout_ignored(EQUIV)  SURVIVED  
+
+53 mutants: 51 killed, 2 survived, 2 equivalent (0 killed / 2 survived), 0 skipped
+kill rate 100.0% over 51 non-equivalent mutants

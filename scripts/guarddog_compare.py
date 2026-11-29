@@ -20,6 +20,7 @@ import random
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -93,16 +94,45 @@ def main(argv=None):
     ap.add_argument("--gd-python", default=r"E:\Temp\_venv_gd13\Scripts\python.exe")
     ap.add_argument("--out", default=os.path.join(ROOT, "docs", "metrics",
                                                   "guarddog-compare.json"))
+    ap.add_argument("--retry", action="store_true",
+                    help="re-run only the rows with gd_error in --out, serially")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="parallel scans; each GuardDog run owns its own temp dir")
     a = ap.parse_args(argv)
+    if a.retry:
+        prev = json.load(open(a.out, encoding="utf-8"))
+        rows = prev["detail"]
+        todo = [r for r in rows if r.get("gd_error")]
+        print("retrying %d failed rows" % len(todo), flush=True)
+        for i, r in enumerate(todo, 1):
+            issues, err, secs, rules = run_guarddog(a.gd_python, r, timeout=300)
+            r.update(gd_issues=issues, gd_error=err, seconds=secs, gd_rules=rules)
+            print("  %2d %-6s %-40s gd=%s %s"
+                  % (i, r["registry"], r["name"][:40],
+                     "ERR" if issues is None else issues, (err or "")[:60]),
+                  flush=True)
+        summary_of(rows, a.out)
+        return 0
     recs = pick(latest(a.store), a.n)
-    rows = []
-    for i, r in enumerate(recs, 1):
+    def one(ir):
+        i, r = ir
         issues, err, secs, rules = run_guarddog(a.gd_python, r)
-        rows.append(dict(r, gd_issues=issues, gd_error=err, seconds=secs, gd_rules=rules))
-        print("  %2d %-6s %-40s ours=%-17s gd=%s %s"
-              % (i, r["registry"], r["name"][:40], r["verdict"],
-                 "ERR" if issues is None else issues,
-                 ",".join(rules[:2])[:40]))
+        return i, r, dict(r, gd_issues=issues, gd_error=err, seconds=secs,
+                          gd_rules=rules)
+
+    rows = []
+    with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
+        for i, r, row in ex.map(one, enumerate(recs, 1)):
+            rows.append(row)
+            print("  %2d %-6s %-40s ours=%-17s gd=%s %s"
+                  % (i, r["registry"], r["name"][:40], r["verdict"],
+                     "ERR" if row["gd_issues"] is None else row["gd_issues"],
+                     ",".join(row["gd_rules"][:2])[:40]), flush=True)
+    summary_of(rows, a.out)
+    return 0
+
+
+def summary_of(rows, out_path):
     ok = [x for x in rows if x["gd_issues"] is not None]
     per = {}
     for v in sorted({x["verdict"] for x in ok}):
@@ -112,8 +142,8 @@ def main(argv=None):
                   "pct": round(100.0 * len(flagged) / len(sub), 1) if sub else 0.0}
     summary = {"sampled": len(rows), "scored": len(ok),
                "errors": len(rows) - len(ok), "by_our_verdict": per}
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"summary": summary, "detail": rows}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(json.dumps(summary, ensure_ascii=False, indent=1))

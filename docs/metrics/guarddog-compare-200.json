@@ -1,0 +1,1503 @@
+{
+ "summary": {
+  "sampled": 130,
+  "scored": 124,
+  "errors": 6,
+  "by_our_verdict": {
+   "fail": {
+    "n": 2,
+    "flagged": 1,
+    "pct": 50.0
+   },
+   "pass": {
+    "n": 49,
+    "flagged": 4,
+    "pct": 8.2
+   },
+   "pass-with-findings": {
+    "n": 50,
+    "flagged": 7,
+    "pct": 14.0
+   },
+   "unsupported": {
+    "n": 23,
+    "flagged": 5,
+    "pct": 21.7
+   }
+  }
+ },
+ "detail": [
+  {
+   "registry": "npm",
+   "name": "yahoo-finance2",
+   "version": "4.0.5",
+   "verdict": "fail",
+   "generated_at": "2026-11-08T05:18:54Z",
+   "gd_issues": 4,
+   "gd_error": null,
+   "seconds": 71.1,
+   "gd_rules": [
+    "npm-api-obfuscation",
+    "shady-links"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@earendil-works/pi-mcp",
+   "version": "1.5.0",
+   "verdict": "fail",
+   "generated_at": "2026-11-09T12:31:15Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 25.5,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@techformist/seta-mcp",
+   "version": "0.2.2",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:43:32Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 7.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "finmap-mcp",
+   "version": "3.3.6",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:02:53Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 14.9,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "public-browser",
+   "version": "3.0.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:00:18Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 6.9,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-pronunciation",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:40Z",
+   "gd_issues": null,
+   "gd_error": "err:ERROR: Error occurred while scanning target mcp-server-pronunciation: '[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'E:\\\\Temp\\\\tm",
+   "seconds": 10.0,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-mcp-proxy",
+   "version": "0.0.1-alpha.169",
+   "verdict": "pass",
+   "generated_at": "2026-11-25T11:44:29Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 7.0,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@zenglp/mcp-server-mysql",
+   "version": "2.0.11",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:44:15Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 10.4,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "gemini-relay",
+   "version": "2.0.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:01:11Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 8.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "ara-rgaa-mcp",
+   "version": "2.6.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:01:38Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 8.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@sylphx/anymd",
+   "version": "8.5.17",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T15:07:59Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 17.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-openai",
+   "version": "0.1.4",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:38Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 7.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-bailian-video-synthesis",
+   "version": "1.0.4",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:18Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 13.6,
+   "gd_rules": [
+    "deceptive_author"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "mcp-oauth-server",
+   "version": "1.1.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:57:01Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 9.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-everesteer",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "generated_at": "2026-11-25T11:45:14Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 20.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-imessage",
+   "version": "0.0.4",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:31Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 17.0,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "solorva-mcp",
+   "version": "1.3.1",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:58:00Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 20.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@mseep/gemini-mcp-tool",
+   "version": "1.1.8",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:01:36Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 17.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@zz1996/dbhub-dameng",
+   "version": "2.1.0-dameng.803",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:57:52Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 7.9,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-get-warehouse-user",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:28Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 10.4,
+   "gd_rules": [
+    "shady-links"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@iflow-mcp/hefeng-mcp-weather",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:51:15Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 10.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "vinv-mcp",
+   "version": "0.0.5",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:30:07Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 14.8,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@softacus-software/elwis-docs-mcp",
+   "version": "0.4.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:38:20Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 14.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@dudqls816/database-mcp",
+   "version": "1.1.1",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:32:57Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 6.9,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-forge",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:27Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 13.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@mangoswapio/mcp-server",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:43:21Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 10.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@archbee/mcp",
+   "version": "3.0.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:01:55Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 21.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "shopify-store-tools",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:34:19Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 9.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@mcpmarket/mcp-auto-install",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:57:13Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 11.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@big-whale-labs/modelcontextprotocol-sdk",
+   "version": "1.12.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:00:35Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 25.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "bridge-watch-mcp",
+   "version": "0.1.3",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:59:22Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 11.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-dagster",
+   "version": "0.1.2",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:21Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 6.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@zerohuman-ai/poc-mcp",
+   "version": "0.4.1",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:59:12Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 12.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@renzo.johnson/google-keep-mcp",
+   "version": "26.11.15",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:58:50Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 6.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@bytebase/dbhub",
+   "version": "2.1.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:33:21Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 7.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server1",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-25T14:12:59Z",
+   "gd_issues": 2,
+   "gd_error": null,
+   "seconds": 5.1,
+   "gd_rules": [
+    "empty_information",
+    "single_python_file"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@mcp-collection/mssql-mcp",
+   "version": "0.0.4",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:43:22Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 7.0,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@opendata-kr/narajangteo-corpinfo-mcp",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:33:32Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 9.4,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@bitbonsai/mcpvault",
+   "version": "0.18.3",
+   "verdict": "pass",
+   "generated_at": "2026-11-10T05:01:23Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 8.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@consentcook/mcp",
+   "version": "0.1.1",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:55:08Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 7.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@trishchuk/antigravity-mcp-server",
+   "version": "0.3.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:58:24Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 11.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@aicloud360/360-ai-cloud-disk-cli",
+   "version": "0.8.40",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:02:27Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 21.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "stitchmath-core",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:38:27Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 8.5,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@ross-sec/image_studio_mcp",
+   "version": "1.0.3",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:56:32Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 6.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "pstest-course-binancemcp",
+   "version": "1.0.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:55:47Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 9.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@juspay/neurolink",
+   "version": "13.16.1",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:34:12Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 60.4,
+   "gd_rules": [
+    "npm-api-obfuscation"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@opentabs-dev/opentabs-plugin-steam",
+   "version": "0.0.89",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:34:46Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 12.5,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "fountible-mcp",
+   "version": "0.2.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:47:32Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 6.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-logsink",
+   "version": "0.0.1-alpha.116",
+   "verdict": "pass",
+   "generated_at": "2026-11-10T05:05:09Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 10.8,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@mcp-b/webmcp-ts-sdk",
+   "version": "6.1.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-10T04:11:36Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 8.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "ibmi-axi",
+   "version": "0.1.0",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:58:32Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 5.5,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@modelcontextprotocol/ext-apps",
+   "version": "2.0.4",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:33:04Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 29.4,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-websearch",
+   "version": "0.1.9",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:35:52Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 14.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "vuln-fs",
+   "version": "2.4.2",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:45:35Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 5.8,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "anyapi-mcp",
+   "version": "0.1.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:31:16Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 8.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "stitchkit",
+   "version": "0.132.3",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-27T14:18:43Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 24.4,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "scrupp-mcp-server",
+   "version": "0.2.3",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:32:39Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 59.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "kordoc",
+   "version": "4.25.21",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T05:13:51Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 24.4,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@anecdotes.ai/mcp",
+   "version": "1.1.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:30:17Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 27.3,
+   "gd_rules": [
+    "npm-exfiltrate-sensitive-data"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@mikechan2224/mysql-mcp-server",
+   "version": "1.0.4",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:45:06Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 7.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@fynet/mcp-mssql",
+   "version": "2.0.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:41:05Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 25.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-logsink",
+   "version": "0.0.1-alpha.176",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T05:49:39Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 7.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "4oimage-mcp",
+   "version": "1.0.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:38:59Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 14.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "mcp-server-flomo",
+   "version": "0.0.11",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:30:24Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 6.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@qqq3qqq/processon-openapi-mcp",
+   "version": "3.1.3",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:02:40Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 176.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "loki-mode",
+   "version": "11.187.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-27T14:18:18Z",
+   "gd_issues": 7,
+   "gd_error": null,
+   "seconds": 141.4,
+   "gd_rules": [
+    "npm-api-obfuscation",
+    "npm-install-script",
+    "npm-silent-process-execution"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-flyder",
+   "version": "0.4.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:35:26Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 10.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-style-system-tooling",
+   "version": "0.2.14-alpha.169",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-23T15:33:51Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 11.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@caikiji/mcp-ssh",
+   "version": "1.11.3",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:03:07Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 23.5,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@flyle/ai-cx-mcp",
+   "version": "0.4.2",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T01:56:45Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 10.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "trpc-to-mcp",
+   "version": "2.0.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T01:57:05Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 7.8,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "github-fetcher-mcp",
+   "version": "1.1.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:39:45Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 8.4,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@bobjoy/taf-mysql-mcp",
+   "version": "1.6.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:46:37Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 25.8,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "loki-mode",
+   "version": "11.192.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:34:03Z",
+   "gd_issues": 7,
+   "gd_error": null,
+   "seconds": 144.3,
+   "gd_rules": [
+    "npm-api-obfuscation",
+    "npm-install-script",
+    "npm-silent-process-execution"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-vdb",
+   "version": "7.0.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-13T09:52:48Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 16.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "decocms",
+   "version": "4.644.1",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:33:47Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 57.0,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "selenium-webdriver-mcp",
+   "version": "0.5.1",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T01:57:14Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 14.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "agent-toolkit-mcp",
+   "version": "0.4.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:28:45Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 32.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@mcpsq/mcpsq",
+   "version": "1.1.3",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:45:05Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 12.1,
+   "gd_rules": [
+    "shady-links"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@fswap/mcp-outline",
+   "version": "0.1.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:44:00Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 12.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-browse-tool",
+   "version": "0.0.0-alpha.192",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-27T14:19:00Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 13.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "quota-sdk",
+   "version": "1.1.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:47:42Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 13.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@anansitrading/raindrop-mcp",
+   "version": "3.0.1",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:40:31Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 9.0,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "loki-mode",
+   "version": "11.184.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T15:07:33Z",
+   "gd_issues": 7,
+   "gd_error": null,
+   "seconds": 142.3,
+   "gd_rules": [
+    "npm-api-obfuscation",
+    "npm-install-script",
+    "npm-silent-process-execution"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@taiga-ai/mcp-server",
+   "version": "0.39.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T15:07:23Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 10.8,
+   "gd_rules": [
+    "shady-links"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@kubb/plugin-mcp",
+   "version": "5.9.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T05:49:41Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 8.9,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@irsooti/mcp",
+   "version": "1.0.6",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:00:10Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 12.9,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-mcp-proxy",
+   "version": "0.0.1-alpha.173",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T05:50:15Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 8.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-postgresql",
+   "version": "0.1.9",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:35:40Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 14.5,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@jacobcxdev/gemini-mcp-tool",
+   "version": "1.2.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:00:53Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 8.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-mineru-bach",
+   "version": "0.1.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:35:35Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 18.8,
+   "gd_rules": [
+    "deceptive_author"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-snowflake",
+   "version": "0.3.8",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-25T14:12:58Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 13.9,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@fyosimi/fvhub-mcp",
+   "version": "0.1.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:44:46Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 13.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@zereight/mcp-gitlab",
+   "version": "2.3.26",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-13T06:32:20Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 14.5,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "decocms",
+   "version": "4.633.1",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T05:49:34Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 106.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-email",
+   "version": "0.1.6",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:35:25Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 11.8,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-xlwings",
+   "version": "0.4.1",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:35:53Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 27.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "apick-mcp",
+   "version": "5.14.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T01:57:14Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 62.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "terra-mcp-google",
+   "version": "0.1.20",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:38:57Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 21.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "mcp-strawberry",
+   "version": "1.1.0",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:49:05Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 17.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "kordoc",
+   "version": "4.25.17",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-25T10:47:02Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 26.9,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@stevanfreeborn/onx-mcp-server",
+   "version": "1.0.5",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:42:37Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 12.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@kubb/mcp",
+   "version": "5.23.4",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:49Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 11.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@qase/mcp-server",
+   "version": "3.2.0",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:36Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 22.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-llmling",
+   "version": "1.0.1",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:49:49Z",
+   "gd_issues": null,
+   "gd_error": "err:ERROR: Error occurred while scanning target mcp-server-llmling: '[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'E:\\\\Temp\\\\tmp1p30t",
+   "seconds": 11.5,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-espn",
+   "version": "2.4.0",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:49:33Z",
+   "gd_issues": null,
+   "gd_error": "err:ERROR: Error occurred while scanning target mcp-server-espn: '[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'E:\\\\Temp\\\\tmpivb_qh53",
+   "seconds": 35.9,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-sigma",
+   "version": "2.4.0",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:50:14Z",
+   "gd_issues": null,
+   "gd_error": "err:ERROR: Error occurred while scanning target mcp-server-sigma: '[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'E:\\\\Temp\\\\tmpms5prfw",
+   "seconds": 22.8,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "dsh-mcp-connector",
+   "version": "0.2.119",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:26Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 75.0,
+   "gd_rules": [
+    "npm-api-obfuscation"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "agent-device",
+   "version": "0.21.41",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:39Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 19.5,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@taiga-ai/mcp-server",
+   "version": "0.37.0",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:07Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 10.5,
+   "gd_rules": [
+    "shady-links"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@juspay/neurolink",
+   "version": "13.15.1",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:21Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 107.3,
+   "gd_rules": [
+    "npm-api-obfuscation"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-browse-tool",
+   "version": "0.0.0-alpha.178",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:42Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 14.0,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "ssh-mcp",
+   "version": "2.27.1",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:17Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 9.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "judgeval",
+   "version": "1.8.4",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:48Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 9.8,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@yawlabs/ctxlint",
+   "version": "0.28.3",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:00Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 34.6,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-logsink",
+   "version": "0.0.1-alpha.168",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:09Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 15.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@velaro/mcp-server",
+   "version": "2.0.153",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:47Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 238.4,
+   "gd_rules": [
+    "npm-silent-process-execution"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-mcp-proxy",
+   "version": "0.0.1-alpha.165",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:39Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 12.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@n8n/mcp-apps",
+   "version": "0.25.4",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:57Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 17.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-style-system-tooling",
+   "version": "0.2.14-alpha.168",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:45Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 10.7,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "kordoc",
+   "version": "4.25.3",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:54Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 20.2,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-mcp",
+   "version": "0.0.0-alpha.186",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:45Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 9.9,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "dsh-windows-mcp",
+   "version": "0.2.11",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:44Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 21.4,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "@hasna/skills",
+   "version": "0.10.104",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:04Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 93.1,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "aiterm-mcp",
+   "version": "0.70.110",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:38Z",
+   "gd_issues": 1,
+   "gd_error": null,
+   "seconds": 12.9,
+   "gd_rules": [
+    "bundled_binary"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "decocms",
+   "version": "4.619.5",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:11Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 44.5,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "hermoso",
+   "version": "0.1.662",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:30Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 29.4,
+   "gd_rules": []
+  },
+  {
+   "registry": "npm",
+   "name": "pi-mcp-extension",
+   "version": "1.16.0",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:43Z",
+   "gd_issues": 0,
+   "gd_error": null,
+   "seconds": 18.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-smartsheet-rm",
+   "version": "2.4.0",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:50:14Z",
+   "gd_issues": null,
+   "gd_error": "err:ERROR: Error occurred while scanning target mcp-server-smartsheet-rm: '[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'E:\\\\Temp\\\\tm",
+   "seconds": 19.3,
+   "gd_rules": []
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-taxcode",
+   "version": "1.5.0",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:50:20Z",
+   "gd_issues": null,
+   "gd_error": "err:ERROR: Error occurred while scanning target mcp-server-taxcode: '[WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'E:\\\\Temp\\\\tmp9j9p2",
+   "seconds": 23.2,
+   "gd_rules": []
+  }
+ ]
+}

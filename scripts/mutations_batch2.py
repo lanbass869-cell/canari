@@ -99,13 +99,13 @@ MUTATIONS_2 = [
      ["tests/test_round13_fixes.py"]),
     # --- state
     ("state.diff_sha_compare", "canari/state.py",
-     "            elif p.get('sha256') != info.get('sha256'):",
-     "            elif False:",
+     '            elif (p.get("sha256") != info.get("sha256")\n                  or p.get("version") != info.get("version")):',
+     '            elif (p.get("version") != info.get("version")):',
      ["tests/test_covx_mutkill.py"]),
     # --- scanner / native / pypi_native
     ("scanner.critical_pass", "canari/scanner_adapter.py",
-     "    if critical > 0 or high > 0:",
-     "    if False:",
+     "    elif critical > 0 or high > 0:",
+     "    elif False:",
      ["tests/test_scanner_adapter.py", "tests/test_covx_mod.py"]),
     ("scanner.error_not_error", "canari/scanner_adapter.py",
      '        return [{"id": "L3.1_SCANNER_ERROR", "verdict": "error",',
@@ -146,7 +146,7 @@ MUTATIONS_2 = [
     # --- baseline helper
     # EQUIVALENT: differs only in the race window after join(); both return default
     ("baseline.timeout_ignored(EQUIV)", "canari/baseline.py",
-     '    if t.is_alive():\n        print("[timeout] call exceeded %ss - degraded to default" % timeout_s)\n        return default',
-     '    if t.is_alive():\n        return box.get("value", default)',
+     '        print("[timeout] call exceeded %ss - degraded to default" % timeout_s)',
+     "        pass  # mutation: timeout not logged",
      ["tests/test_covx_mutkill.py"]),
 ]
