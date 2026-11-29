@@ -686,7 +686,13 @@ than inward: re-downloading 108 sampled component-versions (88 npm, 20 PyPI,
 stratified across verdicts) and recomputing the digest reproduces the recorded
 value for all 108. The sample is small and the packages are small, but it is the
 only result here that tests the binding against the registry rather than against
-our own copy.
+our own copy. A third check looks at the ledger instead of the
+world: 1{,}819 of the 22{,}056 byte-bound records (8.2\%) do not follow today's
+verdict rule, and every one of them was signed on a single day before that rule
+changed. Signatures are never rewritten, so the corpus shows the old rule's
+output beside the new one rather than normalising it --- which also means a
+consumer needs to know which rule produced an old record, and the format does
+not yet carry that version.
 
 \subsection{Cost: three numbers, not one}
 
@@ -1073,10 +1079,8 @@ have poor precision on real compromises, then a checkable conclusion about a
 worthless conclusion is still worthless. The ledger's value is bounded by the
 scanner's.
 
-\emph{Overhead that changes behaviour.} If the record size or the publish
-discipline causes publishers to scan less often, the ledger has made the
-ecosystem less safe while making it more auditable. Our cadence is daily; we
-would treat a move to weekly as a regression even if every check still passed.
+\emph{Overhead that changes behaviour.} A ledger that makes publishers scan less
+often has made the ecosystem less safe while making it more auditable.
 
 \section{Conclusion}
 
