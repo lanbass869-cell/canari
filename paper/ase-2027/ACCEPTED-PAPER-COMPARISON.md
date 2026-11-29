@@ -55,3 +55,49 @@
 即使补上 1 和 2，我们仍然**没有新技术**。而 A 和 B 是有的。
 所以最乐观的定位是"**D 那一路**"：测量方法 + 多配置实验 + 纠错 —— 这条路 ASE 2026 确实收了（D 就是），
 但它要求**实验配置的数量级**（D 是 32 组），不是一篇系统描述加几条测量。
+
+## 7. 更细一层：把最近的一篇拆到"节"一级
+
+对象：C（How Effective Are NPM Malicious Package Detectors?），arXiv HTML 可直接读，结构如下（原文章节标题逐条抄录）：
+
+```
+3. Evaluation Framework
+   3.1 Dataset Construction
+   3.2 Dataset Preprocess
+   3.3 Malicious Behavior Taxonomy
+   3.4 Detection Tools Selection
+   3.5 Experimental Setup
+4. Empirical Results
+   4.1 RQ1 Detection Effectiveness
+   4.2 RQ2 Fine-grained Behavioral Analysis
+   4.3 RQ3 Temporal Evolution Analysis
+   4.4 RQ4 Tool Complementarity Analysis
+5. Implications
+6. Threats to Validity
+```
+
+它的评测部分有 **7 张表 + 8 张图**（含子图共 17 个 caption），其中 3 张是"框架表"：
+Table 1 工具总览、Table 2 数据来源、Table 3 恶意行为分类法。
+
+### 我们的结构对照
+
+| 它有 | 我们有 | 判定 |
+|---|---|---|
+| 3.1/3.2 数据构建与预处理 | §III-A 语料与仪器 | 有，但**没有预处理与清洗的单独小节** |
+| 3.3 恶意行为分类法（11 类 + 8 类规避） | 无分类法；只有 scope/immutability 两个枚举 | **缺一个"分类法"型贡献** |
+| 3.4 检测工具选择（11 工具 / 16 变体） | 无工具选择 | **缺，且是最硬的一条** |
+| 3.5 实验设置 | 有（成本三种口径） | 有 |
+| RQ1 效果 | 有（成本 + 攻击） | 有，但比的是"我们自己的机制"不是"和别人的效果" |
+| RQ2 细粒度行为分析 | 有（分生态绑定率、判定分布） | 有 |
+| **RQ3 时间演化** | **无**（只有 11 天） | **90 天后可补上** |
+| **RQ4 工具互补性** | **无** | 需要基线，暂时补不了 |
+| Implications | 有（Lessons 一节） | 有 |
+
+### 这张对照表最有用的一点
+
+**RQ3（时间演化）是我们唯一"等一等就能自动补上"的 RQ。**
+它已经在跑：到 2027-02-23 有 90 天连续数据，那时可以报"判定随时间的漂移""同版本字节是否变化"——
+这正是 RQ3 的形状，而且我们的数据是**签名过的、别人补不回来的**，这一点比 C 的数据更硬（C 的数据可重新采集）。
+
+**RQ4（互补性）则必须靠外部工具**：把我们的账本和任何一个现成扫描器放在同一批组件上跑，报"一致/不一致 + 原因"。
+这是唯一一条"不补就永远缺"的腿。
