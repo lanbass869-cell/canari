@@ -882,54 +882,107 @@ they should work by gravity often require a push.
 
 \section{Related work}
 
-\emph{Repository and artifact integrity.} TUF~\cite{tuf} and
-Sigstore~\cite{sigstore} are the reference designs for update security and
-signer accountability; SCITT and RATS standardise attestation transport and
-appraisal. Our record is a consumer of these ideas --- DSSE envelopes, in-toto
-statements, a Merkle tree, cosigned checkpoints. What we add is a verdict-shaped
-predicate with an explicit scope, a set-level head that reaches the consumer, and
-a measurement of what conclusions without those fields cost.
+\subsection{Update integrity and artifact signing}
 
-\emph{Ecosystem measurement.} Kraishan~\cite{kraishan2026mcp} censuses the MCP
-registry (21{,}643 servers, 72{,}606 version records) and excludes servers whose
-code it could not fetch from every denominator, naming the resulting bias as a
-limitation. That is the closest existing treatment of B2. Schorlemmer et
-al.~\cite{schorlemmer2024signing} measure how much of four registries is signed
-and whether signatures are well formed; Santos-Grueiro~\cite{santos2026difference}
-measures release-to-release provenance regressions. Zahan et
-al.~\cite{zahan2021weak} map weak links in npm. We share their instruments and
-differ in object: they measure how much evidence exists, we measure what a
-conclusion is about and whether a consumer can tell.
+\textbf{TUF}~\cite{tuf} is the reference design for the question ``do I have the
+newest signed state of this repository''. Role metadata (root, targets,
+snapshot, timestamp) with version numbers and hashes lets a client detect
+rollback, freeze and mix-and-match without trusting the mirror. Our set head is
+the same idea applied to a different object: TUF signs the catalogue of
+artifacts, we sign the catalogue of \emph{conclusions}.
 
-\emph{Component inventories and registry attacks.} SBOM formats
-(SPDX~\cite{spdx}, CycloneDX~\cite{cyclonedx}) and vulnerability matching
-standards describe \emph{what is installed}; they carry identifiers and hashes
-but no conclusion and no freshness, which is why a signed verdict complements
-rather than duplicates them. The attack literature is adjacent: typosquatting
-and dependency confusion exploit name resolution, and package-registry
-measuments document how much of each ecosystem is unmaintained or
-unverifiable~\cite{zahan2021weak}. Our scope is deliberately narrower --- what a
-conclusion covers --- and we do not claim to detect those attacks.
+\textbf{Sigstore}~\cite{sigstore} binds an artifact to an OIDC identity through
+a short-lived certificate and records the signature in a public transparency
+log, so a third party can audit what was signed without trusting the signer's
+infrastructure. It answers ``who signed'' and ``was it logged''. It does not
+answer ``what was concluded''; a Sigstore bundle carries an artifact digest and
+an identity, not a verdict. Sigstore's own trust root is distributed with TUF,
+which is why Table~\ref{tab:cost} lists TUF inside Sigstore's dependency closure.
 
-\emph{Denominators and sampling.} Zerouali et al.~\cite{zerouali2019diversity}
-show that npm popularity metrics disagree with one another. We show the
-consequence for coverage claims: any one of them as a sampling frame selects a
-different population, and a rate computed on it does not transfer.
+\textbf{in-toto}~\cite{intoto} and \textbf{SLSA}~\cite{slsa} describe how an
+artifact was produced: which steps ran, with which materials, attested by whom.
+\textbf{DSSE}~\cite{dsse} provides the signed envelope we use, and
+\textbf{SCITT} and \textbf{RATS}~\cite{rats} standardise attestation transport
+and appraisal. \textbf{GUAC}~\cite{guac} consumes such attestations into a graph
+that can be queried for ``is this artifact safe to use''. Component inventories (SPDX~\cite{spdx}, CycloneDX~\cite{cyclonedx})
+describe what is installed --- identifiers and hashes, no conclusion and no
+freshness --- which is why a signed verdict complements rather than duplicates
+them. Our record is
+deliberately shaped to be consumable by that ecosystem rather than to replace
+it: the payload is an in-toto Statement v1, the envelope is DSSE, and the
+verifier needs nothing of ours beyond a public key.
 
-\emph{Transparency logs.} Certificate Transparency~\cite{ct} established the
-pattern of a log that cannot equivocate without being caught, and the Go
-checksum database~\cite{sumdb} applied it to a package ecosystem at scale, which
-is the closest deployed analogue of what we publish. The C2SP specifications for
-signed notes, checkpoints and cosignatures~\cite{c2spwitness} are what makes a
-log verifiable by third parties rather than merely auditable by its operator; we
-implement them rather than inventing a format, and the witness integration we
-report is the part that turns a log into a claim someone else has countersigned.
+\subsection{Transparency logs and witnesses}
 
-\emph{Freshness.} Recent work signs capability leases with expiry for remote tool
-calls and formalises attestation as a contract that holds only while evidence is
-fresh. A TTL plus renewal rule is an instance of those ideas, not a contribution;
-that is why this paper argues about bindings rather than about freshness as a
-mechanism.
+Certificate Transparency~\cite{ct} established the pattern of a log that cannot
+equivocate without being caught, and the Go checksum database~\cite{sumdb}
+applied log-backed verification to a package ecosystem at scale, which is the
+closest deployed analogue of what we publish. The C2SP specifications for signed
+notes, checkpoints and cosignatures~\cite{c2spwitness} are what make a log
+verifiable by third parties rather than merely auditable by its operator. We
+implement those formats rather than inventing a dialect, and the witness
+integration we report --- a log that pushes checkpoints to independent cosigners,
+which verify consistency before signing --- is the part that turns a log into a
+claim someone else has countersigned.
+
+The gap we found in practice is worth stating because it is a research problem
+as much as an engineering one: a log that is listed by a witness network but
+never calls a witness is never cosigned, and nothing in the listing protocol
+makes that visible. Eleven days of listing produced zero cosignatures; the first
+client call produced three in two minutes. Monitoring of ``listed but never
+cosigned'' logs is, as far as we can tell, nobody's job today.
+
+\subsection{Measuring package ecosystems}
+
+\textbf{Coverage and drift.} Kraishan~\cite{kraishan2026mcp} censuses the MCP
+registry (21{,}643 servers, 72{,}606 version records), fetches source for
+14{,}353 of them, and corrects each threat class by measured scanner precision.
+Critically, it excludes servers whose code it could not fetch from every
+denominator and names the resulting bias --- the closest existing treatment of
+our B2. What it does not do is treat the denominator as a quantity to be
+measured, or address interface caps and rank-prefix sampling.
+
+\textbf{Evidence and provenance.} Schorlemmer et al.~\cite{schorlemmer2024signing}
+measure how much of four registries is signed and whether the signatures are
+well formed; Santos-Grueiro~\cite{santos2026difference} measures release-to-release
+regressions in provenance evidence. Solarin et al.~\cite{solarin2026verifiability}
+argue that reproducible builds are not enough if a consumer cannot verify the
+artifact independently. McCann~\cite{mccann2026provenance} proposes registry-side
+signing as a structural defence against dependency confusion. Together these
+establish that evidence is unevenly distributed; we ask a different question ---
+what a given conclusion covers, and whether the consumer can tell.
+
+\textbf{Ecosystem structure.} Zahan et al.~\cite{zahan2021weak} map weak links in
+npm; Zerouali et al.~\cite{zerouali2019diversity} show that popularity metrics
+disagree with one another. We use the second result as a warning rather than a
+tool: any one popularity metric as a sampling frame selects a different
+population, which is why our coverage figures carry their denominator's
+provenance. Ourari~\cite{ourari2026agenda} sets out a research agenda for
+measuring the evolving supply chain; this paper is one answer to the part of it
+that concerns whether measurements can be checked.
+
+\subsection{Attacks on registries, and what we do not do}
+
+The attack literature is adjacent but distinct. Ohm et al.~\cite{ohm2020}
+review open-source supply-chain attacks and their mechanics; Ladisa et
+al.~\cite{ladisa2022} taxonomise them across the pipeline. Those papers study
+how components get compromised. We study how a \emph{conclusion about} a
+component is expressed, transported and checked. A ledger does not detect a
+malicious package; it makes the scanner's statement about that package
+attributable, bounded and current. The two are complementary: a detector without
+a record leaves nothing to audit, and a record without a detector records
+nothing worth auditing.
+
+\subsection{Positioning}
+
+Three properties separate this work from the designs above. First, the record
+carries a \emph{scope} --- bytes, entry or endpoint --- because half our corpus
+cannot bind bytes at all, and no existing format says so. Second, set integrity
+reaches the \emph{consumer}: the head is verified at decision time rather than at
+refresh time, which is what closes the rollback we exploited against ourselves.
+Third, the cost is measured against the alternatives on one machine, including
+the numbers that are unflattering (a 4--6\,s decision on the full store). We
+have not found prior work that reports all three.
 
 \section{Limitations and threats to validity}
 \label{sec:limits}
@@ -1043,6 +1096,25 @@ Registries. arXiv:2606.22593, 2026.
 \bibitem{spdx} SPDX: System Package Data Exchange Specification, v3.0, 2024.
 \bibitem{cyclonedx} CycloneDX Software Bill of Materials Specification, v1.6,
 2024.
+\bibitem{slsa} Supply-chain Levels for Software Artifacts (SLSA), v1.0.
+\url{https://slsa.dev/spec/v1.0/}, 2024.
+\bibitem{rats} H.~Birkholz, D.~Thaler, M.~Richardson, N.~Smith, W.~Pan.
+RFC 9334: Remote ATtestation procedureS (RATS) Architecture. IETF, 2023.
+\bibitem{guac} GUAC: Graph for Understanding Artifact Composition.
+\url{https://guac.sh}, 2026.
+\bibitem{ourari2026agenda} S.~M. Ourari. Measuring the Security of the Evolving
+Software Supply Chain: a Research Agenda. arXiv:2609.08810, 2026.
+\bibitem{solarin2026verifiability} O.~Solarin, K.~Kalu, J.~C. Davis,
+P.~Amusuo. Reproducibility is Not Enough: Artifact Verifiability in
+Decentralized-Build Package Ecosystems. arXiv:2608.18180, 2026.
+\bibitem{mccann2026provenance} A.~L. McCann. Cryptographic Registry Provenance:
+Structural Defense Against Dependency Confusion in AI Package Ecosystems.
+arXiv:2605.03309, 2026.
+\bibitem{ohm2020} M.~Ohm, H.~Plate, A.~Sykosch, M.~Meier. Backstabber's Knife
+Collection: A Review of Open Source Software Supply Chain Attacks.
+arXiv:2005.09535, 2020.
+\bibitem{ladisa2022} P.~Ladisa, H.~Plate, M.~Martinez, O.~Barais. Taxonomy of
+Attacks on Open-Source Software Supply Chains. arXiv:2204.04008, 2022.
 \bibitem{zahan2021weak} N.~Zahan, T.~Zimmermann, P.~Godefroid, B.~Murphy,
 C.~Maddila, L.~Williams. What are Weak Links in the npm Supply Chain?
 arXiv:2112.10165, 2021.
