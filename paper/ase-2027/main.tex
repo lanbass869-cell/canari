@@ -851,6 +851,45 @@ limitation plainly: all three are testing or staging witnesses, the network's
 production list does not exist yet, and three volunteers are not
 decentralisation.
 
+\subsection{RQ4: does an independent scanner agree?}
+
+GuardDog~\cite{guarddog} takes the same input we do --- a package name and
+version --- and answers a different question: whether the package looks
+malicious under static heuristics. Running it over a stratified sample of 44 of
+our component-versions (41 scored; three failed on a Windows path-length limit)
+gives Table~\ref{tab:guarddog}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+our verdict & scored & GuardDog flagged & share \\
+\midrule
+\texttt{pass} & 12 & 1 & 8.3\% \\
+\texttt{pass-with-findings} & 14 & 2 & 14.3\% \\
+\texttt{unsupported} & 13 & 3 & 23.1\% \\
+\texttt{fail} & 2 & 1 & 50.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Our verdict against GuardDog 2.10.0 on the same package versions, one
+run each, 2026-11-29. Different questions, no ground truth: the ordering is the
+observation, not a rate.}
+\label{tab:guarddog}
+\end{table}
+
+Two readings. The ordering is monotone --- the more sceptical our own verdict,
+the more likely an independent scanner flags the package --- which is what one
+would hope for from two instruments that are not measuring the same thing. And
+the disagreements are concrete enough to inspect: the single \texttt{pass} that
+GuardDog flags is a \texttt{deceptive\_author} hit, a metadata rule we do not
+run, and one npm package we call \texttt{pass-with-findings} draws seven
+GuardDog rules including an install script. Neither tool is wrong in either
+case; they are answering different questions about the same bytes, which is the
+paper's point rather than a defect in it. The sample is small and is reported as
+a pilot.
+
 \subsection{Scaling}
 
 The three costs scale differently, and the differences decide the deployment
@@ -915,8 +954,6 @@ the four attacks took an afternoon; closing them took a day.
 \item \emph{A digest field is not byte binding.} Filling it with zeros when
 there are no bytes silently upgrades a listing check into an apparent byte
 check. Say \texttt{unknown}, loudly.
-\item \emph{Measure the denominator before the numerator.} Every coverage number
-we published before measuring the denominator was wrong by 12--60\%.
 \item \emph{Publishing is the dangerous part.} Both serious bugs we shipped were
 in the publish path --- replacing instead of extending, and rebuilding the
 checkpoint from one key --- not in the verification path.
@@ -1076,10 +1113,9 @@ records, or because two publishers write the same store --- then the layer is
 too brittle to deploy, and the fix is a signed index with per-component proofs
 rather than a whole-store root.
 
-\emph{Witness divergence.} If two witnesses ever return cosignatures over
-different checkpoints at the same size for the same origin, the log has
-equivocated and one of them is wrong. We have not observed this; a monitor that
-compares witness responses would detect it, and we have not built that monitor.
+\emph{Witness divergence.} Two witnesses cosigning different checkpoints at the
+same size for one origin would mean the log equivocated. We have not seen it, and
+the monitor that would detect it is not built.
 
 \emph{A scanner whose verdicts are noise.} A checkable conclusion about a
 worthless conclusion is still worthless: the ledger's value is bounded by the
@@ -1122,6 +1158,8 @@ Symposium, 2019.
 2023.
 \bibitem{ct} B.~Laurie, A.~Langley, E.~Kasper. RFC 6962: Certificate
 Transparency. IETF, 2013.
+\bibitem{guarddog} DataDog. GuardDog: Identify malicious PyPI and npm packages
+(v2.10.0). \url{https://github.com/DataDog/guarddog}, 2026.
 \bibitem{sumdb} R.~Cox. Transparent Logs for Open-Source Software.
 \url{https://research.swtch.com/tlog}, 2019.
 \bibitem{c2spwitness} C2SP. Transparency Log Witness Protocol v1.1.0.
