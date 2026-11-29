@@ -1,0 +1,38 @@
+{
+ "component_versions": 5112,
+ "churned": 872,
+ "churned_pct": 17.1,
+ "transient_back_to_first": 625,
+ "persistent_change": 247,
+ "checker_identity_unchanged": 872,
+ "policy_digest_unchanged_or_absent": 872,
+ "spans_rule_change": 725,
+ "same_rule_era": 147,
+ "bytes_changed_under_fixed_version": 1,
+ "bytes_changed_examples": [
+  {
+   "registry": "npm",
+   "name": "rea-agents",
+   "version": "6.9.0",
+   "distinct_digests": [
+    "322338a1505e2557",
+    "f93ddf89ecdab2f7"
+   ]
+  }
+ ],
+ "rule_change_date": "2026-11-14",
+ "transitions": {
+  "pass->pass": 585,
+  "unsupported->pass": 120,
+  "pass-with-findings->unsupported": 58,
+  "pass-with-findings->pass-with-findings": 40,
+  "pass-with-findings->pass": 34,
+  "pass->pass-with-findings": 14,
+  "unsupported->pass-with-findings": 13,
+  "fail->pass": 3,
+  "pass-with-findings->fail": 2,
+  "fail->pass-with-findings": 1,
+  "pass->fail": 1,
+  "pass->unsupported": 1
+ }
+}
