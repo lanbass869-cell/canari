@@ -41,10 +41,18 @@ MUTATIONS_2 = [
      "    return cands[-1] if cands else None",
      "    return cands[0] if cands else None",
      ["tests/test_round16_consumer.py", "tests/test_covx_mod.py"]),
+    # 2026-11-29: the anchor grew the `if hit is None:` line because the store
+    # head check introduced an earlier `return {"found": False, ...}`; without
+    # it this mutant mutates the head-failure branch, which the no-head tests
+    # never reach, and "survives" without testing anything.
     ("consumer.missing_allows", "canari/consumer.py",
-     '        return {"found": False, "decision": "BLOCK",',
-     '        return {"found": False, "decision": "ALLOW",',
+     '    if hit is None:\n        return {"found": False, "decision": "BLOCK",',
+     '    if hit is None:\n        return {"found": False, "decision": "ALLOW",',
      ["tests/test_round16_consumer.py"]),
+    ("consumer.head_check_skipped", "canari/consumer.py",
+     "    if not head_ok:",
+     "    if False:",
+     ["tests/test_store_head.py"]),
     # --- drift / feed / dead_letter
     ("drift.verdict_flip", "canari/drift.py",
      "        if nv != ov:", "        if False:",
