@@ -63,6 +63,7 @@ def main(argv=None):
     ap.add_argument("--checkpoint", default="docs/log/checkpoint.txt")
     ap.add_argument("--log-dir", default="docs/log")
     ap.add_argument("--log-id", default="canari-snapshot-log")
+    ap.add_argument("--witness-config", default="docs/log/witnesses.json")
     a = ap.parse_args(argv)
 
     data = open(a.checkpoint, "rb").read()
@@ -91,6 +92,28 @@ def main(argv=None):
     sigs = classify(lines, c2sp.VerifierKey.parse(vkey).key_id)
     cosigs = [s for s in sigs if s["type"] == "cosignature/v1"]
 
+    # A 72-byte line proves nothing by itself: anyone can paste one in. Verify
+    # each against the witness key we pinned before the push happened.
+    pinned = {}
+    if os.path.isfile(a.witness_config):
+        for w in json.load(open(a.witness_config, encoding="utf-8")):
+            try:
+                pinned[w["name"]] = c2sp.VerifierKey.parse(w["vkey"])
+            except Exception:                                 # noqa: BLE001
+                continue
+    by_ident = {(l.name, l.key_id): l for l in lines}
+    for c in cosigs:
+        verifier = pinned.get(c["name"])
+        line = by_ident.get((c["name"], verifier.key_id)) if verifier else None
+        if verifier is None:
+            c["verified"] = None
+            c["pinned"] = False
+            continue
+        ts = c2sp.verify_cosignature(text, line, verifier) if line else None
+        c["verified"] = bool(ts)
+        c["pinned"] = True
+    verified = [c for c in cosigs if c.get("verified")]
+
     result = {
         "ok": bool(sig_ok and head_sig_ok and matches),
         "origin": origin,
@@ -107,8 +130,11 @@ def main(argv=None):
         "signature_lines": len(lines),
         "log_signatures": sum(1 for s in sigs if s["type"] == "log-signature"),
         "cosignatures": cosigs,
-        "verdict": ("witnessed by %d independent signer(s)" % len(cosigs)) if cosigs
-                   else "self-signed only: no witness has cosigned this checkpoint",
+        "witnesses_verified": len(verified),
+        "verdict": ("witnessed by %d verified independent signer(s)" % len(verified))
+                   if verified else
+                   ("cosignature lines present but NONE verify against a pinned key"
+                    if cosigs else "self-signed only: no witness has cosigned this checkpoint"),
     }
     print(json.dumps(result, ensure_ascii=False, indent=1))
     return 0 if result["ok"] else 1

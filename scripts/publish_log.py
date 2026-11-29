@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from canari import checkpoint as c2sp  # noqa: E402
 from canari.logstore import open_log  # noqa: E402
 
 LOG_DIR = os.path.join(ROOT, "docs", "log")
@@ -249,6 +250,51 @@ Test vectors: <a href="../spec/merkle-vectors.json">merkle-vectors.json</a> (168
         f.write(page)
 
 
+
+def merge_existing_cosignatures(note, path, config_path):
+    """Carry over witness cosignatures that are still valid for this checkpoint.
+
+    Publishing rebuilds the note from our own key, which would silently drop
+    every cosignature collected yesterday -- and a checkpoint with three witness
+    lines is the whole point of the exercise. A cosignature is over the note
+    TEXT, so it stays valid exactly as long as the text is unchanged; if the
+    size moved, old lines are dropped and the daily push re-collects them.
+
+    Only lines that verify against a pinned witness key are carried: an
+    unverifiable line in the published note is worse than no line.
+    """
+    if not os.path.isfile(path):
+        return note
+    try:
+        with open(path, "r", encoding="utf-8", newline="") as f:
+            old = f.read()
+        old_text, old_lines = c2sp.parse_note(old)
+        new_text, new_lines = c2sp.parse_note(note)
+    except Exception:                                         # noqa: BLE001
+        return note
+    if old_text != new_text:
+        return note
+
+    pinned = {}
+    if config_path and os.path.isfile(config_path):
+        try:
+            for w in json.load(open(config_path, encoding="utf-8")):
+                pinned[w["name"]] = c2sp.VerifierKey.parse(w["vkey"])
+        except Exception:                                     # noqa: BLE001
+            pinned = {}
+    have = {(l.name, l.key_id) for l in new_lines}
+    kept = []
+    for line in old_lines:
+        if (line.name, line.key_id) in have:
+            continue
+        verifier = pinned.get(line.name)
+        if verifier and c2sp.verify_cosignature(new_text, line, verifier):
+            kept.append(line)
+    if not kept:
+        return note
+    return note + "".join(l.render() for l in kept)
+
+
 def main():
     L = open_log(LOG_DIR, log_id=LOG_ID, c2sp_origin=C2SP_ORIGIN)
     audit = L.audit()
@@ -265,6 +311,9 @@ def main():
         chk = L.verify_checkpoint_note(note)
         if not chk["ok"]:
             raise SystemExit("our own checkpoint note does not verify")
+        note = merge_existing_cosignatures(
+            note, os.path.join(LOG_DIR, "checkpoint.txt"),
+            os.path.join(LOG_DIR, "witnesses.json"))
         with open(os.path.join(LOG_DIR, "checkpoint.txt"), "w",
                   encoding="utf-8", newline="\n") as f:
             f.write(note)

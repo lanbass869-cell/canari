@@ -67,6 +67,16 @@ jobs:
       - name: Rebuild the published page and latest bundle
         run: python scripts/publish_log.py
 
+      - name: Ask witnesses to cosign the checkpoint
+        # c2sp tlog-witness is PUSH, not pull: being on the log list only means
+        # witnesses trust our key. Nothing is cosigned until the log calls, which
+        # is why 11 days on the testing list produced zero cosignatures -- and
+        # three verified ones appear within minutes of the first call.
+        # One request per witness per day (the qpd we declared); a witness being
+        # down must not fail the publish.
+        continue-on-error: true
+        run: python scripts/push_checkpoint.py
+
       - name: Verify the published checkpoint
         # Signature over the exact bytes, (size, root) equal to the newest signed
         # head, and a count of cosignatures. Exits non-zero on any mismatch.
