@@ -31,3 +31,6 @@ _probe_identity/
 
 # built PDFs are CI artifacts, never committed
 paper/*/main.pdf
+
+# the review artifact is built by scripts/build_artifact.py, never committed
+artifact/
