@@ -77,7 +77,11 @@ def sync():
     verdict_src = os.path.join(OUT, "endpoint_verdicts.json")
     if os.path.exists(verdict_src):
         shutil.copy2(verdict_src, os.path.join(DS, "endpoint_verdicts.json"))
-    for name in ("public_key.json", "public_key_20261108.json"):
+    # store_head.json pins the SET of bundles (canari/store_head.py). It must be
+    # copied before MANIFEST.json is generated, or the manifest omits it and
+    # test_dataset_manifest fails -- the exact drift that turned CI red on
+    # 2026-11-28.
+    for name in ("public_key.json", "public_key_20261108.json", "store_head.json"):
         src = os.path.join(OUT, name)
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(DS, name))
@@ -102,6 +106,21 @@ def sync():
                                           os.path.join(DS, "meta_baseline.json"))
     except Exception as e:
         print("meta baseline export failed: %s" % e)
+
+    # Sign the SET of published bundles. Per-record signatures do not stop a
+    # rollback; measured 2026-11-29, four mutations of the newest bundle each
+    # flipped BLOCK to ALLOW. The head must be written before MANIFEST is
+    # generated so the manifest carries its digest.
+    try:
+        from canari import store_head as _sh
+        from canari.signing import load_private_key as _load_key
+        _kp = os.path.join(OUT, "private_key.pem")
+        if os.path.isfile(_kp):
+            _sh.write_head(DS, _load_key(_kp))
+        else:
+            print("store head skipped: no private key at %s" % _kp)
+    except Exception as _e:                                   # noqa: BLE001
+        print("store head failed: %s" % str(_e)[:160])
 
     manifest = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "license": "CC-BY-4.0", "attestations": n_att, "feeds": n_feed,

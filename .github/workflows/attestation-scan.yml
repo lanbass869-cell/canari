@@ -162,7 +162,14 @@ jobs:
         run: python run_weekly.py
 
       - name: Publish dataset/ from the working store
+        # sync_dataset signs the SET of published bundles before writing
+        # MANIFEST, so a rollback is detectable (2026-11-29).
         run: python scripts/sync_dataset.py
+
+      - name: Verify the published copy against its head
+        # The copy, not just the working store, must match; a half-finished
+        # publish cannot pass this.
+        run: python scripts/write_store_head.py --store dataset --verify-only
 
       - name: Rebuild the bundled snapshot (guarded)
         run: python scripts/build_snapshot.py

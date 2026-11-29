@@ -76,20 +76,31 @@ def resolve_key(store_dir, key_path=None):
 
 def check_component(store_dir, registry, name, version=None, key_path=None,
                     key_registry_path=None, policy="default", policy_file=None,
-                    identity_claim_path=None):
+                    identity_claim_path=None, head_path=None, require_head=False):
     """Resolve the latest attestation and run the install gate.
 
     Returns a plain dict (JSON-serializable) so CLI/MCP/other hosts share the
     exact same decision path:
       {found, decision, reasons, policy, verdict, subject, generated_at, bundle}
     """
+    # The per-record signatures say nothing about the SET of records: delete the
+    # newest one and every survivor still verifies. Verify the signed store head
+    # first (2026-11-29: four rollback mutations each flipped BLOCK to ALLOW).
+    head_ok, head_state, head_reason = _verify_store_head(
+        store_dir, key_path=key_path, head_path=head_path, require_head=require_head)
+    if not head_ok:
+        return {"found": False, "decision": "BLOCK",
+                "reasons": [head_reason or "store head check failed"],
+                "policy": policy, "verdict": "", "subject": "",
+                "generated_at": "", "bundle": None, "store_head": head_state}
+
     hit = latest_attestation(store_dir, registry, name, version=version)
     if hit is None:
         return {"found": False, "decision": "BLOCK",
                 "reasons": ["no attestation for %s:%s%s in store" % (
                     registry, name, ("@" + version) if version else "")],
                 "policy": policy, "verdict": "", "subject": "", "generated_at": "",
-                "bundle": None}
+                "bundle": None, "store_head": head_state}
     fp, payload = hit
     dec = evaluate_gate(fp, key_path=resolve_key(store_dir, key_path),
                         key_registry_path=key_registry_path,
@@ -101,7 +112,7 @@ def check_component(store_dir, registry, name, version=None, key_path=None,
             "subject": "%s@%s (%s)" % (s.get("name", "?"), s.get("version", "?"),
                                        s.get("registry", "?")),
             "generated_at": payload.get("generated_at", ""),
-            "bundle": fp}
+            "bundle": fp, "store_head": head_state}
 
 
 def list_components(store_dir):
@@ -150,3 +161,38 @@ def default_key(store):
         return None
     p = os.path.join(store, "public_key.json")
     return p if os.path.isfile(p) else None
+
+def _verify_store_head(store_dir, key_path=None, head_path=None, require_head=False):
+    """Return (ok, state, reason).
+
+    state is "verified" | "absent" | "failed" | "required-missing".
+    A store with no head still answers, but the caller is told that omission
+    cannot be detected (see canari/store_head.py for why that matters).
+    """
+    from canari import store_head as sh
+    head = None
+    if head_path:
+        try:
+            with open(head_path, "r", encoding="utf-8") as f:
+                head = json.load(f)
+        except Exception as e:
+            return False, "failed", "store head unreadable: %s" % str(e)[:120]
+    else:
+        head, err = sh.load_head(store_dir)
+        if head is None:
+            if require_head:
+                return False, "required-missing", (
+                    "require_head is set but %s: the set of records cannot be "
+                    "pinned, so a rollback would be undetectable" % err)
+            return True, "absent", err
+    kp = key_path if key_path else resolve_key(store_dir, key_path)
+    if not kp or not os.path.isfile(kp):
+        return False, "failed", ("store head present but no public key to verify it "
+                                 "(the head cannot be trusted)")
+    try:
+        with open(kp, "r", encoding="utf-8") as f:
+            pub = json.load(f)
+    except Exception as e:
+        return False, "failed", "public key unreadable: %s" % str(e)[:120]
+    ok, reason = sh.verify_head(store_dir, head, pub)
+    return ok, ("verified" if ok else "failed"), reason

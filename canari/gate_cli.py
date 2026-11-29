@@ -31,6 +31,10 @@ def main(argv=None):
     ap.add_argument("--key-registry", default=None, help="key_registry.json for lifecycle checks")
     ap.add_argument("--identity-claim", default=None,
                     help="signed identity claim to require (see canari-identity sign)")
+    ap.add_argument("--head", default=None,
+                    help="signed store head to verify (default: <store>/store_head.json if present)")
+    ap.add_argument("--require-head", action="store_true",
+                    help="fail closed when the store has no signed head (rollback is undetectable)")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--list", action="store_true", help="list all components in the store")
     a = ap.parse_args(argv)
@@ -53,14 +57,16 @@ def main(argv=None):
     res = check_component(a.store, a.registry, a.name, version=a.version,
                           key_path=a.key, key_registry_path=a.key_registry,
                           policy=a.policy, policy_file=a.policy_file,
-                          identity_claim_path=a.identity_claim)
+                          identity_claim_path=a.identity_claim,
+                          head_path=a.head, require_head=a.require_head)
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=1))
     else:
         print("component: %s" % (res["subject"] or "%s:%s" % (a.registry, a.name)))
         print("attested:  %s" % (res["generated_at"] or "-"))
         print("verdict:   %s" % (res["verdict"] or "-"))
-        print("gate:      %s (policy=%s)" % (res["decision"], res["policy"]))
+        print("gate:      %s (policy=%s, store_head=%s)"
+              % (res["decision"], res["policy"], res.get("store_head", "absent")))
         for r in res["reasons"]:
             print("  - %s" % r)
     if not res["found"]:

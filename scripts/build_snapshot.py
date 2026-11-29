@@ -64,6 +64,17 @@ def main():
         if os.path.exists(s):
             shutil.copy2(s, os.path.join(DST, name))
 
+    # The wheel ships this snapshot, and an installed user has no way to notice
+    # a rolled-back or truncated member. Sign the set too (2026-11-29).
+    try:
+        from canari import store_head as _sh
+        from canari.signing import load_private_key as _load_key
+        _kp = os.path.join(REPO, "out", "private_key.pem")
+        if os.path.isfile(_kp):
+            _sh.write_head(DST, _load_key(_kp))
+    except Exception as _e:                                   # noqa: BLE001
+        print("snapshot head skipped: %s" % str(_e)[:160])
+
     n = len(glob.glob(os.path.join(DST, "attestations", "*.bundle.json")))
     size = sum(os.path.getsize(f) for f in glob.glob(os.path.join(DST, "**", "*"), recursive=True)
                if os.path.isfile(f))
