@@ -101,3 +101,24 @@ Table 1 工具总览、Table 2 数据来源、Table 3 恶意行为分类法。
 
 **RQ4（互补性）则必须靠外部工具**：把我们的账本和任何一个现成扫描器放在同一批组件上跑，报"一致/不一致 + 原因"。
 这是唯一一条"不补就永远缺"的腿。
+
+## 8. 四篇的骨架并排放（实测计数）
+
+从每篇的 arXiv HTML 直接数章节与图表（`ltx_table` / `ltx_figure`）：
+
+| | 表 | 图 | 方法部分形状 | 评测部分形状 | 基线 | 显式 RQ |
+|---|---|---|---|---|---|---|
+| A VeriSBOM | 3 | **10** | Preliminaries + Description(5) + **Security Analysis** | Implementation + Case Studies + Results + Discussion + Threats | 方案对比 | 否 |
+| B MalSkills | 6 | 6 | **Motivating Example** + Methodology(3 阶段) | Setup + **RQ1–RQ4** | **5 个** | 是 |
+| C NPM detectors | **7** | 8 | Evaluation Framework(5 小节，含分类法与工具选择) | **RQ1–RQ4** + Implications + Threats | **11 工具/16 变体** | 是 |
+| D Hallucination | 5 | 3 | **独立的 Research Questions 节** + Methodology(5) | 6 个结果小节 | **7 种策略** | 是 |
+| **我们（改后）** | 6 | **2** | Background + Design + Threat model + Alternatives | Deployment + **RQ1–RQ3** + 若干小节 | **0** | 是（刚加） |
+
+三条可比较的事实：
+
+1. **四篇全部有基线**，我们 0 个——这是唯一"无论怎么改文字都补不上"的差异。
+2. **四篇里有三篇用显式 RQ 组织评测**；我们刚改成 RQ1–RQ3（改动只涉及三个小节标题 + 一句导语，页数不变）。
+3. **图的数量我们最少**：它们 3/6/8/10，我们 2。已有数据可以再出一张图（例如 supersedes 分叉分布或记录体积分布），成本半天。
+
+改完后我们的评测形状是"Deployment + RQ1 成本 + RQ2 两层抗攻击 + RQ3 见证 + 规模 + 账本自洽 + 复现"，
+与 D 的"RQ + 6 个结果小节"最接近——**这条路 ASE 2026 收过**，但它要求结果小节的密度，不是概念上的对应。

@@ -669,6 +669,10 @@ artefact.
 \section{Evaluation}
 \label{sec:eval}
 
+We organise the evaluation around three questions: what verification costs,
+whether each layer holds under attack, and whether independent witnesses can be
+obtained and checked.
+
 \subsection{Deployment}
 
 At the time of writing the ledger holds 34{,}632 records over 4{,}605
@@ -694,7 +698,7 @@ output beside the new one rather than normalising it --- which also means a
 consumer needs to know which rule produced an old record, and the format does
 not yet carry that version.
 
-\subsection{Cost: three numbers, not one}
+\subsection{RQ1: what does verification cost?}
 
 ``How fast is it'' has three different answers depending on what is being timed,
 and reporting only the flattering one would mislead.
@@ -773,7 +777,7 @@ The \texttt{store\_head} field is part of the output so a caller can see which
 layer answered, and the command exits non-zero on \textsc{block} so a shell can
 gate on it.
 
-\subsection{Attack resistance}
+\subsection{RQ2: do the layers resist forgery and rollback?}
 \label{sec:attacks}
 
 We wrote the attacks instead of arguing about them
@@ -828,7 +832,7 @@ same day, with no set head; ``after'' is the same gate with it.}
 \label{tab:attacks}
 \end{table}
 
-\subsection{Witnessing in practice}
+\subsection{RQ3: can independent witnesses be obtained?}
 
 A log-list entry is not a cosignature. The C2SP protocol is push: a log that
 never calls a witness is never cosigned, and we learned this the hard way after
@@ -1079,8 +1083,8 @@ have poor precision on real compromises, then a checkable conclusion about a
 worthless conclusion is still worthless. The ledger's value is bounded by the
 scanner's.
 
-\emph{Overhead that changes behaviour.} A ledger that makes publishers scan less
-often has made the ecosystem less safe while making it more auditable.
+\emph{Overhead.} A ledger that slows publishers down makes the ecosystem less
+safe while making it more auditable.
 
 \section{Conclusion}
 
