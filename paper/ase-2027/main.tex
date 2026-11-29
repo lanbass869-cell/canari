@@ -859,7 +859,12 @@ the reason the record carries a scope field. And the immutability tiers differ
 in ways that change what a stored verdict means: a \texttt{clean} on npm is a
 statement about bytes that exist until the package is unpublished, while a
 \texttt{clean} on the marketplace is a statement about a listing that can vanish
-and return as something else.
+and return as something else. A cheap external cross-check makes the
+point concrete: querying OSV for the 3{,}370 npm component-versions in the ledger
+returns an advisory for exactly two, both of which we record as \texttt{pass}.
+The overlap is too small to read as a correlation and we do not; it is the
+reminder that \texttt{pass} means the named checks passed, not that no advisory
+exists.
 
 \subsection{Reproducing the numbers}
 
@@ -898,8 +903,8 @@ we published before measuring the denominator was wrong by 12--60\%.
 \item \emph{Publishing is the dangerous part.} Both serious bugs we shipped were
 in the publish path --- replacing instead of extending, and rebuilding the
 checkpoint from one key --- not in the verification path.
-\item \emph{Being on a list is not being cosigned.} Protocols that look like
-they should work by gravity often require a push.
+\item \emph{Being on a list is not being cosigned.} A protocol that looks like
+it works by gravity still needs a push.
 \end{enumerate}
 
 \section{Related work}
@@ -1027,10 +1032,11 @@ two of them individual test instances. This demonstrates the mechanism; it does
 not establish decentralisation, and a witness that colludes with the issuer
 defeats the purpose.
 
-\textbf{The ledger does not judge the scanner.} We evaluate the record layer,
-the set layer and the cost. We do not evaluate whether the scanner's checks are
-sound. A confidently wrong scanner produces a signed wrong conclusion, and
-nothing in this design prevents that.
+\textbf{The ledger does not judge the scanner, and we do not compare scanners.}
+We evaluate the record layer, the set layer and the cost, not whether the
+scanner's checks are sound or how they rank against another tool: a confidently
+wrong scanner produces a signed wrong conclusion. The OSV cross-check above is a
+sanity bound on one ecosystem, not a benchmark.
 
 \textbf{The byte-binding metric is coarse.} ``Bound'' counts a non-zero
 artifact digest. A record can carry a correct digest and a wrong verdict, and a
