@@ -299,6 +299,33 @@ def _record_verdict(checks, sha):
 
 
 
+_IMMUTABILITY_BY_REGISTRY = {
+    # The layer at which the registry's promise holds (Section III-D of the paper).
+    "npm": "version-removable",          # a version can be unpublished; the coordinate is reusable after 24h
+    "pypi": "immutable",                 # filenames stay occupied; a yank is not a delete
+    "mcp-registry": "name-recreatable",  # a deleted entry can be served again
+    "dsh-registry": "unknown",           # the marketplace documents neither way
+}
+
+
+def _scope_for(registry, sha):
+    """What the verdict is about.
+
+    bytes    the subject carries a real artifact digest, so the checks ran on
+             the artifact
+    endpoint the listing names a remote endpoint (MCP Registry entries mostly
+             declare remotes rather than packages)
+    entry    everything else: the verdict is about a listing, not about bytes
+    """
+    if sha and set(str(sha).lower()) != {"0"}:
+        return "bytes"
+    return "endpoint" if registry == "mcp-registry" else "entry"
+
+
+def _immutability_for(registry):
+    return _IMMUTABILITY_BY_REGISTRY.get(registry, "unknown")
+
+
 def build_attestation(name: str, meta: dict, search_meta: dict, scenario_sha256: str,
                       packument: dict = None, dead: DeadLetterLog = None) -> dict:
     """Build one meta-only attestation for one component.
@@ -427,6 +454,8 @@ def build_attestation(name: str, meta: dict, search_meta: dict, scenario_sha256:
         "scenario_sha256": scenario_sha256,
         "checks": checks,
         "verdict": verdict,
+        "scope": _scope_for("npm", sha256_hex),
+        "immutability": _immutability_for("npm"),
         "checker": {"kind": "automation", "id": "canari-m0", "tools": ["canari-meta/0.1"]},
         "evidence_refs": ["npm-packument:" + name],
         "evidence_completeness": {"dropped_logs": 0, "missing_observers": [], "truncated_fields": []},
@@ -809,6 +838,8 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
                 "subject": subject,
                 "host": {"class": host_class, "host_version": "registry-meta-v1"},
                 "scenario_sha256": scenario_sha256, "checks": checks, "verdict": verdict,
+                "scope": _scope_for(registry, sha),
+                "immutability": _immutability_for(registry),
                 "checker": {"kind": "automation", "id": "canari-m1", "tools": tools},
                 "evidence_refs": ev_refs,
                 "evidence_completeness": {"dropped_logs": 0, "missing_observers": [], "truncated_fields": []},

@@ -288,8 +288,11 @@ The MCP Registry serves entries that predominantly declare remote endpoints
 rather than packages. In a sample of 60 entries, 59 were retrievable and only 3
 declared a \texttt{packages[]} array; 56 declared remotes only. The marketplace
 serves listings with no artifact. Neither exposes bytes to hash, so the honest
-record is a verdict about a listing --- and that is what we write: a sentinel
-digest, plus a scope field that says \texttt{entry} or \texttt{endpoint}.
+record is a verdict about a listing --- a sentinel digest plus a \texttt{scope}
+field that says \texttt{entry} or \texttt{endpoint}. That field was added on
+2026-11-29, after this measurement showed it was needed: signed records cannot be
+rewritten, so the corpus reports the split rather than pretending the older
+records carried it.
 
 Figure~\ref{fig:bindings} shows the split and a consequence we did not expect
 when we started. The two registries that cannot bind bytes are also the only two
@@ -367,11 +370,12 @@ again;
 \end{itemize}
 
 A verdict that says ``clean'' therefore has a shelf life determined by the
-registry's immutability tier, and no receipt format expresses it. We added a
-four-value field (\texttt{immutable}, \texttt{version-removable},
-\texttt{name-recreatable}, \texttt{unknown}) and default to \texttt{unknown} when
-a registry does not document the behaviour, because a wrong \texttt{immutable} is
-worse than an honest \texttt{unknown}.
+registry's immutability tier, and no receipt format expresses it. Our records now
+carry a four-value \texttt{immutability} field (\texttt{immutable},
+\texttt{version-removable}, \texttt{name-recreatable}, \texttt{unknown}),
+defaulting to \texttt{unknown} when a registry documents nothing, because a wrong
+\texttt{immutable} is worse than an honest \texttt{unknown}. Like \texttt{scope},
+it appears in records written after 2026-11-29.
 
 \subsection{B2b: supersession is a graph, not a chain}
 
