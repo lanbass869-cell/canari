@@ -722,9 +722,10 @@ network & no & yes & no \\
 direct deps & 2 & 2 & 13 (incl.\ TUF) \\
 \bottomrule
 \end{tabular}
-\caption{Cost of the trust machinery, measured on one machine, 2026-11-29. This
-compares cost, not capability: TUF amortises its metadata and protects a
-repository channel, which we do not do.}
+\caption{Cost of the trust machinery, measured on one machine, 2026-11-29. Our
+`verify'' is per record; verifying the whole set head costs 1.68\,s over 34{,}632
+records (Section~\ref{sec:eval}). This compares cost, not capability: TUF
+amortises its metadata and protects a repository channel, which we do not do.}
 \label{tab:cost}
 \end{table}
 
