@@ -188,3 +188,36 @@ paper type，强制 Data Availability，要求 artifact 链接或说明为什么
 **期刊 vs 会议的现实差别**：会议给的是"时间点 + 一次判决"，期刊给的是"多轮修改后的确定产物"。
 以你现在的目标（要一个能写进简历/申请材料的确定成果），**会议优先、期刊兜底**是对的；
 但如果 2027 年 3 月的 ASE 没赶上，EMSE 这条 24 天出初审的路，比再等半年下一个会议窗口更划算。
+
+## 4c. "适配"不是我猜的：用 2026 年的录用清单验一遍
+
+**ASE 2026 程序（Munich, 10-12~16）里就有同genre 的论文**，逐条来自官方 program 页：
+
+| ASE 2026 已录用 | 和我们的关系 |
+|---|---|
+| *VeriSBOM: Secure and Verifiable SBOM Sharing via Zero-Knowledge Proofs* | 同为"供应链结论的可验证性"，它用 ZKP，我们用签名账本 |
+| *Evaluating Inference-Time Defenses against Package Hallucination in LLM-Generated Code* | 同为包生态安全 + 防御评估 |
+| *Post-quantum Cryptography in the Wild: Assessing the Readiness of Open-Source Ecosystems* | 同为"全生态就绪度审计"，形态几乎一样 |
+| *When Do Inference-Cost Stress Tests Generalize? A Cross-Model and Cross-Configuration Measurement Study* | 同为测量研究，且标题就在回答"结论能不能推广" |
+| *Execution Features and Their Relations to Faults: A Replication on Defects4J* | 复现类论文在 ASE 是正常录用对象 |
+
+**ACSAC 2026 程序里 R+R track 是真实存在的、有稿子的**：
+
+- *R+R: TTP-WorkBench: A Reproducibility Framework and Benchmark for TTP Extraction from Cyber Threat Reports*
+- *Building SPHERE: A Public Research Infrastructure for Reproducible Cybersecurity Experimentation*
+
+这两条把"R+R 只是征稿里写着、实际没人投"这个疑虑排除了。
+
+**未能核实**：CCS 2026/2027 与 IMC 2026 的录用清单页面被 Cloudflare 挑战挡住（多次重试仍返回
+"正在验证您的请求"），所以这两家的"适配"仍停留在征稿文字层面，不是录用证据。这一点必须在决策时记住。
+
+## 4d. 合规项（不提前处理会直接卡住投稿）
+
+| 项 | ASE 2027 的实际规定（官方 track 页实取） | 对我们的影响 |
+|---|---|---|
+| 评审 | **double-anonymous**（作者与审稿人互盲），正文不得出现姓名/单位/致谢 | 仓库公开、Zenodo 有 DOI、HF 有数据集 → 必须准备匿名 artifact（anonymous.4open.science + 匿名 Zenodo record） |
+| 预印本 | 允许挂 arXiv，但**不得写明"投给 ASE 2027"** | 可以先挂 arXiv 占时间戳，但不能提投稿去向 |
+| 数据可用性 | 必须有 Data Availability 声明，**不计入页数** | 我们的强项，写足 |
+| 工件 | 录用后另设 **ASE 2027 artifact evaluation committee**，鼓励提交 | 与论文评审分离，是加分项不是门槛 |
+| 生成式 AI | 遵循 **IEEE Policy on Authorship and the Use of Generative AI Tools** | 必须按 IEEE 规定声明 AI 使用范围；这条对我们这种重度使用 AI 的写作流程是硬约束，不能装看不见 |
+| 页数 | 10 页正文（含图表附录）+ 最多 2 页参考文献与数据可用性 | 现稿 4 页，要扩到 10 页正文，不是排版活 |
