@@ -4,7 +4,7 @@
 > 所以这份清单按 **ACM artifact badging（Available / Functional / Reusable）** 组织，
 > 等 ASE 自己的标准公布后再照抄替换。每条都写"证据在哪、怎么复现"，不写"应该没问题"。
 
-自动复核：`python scripts/ae_selfcheck.py` —— 9 项，全过的输出在 §4。
+自动复核：`python scripts/ae_selfcheck.py` —— 10 项，全过的输出在 §4。
 
 ## 1. Available
 
@@ -28,7 +28,8 @@
 | 论文数字可复现 | `paper_stats.py` → 34,632 / 4,605 / 63.7% | PASS |
 | 核心机制可运行 | `canari-gate` → `store_head=verified` | PASS |
 | 对抗测试可运行 | `pytest tests/test_store_head.py tests/test_witness.py` → 23 passed | PASS |
-| 成本可测量 | `measure_verifier_cost.py` → 0.157 ms/record（本机） | PASS |
+| 图可重新生成 | `make_figures.py` → 两个面板的 PDF | PASS |
+| 成本可测量 | `measure_verifier_cost.py` → 0.154 ms/record（本机） | PASS |
 
 **环境要求**（必须写清，否则评审会卡）：一次 `pip install -r requirements.txt`
 （in-toto、securesystemslib、jsonschema，约 2 MB）。之后所有命令都不联网。
@@ -56,10 +57,11 @@ F1 corpus unpacks                      PASS  extracted 34632 records
 F2 paper_stats reproduces              PASS  34632 records / 4605 components
 F3 gate + set head                     PASS  gate: ALLOW (policy=default, store_head=verified)
 F4 adversarial tests                   PASS  23 passed
-F5 cost measurement                    PASS  0.157 ms/record
+F5 figure regenerates                  PASS  both panels, from the corpus
+F6 cost measurement                    PASS  0.154 ms/record
 R1 no identity tokens in text          PASS  none
 R2 library imports standalone          PASS  ...
-9/9 checks passed
+10/10 checks passed
 ```
 
 这套检查进 CI 是有意义的：任何一条挂，说明 artifact 已经不能支撑论文的主张，

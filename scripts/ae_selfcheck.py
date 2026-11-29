@@ -125,12 +125,17 @@ def main(argv=None):
         tail = (r.stdout or "").strip().splitlines()[-1] if r.stdout else ""
         record("F4 adversarial tests", r.returncode == 0 and "passed" in tail, tail[:90], secs)
 
+        r, secs = run([PY, "scripts/make_figures.py", "--store", "../data/dataset",
+                       "--out", os.path.join(tempfile.gettempdir(), "ae_fig.pdf")], code)
+        record("F5 figure regenerates", r.returncode == 0 and "no_plain_pass" in (r.stdout or ""),
+               (r.stdout or r.stderr).strip()[:80], secs)
+
         r, secs = run([PY, "scripts/measure_verifier_cost.py", "--store", "../data/dataset", "--n", "50"], code)
         try:
             cost = json.loads(r.stdout)["canari"]["ms_per_record_median"]
         except Exception:                                     # noqa: BLE001
             cost = None
-        record("F5 cost measurement", isinstance(cost, float) and cost > 0,
+        record("F6 cost measurement", isinstance(cost, float) and cost > 0,
                "%s ms/record" % cost, secs)
 
         tokens = ["Zijie", "lanbass869", "@gmail.com"]

@@ -265,6 +265,17 @@ non-zero artifact digest; a digest of zeros is a sentinel, not evidence.}
 \label{tab:corpus}
 \end{table}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig-bindings.pdf}
+\caption{(a) Share of records whose subject carries a real (non-zero) artifact
+digest. (b) Verdict mix per registry. The two registries that cannot bind bytes
+are also the only two that never issue a plain \texttt{pass}: on the MCP
+Registry 83.6\% of records are \texttt{unsupported}, on the marketplace 67.2\%
+carry findings and 3.9\% fail.}
+\label{fig:bindings}
+\end{figure}
+
 \subsection{B1: is the verdict about bytes?}
 
 Two ecosystems bind and two do not, and the split is structural rather than a
@@ -279,6 +290,15 @@ declared a \texttt{packages[]} array; 56 declared remotes only. The marketplace
 serves listings with no artifact. Neither exposes bytes to hash, so the honest
 record is a verdict about a listing --- and that is what we write: a sentinel
 digest, plus a scope field that says \texttt{entry} or \texttt{endpoint}.
+
+Figure~\ref{fig:bindings} shows the split and a consequence we did not expect
+when we started. The two registries that cannot bind bytes are also the only two
+that never issue a plain \texttt{pass}: every record on the MCP Registry is
+either \texttt{unsupported} (83.6\%) or \texttt{pass-with-findings}, and the
+marketplace is 67.2\% with findings, 28.9\% unsupported and 3.9\% fail. When
+there are no bytes, the checks that would justify a plain pass are recorded as
+unsupported rather than skipped, and the verdict distribution carries that fact
+even to a reader who never looks at the scope field.
 
 The consequence is direct and testable. A policy that requires a passing verdict
 before installation can be enforced byte-wise on npm and PyPI and cannot be

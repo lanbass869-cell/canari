@@ -40,9 +40,12 @@ CODE_DIRS = ["canari"]
 # rescan tooling would add operating credentials paths and absolute directories
 # that have nothing to do with the paper's claims.
 SCRIPT_ALLOW = ["scripts/paper_stats.py", "scripts/measure_verifier_cost.py",
-                "scripts/check_checkpoint.py", "scripts/publish_log.py"]
+                "scripts/check_checkpoint.py", "scripts/publish_log.py",
+                "scripts/make_figures.py"]
 TEST_FILES = ["tests/test_store_head.py", "tests/test_witness.py",
               "tests/test_dataset_manifest.py"]
+# packaging metadata, so "pip install -e ." in code/ actually works
+PACKAGING = ["pyproject.toml", "LICENSE"]
 DATA_FILES = ["dataset/MANIFEST.json", "dataset/store_head.json",
               "dataset/public_key.json", "dataset/public_key_20261108.json",
               "dataset/key_registry.json", "dataset/attestation-v0.1.json",
@@ -89,6 +92,9 @@ def iter_files():
     for rel in TEST_FILES:
         if os.path.isfile(os.path.join(ROOT, rel)):
             yield (rel, "code/" + rel)   # dest keeps tests/ beside canari/
+    for rel in PACKAGING:
+        if os.path.isfile(os.path.join(ROOT, rel)):
+            yield (rel, "code/" + rel)
     for rel in DATA_FILES:
         if os.path.isfile(os.path.join(ROOT, rel)):
             # metadata sits beside the corpus the unpacker creates
@@ -129,6 +135,9 @@ def pack_corpus(dst_root, sample):
             t.add(os.path.join(src, fn), arcname="attestations/" + fn)
     with open(os.path.join(dst_root, "unpack.py"), "w", encoding="utf-8", newline="\n") as f:
         f.write(UNPACKER)
+    with open(os.path.join(dst_root, "code", "requirements.txt"), "w",
+              encoding="utf-8", newline="\n") as f:
+        f.write("in-toto>=3.1\nsecuresystemslib>=1.0\njsonschema>=4.0\n")
     return len(names)
 
 
@@ -197,7 +206,9 @@ print("extracted", len(os.listdir(os.path.join(dst, "attestations"))), "records"
 README = """# Anonymous artifact: What Is a Verdict About?
 
 This artifact reproduces every number in the paper from the published corpus.
-No network access is required for any command below.
+No network access is required for any command below *after* a one-time
+`pip install -r requirements.txt` (three packages: in-toto, securesystemslib,
+jsonschema). Nothing else is downloaded, and no command contacts a server.
 
 ## Contents
 
@@ -216,7 +227,7 @@ No network access is required for any command below.
 
     python unpack.py                  # extract the corpus (~10 s)
     cd code
-    python -m pip install -e .        # or: pip install in-toto securesystemslib
+    python -m pip install -r requirements.txt   # one-time, ~2 MB
     python scripts/paper_stats.py --store ../data/dataset
 
 Expected first line: `{records} records, {components} components`.
