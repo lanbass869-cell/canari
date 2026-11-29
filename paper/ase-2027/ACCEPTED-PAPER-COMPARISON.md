@@ -1,17 +1,22 @@
 # 与"确认真被录用"的 ASE 2026 论文逐条对比（2026-11-29）
 
 > 要求：对比对象必须是**真的中了**的论文，不能拿 arXiv 上的"看起来像"充数。
-> 核实方式：全部取自 ASE 2026 **官方 program 页**（conf.researchr.org/program/ase-2026/program-ase-2026/），
-> 每条都带 "Research Papers" 标签与 program 内的时间/场次标记；arXiv 只用来取摘要，不用来证明录用。
+> 核实方式两层，缺一不可：
+> ① **官方 program 页**（conf.researchr.org/program/ase-2026/program-ase-2026/）里每条都带
+> "Research Papers" 标签与时间/场次标记；
+> ② **DOI**：从 program 页取到 10.1145/3832783.* 后，逐条查 Crossref，返回
+> `type=proceedings-article`、`container-title=Proceedings of the 41st IEEE/ACM International
+> Conference on Automated Software Engineering`、`issued=2026`，且标题逐字一致。
+> arXiv 只用来取摘要，**不用来证明录用**。
 
 ## 1. 四篇已录用论文（同题材）
 
 | # | 论文 | 录用证据（官方 program） | 贡献类型 |
 |---|---|---|---|
-| A | **VeriSBOM: Secure and Verifiable SBOM Sharing via Zero-Knowledge Proofs**（Newcastle） | program 里标 "Research Papers"，时间标签 **11:10 15m Talk**，DOI 标记在侧 | 新构造：向量承诺 + folding 证明聚合 |
-| B | **MalSkills: Detecting Malicious Skills in the Agentic Supply Chain via Neuro-symbolic Reasoning**（HUST） | "Research Papers"，**11:25 15m Talk**，带 "Media Attached" | 新框架 + 基准 + 大规模应用 |
-| C | **How Effective Are NPM Malicious Package Detectors? A Large-Scale Empirical Study**（NTU / 川大 / Imperial） | "Research Papers"，**14:30 15m Talk**，标 "Pre-print" | 大规模实证 + 统一基准 |
-| D | **Evaluating Inference-Time Defenses against Package Hallucination in LLM-Generated Code**（Luxembourg） | "Research Papers"，**11:25 15m Talk**（与 A 同一场次紧接） | 测量方法纠错 + 多配置实验 |
+| A | **VeriSBOM: Secure and Verifiable SBOM Sharing via Zero-Knowledge Proofs**（Newcastle） | Research Papers，11:10 15m Talk；DOI **10.1145/3832783.3834432**（Crossref 确认，标题逐字一致） | 新构造：向量承诺 + folding 证明聚合 |
+| B | **MalSkills: Detecting Malicious Skills in the Agentic Supply Chain via Neuro-symbolic Reasoning**（HUST） | Research Papers，11:25 15m Talk；DOI **10.1145/3832783.3834375**（Crossref 确认） | 新框架 + 基准 + 大规模应用 |
+| C | **How Effective Are NPM Malicious Package Detectors? A Large-Scale Empirical Study**（NTU / 川大 / Imperial） | Research Papers，14:30 15m Talk；DOI **10.1145/3832783.3837427**（Crossref 确认） | 大规模实证 + 统一基准 |
+| D | **Evaluating Inference-Time Defenses against Package Hallucination in LLM-Generated Code**（Luxembourg） | Research Papers，11:25 15m Talk（与 A 同一场次）；DOI **10.1145/3832783.3837555**（Crossref 确认） | 测量方法纠错 + 多配置实验 |
 
 ## 2. 它们在三个维度上的量级（摘要原文取数）
 
