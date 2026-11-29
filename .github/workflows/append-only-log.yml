@@ -58,8 +58,19 @@ jobs:
         # single writer of that pointer, so a later seal cannot leave it stale.
         run: python scripts/log_verdicts.py --out docs/log/verdicts-latest.json
 
+      - name: Log the signed store head
+        # A witness cosigns the LOG checkpoint, not the bundle set. This entry is
+        # what makes the two meet: cosigning today's checkpoint then attests the
+        # exact (size, root) of dataset/attestations (2026-11-29).
+        run: python scripts/log_store_head.py --log-dir docs/log
+
       - name: Rebuild the published page and latest bundle
         run: python scripts/publish_log.py
+
+      - name: Verify the published checkpoint
+        # Signature over the exact bytes, (size, root) equal to the newest signed
+        # head, and a count of cosignatures. Exits non-zero on any mismatch.
+        run: python scripts/check_checkpoint.py
 
       # Anchor the NEWEST IMMUTABLE head file, never head-latest.json.
       #
