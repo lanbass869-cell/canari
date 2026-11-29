@@ -681,7 +681,12 @@ newest checkpoint carries three witness cosignatures.
 The \texttt{unsupported} share is worth reading before the pass rate: a sixth of
 the corpus consists of records in which the scanner could not establish the
 checks that would justify a pass, and they are recorded as such rather than
-dropped. A ledger that quietly excluded them would report 72\% passing.
+dropped. A ledger that quietly excluded them would report 72\% passing. One check does look outward rather
+than inward: re-downloading 108 sampled component-versions (88 npm, 20 PyPI,
+stratified across verdicts) and recomputing the digest reproduces the recorded
+value for all 108. The sample is small and the packages are small, but it is the
+only result here that tests the binding against the registry rather than against
+our own copy.
 
 \subsection{Cost: three numbers, not one}
 
@@ -846,10 +851,8 @@ implementation scans the directory, so a decision on the full store is
 
 The published snapshot is the mitigation we ship: it keeps the newest valid
 record per component (4{,}562 records), so the same decision is sub-second and
-the head is 0.30\,s. The next step, which we have not built, is a signed index
-mapping component to record with its own inclusion proof --- the format already
-publishes a population index for a different purpose, so the change is in the
-consumer rather than in the record.
+the head is 0.30\,s. The unbuilt next step is a signed index from component to record with its own
+inclusion proof.
 
 \subsection{What the ledger shows}
 

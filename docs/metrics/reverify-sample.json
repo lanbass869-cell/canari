@@ -1,0 +1,1105 @@
+{
+ "summary": {
+  "sampled": 108,
+  "counts": {
+   "match": 108
+  },
+  "match_rate_of_scored_pct": 100.0,
+  "by_registry": {
+   "npm": {
+    "n": 88,
+    "counts": {
+     "match": 88
+    }
+   },
+   "pypi": {
+    "n": 20,
+    "counts": {
+     "match": 20
+    }
+   }
+  }
+ },
+ "detail": [
+  {
+   "registry": "npm",
+   "name": "@kubb/mcp",
+   "version": "5.23.4",
+   "sha256": "8aa30ad6ee6fce0b6f1e9cbcbf341273f74a4bef68522a0f6dc23e7f04a7eec1",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:49Z",
+   "outcome": "match",
+   "detail": "8aa30ad6ee6f"
+  },
+  {
+   "registry": "npm",
+   "name": "@mcpsq/mcpsq",
+   "version": "1.1.3",
+   "sha256": "35b0814de3b02f1d1d03593565873b7587b6f29338af2de831a5e656d79f3a46",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:45:05Z",
+   "outcome": "match",
+   "detail": "35b0814de3b0"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-generator",
+   "version": "0.1.0",
+   "sha256": "6679e3a47ed8950b0a8f6ea5439069d0383f84383d0aa10e662d4e9b931ba551",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:28Z",
+   "outcome": "match",
+   "detail": "mcp_server_generator-0.1.0-py3-none-any."
+  },
+  {
+   "registry": "npm",
+   "name": "@yyysylvia/mcp-server-alipay-prepay",
+   "version": "1.0.1",
+   "sha256": "1ccec2a4e5e5cf2223e2db0a44647d43f96a7bc236a7feed61e50e24d6e0b137",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:48:49Z",
+   "outcome": "match",
+   "detail": "1ccec2a4e5e5"
+  },
+  {
+   "registry": "npm",
+   "name": "@aicloud360/360-ai-cloud-disk-cli",
+   "version": "0.8.40",
+   "sha256": "3ca8fdfdd3b4d69eb5dadc5be16844399a7450bac320cf04ad737d8e8fa5d89f",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:02:27Z",
+   "outcome": "match",
+   "detail": "3ca8fdfdd3b4"
+  },
+  {
+   "registry": "npm",
+   "name": "vikunja-mcp",
+   "version": "1.0.4",
+   "sha256": "26b294175bc764869ec919d267fc43381f436d17b394ca9a23b56a7d56307d6e",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:35:53Z",
+   "outcome": "match",
+   "detail": "26b294175bc7"
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-mcp-proxy",
+   "version": "0.0.1-alpha.165",
+   "sha256": "a41a1e51c29606bd362ff646eb1b8ab0a50631c884f6a45437cd7770948c8ce3",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:39Z",
+   "outcome": "match",
+   "detail": "a41a1e51c296"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-llmling",
+   "version": "1.0.1",
+   "sha256": "552e1e77a73fababac147af9dd624e24a01daaaca19695b0983ce57605ddcc8b",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:49:49Z",
+   "outcome": "match",
+   "detail": "mcp_server_llmling-1.0.1-py3-none-any.wh"
+  },
+  {
+   "registry": "npm",
+   "name": "@n8n/mcp-apps",
+   "version": "0.25.4",
+   "sha256": "ead113403e31cf1a8b747463a1b59475634d40d534b7c49cc56f5b62d0cc75e4",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:57Z",
+   "outcome": "match",
+   "detail": "ead113403e31"
+  },
+  {
+   "registry": "npm",
+   "name": "judgeval",
+   "version": "1.8.4",
+   "sha256": "8604733ef435c2d2dfe600f6c22727b360aa02666dcf6c9d3b58186426c70680",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:48Z",
+   "outcome": "match",
+   "detail": "8604733ef435"
+  },
+  {
+   "registry": "npm",
+   "name": "@mcp-b/webmcp-ts-sdk",
+   "version": "6.2.0",
+   "sha256": "b57e4f1ac3ec29f3b81f0749e5b1e01e721cc9a53b25bd0c6e89f322f0e9d5f4",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:33:16Z",
+   "outcome": "match",
+   "detail": "b57e4f1ac3ec"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-smartsheet-rm",
+   "version": "2.4.0",
+   "sha256": "95eb108bfd7160b3b6497c203ac4f60d07b56a285873f82612f3c93d18700509",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:50:14Z",
+   "outcome": "match",
+   "detail": "mcp_server_smartsheet_rm-2.4.0-py3-none-"
+  },
+  {
+   "registry": "npm",
+   "name": "@sylphx/anymd",
+   "version": "8.5.11",
+   "sha256": "ed5e9b1845d6fe98bf7c719e2fdc065ac15b9e9bfc6997eb1bb4942030dfc1e3",
+   "verdict": "pass",
+   "generated_at": "2026-11-10T12:31:13Z",
+   "outcome": "match",
+   "detail": "ed5e9b1845d6"
+  },
+  {
+   "registry": "npm",
+   "name": "@taiga-ai/mcp-server",
+   "version": "0.39.0",
+   "sha256": "97f133367f437fc07fb77b9e154c3ab5d04e0c672e47d7249affff8a0a063812",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T15:07:23Z",
+   "outcome": "match",
+   "detail": "97f133367f43"
+  },
+  {
+   "registry": "npm",
+   "name": "4oimage-mcp",
+   "version": "1.0.5",
+   "sha256": "636b8ce795ac3abd4a279d8da70bf5ad05b4c3dc87734602cef382dcf623ceab",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:38:59Z",
+   "outcome": "match",
+   "detail": "636b8ce795ac"
+  },
+  {
+   "registry": "npm",
+   "name": "@zereight/mcp-gitlab",
+   "version": "3.1.0",
+   "sha256": "f50464743ab2f2b9db65fc6c2235e1659e2d069eea44e01052c509022569958d",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:33:18Z",
+   "outcome": "match",
+   "detail": "f50464743ab2"
+  },
+  {
+   "registry": "npm",
+   "name": "@big-whale-labs/modelcontextprotocol-sdk",
+   "version": "1.12.0",
+   "sha256": "4398dcad1559ae29c56be167da25cae34d20d417f87fc75885c563765a629a90",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:00:35Z",
+   "outcome": "match",
+   "detail": "4398dcad1559"
+  },
+  {
+   "registry": "npm",
+   "name": "@bitbonsai/mcpvault",
+   "version": "0.18.3",
+   "sha256": "c193a529c63255a8d77d222a964fbb5cbfe47e62caffb1f5132d7c9d1e3c79f8",
+   "verdict": "pass",
+   "generated_at": "2026-11-10T05:01:23Z",
+   "outcome": "match",
+   "detail": "c193a529c632"
+  },
+  {
+   "registry": "npm",
+   "name": "@yawlabs/ctxlint",
+   "version": "0.28.3",
+   "sha256": "f1eb65a89a65156e52de1002c52c7b4b749f762c4cf38679e1390dc6bef632a8",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:00Z",
+   "outcome": "match",
+   "detail": "f1eb65a89a65"
+  },
+  {
+   "registry": "npm",
+   "name": "quota-sdk",
+   "version": "1.1.5",
+   "sha256": "668400c66d97f31fb62d5dd380c02c714dae69ea5a18c8a9b0341bfb4d3aebec",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:47:42Z",
+   "outcome": "match",
+   "detail": "668400c66d97"
+  },
+  {
+   "registry": "npm",
+   "name": "@fswap/mcp-outline",
+   "version": "0.1.5",
+   "sha256": "2f3e6c87160932bee676693b280c1417bef2854a77ece373073fb8a67919f9a3",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:44:00Z",
+   "outcome": "match",
+   "detail": "2f3e6c871609"
+  },
+  {
+   "registry": "npm",
+   "name": "@caikiji/mcp-ssh",
+   "version": "1.11.3",
+   "sha256": "aa792247a4eb43c7f96dceae0c299d92b6aaa9b468399632d3a742abdd0358a4",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:03:07Z",
+   "outcome": "match",
+   "detail": "aa792247a4eb"
+  },
+  {
+   "registry": "npm",
+   "name": "loki-mode",
+   "version": "11.187.0",
+   "sha256": "b56387efbf22cb9662eedf3bcca03f6d714c2a3ce406cb475ed4ee96e740e393",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-27T14:18:18Z",
+   "outcome": "match",
+   "detail": "b56387efbf22"
+  },
+  {
+   "registry": "npm",
+   "name": "kordoc",
+   "version": "4.25.21",
+   "sha256": "f069d2cbfa127950259f2540281fea51d3bc42c95191083469f2bc8edd612f8e",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T05:13:51Z",
+   "outcome": "match",
+   "detail": "f069d2cbfa12"
+  },
+  {
+   "registry": "npm",
+   "name": "hermoso",
+   "version": "0.1.662",
+   "sha256": "8ea80623a1d3e697032ec91f88f4a11431f293d98eec7f33b2f2b5459d92e087",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:30Z",
+   "outcome": "match",
+   "detail": "8ea80623a1d3"
+  },
+  {
+   "registry": "npm",
+   "name": "decocms",
+   "version": "4.619.5",
+   "sha256": "35fc8d942889ea5034d11ba97b6bd36c1bb812660e4b66f76e02a2231ce17351",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:11Z",
+   "outcome": "match",
+   "detail": "35fc8d942889"
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-mcp-proxy",
+   "version": "0.0.1-alpha.169",
+   "sha256": "561f1492e1a2821fc1c7088f78f5cb626d8be333e40b5cc3753ee174db06f91b",
+   "verdict": "pass",
+   "generated_at": "2026-11-25T11:44:29Z",
+   "outcome": "match",
+   "detail": "561f1492e1a2"
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-browse-tool",
+   "version": "0.0.0-alpha.178",
+   "sha256": "1f5918e5dbdb8d025042580ec93046aad147e32b569f36d822d7a8f835ecbed2",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:42Z",
+   "outcome": "match",
+   "detail": "1f5918e5dbdb"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-evefleet",
+   "version": "0.1.5",
+   "sha256": "663281a9cd0bb5cb35b6e85c45998f2829e5b2b5ee054a2c2d147936be1fe21e",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:25Z",
+   "outcome": "match",
+   "detail": "mcp_server_evefleet-0.1.5-py3-none-any.w"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-image-upload",
+   "version": "0.1.1",
+   "sha256": "c45bc784e96fa2fcc79e256d6c751d20cb543ff68d6a22f5eb6cabcea1bc8755",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:31Z",
+   "outcome": "match",
+   "detail": "mcp_server_image_upload-0.1.1-py3-none-a"
+  },
+  {
+   "registry": "npm",
+   "name": "@iflow-mcp/happy-technologies-llc-mcp-servicenow-nodejs",
+   "version": "2.1.7",
+   "sha256": "28a4729a3b5f2c5c215fb62e83d94c31c3a3b661c5fef4ce404a9b453512518f",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:48:11Z",
+   "outcome": "match",
+   "detail": "28a4729a3b5f"
+  },
+  {
+   "registry": "npm",
+   "name": "@fynet/mcp-mssql",
+   "version": "2.0.0",
+   "sha256": "e64c512e503484fc6a46db1e3fa90f05d35d556d3ad3ab1f02f2f9f7cce7265c",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:41:05Z",
+   "outcome": "match",
+   "detail": "e64c512e5034"
+  },
+  {
+   "registry": "npm",
+   "name": "@anansitrading/raindrop-mcp",
+   "version": "3.0.1",
+   "sha256": "a5a8d8d62671ce300184c871407b8461074e99c4b55c9217d410d6a73a68559d",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:40:31Z",
+   "outcome": "match",
+   "detail": "a5a8d8d62671"
+  },
+  {
+   "registry": "npm",
+   "name": "@mikechan2224/mysql-mcp-server",
+   "version": "1.0.4",
+   "sha256": "1b950bcccc845c8b6b5f05687a3be1004e0a42fc06be6ec07a28ac5949ad371e",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:45:06Z",
+   "outcome": "match",
+   "detail": "1b950bcccc84"
+  },
+  {
+   "registry": "npm",
+   "name": "selenium-webdriver-mcp",
+   "version": "0.5.1",
+   "sha256": "ca66d3f20d455401529888f8a2155948b3d5947b9e2a58ed80fcec5a56c53b51",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T01:57:14Z",
+   "outcome": "match",
+   "detail": "ca66d3f20d45"
+  },
+  {
+   "registry": "npm",
+   "name": "@consentcook/mcp",
+   "version": "0.1.1",
+   "sha256": "9b771b90a37c266b5d4385310c482853a36b5d6e19b908fd15b9d1f3734b902c",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:55:08Z",
+   "outcome": "match",
+   "detail": "9b771b90a37c"
+  },
+  {
+   "registry": "npm",
+   "name": "@juspay/neurolink",
+   "version": "13.15.1",
+   "sha256": "36441f8b939a5dfbac036e68b1914db96b542bdcf335eeeda83f429c95de852b",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:21Z",
+   "outcome": "match",
+   "detail": "36441f8b939a"
+  },
+  {
+   "registry": "npm",
+   "name": "@anecdotes.ai/mcp",
+   "version": "1.1.0",
+   "sha256": "b02bf7e7005a3bc9fe8ee6fe851b8619869e3c63f2ae01f853d437ad41bd5f65",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:30:17Z",
+   "outcome": "match",
+   "detail": "b02bf7e7005a"
+  },
+  {
+   "registry": "npm",
+   "name": "@jacobcxdev/gemini-mcp-tool",
+   "version": "1.2.5",
+   "sha256": "9f6d1913f5313b06548b86ca6c0b6a0d35bd9592d918b19f08f6d6657b767178",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:00:53Z",
+   "outcome": "match",
+   "detail": "9f6d1913f531"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-snowflake",
+   "version": "0.3.8",
+   "sha256": "ab61c12d2317272a14aac928eab6a45056ff7c56fc90a48edcbe95476a74c2ff",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-25T14:12:58Z",
+   "outcome": "match",
+   "detail": "mcp_server_snowflake-0.3.8-py3-none-any."
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-espn",
+   "version": "2.4.0",
+   "sha256": "84901d67eee521061c60a5c211d3c4586d9c259c0fc166dc7ee8b9e8ff173ae6",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:49:33Z",
+   "outcome": "match",
+   "detail": "mcp_server_espn-2.4.0-py3-none-any.whl"
+  },
+  {
+   "registry": "npm",
+   "name": "gemini-nanobanana-mcp",
+   "version": "0.1.7",
+   "sha256": "acb4318507da154432383c52dc7d8aabdcd3c3f2ec8923414781c378aa643057",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:59:16Z",
+   "outcome": "match",
+   "detail": "acb4318507da"
+  },
+  {
+   "registry": "npm",
+   "name": "@bytebase/dbhub",
+   "version": "2.1.0",
+   "sha256": "ae8bdb55032bf94b769cde89f30245c9766e7447b743b4b35bbdba985c518041",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:33:21Z",
+   "outcome": "match",
+   "detail": "ae8bdb55032b"
+  },
+  {
+   "registry": "npm",
+   "name": "@qqq3qqq/processon-openapi-mcp",
+   "version": "3.1.3",
+   "sha256": "62c678041dc6b68acb36d3a83dde7ea6583348cb3a2dc2cff065616953e53258",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:02:40Z",
+   "outcome": "match",
+   "detail": "62c678041dc6"
+  },
+  {
+   "registry": "npm",
+   "name": "pi-mcp-extension",
+   "version": "1.16.0",
+   "sha256": "117220084b12dd59ca8c075197947debb2faa143c61e0c32581f28607f3285e9",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:43Z",
+   "outcome": "match",
+   "detail": "117220084b12"
+  },
+  {
+   "registry": "npm",
+   "name": "solooutpost-mcp",
+   "version": "1.0.0",
+   "sha256": "4eea114115bf3793bb808fb66a323e592c80b253e3fc0d499717aa5e1fd145da",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:55:01Z",
+   "outcome": "match",
+   "detail": "4eea114115bf"
+  },
+  {
+   "registry": "npm",
+   "name": "@kubb/plugin-mcp",
+   "version": "5.9.0",
+   "sha256": "f9b9fc6660b7bcf38654d3d5703f53e729d4e68f6b11077fb45e562675d93055",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T05:49:41Z",
+   "outcome": "match",
+   "detail": "f9b9fc6660b7"
+  },
+  {
+   "registry": "npm",
+   "name": "trpc-to-mcp",
+   "version": "2.0.0",
+   "sha256": "7cb956cc135b0f852c376cdfdd41b0f068fe7ade6a47d3dd4c68e0e34c6185ef",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T01:57:05Z",
+   "outcome": "match",
+   "detail": "7cb956cc135b"
+  },
+  {
+   "registry": "npm",
+   "name": "appstore-rejections-mcp",
+   "version": "1.0.3",
+   "sha256": "15ed497334c1bc00ef076765697c99e0af969a52ff0bef80ec4cbcb3b391e57b",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:44:16Z",
+   "outcome": "match",
+   "detail": "15ed497334c1"
+  },
+  {
+   "registry": "npm",
+   "name": "agent-device",
+   "version": "0.21.41",
+   "sha256": "9d1c8222d26b81fc7604d397a67ce3c292f1d5a0dd565221e762beadd2a6e4d4",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:39Z",
+   "outcome": "match",
+   "detail": "9d1c8222d26b"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-taxcode",
+   "version": "1.5.0",
+   "sha256": "3a3f475a4626b3eb5daefc6a22a782847687d6769a842808afb09c1251913356",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:50:20Z",
+   "outcome": "match",
+   "detail": "mcp_server_taxcode-1.5.0-py3-none-any.wh"
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-style-system-tooling",
+   "version": "0.2.14-alpha.168",
+   "sha256": "0292dd220007a69567eba169008db3d6d5647aced4d87a9818b389cc55f6ace4",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:45Z",
+   "outcome": "match",
+   "detail": "0292dd220007"
+  },
+  {
+   "registry": "npm",
+   "name": "@hasna/skills",
+   "version": "0.10.104",
+   "sha256": "731c8f9cc601906f61b6ddef31d7100c663fa099ea9f5dfba18eae8bcb5c9db0",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:04Z",
+   "outcome": "match",
+   "detail": "731c8f9cc601"
+  },
+  {
+   "registry": "npm",
+   "name": "shopify-store-mcp",
+   "version": "1.0.10",
+   "sha256": "60f34947466a4f631d314a278b6906e1cbed3ad6fc76eac333bd04c23dd0620d",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:42:53Z",
+   "outcome": "match",
+   "detail": "60f34947466a"
+  },
+  {
+   "registry": "npm",
+   "name": "scrupp-mcp-server",
+   "version": "0.2.3",
+   "sha256": "903b600eb8f291b8d33a69b454bf4e06077a378e6b4cc4e8820c3866dd62d6e6",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:32:39Z",
+   "outcome": "match",
+   "detail": "903b600eb8f2"
+  },
+  {
+   "registry": "npm",
+   "name": "stitchkit",
+   "version": "0.132.3",
+   "sha256": "378bd3afdf185977069fe241d1f0a23fcd5df66b5142c517923876f77ce7b72e",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-27T14:18:43Z",
+   "outcome": "match",
+   "detail": "378bd3afdf18"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-sigma",
+   "version": "2.4.0",
+   "sha256": "0d98286b2332560d2dcbedd20e807ba73551935b6a0e0aff942f3ffd5da6ad98",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:50:14Z",
+   "outcome": "match",
+   "detail": "mcp_server_sigma-2.4.0-py3-none-any.whl"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-cxzja-qqmusic",
+   "version": "0.1.0",
+   "sha256": "ea7b11800e3850a4227307e7415f455036adcc274093310869bdc20ec85a474a",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:21Z",
+   "outcome": "match",
+   "detail": "mcp_server_cxzja_qqmusic-0.1.0-py3-none-"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-project-zheng-zheng",
+   "version": "0.1.0",
+   "sha256": "4a5a0e0932c825d53c1119d3e314d47ffef5fc44506f2a9180c64d9e42dcebaa",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:40Z",
+   "outcome": "match",
+   "detail": "mcp_server_project_zheng_zheng-0.1.0-py3"
+  },
+  {
+   "registry": "npm",
+   "name": "@mcpjam/sdk",
+   "version": "11.0.0",
+   "sha256": "3574488f95aaabfa1c016cd5ec61571dd1a8b42b046657992f4ade4209cfebc1",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:33:34Z",
+   "outcome": "match",
+   "detail": "3574488f95aa"
+  },
+  {
+   "registry": "npm",
+   "name": "mcp-oauth-proxy",
+   "version": "1.0.2",
+   "sha256": "a5ba8c1c3dff04e21fd3e302d0d1f75b83d01541c1c626c53546785bc84f1f1e",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:40:27Z",
+   "outcome": "match",
+   "detail": "a5ba8c1c3dff"
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-style-system-tooling",
+   "version": "0.2.14-alpha.169",
+   "sha256": "e897d6c1ad877868717d78b7d47c6764ebdfb800c3743bf97bb99882a61c4023",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-23T15:33:51Z",
+   "outcome": "match",
+   "detail": "e897d6c1ad87"
+  },
+  {
+   "registry": "npm",
+   "name": "@flyle/ai-cx-mcp",
+   "version": "0.4.2",
+   "sha256": "ac7be022fc00474c8ac875eb4d6b65e32a8b824765f79dda4db6eb7b3ba46836",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T01:56:45Z",
+   "outcome": "match",
+   "detail": "ac7be022fc00"
+  },
+  {
+   "registry": "npm",
+   "name": "finlight-mcp",
+   "version": "1.0.3",
+   "sha256": "7811c246e0d087dbebaaac28e0af64be711a35ce7c799cd17881548fa5902e91",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:28:46Z",
+   "outcome": "match",
+   "detail": "7811c246e0d0"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-zwave-js-ui",
+   "version": "0.4.0",
+   "sha256": "fb53c73aea8203f25621452533d65838bd1aff5a45f85b03c96265f6896d79e9",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:53Z",
+   "outcome": "match",
+   "detail": "mcp_server_zwave_js_ui-0.4.0-py3-none-an"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-flyder",
+   "version": "0.4.5",
+   "sha256": "4134b74a9b888a4c1723353cd7340dc539fbd4e6bd18823e1bcd63e0c06fa846",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:35:26Z",
+   "outcome": "match",
+   "detail": "mcp_server_flyder-0.4.5-py3-none-any.whl"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-postgresql",
+   "version": "0.1.9",
+   "sha256": "75e148cde0d7033319edb632d4fad01ec62332023f2b405f43956e53518d4300",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:35:40Z",
+   "outcome": "match",
+   "detail": "mcp_server_postgresql-0.1.9-py3-none-any"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-bailian-image",
+   "version": "1.0.4",
+   "sha256": "275ada9bd1cef02eeedad00ef5ca6deb6f23820d4696a8c75472664813576480",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:18Z",
+   "outcome": "match",
+   "detail": "mcp_server_bailian_image-1.0.4-py3-none-"
+  },
+  {
+   "registry": "npm",
+   "name": "github-fetcher-mcp",
+   "version": "1.1.0",
+   "sha256": "1ee4c25bc5a360d8d1f419408bb7c1b88f4f8766f7664a18c273aa7e83b31c36",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:39:45Z",
+   "outcome": "match",
+   "detail": "1ee4c25bc5a3"
+  },
+  {
+   "registry": "npm",
+   "name": "@td_scale/mcp-granatum",
+   "version": "0.1.0",
+   "sha256": "2d79c368a8bef446ee839762deb9422887400ea9b7bdf1b80b9a46036bb02a68",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:51:41Z",
+   "outcome": "match",
+   "detail": "2d79c368a8be"
+  },
+  {
+   "registry": "npm",
+   "name": "agent-toolkit-mcp",
+   "version": "0.4.0",
+   "sha256": "8b23ae9febf3ac1e487d7ee1eda67b27a159e881c743830ded3e2ad43cad1b32",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:28:45Z",
+   "outcome": "match",
+   "detail": "8b23ae9febf3"
+  },
+  {
+   "registry": "npm",
+   "name": "@softacus-software/elwis-data-mcp",
+   "version": "0.4.17",
+   "sha256": "4086d0630d9c2e432606acb2147a6d4ba45c645c25c3b370ab373fbcf6fec2b6",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:59:05Z",
+   "outcome": "match",
+   "detail": "4086d0630d9c"
+  },
+  {
+   "registry": "npm",
+   "name": "@mangos-ai/mcp",
+   "version": "1.8.0",
+   "sha256": "3ac3aecbb1dd26d87697406b9adf3813838f9b8fa544e0bc3a5dbfa2cef562d8",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:38:40Z",
+   "outcome": "match",
+   "detail": "3ac3aecbb1dd"
+  },
+  {
+   "registry": "npm",
+   "name": "@irsooti/mcp",
+   "version": "1.0.6",
+   "sha256": "5b7f6055f6ef86b4ba8a002c14e5c012318bed47e9aa51869ade439b28fe5280",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:00:10Z",
+   "outcome": "match",
+   "detail": "5b7f6055f6ef"
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-mcp-proxy",
+   "version": "0.0.1-alpha.173",
+   "sha256": "198c46c7f5ef52fcb30a480d7a3c37eb2d5da38373db5943cb6606f0d361a652",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T05:50:15Z",
+   "outcome": "match",
+   "detail": "198c46c7f5ef"
+  },
+  {
+   "registry": "npm",
+   "name": "decocms",
+   "version": "4.644.1",
+   "sha256": "cd1e74adc7d1e0ffdb1f19e639c1c58248801f12058aad4c17dbbe002d881539",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:33:47Z",
+   "outcome": "match",
+   "detail": "cd1e74adc7d1"
+  },
+  {
+   "registry": "npm",
+   "name": "@zythegit/jenkins-config-mcp",
+   "version": "1.6.4",
+   "sha256": "7769f15029347397f7359f4ffa79596da0ed007e7d77c18e3070ab4187b67ba6",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:40:21Z",
+   "outcome": "match",
+   "detail": "7769f1502934"
+  },
+  {
+   "registry": "npm",
+   "name": "@velaro/mcp-server",
+   "version": "2.0.153",
+   "sha256": "e27eaddaecd3ff5b65268ab5cef9b9c85256fcaad35fb29cd73d60ce356a63e1",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:47Z",
+   "outcome": "match",
+   "detail": "e27eaddaecd3"
+  },
+  {
+   "registry": "npm",
+   "name": "loki-mode",
+   "version": "11.192.0",
+   "sha256": "223cd24af248ff26cf276baf9f9a71c11f3febc4b5a7fc9f03db9e3f515e2411",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:34:03Z",
+   "outcome": "match",
+   "detail": "223cd24af248"
+  },
+  {
+   "registry": "npm",
+   "name": "breezedeploy-mcp",
+   "version": "0.7.1",
+   "sha256": "c41cbbefa256831bf95a81e53732deba1fabfd14349ece660f828640c120e55b",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:30:11Z",
+   "outcome": "match",
+   "detail": "c41cbbefa256"
+  },
+  {
+   "registry": "npm",
+   "name": "@archbee/mcp",
+   "version": "3.0.0",
+   "sha256": "6658f44ffeff1228b30840dad6b304bb286f562d1931759dfeb9582ab03b5aa6",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:01:55Z",
+   "outcome": "match",
+   "detail": "6658f44ffeff"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-websearch",
+   "version": "0.1.9",
+   "sha256": "c7bb21befe9c538d54c4ea691208a335f968f771aac47fc14b4a989e3a29c5f6",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:35:52Z",
+   "outcome": "match",
+   "detail": "mcp_server_websearch-0.1.9-py3-none-any."
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-vdb",
+   "version": "7.0.5",
+   "sha256": "32d5db4e6de8fd0d91226af41bf7d66cdab0420796119e18ded1b0f6f8bf6808",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-13T09:52:48Z",
+   "outcome": "match",
+   "detail": "mcp_server_vdb-7.0.5-py3-none-any.whl"
+  },
+  {
+   "registry": "npm",
+   "name": "ptc-fs-mcp",
+   "version": "0.4.0",
+   "sha256": "455be547b325011b6b9cf4c77392da008caa039a08dea9978a603311d2c36243",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:40:28Z",
+   "outcome": "match",
+   "detail": "455be547b325"
+  },
+  {
+   "registry": "npm",
+   "name": "@openai/mcp-extensions",
+   "version": "0.2.1",
+   "sha256": "b2b6a06caabf2382e909f4e25212782bc9161f80f3ba60d195bdbdfe7b14316c",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:33:21Z",
+   "outcome": "match",
+   "detail": "b2b6a06caabf"
+  },
+  {
+   "registry": "npm",
+   "name": "anyapi-mcp",
+   "version": "0.1.5",
+   "sha256": "fe597274bf2c544eb4be19bd075fb45a01ec9eba845c838b27c4361e598ec5ab",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:31:16Z",
+   "outcome": "match",
+   "detail": "fe597274bf2c"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-for-ynab",
+   "version": "0.4.0",
+   "sha256": "b14f648f994867aa31cae15c3a424ae8f0dbd7b49dabe7fd95f3ec170d5fafef",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:27Z",
+   "outcome": "match",
+   "detail": "mcp_server_for_ynab-0.4.0-py3-none-any.w"
+  },
+  {
+   "registry": "npm",
+   "name": "@renzo.johnson/google-forms-mcp",
+   "version": "26.11.15",
+   "sha256": "bac12e93f99cca9aefb6796b2dc24a45134a1e6d18525822146ca2a91e47230d",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T01:58:49Z",
+   "outcome": "match",
+   "detail": "bac12e93f99c"
+  },
+  {
+   "registry": "npm",
+   "name": "ssh-mcp",
+   "version": "2.27.1",
+   "sha256": "35cded352a4664226c838e5fe1fe0303c55dd7ef55f17c88a237271bd9570421",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:17Z",
+   "outcome": "match",
+   "detail": "35cded352a46"
+  },
+  {
+   "registry": "npm",
+   "name": "@taiga-ai/mcp-server",
+   "version": "0.37.0",
+   "sha256": "23e45a335dcf9b3a52a66594a9a8693bf8a120733d36395138d1b8afe755a0c7",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:07Z",
+   "outcome": "match",
+   "detail": "23e45a335dcf"
+  },
+  {
+   "registry": "npm",
+   "name": "vuln-fs",
+   "version": "2.4.2",
+   "sha256": "a30aa3017e71cf23271b452a85fcc0a6d3efa0d450059c7a62368b5406a8e5b8",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:45:35Z",
+   "outcome": "match",
+   "detail": "a30aa3017e71"
+  },
+  {
+   "registry": "npm",
+   "name": "@travisbergen2/second-brain-mcp",
+   "version": "0.1.0",
+   "sha256": "4d93b973094ee41f827b8aec816caad4d7f58aa52d62c0817fa44925984032e7",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:39:41Z",
+   "outcome": "match",
+   "detail": "4d93b973094e"
+  },
+  {
+   "registry": "npm",
+   "name": "@dudqls816/database-mcp",
+   "version": "1.1.1",
+   "sha256": "a05f247b5b224723e6a2255d9ce490ea345eb498763e82fae445c6abebe6b71b",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:32:57Z",
+   "outcome": "match",
+   "detail": "a05f247b5b22"
+  },
+  {
+   "registry": "npm",
+   "name": "@bobjoy/taf-mysql-mcp",
+   "version": "1.6.0",
+   "sha256": "dd4c91f51ef4dc4ca0da2d3e0a12320f1625daa0eab15695b9bff61a8039a6c1",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:46:37Z",
+   "outcome": "match",
+   "detail": "dd4c91f51ef4"
+  },
+  {
+   "registry": "npm",
+   "name": "dsh-mcp-connector",
+   "version": "0.2.119",
+   "sha256": "193f8861f76e6148643dab94474ddc186e604143f0781444d497b50fefc4973c",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:26Z",
+   "outcome": "match",
+   "detail": "193f8861f76e"
+  },
+  {
+   "registry": "npm",
+   "name": "@mseep/forgejo-mcp",
+   "version": "1.2.0",
+   "sha256": "9699e1f2d2f85c2e87b3deb44dbbff3c751f720cf8abbf65a08cd165e719e5fd",
+   "verdict": "pass",
+   "generated_at": "2026-11-26T02:50:01Z",
+   "outcome": "match",
+   "detail": "9699e1f2d2f8"
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-logsink",
+   "version": "0.0.1-alpha.168",
+   "sha256": "6561c65fe23419e1db4258109d197cc3307111ff44fdcaeb5f24baf1dec39892",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:09Z",
+   "outcome": "match",
+   "detail": "6561c65fe234"
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-mcp",
+   "version": "0.0.0-alpha.186",
+   "sha256": "062cdda5c01418879612d5aa6e42c4edb52cd6e3c6b70147cd4c67323eb9f2b8",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:45Z",
+   "outcome": "match",
+   "detail": "062cdda5c014"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-mineru-bach",
+   "version": "0.1.5",
+   "sha256": "2670eca7e8bbe0ea8042e04f901541d99c5ac7acd2387d8b6484055d55df837a",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-28T13:35:35Z",
+   "outcome": "match",
+   "detail": "mcp_server_mineru_bach-0.1.5-py3-none-an"
+  },
+  {
+   "registry": "npm",
+   "name": "@qase/mcp-server",
+   "version": "3.2.0",
+   "sha256": "442f3aab04c078acfb20658fdb741bfcf08a9b09d4be27c94e9bdd01eb0277e6",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:36Z",
+   "outcome": "match",
+   "detail": "442f3aab04c0"
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-logsink",
+   "version": "0.0.1-alpha.176",
+   "sha256": "23e976aea91a8e79282274ca5ea79f8068fe68c7acd640a5f3000a94a322a22d",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T05:49:39Z",
+   "outcome": "match",
+   "detail": "23e976aea91a"
+  },
+  {
+   "registry": "npm",
+   "name": "loki-mode",
+   "version": "11.184.0",
+   "sha256": "5e8002ebe4c4bf2ef748e64f6bbf6e540d5c10122b24ea5ef281e4cc81d27c3b",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T15:07:33Z",
+   "outcome": "match",
+   "detail": "5e8002ebe4c4"
+  },
+  {
+   "registry": "npm",
+   "name": "kordoc",
+   "version": "4.25.3",
+   "sha256": "6ff60558377b328edec8ee5cb79c6c575ea7a51b7227f8e932bd1dae3bd3c59b",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:54Z",
+   "outcome": "match",
+   "detail": "6ff60558377b"
+  },
+  {
+   "registry": "npm",
+   "name": "aiterm-mcp",
+   "version": "0.70.110",
+   "sha256": "b65bf6f992e93d7c186f79a7d24b0395b30906a21ff9f3af3cc192decd42ca31",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:48:38Z",
+   "outcome": "match",
+   "detail": "b65bf6f992e9"
+  },
+  {
+   "registry": "npm",
+   "name": "mcp-server-flomo",
+   "version": "0.0.11",
+   "sha256": "a64b0fc23122a3349996c5a57a7e33e4f601b22e8cecbeb4e3cb1bb7dfe2277b",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-26T02:30:24Z",
+   "outcome": "match",
+   "detail": "a64b0fc23122"
+  },
+  {
+   "registry": "npm",
+   "name": "@agimon-ai/po-browse-tool",
+   "version": "0.0.0-alpha.192",
+   "sha256": "00510bacb3e2514f4b3d7128571c15a815debc94415c218db0183f40b498830d",
+   "verdict": "pass-with-findings",
+   "generated_at": "2026-11-27T14:19:00Z",
+   "outcome": "match",
+   "detail": "00510bacb3e2"
+  },
+  {
+   "registry": "npm",
+   "name": "dsh-windows-mcp",
+   "version": "0.2.11",
+   "sha256": "5deda9898617729d50fe6d871c7bde5ae40f2bc5a5d32110e2e642aa4918303d",
+   "verdict": "unsupported",
+   "generated_at": "2026-11-23T07:47:44Z",
+   "outcome": "match",
+   "detail": "5deda9898617"
+  },
+  {
+   "registry": "pypi",
+   "name": "mcp-server-onkyo",
+   "version": "0.2.0",
+   "sha256": "10235cae046eb8962628751058307d7a99ec8a5580f28a1d8807c8d488209866",
+   "verdict": "pass",
+   "generated_at": "2026-11-28T13:35:38Z",
+   "outcome": "match",
+   "detail": "mcp_server_onkyo-0.2.0-py3-none-any.whl"
+  }
+ ]
+}
