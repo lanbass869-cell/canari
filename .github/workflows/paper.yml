@@ -1,8 +1,8 @@
 name: Paper build
 
-# The paper is LaTeX and this machine has no TeX, so the only honest way to claim
-# "it compiles" is to compile it somewhere. This job is that somewhere: it fails
-# on any LaTeX error, and the artifact is the PDF it produced.
+# This machine has no TeX of its own for CI purposes, so the only honest way to
+# claim "it compiles" is to compile it somewhere. This job fails on any LaTeX
+# error and uploads the PDF it produced.
 on:
   push:
     paths:
@@ -16,16 +16,20 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        paper: [observable-denominator, ase-2027]
     steps:
       - uses: actions/checkout@v4
-      - name: Compile
+      - name: Compile ${{ matrix.paper }}
         uses: xu-cheng/latex-action@v3
         with:
-          working_directory: paper/observable-denominator
+          working_directory: paper/${{ matrix.paper }}
           root_file: main.tex
           args: -pdf -interaction=nonstopmode -halt-on-error
       - name: Upload PDF
         uses: actions/upload-artifact@v4
         with:
-          name: observable-denominator-pdf
-          path: paper/observable-denominator/main.pdf
+          name: ${{ matrix.paper }}-pdf
+          path: paper/${{ matrix.paper }}/main.pdf

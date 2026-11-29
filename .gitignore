@@ -28,3 +28,6 @@ experiments/identity_conflict/servers.json
 
 # local probe scan output (regenerable, not a published artifact)
 _probe_identity/
+
+# built PDFs are CI artifacts, never committed
+paper/*/main.pdf
