@@ -48,12 +48,64 @@ def collect(store):
     return per
 
 
+
+def timeline(store, out):
+    """Total records per scan day, log scale, with the gap drawn as a gap.
+
+    Stacking verdicts on a log axis would be misleading (segment heights do not
+    add up visually), and Fig. 1 already carries the verdict mix. What this plot
+    adds is the shape of the cadence: eleven scans, one nine-day hole.
+    """
+    import datetime as _dt
+    per = collections.Counter()
+    for fp in glob.glob(os.path.join(store, "attestations", "*.bundle.json")):
+        bundle = json.load(open(fp, encoding="utf-8"))
+        payload, _err = read_signed_payload(bundle)
+        if not payload:
+            continue
+        day = (payload.get("generated_at") or "")[:10]
+        if day:
+            per[day] += 1
+    days = sorted(per)
+    totals = [per[d] for d in days]
+
+    fig, ax = plt.subplots(figsize=(3.45, 1.5))
+    ax.bar(range(len(days)), totals, width=0.7, color="#1f1f1f",
+           edgecolor="black", linewidth=0.4)
+    ax.set_xticks(range(len(days)))
+    ax.set_xticklabels([d[5:] for d in days], rotation=90, fontsize=5.5)
+    ax.tick_params(axis="y", labelsize=6)
+    ax.set_yscale("log")
+    ax.set_ylabel("records", fontsize=6.5)
+    ax.set_title("records per scan day (log scale)", fontsize=6.8, pad=1)
+    for i in range(1, len(days)):
+        d0 = _dt.date.fromisoformat(days[i - 1])
+        d1 = _dt.date.fromisoformat(days[i])
+        if (d1 - d0).days > 1:
+            missing = (d1 - d0).days - 1
+            ax.axvspan(i - 1 + 0.4, i - 0.4, color="#d0d0d0", alpha=0.55, lw=0)
+            if missing >= 3:                      # label only the long hole
+                ax.text(i - 0.5, max(totals) * 0.12, "%dd" % missing,
+                        rotation=90, ha="center", va="center", fontsize=6)
+    ax.set_ylim(1, max(totals) * 4)
+    fig.tight_layout(pad=0.25)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.01)
+    return {"days": len(days), "first": days[0], "last": days[-1],
+            "totals": dict(zip(days, totals))}
+
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--store", default=os.path.join(ROOT, "dataset"))
     ap.add_argument("--out", default=os.path.join(ROOT, "paper", "ase-2027",
                                                   "fig-bindings.pdf"))
+    ap.add_argument("--figure", default="bindings", choices=["bindings", "timeline"])
     a = ap.parse_args(argv)
+    if a.figure == "timeline":
+        info = timeline(a.store, a.out)
+        print(json.dumps({"out": a.out, "timeline": info}))
+        return 0
     per = collect(a.store)
     regs = [r for r in ORDER if r in per]
 

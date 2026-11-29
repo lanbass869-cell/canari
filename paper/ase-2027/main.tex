@@ -245,6 +245,17 @@ The scan ran on eleven days inside that twenty-day span. The nine-day gap in the
 middle is visible in the data and is reported rather than smoothed
 (Section~\ref{sec:limits}).
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig-timeline.pdf}
+\caption{Records per scan day, log scale. The corpus is eleven scans inside a
+twenty-day window: a nine-day hole between 2026-11-13 and 2026-11-23, then a
+one-day hole, then four consecutive days from 2026-11-25. The spike on 11-25 and
+11-26 is the first full-corpus run after the schedule was fixed; the ninety-day
+continuity the paper's timeline depends on is counted from 2026-11-25.}
+\label{fig:timeline}
+\end{figure}
+
 \begin{table}[t]
 \centering
 \footnotesize
@@ -657,11 +668,6 @@ dataset before scanning, so the copy can only add.
 issuer key alone is correct until the day a witness cosigns it: then the next
 publish silently drops the cosignature. The publisher now carries over lines that
 still verify against a pinned witness key over the same note text.
-
-\emph{The push race.} A scan holds the checkout for about fifteen minutes. A
-human push in that window made the data commit fail on a non-fast-forward. The
-job now re-derives the artefacts after a rejected push instead of rebasing, so
-the published bytes always correspond to the scan that produced them.
 
 None of these four was found by a test; all were found by noticing that two
 published numbers disagreed. The lesson is that the publish path needs assertions
@@ -1082,9 +1088,8 @@ different checkpoints at the same size for the same origin, the log has
 equivocated and one of them is wrong. We have not observed this; a monitor that
 compares witness responses would detect it, and we have not built that monitor.
 
-\emph{A scanner whose verdicts are noise.} If the underlying checks turn out to
-have poor precision on real compromises, then a checkable conclusion about a
-worthless conclusion is still worthless. The ledger's value is bounded by the
+\emph{A scanner whose verdicts are noise.} A checkable conclusion about a
+worthless conclusion is still worthless: the ledger's value is bounded by the
 scanner's.
 
 \emph{Overhead.} A ledger that slows publishers down makes the ecosystem less
