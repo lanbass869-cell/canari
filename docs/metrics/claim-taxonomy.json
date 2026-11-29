@@ -1,0 +1,45 @@
+{
+ "records": 34632,
+ "classified_from_field": 0,
+ "classified_from_registry": 34632,
+ "tiers": {
+  "A durable": {
+   "n": 12810,
+   "pct": 37.0
+  },
+  "C listing": {
+   "n": 12576,
+   "pct": 36.3
+  },
+  "B perishable": {
+   "n": 9246,
+   "pct": 26.7
+  }
+ },
+ "cells": {
+  "bytes | immutable": 12810,
+  "entry | unknown": 10325,
+  "bytes | version-removable": 9246,
+  "endpoint | name-recreatable": 2116,
+  "entry | immutable": 117,
+  "entry | version-removable": 18
+ },
+ "tier_by_verdict": {
+  "C listing": {
+   "pass-with-findings": 7285,
+   "unsupported": 4866,
+   "fail": 417,
+   "error": 8
+  },
+  "B perishable": {
+   "pass": 8319,
+   "unsupported": 200,
+   "pass-with-findings": 727
+  },
+  "A durable": {
+   "pass": 11141,
+   "unsupported": 629,
+   "pass-with-findings": 1040
+  }
+ }
+}

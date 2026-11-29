@@ -41,7 +41,7 @@ CODE_DIRS = ["canari"]
 # that have nothing to do with the paper's claims.
 SCRIPT_ALLOW = ["scripts/paper_stats.py", "scripts/measure_verifier_cost.py",
                 "scripts/check_checkpoint.py", "scripts/publish_log.py",
-                "scripts/make_figures.py"]
+                "scripts/make_figures.py", "scripts/classify_claims.py"]
 TEST_FILES = ["tests/test_store_head.py", "tests/test_witness.py",
               "tests/test_dataset_manifest.py"]
 # packaging metadata, so "pip install -e ." in code/ actually works

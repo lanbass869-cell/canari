@@ -410,15 +410,39 @@ does not match its signed head, rather than walking pointers. The pointer is kep
 because it makes a flip legible to a human reader, and because it is the field a
 future linearisation could use; it is explicitly advisory.
 
-\subsection{What the measurement implies for a format}
+\subsection{A taxonomy of what the same word claims}
 
-Taken together, B1--B3 say that a verdict needs three fields that no current
-receipt format carries: a scope, an immutability tier, and the provenance of the
-denominator it was computed against. That is the design input for
-Section~\ref{sec:design}. It also explains why we do not claim that a ledger
-makes verdicts \emph{correct}: a confidently wrong scanner produces a signed
-wrong conclusion. The ledger makes conclusions \emph{checkable}, which is a
-different and smaller promise.
+The three axes compose into a taxonomy, and the corpus is not evenly distributed
+across it. A \texttt{pass} on bytes in a registry that keeps filenames (PyPI) is a
+claim that stays true; the same word on a coordinate that can be unpublished and
+recreated (npm) expires; on a listing it was never about bytes at all.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Tier & scope $\times$ immutability & records & share \\
+\midrule
+A durable & bytes $\times$ immutable & 12{,}810 & 37.0\% \\
+B perishable & bytes $\times$ version-removable & 9{,}246 & 26.7\% \\
+C listing & entry or endpoint $\times$ any & 12{,}576 & 36.3\% \\
+\bottomrule
+\end{tabular}
+\caption{Claim tiers over the 34{,}632-record corpus. Records written before
+2026-11-29 do not carry the two fields, so their tier is derived from the
+registry with the same rules the writer now applies.}
+\label{tab:tiers}
+\end{table}
+
+Read against the verdict distribution, Table~\ref{tab:tiers} says that 36.3\% of
+the corpus cannot make a durable claim at all and another 26.7\% can only make
+one that expires. A consumer that treats \texttt{pass} as a single thing is
+therefore wrong about most of it --- which is the argument for a \texttt{scope}
+and an \texttt{immutability} field, and the reason both now exist
+(Sections~\ref{sec:measure}).
+
 \section{Design}
 \label{sec:design}
 
@@ -572,37 +596,6 @@ Ordering matters and is testable. The set check runs before lookup, so a
 tampered store never reaches the record layer; the signature check runs before
 verdict interpretation, so a forged record never reaches policy; freshness runs
 after, because an expired record is a decision input rather than an error.
-
-\subsection{Alternatives considered}
-
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{1.9cm}p{3.1cm}p{1.5cm}@{}}
-\toprule
-Option & Why not the primary design & Kept? \\
-\midrule
-JWT per verdict & no set integrity, ad hoc key rotation, no evidence binding & no \\
-HMAC with shared secret & any verifier can forge & no \\
-Sigstore only & identity and log, but no verdict schema; every verdict needs an OIDC identity & optional transport \\
-TUF repository of verdicts & set integrity, but 4.3\,MB metadata for $3.5\cdot10^4$ records and a client refresh per decision & borrowed the signed-metadata idea \\
-\bottomrule
-\end{tabular}
-\caption{Alternatives. Each was rejected for a specific cost, not for taste; the
-signed-metadata idea from TUF survives as the set head.}
-\label{tab:alts}
-\end{table}
-
-Table~\ref{tab:alts} records the four designs we tried on paper before building.
-The shared-secret option is worth naming because it is common: an HMAC over a
-JSON verdict is cheap and fails the requirement that a consumer be able to
-verify without the ability to forge. Sigstore is the opposite failure: it
-answers identity and public auditability well and says nothing about what the
-conclusion means, so using it alone would have left B1 and B2 untouched. TUF
-answers B2 and pays for it with metadata proportional to the artifact count and a
-refresh step in the decision path; we kept its signature-over-metadata idea and
-dropped the refresh by putting the head next to the records.
 
 \section{Implementation}
 
