@@ -83,6 +83,11 @@ UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 722
 
 修法：`open(..., "r", encoding="utf-8")`。
 
+A/B（同一台机、同一条命令、不设 `PYTHONUTF8` / 不加 `-X utf8`）：
+- 原版 → `UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 722`（import 阶段就死）
+- 只加 `encoding="utf-8"` → `mcp-server-llmling@0.2.0` 正常返回 JSON
+- 还原原版再跑一次 → 同一异常复现
+
 **Bug B：临时目录清理在 Windows 上抛 WinError 32，把扫描结果吞掉。**
 ```
 ERROR: Error occurred while scanning target X: '[WinError 32] ...'
@@ -96,6 +101,28 @@ A/B（同一台机、同一包、同一命令）：
 - 同时恢复原版再跑一次，WinError 32 复现 —— 不是偶发
 
 修法：`ignore_cleanup_errors=True`（代价：极端情况下 %TEMP% 里留目录，比丢结果好）。我们在本地已打这两个补丁，baseline 才稳定。
+
+两处 diff（对照 2.10.0 安装包，各一行）：
+
+```diff
+--- a/guarddog/analyzer/sourcecode/__init__.py
++++ b/guarddog/analyzer/sourcecode/__init__.py
+@@ -76,5 +76,5 @@
+ for file_name in semgrep_rule_file_names:
+-    with open(os.path.join(current_dir, file_name), "r") as fd:
++    with open(os.path.join(current_dir, file_name), "r", encoding="utf-8") as fd:
+         data = yaml.load(fd, Loader=SafeLoader)
+```
+
+```diff
+--- a/guarddog/scanners/scanner.py
++++ b/guarddog/scanners/scanner.py
+@@ -217,5 +217,5 @@
+-        with tempfile.TemporaryDirectory() as tmpdirname:
++        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdirname:
+             # Directory to download compressed and uncompressed package
+             return self._scan_remote(
+```
 
 拟提 issue 标题：
 1. `guarddog fails to import on Windows with a non-UTF-8 locale (rules YAML opened without encoding)`
