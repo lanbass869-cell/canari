@@ -1,137 +1,97 @@
 {
- "as_of": "2026-11-23",
- "pages": 713,
+ "as_of": "2026-11-30",
+ "pages": 786,
  "summary": {
-  "checked": 24469,
-  "ok": 24395,
-  "package_gone": 21,
+  "checked": 26343,
+  "ok": 26281,
+  "package_gone": 9,
   "version_absent": 53,
   "reserved_tag": 0,
   "unknown": 0,
-  "missing": 74,
-  "missing_rate": 0.0030242347460051494,
-  "affected_servers": 73,
+  "missing": 62,
+  "missing_rate": 0.002353566412329651,
+  "affected_servers": 61,
   "by_registry": {
-   "npm": 33,
+   "npm": 21,
    "pypi": 41
   }
  },
  "excluded_reserved_tag": 0,
  "ranking": [
   {
-   "namespace": "io.github.cyanheads",
-   "entries": 5,
-   "refs": 5,
-   "share": 0.0684931506849315
-  },
-  {
-   "namespace": "io.arxo",
-   "entries": 4,
-   "refs": 4,
-   "share": 0.0547945205479452
-  },
-  {
    "namespace": "io.github.huoshuiai42",
    "entries": 3,
    "refs": 3,
-   "share": 0.0410958904109589
+   "share": 0.04918032786885246
   },
   {
    "namespace": "io.github.ipezygj",
    "entries": 3,
    "refs": 3,
-   "share": 0.0410958904109589
+   "share": 0.04918032786885246
   },
   {
    "namespace": "io.github.wmarceau",
    "entries": 3,
    "refs": 3,
-   "share": 0.0410958904109589
+   "share": 0.04918032786885246
   },
   {
    "namespace": "com.microsoft",
    "entries": 2,
    "refs": 2,
-   "share": 0.0273972602739726
+   "share": 0.03278688524590164
   },
   {
    "namespace": "ai.positif",
    "entries": 1,
    "refs": 2,
-   "share": 0.0136986301369863
-  },
-  {
-   "namespace": "dev.whiteintel",
-   "entries": 1,
-   "refs": 1,
-   "share": 0.0136986301369863
+   "share": 0.01639344262295082
   },
   {
    "namespace": "io.github.Abhigyan-Shekhar",
    "entries": 1,
    "refs": 1,
-   "share": 0.0136986301369863
+   "share": 0.01639344262295082
   },
   {
    "namespace": "io.github.Combjellyshen",
    "entries": 1,
    "refs": 1,
-   "share": 0.0136986301369863
+   "share": 0.01639344262295082
+  },
+  {
+   "namespace": "io.github.Contextual-Laboratories",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.01639344262295082
+  },
+  {
+   "namespace": "io.github.DLJRealty",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.01639344262295082
+  },
+  {
+   "namespace": "io.github.GoDavai01",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.01639344262295082
   }
  ],
  "ranking_denominators": {
-  "io.github.cyanheads": 165,
-  "io.arxo": 6,
   "io.github.huoshuiai42": 5,
   "io.github.ipezygj": 3,
   "io.github.wmarceau": 12,
   "com.microsoft": 20,
   "ai.positif": 1,
-  "dev.whiteintel": 1,
   "io.github.Abhigyan-Shekhar": 1,
-  "io.github.Combjellyshen": 1
+  "io.github.Combjellyshen": 1,
+  "io.github.Contextual-Laboratories": 1,
+  "io.github.DLJRealty": 1,
+  "io.github.GoDavai01": 1
  },
  "rows": [
-  {
-   "registry": "npm",
-   "identifier": "@arxo/mcp-charter",
-   "version": "0.1.8",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.arxo/charter"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "@arxo/mcp-code-civil",
-   "version": "0.1.10",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.arxo/code-civil"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "@arxo/mcp-de-bgb",
-   "version": "0.1.9",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.arxo/de-bgb"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "@arxo/mcp-picc",
-   "version": "0.3.11",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.arxo/picc"
-   ]
-  },
   {
    "registry": "npm",
    "identifier": "@asterpay/mcp-server",
@@ -140,56 +100,6 @@
    "http": 200,
    "servers": [
     "io.github.timolein74/asterpay"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "@cyanheads/bls-mcp-server",
-   "version": "0.1.9",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.cyanheads/bls-mcp-server"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "@cyanheads/eia-mcp-server",
-   "version": "0.1.7",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.cyanheads/eia-mcp-server"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "@cyanheads/fred-mcp-server",
-   "version": "0.1.6",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.cyanheads/fred-mcp-server"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "@cyanheads/gbif-mcp-server",
-   "version": "0.1.7",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.cyanheads/gbif-mcp-server"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "@cyanheads/nominatim-mcp-server",
-   "version": "0.1.8",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.cyanheads/nominatim-mcp-server"
    ]
   },
   {
@@ -254,26 +164,6 @@
   },
   {
    "registry": "npm",
-   "identifier": "@scratchpadsh/mcp",
-   "version": "1.0.0",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.scratchpad-sh/scratchpad"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "@whiteintel/mcp-server",
-   "version": "0.7.10",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "dev.whiteintel/whiteintel"
-   ]
-  },
-  {
-   "registry": "npm",
    "identifier": "@zebpay_rajesh/zebpay-mcp-server",
    "version": "1.0.1",
    "status": "version-absent",
@@ -310,16 +200,6 @@
    "http": 200,
    "servers": [
     "io.github.GoDavai01/godavaii-mcp-server"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "google-researcher-mcp",
-   "version": "6.3.3",
-   "status": "package-gone",
-   "http": 200,
-   "servers": [
-    "io.github.zoharbabin/google-researcher"
    ]
   },
   {
