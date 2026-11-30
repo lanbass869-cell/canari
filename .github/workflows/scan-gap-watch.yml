@@ -1,0 +1,27 @@
+name: Scan gap watch
+
+# The daily scan is the one asset that cannot be backfilled. A missed run used to
+# be invisible: the corpus just had one fewer date and nothing looked at it.
+# This job runs after the scan window and fails when the newest record is older
+# than 30 hours, so a silent gap turns into a red build (and a notice to the
+# owner) instead of a thinner dataset.
+
+on:
+  schedule:
+    - cron: "17 18 * * *"   # daily, after the 04:37 UTC scan window
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fail if the corpus went stale
+        run: python scripts/scan_gap.py --json --max-age-hours 30
