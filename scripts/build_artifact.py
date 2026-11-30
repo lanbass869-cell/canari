@@ -42,7 +42,8 @@ CODE_DIRS = ["canari"]
 SCRIPT_ALLOW = ["scripts/paper_stats.py", "scripts/measure_verifier_cost.py",
                 "scripts/check_checkpoint.py", "scripts/publish_log.py",
                 "scripts/make_figures.py", "scripts/classify_claims.py",
-                "scripts/verdict_churn.py", "scripts/replay_attribution.py"]
+                "scripts/verdict_churn.py", "scripts/replay_attribution.py",
+                "scripts/export_rule_fixture.py", "scripts/verify_rule_fixture.py"]
 TEST_FILES = ["tests/test_store_head.py", "tests/test_witness.py",
               "tests/test_dataset_manifest.py"]
 # packaging metadata, so "pip install -e ." in code/ actually works
