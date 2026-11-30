@@ -862,7 +862,7 @@ malicious under static heuristics. We ran it once per record over 130 PyPI and
 npm component-versions: 50 drawn from each of \texttt{pass} and
 \texttt{pass-with-findings}, and every \texttt{unsupported} (28) and
 \texttt{fail} (2) record that carries a version. Six runs failed with a Windows
-sharing violation (WinError~32) while GuardDog unpacked the distribution; these
+sharing violation (WinError~32) when it cleaned up its temporary directory; these
 are reported as unscored, not as agreement. Table~\ref{tab:guarddog} gives the
 124 that ran.
 
