@@ -155,6 +155,13 @@ A/B（同一台机、同一包、同一命令）：
 | registry #1783 | https://github.com/modelcontextprotocol/registry/issues/1783 | 评论：2,116 条 MCP 记录 0% 绑定字节 + 必填 digest 的不可表达性 |
 | in-toto #67 | https://github.com/in-toto/attestation/issues/67 | 评论：撤销做成集合成员 + 四种回滚的修复前后 |
 
+### 7.1 当天回报（2026-11-30）
+
+- **#1783 的提案正文已采纳我们的测量**：NagaYu 把「2,116 条记录、468 个 server、0% 有真实 digest」写进 `Proposal` 的 *measured* 一节，并注明 *reported by @lanbass869-cell*；同时把「digest 必填会让『没拿到字节』不可表达」写成了设计约束（结论是保持 optional 而不是妥协）。
+- **GuardDog 两个 issue 被以「不支持 Windows」关闭**，但 #938 明确写 *Feel free to submit a PR fixing this issue*。
+- 据此**已提交 PR**：https://github.com/DataDog/guarddog/pull/940 （fork = lanbass869-cell/guarddog，分支 `windows-portability-fixes`，base `DataDog:v3`，2 文件 +2 −2）。并在 #938/#939 各留一条指向 PR 的评论。
+- #1404、#67 暂无回应。
+
 发送方式：Edge 真实登录态（issue 用 `?title=&body=` 预填后点 Create；评论用真实键盘输入后点 Comment，因为 React 受控 textarea 直接赋值不会更新状态）。每条发布后都用 GitHub API 复核过（issue 存在、评论数 +1、最后一条作者是本人）。
 
 ## 7. 边界
