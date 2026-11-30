@@ -149,6 +149,11 @@ _OWN_HASH_FIELDS = {
     "canonicalization",
     # Public metadata fields - not credentials
     "homepage",
+    # The rule identity a record names (2026-11-30). These are sha256 digests by
+    # definition; without the exemption the long-hex-run rule rejects every
+    # attestation that carries them, which is the same false positive the
+    # 'digest' and 'v1_identity' entries above were added for.
+    "policy_digest", "build_digest",
     # Supersession chain and revocation references (contain our own digests)
     "supersedes", "ref",
     # Our own content digests. `comparison_corpus.digest` (2026-11-16) is a

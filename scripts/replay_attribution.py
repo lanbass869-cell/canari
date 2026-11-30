@@ -35,6 +35,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from canari.baseline import _record_verdict as v1_verdict  # noqa: E402
+from canari.policy import attribution, checker_block  # noqa: E402
 from canari.signing import read_signed_payload  # noqa: E402
 
 RULE_CHANGE = "2026-11-18"   # 8c52b038
@@ -67,6 +68,9 @@ def main(argv=None):
     # Seed all four outcomes so a zero ("neither") shows up as a zero rather
     # than as a missing key that a reader has to infer.
     counts = collections.Counter({"both": 0, "v0 only": 0, "v1 only": 0, "neither": 0})
+    # What a verifier can say about each record *as published*, without our git
+    # history: nothing, unless the record names its ruler.
+    status = collections.Counter()
     by_era = collections.defaultdict(collections.Counter)
     examples = []
     for fp in glob.glob(os.path.join(a.store, "attestations", "*.bundle.json")):
@@ -87,6 +91,7 @@ def main(argv=None):
         recorded = p.get("verdict")
         v0 = v0_verdict(checks, sha)
         v1 = v1_verdict(checks, sha)
+        status[attribution(p)] += 1
         m0, m1 = (recorded == v0), (recorded == v1)
         key = {(True, True): "both", (True, False): "v0 only",
                (False, True): "v1 only", (False, False): "neither"}[(m0, m1)]
@@ -113,6 +118,7 @@ def main(argv=None):
         "disagreements_with_current_rule": disagree,
         "replay_attribution_rate_pct": (
             round(100.0 * counts["v0 only"] / disagree, 1) if disagree else 0.0),
+        "attribution_as_published": dict(status),
         "by_era": {k: dict(v) for k, v in by_era.items()},
         "unattributed_examples": examples,
     }

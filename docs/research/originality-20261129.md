@@ -82,12 +82,16 @@
 ### E1 归因重放 —— 已完成（2026-11-30）
 1,819/1,819 由旧规则复现，0 条不可解释，两个时代被规则版本完全分开。这一步把"我猜是规则变更"变成了"我证明了是规则变更"。
 
-### E2 policy_digest（2–3 天，把批评变成方案）
-- 定义 `POLICY` 常量：启用的 check id 集合 + 状态词表（pass/fail/skip/not_applicable）+ 聚合规则 + 阈值。
-- 记录新增 `checker.policy_digest = sha256(canonical_json(POLICY))`（32 字节），**只对新记录生效**，旧记录不回写。
-- 验证器新增一步：用记录里的 digest 找到对应规则表（随 artifact 发布），重算裁决，不一致就报 `POLICY_MISMATCH` 而不是静默接受。
-- 验收：故意用旧规则表验新记录 → 必报 mismatch；用同一张表 → 1,819 条全部对上。
-- 成本：签发时一次哈希，验证时一次比较；不影响 0.2 ms 的单条验证成本。
+### E2 policy_digest —— 已完成（2026-11-30）
+实现是 `canari/policy.py`，两个字段：
+- `checker.policy_digest`：**折叠规则**的摘要（`VERDICT_POLICY`：precedence、unresolved_statuses、findings_prefix、statuses、missing_artifact）；
+- `checker.build_digest`：**发出检查行的源码**的摘要（8 个模块，按名排序、行尾归一化后哈希），用来覆盖折叠规则没变但发射器变了的情况——11-23 的 skip→not_applicable 正是这一类。
+
+折叠逻辑只保留一份实现（`policy.recompute_verdict`），`baseline._record_verdict` 只是它的包装，所以"记录声称的规则"和"实际用的规则"不可能各说各话。验证器原语是 `policy.attribution(record)`，返回 `unattributable / different_fold / different_build / reproduced / mismatch` 之一。
+
+现状（`docs/metrics/replay-attribution.json`）：**22,056 条字节绑定记录中 22,056 条 = 100% 在发布态是 unattributable**（没有一条写了尺子）；而给上规则表之后 22,056/22,056 可解释。两个数字的差，就是这两个字段的价值。
+
+成本：签发时各一次哈希（进程内缓存，整个扫描只算一次），验证时两次字符串比较。
 
 ### E3 90 天生存曲线（免费，等时间）
 固定面板（当前 4,247 个 ≥2 条记录的坐标），算 P(裁决在 t 天内保持不变)，按 registry × 层级（durable/perishable/listing）分层。今天是 20 天，2027-02-23 是 90 天——正好在 ASE 截稿前两周。

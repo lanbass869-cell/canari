@@ -172,6 +172,16 @@
      "items": {
       "type": "string"
      }
+    },
+    "policy_digest": {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$",
+     "description": "决定裁决的折叠规则的摘要（canari/policy.py VERDICT_POLICY）。缺这个字段的记录无法归因：记录没写是哪把尺子量的。"
+    },
+    "build_digest": {
+     "type": "string",
+     "pattern": "^sha256:[0-9a-f]{64}$",
+     "description": "产生检查行的源码摘要。折叠规则相同但发射器变了，也会换这个值——2026-11-23 的 skip→not_applicable 就属于这一类。"
     }
    }
   },

@@ -27,6 +27,7 @@ import sys
 import urllib.parse
 import urllib.request
 
+from canari.policy import VERDICT_POLICY, checker_block, recompute_verdict
 from canari.schema import _PREDICATE_TYPE
 from canari.signing import (generate_keypair, sign_attestation, export_public_key,
                             load_or_generate_keypair, create_key_registry_entry,
@@ -235,7 +236,9 @@ def _cadence_rows(cd, clean_ref):
              "tool": "canari-cadence/0.1", "evidence_ref": clean_ref}]
 
 
-_UNRESOLVED_CHECK_VERDICTS = ("unsupported", "error", "skip")
+# Derived, not duplicated: policy.VERDICT_POLICY is the one place the fold is
+# described, and the digest of new records names it.
+_UNRESOLVED_CHECK_VERDICTS = tuple(VERDICT_POLICY["unresolved_statuses"])
 
 
 
@@ -284,18 +287,9 @@ def _record_verdict(checks, sha):
     Changing this reclassifies new records; it does not rewrite the signed ones
     already in the store, which stay as they were recorded.
     """
-    if not sha:
-        return "fail"
-    verdicts = [c.get("verdict") for c in checks]
-    if "fail" in verdicts:
-        return "fail"
-    if "error" in verdicts:
-        return "error"
-    if any(v in _UNRESOLVED_CHECK_VERDICTS for v in verdicts):
-        return "unsupported"
-    if any((c.get("evidence_ref") or "").startswith("finding:") for c in checks):
-        return "pass-with-findings"
-    return "pass"
+    # One implementation, in canari/policy.py, so that the digest a record
+    # carries and the code that made it cannot drift apart.
+    return recompute_verdict(checks, sha)
 
 
 
@@ -456,7 +450,7 @@ def build_attestation(name: str, meta: dict, search_meta: dict, scenario_sha256:
         "verdict": verdict,
         "scope": _scope_for("npm", sha256_hex),
         "immutability": _immutability_for("npm"),
-        "checker": {"kind": "automation", "id": "canari-m0", "tools": ["canari-meta/0.1"]},
+        "checker": checker_block("automation", "canari-m0", ["canari-meta/0.1"]),
         "evidence_refs": ["npm-packument:" + name],
         "evidence_completeness": {"dropped_logs": 0, "missing_observers": [], "truncated_fields": []},
         "expires_at": _expiry(),
@@ -840,7 +834,7 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
                 "scenario_sha256": scenario_sha256, "checks": checks, "verdict": verdict,
                 "scope": _scope_for(registry, sha),
                 "immutability": _immutability_for(registry),
-                "checker": {"kind": "automation", "id": "canari-m1", "tools": tools},
+                "checker": checker_block("automation", "canari-m1", tools),
                 "evidence_refs": ev_refs,
                 "evidence_completeness": {"dropped_logs": 0, "missing_observers": [], "truncated_fields": []},
                 "expires_at": _expiry(), "generated_at": _now(),
