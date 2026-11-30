@@ -154,6 +154,23 @@ def main(argv=None):
         detail_fx = (rf.stderr or "")[-90:].replace("\n", " ")
     rec("C3c fixture reproduces table", ok_fx, detail_fx)
 
+    # C3d the GuardDog table is the sample it claims to be
+    gd_bad = []
+    try:
+        gd = json.load(io.open(os.path.join(ROOT, "docs", "metrics",
+                                            "guarddog-compare-200.json"), encoding="utf-8"))
+        for verdict, cell in sorted(gd["summary"]["by_our_verdict"].items()):
+            frag = "& %d & %d & %.1f" % (cell["n"], cell["flagged"], cell["pct"])
+            if frag not in src:
+                gd_bad.append("%s: expected '%s'" % (verdict, frag.strip()))
+        if "124 that ran" not in src:
+            gd_bad.append("scored total 124 missing")
+    except Exception as _e:                                    # noqa: BLE001
+        gd_bad.append("metrics unreadable: %s" % str(_e)[:80])
+    rec("C3d GuardDog table matches sample", not gd_bad,
+        "; ".join(gd_bad) if gd_bad else "49/4, 50/7, 23/5, 2/1 present")
+
+
 
     # C4 figure regenerates
     tmp = tempfile.mkdtemp(prefix="prefig_")
