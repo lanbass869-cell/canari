@@ -35,8 +35,8 @@ rule that produced it. Over
 for structural reasons rather than coverage gaps; one coverage claim moves by
 12.5 percentage points depending on which machine asked; and a 637-name scan
 reports 100\% coverage of a population in which nine names no longer exist.
-A verdict does not reproduce itself either: 872 of 5{,}112 rescanned
-component-versions were not always scored the same, none of those changes is
+A verdict does not reproduce itself either: of 4{,}247 component-versions
+scanned twice, 872 were not always scored the same, none of those changes is
 attributable from the record, and replaying the two rule versions attributes
 all 1{,}819 disagreeing records once the rule table is known. We
 then describe a ledger that makes each binding explicit and checkable offline: a
@@ -107,8 +107,8 @@ on the same day, each internally consistent under every page size we tried. With
 depending on where it was counted. Separately, a scan of 637 names reports 100\%
 coverage of a set in which nine names now return 404.
 
-\emph{A verdict does not reproduce itself.} Of 5{,}112 component-versions
-scanned at least twice, 872 (17.1\%) were not always scored the same. All 872
+\emph{A verdict does not reproduce itself.} Of 4{,}247 component-versions
+scanned more than once, 872 (20.5\%) were not always scored the same. All 872
 carry a byte-identical \texttt{checker} label across the change, and no record
 says which rules produced it, so a consumer cannot tell a component that
 changed from a ruler that changed.
@@ -123,7 +123,7 @@ record layer was right; the system was wrong.
 
 \begin{itemize}[leftmargin=1.2em]
 \item A measurement of B1--B4 across four registries (34{,}632 records, 4{,}605
-components, 5{,}112 rescanned component-versions), including the first count we
+components, 5{,}112 component-versions), including the first count we
 know of for a verdict's self-agreement and for the attribution of its changes;
 corpus, scripts and per-file digest manifest released (Section~\ref{sec:measure}).
 \item A record and ledger design that makes each binding explicit: scope and
@@ -432,8 +432,8 @@ future linearisation could use; it is explicitly advisory.
 
 \subsection{B4: is the verdict attributable?}
 
-The bindings above assume the verdict is stable. It is not. Of 5{,}112
-component-versions scanned at least twice, 872 (17.1\%) were not always scored
+The bindings above assume the verdict is stable. It is not. Of 4{,}247
+component-versions scanned more than once, 872 (20.5\%) were not always scored
 the same: 625 returned to their first verdict, 247 ended elsewhere. Every one
 carries a byte-identical \texttt{checker} tuple across the change, and no record
 carries a digest of the rules, so a reader holding the records cannot separate a
@@ -1123,7 +1123,7 @@ about, and by whom it was reached. We measured the four bindings a package-scan
 conclusion needs --- bytes, set, time, rule --- across four ecosystems, found
 that two fail structurally in half the sample, that the denominator moves by
 double digits depending on who asks, and that a verdict repeats itself for only
-five of six rescanned component-versions. We then built a record and ledger that
+four of five component-versions scanned twice. We then built a record and ledger that
 make each binding explicit and checkable offline, including the digest that
 turns a verdict change from a mystery into an attribution. The evaluation
 includes the attack that broke our own gate --- four rollbacks the record layer

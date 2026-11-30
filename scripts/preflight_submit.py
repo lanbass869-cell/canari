@@ -121,6 +121,7 @@ def main(argv=None):
                                    encoding="utf-8"))
         wanted = [
             ("component-versions", churn["component_versions"]),
+            ("component-versions rescanned", churn["component_versions_rescanned"]),
             ("churned", churn["churned"]),
             ("transient", churn["transient_back_to_first"]),
             ("persistent", churn["persistent_change"]),
@@ -131,6 +132,8 @@ def main(argv=None):
         for label, value in wanted:
             if _fmt(value) not in src:
                 b4_bad.append("%s=%s" % (label, value))
+        if "20.5" not in src:
+            b4_bad.append("churn rate 20.5%% missing")
         if replay["match"]["neither"] != 0:
             b4_bad.append("replay has %d unattributed" % replay["match"]["neither"])
     except Exception as _e:                                    # noqa: BLE001

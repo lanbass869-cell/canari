@@ -117,10 +117,13 @@ def summarise(by_coord, rule_change):
                              "distinct_digests": sorted(x[:16] for x in real)})
 
     n = len(by_coord)
+    rescanned = sum(1 for v in by_coord.values() if len(v) > 1)
     return {
         "component_versions": n,
+        "component_versions_rescanned": rescanned,
         "churned": len(churned),
-        "churned_pct": round(100.0 * len(churned) / n, 1) if n else 0.0,
+        "churned_pct_of_rescanned": (
+            round(100.0 * len(churned) / rescanned, 1) if rescanned else 0.0),
         "transient_back_to_first": transient,
         "persistent_change": persistent,
         "checker_identity_unchanged": same_ident,
