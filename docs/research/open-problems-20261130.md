@@ -60,7 +60,7 @@
 >
 > Concrete ask, no key distribution involved: allow `rule_set_ref` to be either an opaque string or `sha256:<hex>`, and say in the description that a digest is the form two receipts can be compared by. Scanners that cannot produce one keep working; scanners that can, become diffable.
 >
-> Happy to contribute the 1,819-record fixture and a ~200-line offline verifier that recomputes the verdict from the stored checks and reports "different rule" instead of guessing.
+> The fixture is already public if you want to check the claim yourself: 22,056 minimal records in a 380 KB gzipped JSONL plus a ~70-line offline verifier (no corpus, no store, no network). It prints 19,408 / 829 / 1,819 / 0 and exits non-zero if the numbers stop matching.
 
 ### 3.2 给 #1783（内容完整性）
 

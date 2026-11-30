@@ -139,7 +139,20 @@ def main(argv=None):
     except Exception as _e:                                    # noqa: BLE001
         b4_bad.append("metrics unreadable: %s" % str(_e)[:80])
     rec("C3b B4 numbers in paper", not b4_bad,
+
+
         ", ".join(b4_bad) if b4_bad else "872/5,112/625/247/19,408/829 present")
+
+    # C3c the portable fixture still reproduces the published table
+    rf = run([sys.executable, os.path.join(ROOT, "scripts", "verify_rule_fixture.py")], ROOT)
+    try:
+        fx = json.loads(rf.stdout)
+        ok_fx = bool(fx.get("matches_published_table"))
+        detail_fx = " / ".join("%s %s" % (k, v) for k, v in fx.get("counts", {}).items())
+    except Exception:                                          # noqa: BLE001
+        ok_fx = False
+        detail_fx = (rf.stderr or "")[-90:].replace("\n", " ")
+    rec("C3c fixture reproduces table", ok_fx, detail_fx)
 
 
     # C4 figure regenerates

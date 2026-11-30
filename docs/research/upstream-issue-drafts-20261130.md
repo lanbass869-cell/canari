@@ -117,9 +117,12 @@ opaque string or sha256:<hex>, and say in the description that a digest is the
 form two receipts can be compared by. Scanners that cannot produce one keep
 working; scanners that can, become diffable.
 
-Happy to contribute the 1,819-record fixture and a ~200-line offline verifier
-that recomputes the verdict from the stored checks and reports "different rule"
-instead of guessing.
+The fixture is already public if you want to check the claim yourself: 22,056
+minimal records (registry, name, version, artifact digest, verdict, and the
+per-check id/verdict/evidence_ref) in a 380 KB gzipped JSONL, plus a ~70-line
+offline verifier. No corpus, no store, no network: the verifier applies both
+folds and prints 19,408 / 829 / 1,819 / 0, and exits non-zero if the numbers
+ever stop matching.
 ```
 
 ---
