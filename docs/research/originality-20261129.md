@@ -93,6 +93,8 @@
 
 成本：签发时各一次哈希（进程内缓存，整个扫描只算一次），验证时两次字符串比较。
 
+**artifact 里真跑过（2026-11-30）**：干净解压 canari-artifact.zip、`python unpack.py` 之后，在 `code/` 下执行 `python scripts/verdict_churn.py --store ../data/dataset` 得到 872 / 5,112，`python scripts/replay_attribution.py --store ../data/dataset` 得到 19,408 / 829 / 1,819 / 0。论文里写的两条命令不是摆设。
+
 ### E3 90 天生存曲线（免费，等时间）
 固定面板（当前 4,247 个 ≥2 条记录的坐标），算 P(裁决在 t 天内保持不变)，按 registry × 层级（durable/perishable/listing）分层。今天是 20 天，2027-02-23 是 90 天——正好在 ASE 截稿前两周。
 

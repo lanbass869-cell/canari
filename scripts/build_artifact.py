@@ -260,6 +260,12 @@ Expected first line: `{records} records, {components} components`.
     python scripts/measure_verifier_cost.py --store ../data/dataset
         per-record verification time and the TUF comparison
 
+    python scripts/verdict_churn.py --store ../data/dataset
+        872 of 5,112 component-versions were not always scored the same
+
+    python scripts/replay_attribution.py --store ../data/dataset
+        1,819 records reproduce only under the earlier fold, none under neither
+
     python -m canari.gate_cli --store ../data/dataset \
            --registry pypi --name mcp-server-fetch
         one gate decision; prints store_head=verified when the set matches
