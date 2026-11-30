@@ -145,6 +145,18 @@ A/B（同一台机、同一包、同一命令）：
 
 三组查询（attestation+staleness、verdict+reproducibility、supply chain+attestation+expiry）没有任何一篇测「裁决的自我一致率/变更归因」。最近的是 2608.00997（描述漂移，§7.1 明确排除 finding 有效性）与 2608.00801/2610.08771（agent 运行时 attestation 新鲜度，对象不同）。**这个格子还空着。**
 
+## 7. 已发布（2026-11-30）
+
+| 去处 | 链接 | 形式 |
+|---|---|---|
+| DataDog/guarddog | https://github.com/DataDog/guarddog/issues/938 | 新 issue：非 UTF-8 区域 import 失败 + 一行修法 + A/B |
+| DataDog/guarddog | https://github.com/DataDog/guarddog/issues/939 | 新 issue：临时目录清理吞结果 + 一行修法 + A/B |
+| registry PR #1404 | https://github.com/modelcontextprotocol/registry/pull/1404#issuecomment-new | 评论：`rule_set_ref` 开字符串 → 872/1,819 的测量 + 建议允许 `sha256:<hex>` |
+| registry #1783 | https://github.com/modelcontextprotocol/registry/issues/1783 | 评论：2,116 条 MCP 记录 0% 绑定字节 + 必填 digest 的不可表达性 |
+| in-toto #67 | https://github.com/in-toto/attestation/issues/67 | 评论：撤销做成集合成员 + 四种回滚的修复前后 |
+
+发送方式：Edge 真实登录态（issue 用 `?title=&body=` 预填后点 Create；评论用真实键盘输入后点 Comment，因为 React 受控 textarea 直接赋值不会更新状态）。每条发布后都用 GitHub API 复核过（issue 存在、评论数 +1、最后一条作者是本人）。
+
 ## 7. 边界
 
 - 检索覆盖 GitHub issue/PR 与 arXiv，不含 ACM DL 全文与私有邮件列表。
