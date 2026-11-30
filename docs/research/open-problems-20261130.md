@@ -12,7 +12,11 @@
 
 这正是我们实测过的失败模式：**标签是开字符串，规则变了标签可以不变**。我们有 872 条记录证明这一点——所以这条评论不是意见，是证据，而且指向一个还没人质疑的字段。
 
-其余三条按价值排序：**#1783**（内容完整性，我们 0% 的测量）、**in-toto #67**（撤销，我们的集合头）、**GuardDog Windows**（我们没有 issue 可提，但手里有 6 个复现件）。
+其余三条按价值排序：**#1783**（内容完整性，我们 0% 的测量）、**in-toto #67**（撤销，我们的集合头）、**GuardDog Windows**。
+
+**GuardDog 这条今天升级了：不是一个「跑不起来」的抱怨，是两个一行修复，且都做了 A/B。**
+- 中文 Windows 直接 import 失败（读自家 semgrep 规则 YAML 没指定 `encoding="utf-8"`）；
+- 临时目录清理抛 WinError 32（`.git/objects/pack` 仍被占用），把已经拿到的扫描结果吞掉；改 `ignore_cleanup_errors=True` 后同一命令正常返回，恢复原版即复现。
 
 ## 1. 证据表
 
@@ -68,13 +72,34 @@
 
 > A working shape, if useful: revocation as **set** membership rather than a per-record flag. Records carry `supersedes` (advisory) plus a signed Merkle head over the whole set; the consumer resolves "newest" by timestamp over the set and refuses when the store does not match the head. Before the head, four rollback variants (delete newest, truncate, strip envelope, rename away) all returned ALLOW with every surviving signature valid; after it, all four BLOCK. Superseded records are never deleted — the history is the evidence.
 
-### 3.4 GuardDog（issue 草稿要点）
+### 3.4 GuardDog 2.10.0 在 Windows 上有两个可修的一行 bug（已本地验证）
 
-- Windows 11，GuardDog 2.10.0，`python -m guarddog <registry> scan <name> --version <v>`
-- 现象：`[WinError 32] The process cannot access the file because it is being used by another process`
-- 复现：130 个抽样里 6 个稳定失败，`--jobs 1` 串行同样失败；同一批包在 Linux CI 上通过
-- 猜测根因：解包/删除临时目录时句柄未释放（Windows 不允许删除被占用的文件）
-- patch 方向：显式关闭 + `rmtree(ignore_errors=True)` 加重试，或独立 tempdir + `delete=False`
+**Bug A：非 UTF-8 区域（中文 Windows）直接起不来。**
+```
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xab in position 722
+  guarddog/analyzer/sourcecode/__init__.py:79  yaml.load(fd)
+```
+第 78 行 `open(os.path.join(current_dir, file_name), "r")` 没有 `encoding="utf-8"`，于是用系统区域编码去读它自带的 UTF-8 semgrep 规则。`PYTHONUTF8=1` 或 `python -X utf8` 可绕过——我们自己的 harness 一直设着，所以三周没发现；普通中文 Windows 用户第一次运行就会撞上。
+
+修法：`open(..., "r", encoding="utf-8")`。
+
+**Bug B：临时目录清理在 Windows 上抛 WinError 32，把扫描结果吞掉。**
+```
+ERROR: Error occurred while scanning target X: '[WinError 32] ...'
+  'C:\\Users\\...\\Temp\\tmpc_5cmbfv\\sources\\<name>\\.git\\objects\\pack\\pack-....pack'
+```
+`scanners/scanner.py:219` 用 `with tempfile.TemporaryDirectory()`，退出时删除目录；GuardDog 会把上游源码仓 clone 到 `sources/<name>/`，Windows 上 `.git/objects/pack` 仍被占用，`__exit__` 抛错，覆盖掉已经拿到的结果。
+
+A/B（同一台机、同一包、同一命令）：
+- 原版：`mcp-server-llmling@0.2.0` → `[WinError 32] ... .git\\objects\\pack\\pack-...`
+- 把 `TemporaryDirectory()` 改成 `TemporaryDirectory(ignore_cleanup_errors=True)`（3.10+，其 `Requires-Python` 是 `>=3.10,<4`）→ 同一条命令正常返回 JSON
+- 同时恢复原版再跑一次，WinError 32 复现 —— 不是偶发
+
+修法：`ignore_cleanup_errors=True`（代价：极端情况下 %TEMP% 里留目录，比丢结果好）。我们在本地已打这两个补丁，baseline 才稳定。
+
+拟提 issue 标题：
+1. `guarddog fails to import on Windows with a non-UTF-8 locale (rules YAML opened without encoding)`
+2. `TemporaryDirectory cleanup raises WinError 32 on Windows, masking scan results (.git pack still locked)`
 
 ## 4. 不建议做
 
@@ -84,9 +109,9 @@
 
 ## 5. 动作顺序
 
-1. #1404 的 `rule_set_ref` 评论（本仓已有全部数字与 fixture）。
-2. #1783 的 0% 评论。
-3. GuardDog issue。
+1. **GuardDog 两个 issue**——这是唯一「修法已验证」的一条，回报最确定。
+2. #1404 的 `rule_set_ref` 评论（本仓已有全部数字与 fixture）。
+3. #1783 的 0% 评论。
 4. #67 最后。
 
 ## 6. 空白确认（arXiv，近三月）
