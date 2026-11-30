@@ -4,9 +4,11 @@
  "window_until": "2026-11-28T23:59:59Z",
  "match": {
   "both": 19408,
+  "v0 only": 1819,
   "v1 only": 829,
-  "v0 only": 1819
+  "neither": 0
  },
+ "unattributed": 0,
  "v0_only_of_disagreements": 1819,
  "disagreements_with_current_rule": 1819,
  "replay_attribution_rate_pct": 100.0,

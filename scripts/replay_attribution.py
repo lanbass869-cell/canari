@@ -64,7 +64,9 @@ def main(argv=None):
     until = parse_ts(a.until)
     cut = dt.datetime.fromisoformat(RULE_CHANGE).replace(tzinfo=dt.timezone.utc)
 
-    counts = collections.Counter()
+    # Seed all four outcomes so a zero ("neither") shows up as a zero rather
+    # than as a missing key that a reader has to infer.
+    counts = collections.Counter({"both": 0, "v0 only": 0, "v1 only": 0, "neither": 0})
     by_era = collections.defaultdict(collections.Counter)
     examples = []
     for fp in glob.glob(os.path.join(a.store, "attestations", "*.bundle.json")):
@@ -106,6 +108,7 @@ def main(argv=None):
         "rule_change": RULE_CHANGE,
         "window_until": a.until,
         "match": dict(counts),
+        "unattributed": counts["neither"],
         "v0_only_of_disagreements": counts["v0 only"],
         "disagreements_with_current_rule": disagree,
         "replay_attribution_rate_pct": (
