@@ -46,6 +46,11 @@ TEST_FILES = ["tests/test_store_head.py", "tests/test_witness.py",
               "tests/test_dataset_manifest.py"]
 # packaging metadata, so "pip install -e ." in code/ actually works
 PACKAGING = ["pyproject.toml", "LICENSE"]
+# The corpus is pinned to the commit that carries the paper's 34,632-record
+# window. The store grows every day, and a build that shipped today's files with
+# yesterday's signed head would fail its own verification (F3). A commit is the
+# only pin that makes corpus, head and keys agree by construction.
+PAPER_CORPUS_COMMIT = "8c3679a2"
 DATA_FILES = ["dataset/MANIFEST.json", "dataset/store_head.json",
               "dataset/public_key.json", "dataset/public_key_20261108.json",
               "dataset/key_registry.json", "dataset/attestation-v0.1.json",
@@ -116,7 +121,7 @@ def copy_and_redact(src_root, dst_root, rel, dst_rel=None):
         shutil.copy2(src, dst)
 
 
-def pack_corpus(dst_root, sample):
+def pack_corpus(dst_root, sample, until=None, src_root=None):
     """One gzipped tar instead of 34k loose files.
 
     Measured: 34,632 loose bundles zip to ~100 MB because each file is smaller
@@ -125,8 +130,27 @@ def pack_corpus(dst_root, sample):
     archive is therefore a single corpus.tar.gz plus a tiny unpacker.
     """
     import tarfile
-    src = os.path.join(ROOT, "dataset", "attestations")
+    src = os.path.join(src_root or ROOT, "dataset", "attestations")
+    if src_root is not None:
+        # A pinned commit is already a fixed set; no date filter needed.
+        until = None
     names = sorted(f for f in os.listdir(src) if f.endswith(".bundle.json"))
+    if until:
+        # The store grows every day; the paper cites a window. Bundle names embed
+        # the scan time as _YYYYMMDDTHHMMSS_, so the window is a string compare
+        # and does not need 36k JSON parses.
+        keep = []
+        for f in names:
+            m = re.search(r"_(\d{8})T\d{6}_", f)
+            # Files without a timestamp in the name are the per-package
+            # pointers (npm_<name>.bundle.json), not scan output; they belong to
+            # the corpus and are never dropped by the window.
+            if not m or m.group(1) <= until:
+                keep.append(f)
+        if len(keep) != len(names):
+            print("corpus window: keeping %d, dropping %d after %s"
+                  % (len(keep), len(names) - len(keep), until))
+        names = keep
     if sample:
         names = names[:sample]
     out = os.path.join(dst_root, "corpus.tar.gz")
@@ -293,14 +317,39 @@ rather than implied. It is not a promise; it is a check that ran.
 """
 
 
-def build(out_dir, sample):
+def export_dataset(commit):
+    """Export dataset/ from a commit, so the corpus and the signed head agree."""
+    import io
+    import tarfile
+    # The shell that runs this build may carry GIT_CONFIG_COUNT/KEY/VALUE from an
+    # outer tool; a stray GIT_CONFIG_COUNT makes every git call fail.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_CONFIG_")}
+    p = subprocess.run(["git", "-C", ROOT, "archive", "--format=tar", commit, "dataset"],
+                       capture_output=True, env=env)
+    if p.returncode != 0:
+        raise SystemExit("git archive %s failed: %s"
+                         % (commit, p.stderr.decode("utf-8", "replace")[-400:]))
+    tmp = tempfile.mkdtemp(prefix="canari_pin_")
+    with tarfile.open(fileobj=io.BytesIO(p.stdout)) as t:
+        t.extractall(tmp, filter="data")
+    return tmp
+
+
+def build(out_dir, sample, until=None, commit=None):
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
-    files = list(iter_files())
-    for src_rel, dst_rel in files:
-        copy_and_redact(ROOT, out_dir, src_rel, dst_rel)
-    n = pack_corpus(out_dir, sample)
+    pin_dir = export_dataset(commit) if commit else None
+    src_root = pin_dir or ROOT
+    try:
+        files = list(iter_files())
+        for src_rel, dst_rel in files:
+            base = src_root if src_rel.startswith("dataset/") else ROOT
+            copy_and_redact(base, out_dir, src_rel, dst_rel)
+        n = pack_corpus(out_dir, sample, until, pin_dir)
+    finally:
+        if pin_dir:
+            shutil.rmtree(pin_dir, ignore_errors=True)
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     # Verify the artifact the way a reviewer will: unpack it fresh, measure there.
     tmp = tempfile.mkdtemp(prefix="artifact_check_")
@@ -358,6 +407,11 @@ def zip_dir(src, dst):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=OUT_DIR)
+    ap.add_argument("--corpus-commit", default=PAPER_CORPUS_COMMIT,
+                    help="pin dataset/ to this commit (default: the paper window)")
+    ap.add_argument("--until", default="20261128",
+                    help="drop records whose scan date is after this YYYYMMDD "
+                         "(default: the window the paper cites)")
     ap.add_argument("--sample", type=int, default=None,
                     help="ship only the first N records (for a quick check)")
     ap.add_argument("--check-only", action="store_true")
@@ -366,7 +420,7 @@ def main(argv=None):
         bad = scan_leaks(os.path.join(ROOT, "canari")) + scan_leaks(os.path.join(ROOT, "scripts"))
         print(json.dumps({"leaks": bad[:20], "count": len(bad)}))
         return 0 if not bad else 1
-    summary, n_files = build(a.out, a.sample)
+    summary, n_files = build(a.out, a.sample, a.until, a.corpus_commit)
     zip_path = os.path.join(ROOT, "artifact", "canari-artifact.zip")
     size = zip_dir(a.out, zip_path)
     print(json.dumps({"records": summary["records"], "components": summary["components"],
