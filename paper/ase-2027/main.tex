@@ -27,13 +27,18 @@
 An agent that installs a package acts on a conclusion someone else reached: this
 component is clean. That conclusion travels as prose, as a badge, or as an
 unsigned JSON field, and it says nothing about what it is about. We take the
-question literally and measure the three bindings a conclusion needs: to the
-bytes it evaluated, to the set of records it belongs to, and to time. Over
+question literally and measure the four bindings a conclusion needs: to the
+bytes it evaluated, to the set of records it belongs to, to time, and to the
+rule that produced it. Over
 34{,}632 signed records from four registries, byte binding is 99.8\% on npm and
 99.1\% on PyPI but \emph{0\%} on the MCP Registry and on a plugin marketplace,
 for structural reasons rather than coverage gaps; one coverage claim moves by
 12.5 percentage points depending on which machine asked; and a 637-name scan
-reports 100\% coverage of a population in which nine names no longer exist. We
+reports 100\% coverage of a population in which nine names no longer exist.
+A verdict does not reproduce itself either: 872 of 5{,}112 rescanned
+component-versions were not always scored the same, none of those changes is
+attributable from the record, and replaying the two rule versions attributes
+all 1{,}819 disagreeing records once the rule table is known. We
 then describe a ledger that makes each binding explicit and checkable offline: a
 DSSE/in-toto record per verdict, a signed Merkle head over the record set, and a
 checkpoint cosigned by independent witnesses. Verification costs 0.215\,ms and
@@ -60,7 +65,7 @@ conclusion reaches the agent as prose in a README, as a badge, or as a boolean
 in a JSON blob. It does not say who reached it, what it was computed over, or
 whether a newer conclusion exists that says the opposite.
 
-This paper is about that conclusion. We call it a \emph{verdict} and ask three
+This paper is about that conclusion. We call it a \emph{verdict} and ask four
 questions of it, each of which has an answer a consumer can check.
 
 \begin{description}[leftmargin=0.9em,style=nextline]
@@ -74,16 +79,18 @@ record was removed.
 \item[B3 --- time.] Does the conclusion still hold? Packages disappear,
 coordinates are recreated, and a verdict that was accurate when written can be
 false when read.
+\item[B4 --- rule.] Who computed it, and with which rules? A verdict is a
+computation; one that records only its result can be attributed to nothing.
 \end{description}
 
-None of the three is exotic. Each is a design question that existing formats
+None of the four is exotic. Each is a design question that existing formats
 answer implicitly, and implicit answers are where trust leaks. We spent two
-months building a ledger that answers all three explicitly, scanning four
+months building a ledger that answers all four explicitly, scanning four
 ecosystems daily, and then attacking our own implementation. This paper reports
 the measurement that motivated the design, the design itself, and an evaluation
 that includes a vulnerability we shipped and then fixed.
 
-\subsection{Three findings that shape the design}
+\subsection{Four findings that shape the design}
 
 \emph{Half the corpus cannot bind bytes at all.} Of 34{,}632 records, npm and
 PyPI carry a real artifact digest in 99.8\% and 99.1\% of cases, while \emph{no}
@@ -100,6 +107,12 @@ on the same day, each internally consistent under every page size we tried. With
 depending on where it was counted. Separately, a scan of 637 names reports 100\%
 coverage of a set in which nine names now return 404.
 
+\emph{A verdict does not reproduce itself.} Of 5{,}112 component-versions
+scanned at least twice, 872 (17.1\%) were not always scored the same. All 872
+carry a byte-identical \texttt{checker} label across the change, and no record
+says which rules produced it, so a consumer cannot tell a component that
+changed from a ruler that changed.
+
 \emph{Signatures do not protect sets.} Every record our gate read verified, and
 it still answered \textsc{allow} to four rollback attacks: deleting the newest
 record leaves every surviving record correctly signed. This is the finding we
@@ -109,12 +122,14 @@ record layer was right; the system was wrong.
 \subsection{Contributions}
 
 \begin{itemize}[leftmargin=1.2em]
-\item A measurement of B1--B3 across four registries (34{,}632 records, 4{,}605
-components), with corpus, scripts and per-file digest manifest released
-(Section~\ref{sec:measure}).
-\item A record and ledger design that makes each binding explicit, including a
-signed set head that closes rollback and a checkpoint that independent witnesses
-cosign (Section~\ref{sec:design}).
+\item A measurement of B1--B4 across four registries (34{,}632 records, 4{,}605
+components, 5{,}112 rescanned component-versions), including the first count we
+know of for a verdict's self-agreement and for the attribution of its changes;
+corpus, scripts and per-file digest manifest released (Section~\ref{sec:measure}).
+\item A record and ledger design that makes each binding explicit: scope and
+immutability fields, a signed set head that closes rollback, a checkpoint that
+independent witnesses cosign, and a digest of the decision rule so a verdict
+change can be attributed rather than guessed (Section~\ref{sec:design}).
 \item An evaluation with three parts usually asserted rather than measured: cost
 against TUF and Sigstore on one machine, an adversarial evaluation of both layers,
 and witness cosignatures verified against keys pinned before the request
@@ -204,7 +219,7 @@ middle case only, because that is the case the publisher sees.
 
 \subsection{Requirements}
 
-From the three bindings we derive five requirements that the design in
+From the four bindings we derive six requirements that the design in
 Section~\ref{sec:design} is built to satisfy.
 
 \textbf{R1 Offline checkability.} A consumer holding a public key and a record
@@ -225,6 +240,11 @@ consumer must see expiry as a decision input.
 \textbf{R5 Portability.} The format must be readable by existing tooling ---
 in-toto statements, DSSE verifiers, GUAC, cosign --- rather than inventing a
 dialect that only we can parse.
+
+\textbf{R6 Attributability.} A change in verdict must be attributable to a
+change in the subject or a change in the rule, which requires the record to name
+the rule. A verdict is a computation; one that records only its result cannot be
+checked, only believed.
 
 Table~\ref{tab:guarantees} places the four designs against the guarantees that
 matter for these requirements.
@@ -410,38 +430,38 @@ does not match its signed head, rather than walking pointers. The pointer is kep
 because it makes a flip legible to a human reader, and because it is the field a
 future linearisation could use; it is explicitly advisory.
 
+\subsection{B4: is the verdict attributable?}
+
+The bindings above assume the verdict is stable. It is not. Of 5{,}112
+component-versions scanned at least twice, 872 (17.1\%) were not always scored
+the same: 625 returned to their first verdict, 247 ended elsewhere. Every one
+carries a byte-identical \texttt{checker} tuple across the change, and no record
+carries a digest of the rules, so a reader holding the records cannot separate a
+component that changed from a ruler that changed.
+
+The corpus makes the ambiguity constructive rather than hypothetical: 1{,}819
+records signed on 2026-11-13 disagree with today's fold while wearing the same
+label, because the fold changed on 2026-11-18 and the label did not. Replaying
+both folds over the stored checks attributed every one: 19{,}408 reproduce under
+either version, 829 only under today's, 1{,}819 only under the earlier one, none
+under neither. The change is 100\% explainable to us, who hold the rule table. A
+consumer holding the records alone gets 0\%.
+
+Section~\ref{sec:design} records the fold and the emitting build as digests ---
+one hash at signing, two comparisons at verification --- which moves attribution
+from 0\% to 100\% for records written after 2026-11-30.
+
 \subsection{A taxonomy of what the same word claims}
 
-The three axes compose into a taxonomy, and the corpus is not evenly distributed
-across it. A \texttt{pass} on bytes in a registry that keeps filenames (PyPI) is a
-claim that stays true; the same word on a coordinate that can be unpublished and
-recreated (npm) expires; on a listing it was never about bytes at all.
-
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}llrr@{}}
-\toprule
-Tier & scope $\times$ immutability & records & share \\
-\midrule
-A durable & bytes $\times$ immutable & 12{,}810 & 37.0\% \\
-B perishable & bytes $\times$ version-removable & 9{,}246 & 26.7\% \\
-C listing & entry or endpoint $\times$ any & 12{,}576 & 36.3\% \\
-\bottomrule
-\end{tabular}
-\caption{Claim tiers over the 34{,}632-record corpus. Records written before
-2026-11-29 do not carry the two fields, so their tier is derived from the
-registry with the same rules the writer now applies.}
-\label{tab:tiers}
-\end{table}
-
-Read against the verdict distribution, Table~\ref{tab:tiers} says that 36.3\% of
-the corpus cannot make a durable claim at all and another 26.7\% can only make
-one that expires. A consumer that treats \texttt{pass} as a single thing is
-therefore wrong about most of it --- which is the argument for a \texttt{scope}
-and an \texttt{immutability} field, and the reason both now exist
-(Sections~\ref{sec:measure}).
+The axes compose, and the corpus is not evenly distributed across the product. A
+\texttt{pass} on bytes in a registry that keeps filenames (PyPI) is a claim that
+stays true (12{,}810 records, 37.0\%); the same word on a coordinate that can be
+unpublished and recreated (npm) expires (9{,}246, 26.7\%); on a listing it was
+never about bytes at all (12{,}576, 36.3\%). Records written before 2026-11-29 do
+not carry the two fields, so those tiers are derived from the registry with the
+rules the writer now applies. A consumer that treats \texttt{pass} as one thing
+is therefore wrong about 63\% of the corpus --- which is the argument for a
+\texttt{scope} and an \texttt{immutability} field, and why both now exist.
 
 \section{Design}
 \label{sec:design}
@@ -624,7 +644,10 @@ A record, stripped to the fields that matter:
 
 \texttt{scope} and \texttt{immutability} are the two fields the measurement in
 Section~\ref{sec:measure} says are missing everywhere else; \texttt{supersedes}
-is advisory (Section~\ref{sec:measure}).
+is advisory (Section~\ref{sec:measure}). Records written after 2026-11-30 also
+carry \texttt{policy\_digest} and \texttt{build\_digest} inside
+\texttt{checker}: the fold's hash and the emitting sources' hash
+(Section~\ref{sec:measure}).
 
 Records are produced by a daily scan in CI and published three ways, because
 each consumer needs a different shape: a Git checkout of the dataset for
@@ -640,40 +663,19 @@ guarded by tests and by assertions in the publish workflow.
 \section{Operating the pipeline}
 
 The verification path is the part that gets reviewed; the publish path is the
-part that breaks. Four incidents, each with the guard that now prevents it:
-
-\emph{The mirror that lied.} A manual sync to a dataset host used a copy mode
-that skips \emph{changed} files (\texttt{robocopy /XC /XN /XO}) rather than only
-identical ones. The result was a mirror whose manifest still listed 5{,}196 files
-while newer bundles sat beside it --- a mirror that cannot verify its own
-contents, which is worse than no mirror. The host also caps a directory at
-10{,}000 files, so the ledger now publishes seven compressed part files (21.5\,MB
-total) plus an index, and the sync is a weekly job that no-ops when nothing
-changed.
-
-\emph{The publish that deleted history.} The dataset step emptied the published
-directory and copied the working store into it. On a fresh CI runner the working
-store starts empty, so a run that rescanned only part of the corpus deleted the
-rest: 6{,}063 records became 893, and one entire ecosystem vanished from the
-published dataset. The fix is to seed the working store from the published
-dataset before scanning, so the copy can only add.
-
-\emph{The checkpoint that erased witnesses.} Rebuilding the checkpoint from the
-issuer key alone is correct until the day a witness cosigns it: then the next
-publish silently drops the cosignature. The publisher now carries over lines that
-still verify against a pinned witness key over the same note text.
-
-None of these four was found by a test; all were found by noticing that two
-published numbers disagreed. The lesson is that the publish path needs assertions
---- \emph{this manifest must list every file about to ship}, \emph{this
-checkpoint must match the head}, \emph{this store must match its head} ---
-because the failure mode is never an exception; it is a plausible-looking
-artefact.
+part that breaks. Three incidents shaped the pipeline, and none was found by a
+test: a mirror sync that skipped \emph{changed} files and shipped a manifest
+disagreeing with its own contents; a publish step that emptied the directory on a
+fresh CI runner, taking 6{,}063 records down to 893; and a checkpoint rebuilt
+from the issuer key that silently dropped a witness cosignature. Each is now
+guarded --- the manifest must list every file about to ship, the store must match
+its head, the checkpoint must carry over lines that still verify. The failure
+mode was never an exception; it was a plausible-looking artefact.
 
 \section{Evaluation}
 \label{sec:eval}
 
-We organise the evaluation around three questions: what verification costs,
+We organise the evaluation around four questions: what verification costs,
 whether each layer holds under attack, and whether independent witnesses can be
 obtained and checked.
 
@@ -903,8 +905,8 @@ sample is reported as a pilot rather than a rate.
 \subsection{Scaling}
 
 The three costs scale differently, and the differences decide the deployment
-shape. Record verification is constant per record, so a snapshot of any size
-costs 0.215\,ms per component checked. Head verification is linear in bytes: at
+shape. Record verification is constant at 0.215\,ms per component. Head
+verification is linear in bytes: at
 98\,MB/s, a store with a hundred thousand records (about 500\,MB at the current
 median size) costs roughly five seconds to verify, which is acceptable once per
 publish and unacceptable per query. Lookup is the real problem: the current
@@ -918,19 +920,10 @@ inclusion proof.
 
 \subsection{What the ledger shows}
 
-Two results from the corpus are worth reporting as findings rather than as
-motivation. The byte-binding split (99.8/99.1 versus 0/0) is not a property of
-the scanner but of the registries: it held across all eleven scan days, and it is
-the reason the record carries a scope field. And the immutability tiers differ
-in ways that change what a stored verdict means: a \texttt{clean} on npm is a
-statement about bytes that exist until the package is unpublished, while a
-\texttt{clean} on the marketplace is a statement about a listing that can vanish
-and return as something else. A cheap external cross-check makes the
-point concrete: querying OSV for the 3{,}370 npm component-versions in the ledger
-returns an advisory for exactly two, both of which we record as \texttt{pass}.
-The overlap is too small to read as a correlation and we do not; it is the
-reminder that \texttt{pass} means the named checks passed, not that no advisory
-exists.
+One external cross-check is worth stating plainly. Querying OSV for the 3{,}370
+npm component-versions in the ledger returns an advisory for exactly two, both of
+which we record as \texttt{pass}. The overlap is too small to read as a correlation; \texttt{pass} means the named
+checks passed, not that no advisory exists.
 
 \subsection{Reproducing the numbers}
 
@@ -941,21 +934,22 @@ python scripts/paper_stats.py
     # corpus, verdicts, binding, forks
 python scripts/measure_verifier_cost.py
     # 0.215 ms, TUF comparison
+python scripts/verdict_churn.py
+    # 872 of 5,112 self-disagreements, replay counts
 python scripts/check_checkpoint.py
     # signatures and cosignatures
 python -m pytest -q tests/test_store_head.py
 python -m pytest -q tests/test_witness.py
 \end{verbatim}
 
-The first command prints the table in Section~\ref{sec:measure} and the
-supersession statistics verbatim; the second prints the verification cost and
-builds the TUF comparison locally; the third reports the checkpoint's signature
-lines, whether each cosignature verifies against a pinned witness key, and the
-number of unsealed entries. None of the four requires network access.
+The first prints the measurement table and the supersession statistics, the
+second the cost and the TUF comparison, the third the checkpoint's signature
+lines and whether each cosignature verifies against a pinned witness key. None
+requires network access.
 
 \section{Lessons}
 
-Five things we would tell a team building this.
+Three things we would tell a team building this.
 
 \begin{enumerate}[leftmargin=1.2em]
 \item \emph{Sign the set, not only the members.} Per-record signatures create a
@@ -967,8 +961,6 @@ check. Say \texttt{unknown}, loudly.
 \item \emph{Publishing is the dangerous part.} Both serious bugs we shipped were
 in the publish path --- replacing instead of extending, and rebuilding the
 checkpoint from one key --- not in the verification path.
-\item \emph{Being on a list is not being cosigned.} A protocol that looks like
-it works by gravity still needs a push.
 \end{enumerate}
 
 \section{Related work}
@@ -1060,20 +1052,19 @@ al.~\cite{ladisa2022} taxonomise them across the pipeline. Those papers study
 how components get compromised. We study how a \emph{conclusion about} a
 component is expressed, transported and checked. A ledger does not detect a
 malicious package; it makes the scanner's statement about that package
-attributable, bounded and current. The two are complementary: a detector without
-a record leaves nothing to audit, and a record without a detector records
-nothing worth auditing.
+attributable, bounded and current. 
 
 \subsection{Positioning}
 
-Three properties separate this work from the designs above. First, the record
-carries a \emph{scope} --- bytes, entry or endpoint --- because half our corpus
-cannot bind bytes at all, and no existing format says so. Second, set integrity
-reaches the \emph{consumer}: the head is verified at decision time rather than at
-refresh time, which is what closes the rollback we exploited against ourselves.
-Third, the cost is measured against the alternatives on one machine, including
-the numbers that are unflattering (a 4--6\,s decision on the full store). We
-have not found prior work that reports all three.
+Four properties separate this work from the designs above. The record carries a
+\emph{scope} (bytes, entry or endpoint) because half our corpus cannot bind bytes
+and no existing format says so; set integrity reaches the \emph{consumer},
+verifying the head at decision time rather than at refresh time, which is what
+closes the rollback we exploited against ourselves; the record names the
+\emph{rule} that produced the verdict, so a change can be attributed; and the
+cost is measured against the alternatives on one machine, including the
+unflattering numbers (a 4--6\,s decision on the full store). We have not found
+prior work that reports all four.
 
 \section{Limitations and threats to validity}
 \label{sec:limits}
@@ -1115,45 +1106,36 @@ them yet.
 \section{What would change our mind}
 
 A design like this is only interesting if it can be wrong in ways we would
-notice. Four observations would force a revision.
-
-\emph{False blocks in normal operation.} If a legitimate publisher's daily
-updates routinely fail the set check --- because the head is rebuilt after the
-records, or because two publishers write the same store --- then the layer is
-too brittle to deploy, and the fix is a signed index with per-component proofs
-rather than a whole-store root.
-
-\emph{Witness divergence.} Two witnesses cosigning different checkpoints at the
-same size for one origin would mean the log equivocated. We have not seen it, and
-the monitor that would detect it is not built.
-
-\emph{A scanner whose verdicts are noise.} A checkable conclusion about a
-worthless conclusion is still worthless: the ledger's value is bounded by the
-scanner's.
-
-\emph{Overhead.} A ledger that slows publishers down makes the ecosystem less
-safe while making it more auditable.
+notice. Four observations would force a revision. False blocks in normal
+operation: if a legitimate publisher's daily updates routinely fail the set
+check, the layer is too brittle and the fix is a signed index with
+per-component proofs. Witness divergence: two witnesses cosigning different
+checkpoints at the same size would mean the log equivocated, and the monitor
+that would detect it is not built. Overhead: a ledger that slows publishers down
+makes the ecosystem less safe while making it more auditable. And a scanner
+whose verdicts are noise bounds everything above it: a checkable conclusion about
+a worthless conclusion is still worthless.
 
 \section{Conclusion}
 
 A conclusion is useful to a consumer only if the consumer can tell what it is
-about. We measured the three bindings a package-scan conclusion needs --- bytes,
-set, time --- across four ecosystems, found that two of them fail structurally
-in half the sample and that the denominator moves by double digits depending on
-who asks, and built a record and ledger that make each binding explicit and
-checkable offline. The evaluation includes the attack that broke our own gate:
-four rollbacks the record layer could not see, closed by signing the set rather
-than its members. Verification costs 0.215\,ms per record with two dependencies,
-cheap enough to sit in an install path, and three independent witnesses have
-cosigned a checkpoint that commits the entire set.
+about, and by whom it was reached. We measured the four bindings a package-scan
+conclusion needs --- bytes, set, time, rule --- across four ecosystems, found
+that two fail structurally in half the sample, that the denominator moves by
+double digits depending on who asks, and that a verdict repeats itself for only
+five of six rescanned component-versions. We then built a record and ledger that
+make each binding explicit and checkable offline, including the digest that
+turns a verdict change from a mystery into an attribution. The evaluation
+includes the attack that broke our own gate --- four rollbacks the record layer
+could not see, closed by signing the set rather than its members. Verification
+costs 0.215\,ms per record with two dependencies, cheap enough for an install
+path, and three witnesses have cosigned a checkpoint committing the entire set.
 
 \section*{Data availability}
 
-The records, the scripts that regenerate every number in this paper, and the
-verification tools are published with the artifact. The dataset carries a
-per-file digest manifest and a signed set head and can be verified offline with
-the published key; the checkpoint and its cosignatures are published alongside
-the log.
+The records, the scripts that regenerate every number, and the verification tools
+ship with the artifact; the dataset carries a per-file digest manifest and a
+signed head, verifiable offline.
 
 \begin{thebibliography}{9}
 \bibitem{tuf} J.~Cappos, T.~K. Kuppuswamy, S.~Torres-Arias, A.~Wright,
