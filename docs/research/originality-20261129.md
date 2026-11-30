@@ -95,6 +95,8 @@
 
 **artifact 里真跑过（2026-11-30）**：干净解压 canari-artifact.zip、`python unpack.py` 之后，在 `code/` 下执行 `python scripts/verdict_churn.py --store ../data/dataset` 得到 872 / 5,112，`python scripts/replay_attribution.py --store ../data/dataset` 得到 19,408 / 829 / 1,819 / 0。论文里写的两条命令不是摆设。
 
+**真实扫描也验过（2026-11-30）**：用 `run_multi(npm_limit=1, pypi_limit=1)` 扫到一个临时目录，两条新记录的 `checker` 都带 `policy_digest=sha256:333879bcd82c8…` 与 `build_digest=sha256:b955585256a46…`，`policy.attribution()` 对两条都返回 `reproduced`。字段是扫描器自己写进去的，不是手工构造的样例。
+
 ### E3 90 天生存曲线（免费，等时间）
 固定面板（当前 4,247 个 ≥2 条记录的坐标），算 P(裁决在 t 天内保持不变)，按 registry × 层级（durable/perishable/listing）分层。今天是 20 天，2027-02-23 是 90 天——正好在 ASE 截稿前两周。
 

@@ -109,6 +109,36 @@ def main(argv=None):
             missing.append("%s (corpus says %s)" % (lit, val))
     rec("C3 corpus numbers in paper", not missing, "missing: " + ", ".join(missing) if missing else "all present")
 
+    # C3b the B4 numbers in the paper are the ones the measurement produced
+    def _fmt(n):
+        return "{:,}".format(n).replace(",", "{,}")
+
+    b4_bad = []
+    try:
+        churn = json.load(io.open(os.path.join(ROOT, "docs", "metrics", "verdict-churn.json"),
+                                  encoding="utf-8"))
+        replay = json.load(io.open(os.path.join(ROOT, "docs", "metrics", "replay-attribution.json"),
+                                   encoding="utf-8"))
+        wanted = [
+            ("component-versions", churn["component_versions"]),
+            ("churned", churn["churned"]),
+            ("transient", churn["transient_back_to_first"]),
+            ("persistent", churn["persistent_change"]),
+            ("both folds", replay["match"]["both"]),
+            ("earlier fold only", replay["match"]["v0 only"]),
+            ("current fold only", replay["match"]["v1 only"]),
+        ]
+        for label, value in wanted:
+            if _fmt(value) not in src:
+                b4_bad.append("%s=%s" % (label, value))
+        if replay["match"]["neither"] != 0:
+            b4_bad.append("replay has %d unattributed" % replay["match"]["neither"])
+    except Exception as _e:                                    # noqa: BLE001
+        b4_bad.append("metrics unreadable: %s" % str(_e)[:80])
+    rec("C3b B4 numbers in paper", not b4_bad,
+        ", ".join(b4_bad) if b4_bad else "872/5,112/625/247/19,408/829 present")
+
+
     # C4 figure regenerates
     tmp = tempfile.mkdtemp(prefix="prefig_")
     out = os.path.join(tmp, "fig.pdf")
