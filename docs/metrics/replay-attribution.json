@@ -1,0 +1,24 @@
+{
+ "records": 22056,
+ "rule_change": "2026-11-18",
+ "window_until": "2026-11-28T23:59:59Z",
+ "match": {
+  "both": 19408,
+  "v1 only": 829,
+  "v0 only": 1819
+ },
+ "v0_only_of_disagreements": 1819,
+ "disagreements_with_current_rule": 1819,
+ "replay_attribution_rate_pct": 100.0,
+ "by_era": {
+  "before_2026-11-18": {
+   "both": 1278,
+   "v0 only": 1819
+  },
+  "on_or_after_2026-11-18": {
+   "both": 18130,
+   "v1 only": 829
+  }
+ },
+ "unattributed_examples": []
+}

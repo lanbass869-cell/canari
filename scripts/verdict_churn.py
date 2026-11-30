@@ -34,10 +34,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from canari.signing import read_signed_payload  # noqa: E402
 
-# The npm verdict rule changed on 2026-11-14 (54eca395 added the trust
-# heuristics npm had been missing). Records on both sides of this date with the
-# same checker label are the demonstration that a label is not a version.
-DEFAULT_RULE_CHANGE = "2026-11-14"
+# The verdict rule changed on 2026-11-18 (8c52b038: weakest-link aggregation
+# replaces "pass if the bytes downloaded"). A second change on 2026-11-23
+# (7d76558b) altered which status a first-scan anomaly check reports, so the
+# same rule maps different checks to different verdicts. Records on both sides
+# of either date carry the same checker label, which is the demonstration that
+# a label is not a version. The scans stopped between 11-14 and 11-22, so the
+# pre/post split falls on the same records whichever of the two dates is used.
+DEFAULT_RULE_CHANGE = "2026-11-18"
 # The paper's corpus window. The store keeps growing, so a count without a
 # window is not reproducible; the default pins the window the paper cites.
 DEFAULT_UNTIL = "2026-11-28T23:59:59Z"
