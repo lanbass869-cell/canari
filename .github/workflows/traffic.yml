@@ -1,0 +1,46 @@
+
+name: Traffic ledger
+
+# Stars and forks are both 0, so they cannot separate "nobody looked" from
+# "looked and did not care". Repo traffic is only readable with push-scoped
+# credentials, so it must be captured from CI; this writes the 14-day
+# view/clone counters into a file we can read later without a browser session.
+
+on:
+  schedule:
+    - cron: "7 5 * * *"    # daily, 05:07 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic-ledger
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Capture 14-day traffic counters
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/collect_traffic.py
+
+      - name: Commit
+        run: |
+          git config user.name "canari-scan"
+          git config user.email "scan@users.noreply.github.com"
+          if [ -n "$(git status --porcelain docs/metrics/traffic-history.jsonl)" ]; then
+            git add docs/metrics/traffic-history.jsonl
+            git commit -m "data: traffic snapshot $(date -u +%Y-%m-%d)"
+            git push
+          else
+            echo "no change"
+          fi

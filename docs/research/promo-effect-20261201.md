@@ -114,7 +114,14 @@
 
 否则继续发帖只会得到「0 回复」这类无信息结果。
 
-## 8. 未完成项（需要外部条件）
+## 8. 没测到的部分（口径交代）
 
-- GitHub Traffic：需要浏览器能打开 `/graphs/traffic`（当前 ERR_FILE_NOT_FOUND）。
-- 全网提及：需要可用的搜索通道（Bing/DDG 抓取都不返回有效结果）。
+- **GitHub Traffic**：匿名读不到（/graphs/traffic 要登录态，本机浏览器打不开）。
+  已改成从 CI 取：新增 .github/workflows/traffic.yml 与 scripts/collect_traffic.py，
+  每天 05:07 UTC 用仓库自身的 GITHUB_TOKEN 读 14 天 views / clones，追加到
+  docs/metrics/traffic-history.jsonl。**第一批数据要等 2026-12-02 05:07 UTC 之后**，
+  在那之前「有没有人看」仍然是未测项，不能用 star=0 代替。
+- **全网提及**：Bing 实测可用（搜 "canari-mcp" 返回 10 条，全是卡娜莉、Canari 骑行服、
+  北极气候等同名实体，**0 条与我们相关**；整页 0 次出现我们的仓库 URL 或 PyPI 链接）。
+  Google / DuckDuckGo / Brave / Startpage / Mojeek / Marginalia 在本机一律空响应或机器人墙，
+  所以「其他引擎也是 0」**不算测到**，只能说 Bing 上是 0。
