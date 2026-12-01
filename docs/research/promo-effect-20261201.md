@@ -1,0 +1,94 @@
+# 推广效果核查（2026-12-01）
+
+范围：2026-11-08（建仓）～2026-12-01。方法：GitHub REST API、pypistats API、Hugging Face API、Bing/DuckDuckGo 抓取、GitHub Traffic 页面。**每一项都标注「测到 / 没测到」**，不把推断写成测量。
+
+## 1. 结论
+
+23 天推广，**可测的对外信号是零**；唯一的真实影响发生在维护者层（提案正文引用、别人的仓库合并我们的集成），而不是用户层。
+
+## 2. 测到的数字
+
+| 指标 | 值 | 口径 | 状态 |
+|---|---|---|---|
+| Star | **0** | repo API | 测到 |
+| Fork | **0** | repo API | 测到 |
+| Watcher | **0** | repo API | 测到 |
+| 外部 issue/PR | **0**（历史累计） | issues?state=all | 测到 |
+| 贡献者 | 仅 lanbass869-cell + 2 个机器人账号 | contributors API | 测到 |
+| GitHub 搜「canari-mcp」 | **0 个仓库** | search/repositories | 测到 |
+| GitHub 搜「canari mcp attestation」 | 1（我们） | 同上 | 测到 |
+| Release 资产下载 | **18 次 / 4 个 release** | releases API | 测到 |
+| PyPI `canari-mcp` 30 天 | **1,059 次（去镜像）** | pypistats | 测到，但见 §3 |
+| HF 数据集 | **154 下载 / 0 like** | HF API | 测到 |
+| GitHub Traffic（views/clones/referrers） | **未取得** | /graphs/traffic 打不开（ERR_FILE_NOT_FOUND） | **没测到** |
+| 全网提及 | **未验证** | Bing 返回无关结果、DDG 返回空壳 | **没测到** |
+
+## 3. PyPI 那 1,059 次不是用户
+
+去镜像日曲线：
+
+```
+11-10  120   ← 首发
+11-11   16
+11-12  115
+11-13  227   ← 发版
+11-14   24
+11-15   25
+11-16    3
+11-17   93
+11-18    6
+11-19    6
+11-20    9
+11-21   15
+11-22    4
+11-23   96
+11-24  234   ← 发版（v0.1.6 / v0.1.7）
+11-25   18
+11-26   12
+11-27    6
+11-28    9
+11-29   13
+11-30    8
+```
+
+形态是「发版日尖峰 + 三天内衰减到 ~10/天」，与「自装 + 爬虫/镜像扫描」一致，与「有用户在用」不一致。若真有百量级用户，仓库不可能同时是 0 star / 0 issue / 0 fork。
+
+## 4. 分渠道
+
+| 渠道 | 动作 | 可测结果 |
+|---|---|---|
+| GitHub 仓库 | 231 commits、4 release、12 topics、徽章 | 0 star |
+| PyPI | canari-mcp 0.1.7 | 见 §3，非用户信号 |
+| HF 镜像 | 每周同步 | 154 下载 / 0 like |
+| awesome-mcp-servers | PR #15757（20 条评论） | **未合并 = 零曝光** |
+| Glama / mcpservers.org | 徽章、收录 | 无后台数据（未测） |
+| registry PR #1404 | 技术评论 | 0 回复 |
+| guarddog #938/#939 + PR #940 | 3 天前 | 0 review |
+| in-toto #67 | 评论 | 0 回复 |
+
+## 5. 唯一真实的影响
+
+1. **registry issue #1783 的提案正文采纳了我们的测量**，署名 `@lanbass869-cell`（2026-11-30）。
+2. **WARDEN 合并了 Canari 集成**（PR #15，+545 行，2026-11-24）。
+
+这两件事都不产生 star，但证明有人认真读了内容——而且是在维护者/集成者层，不是路人层。
+
+## 6. 为什么推不动（诊断，不是结论）
+
+1. **没有发现入口**：0 star 的仓库不会被推荐；按包名甚至搜不到自己（仓库名 canari ≠ 包名 canari-mcp）。
+2. **没有使用场景**：要用户先有「我要验一个 agent 组件」的需求，而这个需求在 MCP 生态里还没成形。
+3. **渠道错位**：发在 issue 区的是设计讨论，读者是维护者；他们认可内容，但不会去装工具。
+
+## 7. 如果还要推
+
+只有能产生装机量的入口值得做：
+
+- **GitHub Action**（一行 yaml 接入）→ 可测 marketplace 安装量；
+- **pre-commit hook** → 可测被多少仓库引用。
+
+否则继续发帖只会得到「0 回复」这类无信息结果。
+
+## 8. 未完成项（需要外部条件）
+
+- GitHub Traffic：需要浏览器能打开 `/graphs/traffic`（当前 ERR_FILE_NOT_FOUND）。
+- 全网提及：需要可用的搜索通道（Bing/DDG 抓取都不返回有效结果）。
