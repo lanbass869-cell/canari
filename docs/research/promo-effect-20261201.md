@@ -60,7 +60,9 @@
 | GitHub 仓库 | 231 commits、4 release、12 topics、徽章 | 0 star |
 | PyPI | canari-mcp 0.1.7 | 见 §3，非用户信号 |
 | HF 镜像 | 每周同步 | 154 下载 / 0 like |
-| awesome-mcp-servers | PR #15757（20 条评论） | **未合并 = 零曝光** |
+| punkpeye/awesome-mcp-servers | PR #19310，4 条评论 | **未合并**；维护者称数千 open PR、优先带回链的 |
+| TensorBlock/awesome-mcp-servers | PR #5914 **已合并 2026-11-14** | 已进 docs/security.md（298 条 bullet 里的一行，本次已实测存在）；非 README，故 README 搜不到 |
+| yzfly/Awesome-MCP-ZH | PR #1035 **已合并 2026-11-14** | README「安全与分析」分区有中文条目（API 实测 merged=true） |
 | Glama / mcpservers.org | 徽章、收录 | 无后台数据（未测） |
 | registry PR #1404 | 技术评论 | 0 回复 |
 | guarddog #938/#939 + PR #940 | 3 天前 | 0 review |
@@ -73,11 +75,14 @@
 
 这两件事都不产生 star，但证明有人认真读了内容——而且是在维护者/集成者层，不是路人层。
 
+3. **两条 awesome-list 已把我们写进去**（TensorBlock 的 docs/security.md、yzfly/Awesome-MCP-ZH 的 README，均 2026-11-14 合并），但同一天到今天 star 一直是 0——**被收录不等于被看到**。
+
 ## 6. 为什么推不动（诊断，不是结论）
 
 1. **没有发现入口**：0 star 的仓库不会被推荐；按包名甚至搜不到自己（仓库名 canari ≠ 包名 canari-mcp）。
 2. **没有使用场景**：要用户先有「我要验一个 agent 组件」的需求，而这个需求在 MCP 生态里还没成形。
 3. **渠道错位**：发在 issue 区的是设计讨论，读者是维护者；他们认可内容，但不会去装工具。
+4. **收录清单不产生流量**：两条 awesome-list 已合并 17 天，0 star / 0 fork / 0 外部 issue。清单只服务"已经在找的人"，我们缺的是让"还没意识到要验组件"的人产生需求的那一环。
 
 ## 7. 如果还要推
 
