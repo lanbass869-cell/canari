@@ -88,14 +88,12 @@ jobs:
   # The scheduled traffic capture rests on one unverified assumption: that a
   # plain GITHUB_TOKEN can read the repo traffic API. That is exactly the kind of
   # thing that fails silently - the daily job goes red and the first traffic data
-  # point never appears, with nothing telling anyone why. So every push to main
-  # runs the collector against the real token and commits what it got. Either we
-  # have a row of real data today instead of tomorrow, or the failure lands in a
-  # committed file where it can actually be read: logs need auth, and the job
-  # annotation endpoint answers 404 here.
+  # point never appears, with nothing telling anyone why. So every push runs the
+  # collector against the real token and commits what it got. Either we have a row
+  # of real data today instead of tomorrow, or the failure lands in a committed
+  # file where it can actually be read.
   traffic-check:
     runs-on: ubuntu-24.04
-    if: github.event_name == "push" && github.ref == "refs/heads/main"
     permissions:
       contents: write
     steps:
@@ -107,7 +105,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python scripts/collect_traffic.py
+        run: |
+          python scripts/collect_traffic.py
       - name: Commit the row, or the failure
         if: always()
         run: |
