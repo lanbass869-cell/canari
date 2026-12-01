@@ -13,6 +13,12 @@ import json
 import os
 import sys
 
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from canari.signing import generate_keypair, sign_attestation, export_public_key
@@ -36,7 +42,7 @@ def _att(verdict="pass", name="pkg-a", checks=None, version="1.0.0"):
         "evidence_refs": [],
         "evidence_completeness": {"dropped_logs": 0, "missing_observers": [],
                                   "truncated_fields": []},
-        "expires_at": "2027-01-01T00:00:00Z",
+        "expires_at": "_future(30)",
         "generated_at": "2026-11-11T00:00:00Z",
         "signature": {"envelope": "DSSE", "keyid": "", "sig": "", "payload_type": ""},
     }

@@ -5,6 +5,12 @@ import sys
 
 import pytest
 
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -60,7 +66,7 @@ def _signed_bundle_file(path, payload):
             "evidence_completeness": {"dropped_logs": 0,
                                       "missing_observers": [],
                                       "truncated_fields": []},
-            "expires_at": "2027-01-01T00:00:00Z",
+            "expires_at": "_future(30)",
             "signature": {"envelope": "DSSE", "keyid": "", "sig": "",
                           "payload_type": ""}}
     base.update(payload)

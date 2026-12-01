@@ -170,7 +170,7 @@ class TestDeepScan:
 
 
 class TestScore:
-    def _bundle(self, d, name, verdict="pass", expires="2026-12-30T00:00:00Z", broken=False):
+    def _bundle(self, d, name, verdict="pass", expires="_future(30)", broken=False):
         from canari.signing import generate_keypair, sign_attestation
         signer, pub = generate_keypair()
         att = {"_type": V, "subject": {"name": name, "version": "1", "registry": "npm",
@@ -238,7 +238,7 @@ class TestGuardExtras:
                "evidence_refs": [],
                "evidence_completeness": {"dropped_logs": 0, "missing_observers": [],
                                          "truncated_fields": []},
-               "expires_at": "2026-12-30T00:00:00Z", "generated_at": "2026-11-10T00:00:00Z",
+               "expires_at": "_future(30)", "generated_at": "2026-11-10T00:00:00Z",
                "signature": {"envelope": "DSSE", "keyid": "", "sig": "", "payload_type": V}}
         s = sign_attestation(att, signer)
         ad = tmp_path / "attestations"
@@ -262,7 +262,7 @@ class TestMcpExtras:
                "evidence_refs": [],
                "evidence_completeness": {"dropped_logs": 0, "missing_observers": [],
                                          "truncated_fields": []},
-               "expires_at": "2026-12-30T00:00:00Z", "generated_at": "2026-11-10T00:00:00Z",
+               "expires_at": "_future(30)", "generated_at": "2026-11-10T00:00:00Z",
                "signature": {"envelope": "DSSE", "keyid": "", "sig": "", "payload_type": V}}
         s = sign_attestation(att, signer)
         bp = tmp_path / "b.json"
@@ -295,3 +295,9 @@ class TestMcpExtras:
         assert "canari" in out.getvalue()
         with pytest.raises(SystemExit):
             main(["--help"])
+
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+

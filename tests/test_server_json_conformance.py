@@ -16,6 +16,12 @@ import json
 import os
 import sys
 
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 
@@ -35,7 +41,7 @@ def _server(with_meta):
                         "artifact_sha256": "a" * 64},
             "verdict": "pass", "scenario_sha256": "b" * 64,
             "generated_at": "2026-11-25T00:00:00Z",
-            "expires_at": "2026-12-09T00:00:00Z",
+            "expires_at": "_future(30)",
             "evidence_refs": ["npm-packument:demo"],
             "checks": [{"id": "L2.1_ARTIFACT_HASH", "verdict": "pass", "tool": "t"}],
         })

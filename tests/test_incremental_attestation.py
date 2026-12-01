@@ -17,6 +17,12 @@ import json
 import os
 import sys
 
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 
@@ -31,7 +37,7 @@ def att(**over):
         "checks": [{"id": "L1.1_REGISTRY_PRESENT", "verdict": "pass", "tool": "t"}],
         "verdict": "pass-with-findings",
         "generated_at": "2026-11-25T00:00:00Z",
-        "expires_at": "2026-12-09T00:00:00Z",
+        "expires_at": "_future(30)",
     }
     base.update(over)
     return base
@@ -39,7 +45,7 @@ def att(**over):
 
 def test_facts_digest_ignores_when_the_observation_happened():
     a = att()
-    b = att(generated_at="2026-11-26T04:37:00Z", expires_at="2026-12-10T04:37:00Z")
+    b = att(generated_at="2026-11-26T04:37:00Z", expires_at="_future(30)")
     b["signature"] = {"sig": "different"}
     b["supersedes"] = "c" * 64
     assert facts_digest(a) == facts_digest(b)

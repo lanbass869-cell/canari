@@ -18,7 +18,7 @@ from canari.signing import generate_keypair, sign_attestation
 V = "https://agentcheck.dev/attestation/v0.1"
 
 
-def _att(verdict="pass", checks=None, expires="2026-12-01T00:00:00Z"):
+def _att(verdict="pass", checks=None, expires="_future(30)"):
     return {"_type": V,
             "subject": {"name": "t", "version": "1", "registry": "npm",
                         "artifact_sha256": "a" * 64, "maintainers": []},
@@ -148,3 +148,9 @@ class TestVerifyCliGate:
     def test_gate_allow_exit_0(self, env):
         r = self._run(env["clean"], env["key"], ["--gate", "--gate-policy", "paranoid"])
         assert r.returncode == 0
+
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+

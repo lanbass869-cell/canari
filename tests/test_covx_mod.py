@@ -235,7 +235,7 @@ def _signed_bundle_file(path, payload):
             "scenario_sha256": "a" * 64,
             "checker": {"kind": "automation", "id": "t"},
             "evidence_refs": [],
-            "expires_at": "2027-01-01T00:00:00Z",
+            "expires_at": "_future(30)",
             "signature": {"envelope": "DSSE", "keyid": "", "sig": "",
                           "payload_type": ""}}
     base.update(payload)
@@ -288,4 +288,10 @@ class TestConsumer:
              "generated_at": "2026-11-10T00:00:00Z"}
         (ad / "a.bundle.json").write_text(json.dumps({"payload": p}), encoding="utf-8")
         assert latest_attestation(str(tmp_path), "npm", "p", version="9") is None
+
+
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
 

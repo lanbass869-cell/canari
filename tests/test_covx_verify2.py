@@ -12,7 +12,7 @@ V = "https://agentcheck.dev/attestation/v0.1"
 
 
 def _mk(tmp_path, name="p", checks=None, verdict="pass", fname="a.bundle.json",
-        expires="2026-12-30T00:00:00Z"):
+        expires="_future(30)"):
     from canari.signing import generate_keypair, sign_attestation
     signer, pub = generate_keypair()
     att = {"_type": V,
@@ -52,7 +52,7 @@ def _signed_bundle_file(path, payload):
             "evidence_completeness": {"dropped_logs": 0,
                                       "missing_observers": [],
                                       "truncated_fields": []},
-            "expires_at": "2027-01-01T00:00:00Z",
+            "expires_at": "_future(30)",
             "signature": {"envelope": "DSSE", "keyid": "", "sig": "",
                           "payload_type": ""}}
     base.update(payload)
@@ -82,7 +82,7 @@ class TestVerifyBundleBranches:
                    "evidence_refs": [],
                    "evidence_completeness": {"dropped_logs": 0, "missing_observers": [],
                                              "truncated_fields": []},
-                   "expires_at": "2026-12-30T00:00:00Z",
+                   "expires_at": "_future(30)",
                    "generated_at": "2026-11-10T00:00:00Z",
                    "signature": {"envelope": "DSSE", "keyid": "", "sig": "",
                                  "payload_type": V}}
@@ -206,3 +206,9 @@ class TestMainBranches:
     def test_missing_dir_returns_3(self, tmp_path):
         from canari.verify_cli import verify_chain
         assert verify_chain(str(tmp_path / "nope")) == 3
+
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+

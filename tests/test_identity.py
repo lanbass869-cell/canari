@@ -108,7 +108,7 @@ class TestSchemaAcceptsRepository:
                 "evidence_refs": [],
                 "evidence_completeness": {"dropped_logs": 0, "missing_observers": [],
                                           "truncated_fields": []},
-                "expires_at": "2026-12-30T00:00:00Z",
+                "expires_at": "_future(30)",
                 "generated_at": "2026-11-18T00:00:00Z",
                 "signature": {"envelope": "DSSE", "keyid": "", "sig": "",
                               "payload_type": "https://agentcheck.dev/attestation/v0.1"}}
@@ -228,7 +228,7 @@ def _make_store(tmp_path, repos):
                "verdict": "pass", "checker": {"kind": "automation", "id": "t"},
                "evidence_refs": [], "evidence_completeness": {
                    "dropped_logs": 0, "missing_observers": [], "truncated_fields": []},
-               "expires_at": "2026-12-30T00:00:00Z",
+               "expires_at": "_future(30)",
                "generated_at": "2026-11-18T00:00:00Z",
                "signature": {"envelope": "DSSE", "keyid": "", "sig": "",
                              "payload_type": "https://agentcheck.dev/attestation/v0.1"}}
@@ -319,7 +319,7 @@ class TestGateIdentity:
                "verdict": "pass", "checker": {"kind": "automation", "id": "t"},
                "evidence_refs": [], "evidence_completeness": {
                    "dropped_logs": 0, "missing_observers": [], "truncated_fields": []},
-               "expires_at": "2026-12-30T00:00:00Z",
+               "expires_at": "_future(30)",
                "generated_at": "2026-11-18T00:00:00Z",
                "signature": {"envelope": "DSSE", "keyid": "", "sig": "",
                              "payload_type": "https://agentcheck.dev/attestation/v0.1"}}
@@ -490,3 +490,9 @@ class TestPypiProvenance:
         # publisher.repository is a host-relative slug; GitHub is the documented
         # case, and the normaliser must not mangle a mixed-case path.
         assert repo_from_provenance_doc(doc) == "github.com/gitlab-org/proj"
+
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+

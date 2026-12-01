@@ -70,7 +70,7 @@ class TestGatePoliciesMore:
                "evidence_refs": [],
                "evidence_completeness": {"dropped_logs": 0, "missing_observers": [],
                                          "truncated_fields": []},
-               "expires_at": "2026-12-30T00:00:00Z", "generated_at": "2026-11-10T00:00:00Z",
+               "expires_at": "_future(30)", "generated_at": "2026-11-10T00:00:00Z",
                "signature": {"envelope": "DSSE", "keyid": "", "sig": "", "payload_type": V}}
         s = sign_attestation(att, signer)
         bp = tmp_path / "b.json"
@@ -319,4 +319,10 @@ class TestConsumerLeftovers:
              "generated_at": "2026-11-10T00:00:00Z"}
         (ad / "a.bundle.json").write_text(json.dumps({"payload": p}), encoding="utf-8")
         assert latest_attestation(str(tmp_path), "npm", "p", version="9") is None
+
+
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
 

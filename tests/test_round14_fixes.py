@@ -54,7 +54,7 @@ class TestParallelGenerations:
                "verdict": "pass", "checker": {"kind": "automation", "id": "t"},
                "evidence_refs": [],
                "evidence_completeness": {"dropped_logs": 0, "missing_observers": [], "truncated_fields": []},
-               "expires_at": "2026-12-01T00:00:00Z", "generated_at": "2026-11-09T00:00:00Z",
+               "expires_at": "_future(30)", "generated_at": "2026-11-09T00:00:00Z",
                "signature": {"envelope": "DSSE", "keyid": "", "sig": "",
                              "payload_type": "https://agentcheck.dev/attestation/v0.1"}}
         if extra:
@@ -143,7 +143,7 @@ class TestVerifyNoMutation:
                "evidence_refs": [],
                "evidence_completeness": {"dropped_logs": 0, "missing_observers": [],
                                           "truncated_fields": []},
-               "expires_at": "2026-12-01T00:00:00Z",
+               "expires_at": "_future(30)",
                "generated_at": "2026-11-09T00:00:00Z",
                "signature": {"envelope": "DSSE", "keyid": "", "sig": "",
                              "payload_type": "https://agentcheck.dev/attestation/v0.1"}}
@@ -153,3 +153,9 @@ class TestVerifyNoMutation:
         assert verify_signed(env, other.public_key.to_dict())[0] is False
         assert _json.dumps(env, sort_keys=True) == snapshot, "envelope was mutated"
         assert verify_signed(env, pub.to_dict())[0] is True
+
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+

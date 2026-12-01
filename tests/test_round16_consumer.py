@@ -28,7 +28,7 @@ def _mk_bundle(tmp_path, name, version, verdict, checks=None, gen="2026-11-09T00
            "verdict": verdict, "checker": {"kind": "automation", "id": "t"},
            "evidence_refs": [],
            "evidence_completeness": {"dropped_logs": 0, "missing_observers": [], "truncated_fields": []},
-           "expires_at": "2026-12-30T00:00:00Z", "generated_at": gen,
+           "expires_at": "_future(30)", "generated_at": gen,
            "signature": {"envelope": "DSSE", "keyid": "", "sig": "",
                          "payload_type": "https://agentcheck.dev/attestation/v0.1"}}
     s = sign_attestation(att, signer)
@@ -142,3 +142,9 @@ class TestMCPServer:
     def test_notification_no_response(self, tmp_path):
         r = self._call({"jsonrpc": "2.0", "method": "notifications/initialized"}, str(tmp_path))
         assert r is None
+
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+

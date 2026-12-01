@@ -12,6 +12,12 @@ import sys
 
 import pytest
 
+def _future(days=30):
+    """A timestamp ahead of now, so a fixture does not rot on a fixed date."""
+    import datetime as _dt
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from canari.gate import evaluate_gate
@@ -19,7 +25,7 @@ from canari.signing import (generate_keypair, sign_attestation,
                             export_public_key, read_signed_payload)
 
 
-def _att(verdict="unsupported", name="pkg", expires="2027-01-01T00:00:00Z",
+def _att(verdict="unsupported", name="pkg", expires="_future(30)",
          finding=False, registry="npm"):
     checks = [{"id": "L1.1_REGISTRY_PRESENT", "verdict": "pass", "tool": "t"},
               {"id": "L2.1_ARTIFACT_HASH", "verdict": "pass", "tool": "t"}]
