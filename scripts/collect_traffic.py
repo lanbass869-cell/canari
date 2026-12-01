@@ -22,6 +22,25 @@ OUT = os.path.join("docs", "metrics", "traffic-history.jsonl")
 REF_DIR = os.path.join("docs", "metrics", "traffic-referrers")
 
 
+
+PROBE_PATH = os.environ.get("CANARI_PROBE_PATH") or os.path.join(
+    "docs", "metrics", "traffic-probe.json")
+
+
+def _write_probe(path, code, detail):
+    """把一次失败的读请求落到文件里。
+
+    日志要认证才能读（/logs 返回 401/403），job annotation 的接口在这台机器上
+    也 404。写进被提交的仓库文件是唯一能确认读到的通道，失败才真的可见。
+    """
+    try:
+        os.makedirs(os.path.dirname(PROBE_PATH), exist_ok=True)
+        with open(PROBE_PATH, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"failed_endpoint": path, "http_status": code, "body": detail},
+                      f, ensure_ascii=False, indent=1)
+            f.write("\n")
+    except OSError:
+        pass
 def api(path):
     repo = os.environ["GITHUB_REPOSITORY"]
     url = "https://api.github.com/repos/%s%s" % (repo, path)
@@ -40,6 +59,7 @@ def api(path):
         # 把失败写成 job annotation：日志在未认证时读不到（/logs 要 401/403），
         # annotation 却能从 API 读到，失败原因才真的可见。
         detail = exc.read().decode("utf-8", "replace")[:400]
+        _write_probe(path, exc.code, detail)
         print("::error::GET %s returned HTTP %s: %s" % (url, exc.code, detail),
               file=sys.stderr)
         raise

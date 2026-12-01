@@ -87,30 +87,40 @@ jobs:
           exit 1
   # The scheduled traffic capture rests on one unverified assumption: that a
   # plain GITHUB_TOKEN can read the repo traffic API. That is exactly the kind of
-  # thing that fails silently - the daily job goes red tomorrow and the first
-  # traffic data point never appears, with nothing telling anyone why. So every
-  # push runs the collector once against the real token. If this job is green, the
-  # scheduled job is known-good before it has to produce anything.
+  # thing that fails silently - the daily job goes red and the first traffic data
+  # point never appears, with nothing telling anyone why. So every push to main
+  # runs the collector against the real token and commits what it got. Either we
+  # have a row of real data today instead of tomorrow, or the failure lands in a
+  # committed file where it can actually be read: logs need auth, and the job
+  # annotation endpoint answers 404 here.
   traffic-check:
     runs-on: ubuntu-24.04
+    if: github.event_name == "push" && github.ref == "refs/heads/main"
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Prove the traffic endpoints answer with this token
+      - name: Capture traffic against the real token
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: |
-          python scripts/collect_traffic.py
-      - name: Show what was captured
+        run: python scripts/collect_traffic.py
+      - name: Commit the row, or the failure
         if: always()
         run: |
-          if [ -f docs/metrics/traffic-history.jsonl ]; then
-            cat docs/metrics/traffic-history.jsonl
-          else
-            echo "no row written"
+          git config user.name "canari-scan"
+          git config user.email "scan@users.noreply.github.com"
+          git add -A docs/metrics/traffic-history.jsonl docs/metrics/traffic-referrers docs/metrics/traffic-probe.json
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "data: traffic snapshot $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
+          if [ ! -f docs/metrics/traffic-history.jsonl ]; then
+            echo "::error::traffic capture wrote no row; see docs/metrics/traffic-probe.json"
+            exit 1
           fi
   network:
     runs-on: ubuntu-24.04
