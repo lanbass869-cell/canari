@@ -66,7 +66,27 @@
 | Glama / mcpservers.org | 徽章、收录 | 无后台数据（未测） |
 | registry PR #1404 | 技术评论 | 0 回复 |
 | guarddog #938/#939 + PR #940 | 3 天前 | 0 review |
-| in-toto #67 | 评论 | 0 回复 |
+| in-toto/attestation #67 | 11-30 发了一条评论 | 0 回复（4 条评论里最后一条是我们的） |
+
+## 4.1 对外投稿台账（2026-12-01 用 GitHub API 逐条复核）
+
+| 位置 | 结果 | 证据 |
+|---|---|---|
+| TensorBlock/awesome-mcp-servers **#5914** | **已合併 2026-11-14** | merged=true，1 行进 docs/security.md（本次已在 298 条 bullet 中实测到） |
+| TensorBlock/awesome-mcp-servers **#7230**（刷新条目） | **已合併 2026-11-29** | merged=true；维护者 wilsonccccc：「Merged after catalog validation」 |
+| yzfly/Awesome-MCP-ZH **#1035** | **已合併 2026-11-14** | merged=true，README「安全与分析」有中文条目 |
+| alexar76/warden **#15** | **已合併 2026-11-24** | merged=true，+545 行 / 8 文件 |
+| devlab-group/mcp-scanner **#4** | **关闭，未合併** 2026-11-25（773 行） | 维护者 SergeevDmitry：scanner 只用自己的分析器出结论，不想引入别的生产者的裁决词表 |
+| punkpeye/awesome-mcp-servers **#19310** | open，4 评论，11-25 后无动静 | 维护者：数千 open PR，先处理带回链的 |
+| DataDog/guarddog **#940** | open，0 评论 | 上游 issue #938 已被关（2 评论） |
+| registry **#1404** | open，25 评论；我们 3 条（11-25 / 26 / 30），**0 回复** | 最新一条仍是 11-30 我们那条 rule_set_ref |
+
+**汇总：合併 4 · 有理由的拒绝 1 · 悬空 4。**
+
+两件比「0 回复」信息量大得多的事：
+
+1. 合併 4 个之后 star 依然是 0 —— **「被收进清单」和「被人用」是两件事**，前者我们已经有 4 次了。
+2. 唯一的拒绝给的是**架构理由**（别的工具不愿嵌我们的裁决词表），不是「没人看见」。这个理由会推广到所有同类工具，不只 mcp-scanner。
 
 ## 5. 唯一真实的影响
 
@@ -83,6 +103,7 @@
 2. **没有使用场景**：要用户先有「我要验一个 agent 组件」的需求，而这个需求在 MCP 生态里还没成形。
 3. **渠道错位**：发在 issue 区的是设计讨论，读者是维护者；他们认可内容，但不会去装工具。
 4. **收录清单不产生流量**：两条 awesome-list 已合并 17 天，0 star / 0 fork / 0 外部 issue。清单只服务"已经在找的人"，我们缺的是让"还没意识到要验组件"的人产生需求的那一环。
+5. **"让别人装我"这条路被架构性拒绝**：mcp-scanner 的维护者不要我们的验证器，理由是「scanner 不该为别人的裁决词表负责」。这不是态度问题，是职责边界问题——同类工具都会这么答。所以集成方向要反过来：不是把验证器塞进别人的工具，而是**在用户自己的流水线里当那个出结论的人**（CI / pre-commit），工具之间只认 in-toto 格式，不认谁的词表。
 
 ## 7. 如果还要推
 
