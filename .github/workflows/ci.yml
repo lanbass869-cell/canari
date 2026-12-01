@@ -47,7 +47,6 @@ jobs:
   # own job, so an upstream API change shows up as a red check instead of as
   # silently missing data (npm provenance was 52.5%, PyPI 0%, and nothing
   # could tell "upstream publishes none" from "we broke").
-
   # The action is how most users will ever run this, and a broken action.yml
   # (renamed input, wrong GITHUB_ACTION_PATH assumption) is invisible to every
   # unit test. "uses: ./" runs the real composite steps on a real runner.
@@ -86,6 +85,33 @@ jobs:
         run: |
           echo "::error::expected the gate to fail on an uncovered component"
           exit 1
+  # The scheduled traffic capture rests on one unverified assumption: that a
+  # plain GITHUB_TOKEN can read the repo traffic API. That is exactly the kind of
+  # thing that fails silently - the daily job goes red tomorrow and the first
+  # traffic data point never appears, with nothing telling anyone why. So every
+  # push runs the collector once against the real token. If this job is green, the
+  # scheduled job is known-good before it has to produce anything.
+  traffic-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prove the traffic endpoints answer with this token
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python scripts/collect_traffic.py
+      - name: Show what was captured
+        if: always()
+        run: |
+          if [ -f docs/metrics/traffic-history.jsonl ]; then
+            cat docs/metrics/traffic-history.jsonl
+          else
+            echo "no row written"
+          fi
   network:
     runs-on: ubuntu-24.04
     continue-on-error: true   # upstream flakiness must not block a merge
