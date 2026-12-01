@@ -327,6 +327,47 @@ canari-guard -- pip install mcp-server-fetch==0.2.1
 
 The host is never patched - the guard sits in front of the install command.
 
+### 4b. Gate the whole dependency file in CI
+
+`canari-gate --manifest` takes a `requirements*.txt` or `package.json` and gates every
+dependency in it, in one pass over the store:
+
+```
+canari-gate --manifest requirements.txt --fail-on block
+canari-gate --manifest package.json --fail-on block,unknown
+canari-gate --manifest requirements.txt --json
+```
+
+Three states, and they are not interchangeable:
+
+| state | meaning |
+|---|---|
+| `ALLOW` | a signed verdict covers this component and says pass |
+| `BLOCK` | a signed verdict says no - or the store's own head failed to verify, which also means nothing on disk can be trusted |
+| `UNKNOWN` | the ledger holds no record of this component |
+
+`--fail-on` picks which states fail the run. The default is `block` only: the bundled
+store covers ~4,600 components, so failing on every uncovered dependency would
+make the gate unusable in a normal repo. Set `--fail-on block,unknown` when
+coverage is the requirement rather than merely "no known-bad".
+
+A manifest that parses to zero dependencies exits 5 rather than 0 - a gate that
+checks nothing must not report success.
+
+In GitHub Actions, `action.yml` at the repo root wraps the same command:
+
+```yaml
+- uses: lanbass869-cell/canari@v1
+  with:
+    manifest: requirements.txt
+    fail-on: block            # or: block,unknown
+    # policy: strict          # default | strict | release-gate | lax | paranoid
+    # store: path/to/store    # empty = the snapshot bundled with Canari
+```
+
+Single-component mode uses `registry` + `name` instead of `manifest`; the two modes are
+mutually exclusive and the action refuses an ambiguous call rather than guessing.
+
 ### 5. Gate a server before it starts: `canari-mcp-gate`
 
 `canari-mcp-gate` is a stdio wrapper. Put it where the MCP client's `command`

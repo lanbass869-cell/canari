@@ -37,8 +37,32 @@ def iter_bundles(store_dir):
             continue
 
 
-def component_bundles(store_dir, registry, name):
+class StoreIndex:
+    """One pass over <store>/attestations, reused for many lookups.
+
+    Every lookup used to re-read and re-parse every bundle. On the shipped
+    snapshot (2,859 bundles) a 15-dependency manifest took minutes; with one
+    index it takes seconds. Read-only, keyed by (registry, name).
+    """
+
+    def __init__(self, store_dir):
+        self._by_key = {}
+        for fp, p in iter_bundles(store_dir):
+            s = p.get("subject", {})
+            key = (s.get("registry"), s.get("name"))
+            self._by_key.setdefault(key, []).append(
+                (p.get("generated_at", ""), os.path.getmtime(fp), fp, p))
+        for rows in self._by_key.values():
+            rows.sort(key=lambda x: (x[0], x[1]))
+
+    def bundles_for(self, registry, name):
+        return [(fp, p) for _, _, fp, p in self._by_key.get((registry, name), [])]
+
+
+def component_bundles(store_dir, registry, name, index=None):
     """All bundles for one component, oldest -> newest (generated_at, then mtime)."""
+    if index is not None:
+        return index.bundles_for(registry, name)
     out = []
     for fp, p in iter_bundles(store_dir):
         s = p.get("subject", {})
@@ -49,10 +73,10 @@ def component_bundles(store_dir, registry, name):
     return [(fp, p) for _, _, fp, p in out]
 
 
-def latest_attestation(store_dir, registry, name, version=None):
+def latest_attestation(store_dir, registry, name, version=None, index=None):
     """Newest bundle for a component (optionally pinned to a version).
     Returns (path, payload) or None."""
-    cands = [(fp, p) for fp, p in component_bundles(store_dir, registry, name)
+    cands = [(fp, p) for fp, p in component_bundles(store_dir, registry, name, index=index)
              if version is None or p.get("subject", {}).get("version") == version]
     return cands[-1] if cands else None
 
@@ -76,7 +100,8 @@ def resolve_key(store_dir, key_path=None):
 
 def check_component(store_dir, registry, name, version=None, key_path=None,
                     key_registry_path=None, policy="default", policy_file=None,
-                    identity_claim_path=None, head_path=None, require_head=False):
+                    identity_claim_path=None, head_path=None, require_head=False,
+                    index=None):
     """Resolve the latest attestation and run the install gate.
 
     Returns a plain dict (JSON-serializable) so CLI/MCP/other hosts share the
@@ -94,7 +119,7 @@ def check_component(store_dir, registry, name, version=None, key_path=None,
                 "policy": policy, "verdict": "", "subject": "",
                 "generated_at": "", "bundle": None, "store_head": head_state}
 
-    hit = latest_attestation(store_dir, registry, name, version=version)
+    hit = latest_attestation(store_dir, registry, name, version=version, index=index)
     if hit is None:
         return {"found": False, "decision": "BLOCK",
                 "reasons": ["no attestation for %s:%s%s in store" % (

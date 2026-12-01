@@ -47,6 +47,45 @@ jobs:
   # own job, so an upstream API change shows up as a red check instead of as
   # silently missing data (npm provenance was 52.5%, PyPI 0%, and nothing
   # could tell "upstream publishes none" from "we broke").
+
+  # The action is how most users will ever run this, and a broken action.yml
+  # (renamed input, wrong GITHUB_ACTION_PATH assumption) is invisible to every
+  # unit test. "uses: ./" runs the real composite steps on a real runner.
+  # Note what is asserted and what is not: the uncovered component is a name
+  # that cannot exist, so that step is deterministic. No step asserts on the
+  # verdict of a real package, because the shipped snapshot rotates.
+  action:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Single component, default policy (informational)
+        continue-on-error: true
+        uses: ./
+        with:
+          registry: pypi
+          name: mcp-serverz
+
+      - name: Manifest mode (plumbing only; nothing is required to fail)
+        uses: ./
+        with:
+          manifest: tests/fixtures/requirements-demo.txt
+          fail-on: ""
+
+      - name: Uncovered component with coverage demanded (must fail)
+        id: uncovered
+        continue-on-error: true
+        uses: ./
+        with:
+          registry: pypi
+          name: canari-does-not-cover-this-package
+          fail-on: block,unknown
+
+      - name: Assert the previous step actually failed
+        if: steps.uncovered.outcome != 'failure'
+        run: |
+          echo "::error::expected the gate to fail on an uncovered component"
+          exit 1
   network:
     runs-on: ubuntu-24.04
     continue-on-error: true   # upstream flakiness must not block a merge

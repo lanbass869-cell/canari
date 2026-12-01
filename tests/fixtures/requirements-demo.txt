@@ -1,0 +1,4 @@
+# Used by the CI "action" job to exercise canari-gate --manifest.
+# fail-on is empty there, so this file only has to parse -- the point of the
+# job is the action wiring, not the verdict of any particular package.
+mcp-serverz

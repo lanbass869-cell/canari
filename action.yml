@@ -1,0 +1,93 @@
+
+name: Canari gate
+description: Check a dependency against Canari's signed attestation ledger before you install it.
+author: lanbass869-cell
+branding:
+  icon: shield
+  color: purple
+
+# Why this exists: a signed ledger nobody queries changes nothing. The ledger
+# only becomes a control once it sits in front of the install step, where it can
+# actually say no. This action is that placement.
+#
+# It installs Canari from its own checkout (the ref you pinned in "uses:"), not
+# from PyPI, so the gate logic and the store that ships inside the wheel always
+# come from the same commit. Set canari-version to install a released version
+# from PyPI instead -- faster, but it must be a release that has --manifest.
+
+inputs:
+  manifest:
+    description: >-
+      Path to requirements*.txt or package.json. Every dependency in it is gated.
+      Use either this or registry+name, not both.
+    required: false
+    default: ""
+  registry:
+    description: "npm | pypi | mcp-registry | dsh-registry (single-component mode)"
+    required: false
+    default: ""
+  name:
+    description: Component name (single-component mode)
+    required: false
+    default: ""
+  version:
+    description: Exact version to gate. Empty means the newest attestation in the store.
+    required: false
+    default: ""
+  store:
+    description: Attestation store directory. Empty uses the snapshot bundled with Canari.
+    required: false
+    default: ""
+  policy:
+    description: "Gate policy: default | strict | release-gate | lax | paranoid"
+    required: false
+    default: default
+  fail-on:
+    description: >-
+      Comma list of states that fail the job: allow, block, review, unknown.
+      Default "block" fails only on a real BLOCK. Add "unknown" if your project
+      must be covered by the ledger rather than merely not contradicted by it.
+    required: false
+    default: block
+  canari-version:
+    description: Install this exact version from PyPI instead of from this action's checkout.
+    required: false
+    default: ""
+  python-version:
+    description: Python version used to run the gate.
+    required: false
+    default: "3.12"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install Canari
+      shell: bash
+      env:
+        CANARI_VERSION: ${{ inputs.canari-version }}
+      run: |
+        set -eu
+        python -m pip install --quiet --disable-pip-version-check --upgrade pip
+        if [ -n "$CANARI_VERSION" ]; then
+          python -m pip install --quiet --disable-pip-version-check "canari-mcp==$CANARI_VERSION"
+        else
+          python -m pip install --quiet --disable-pip-version-check "$GITHUB_ACTION_PATH"
+        fi
+
+    - name: Run the gate
+      shell: bash
+      env:
+        IN_MANIFEST: ${{ inputs.manifest }}
+        IN_REGISTRY: ${{ inputs.registry }}
+        IN_NAME: ${{ inputs.name }}
+        IN_VERSION: ${{ inputs.version }}
+        IN_STORE: ${{ inputs.store }}
+        IN_POLICY: ${{ inputs.policy }}
+        IN_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -euo pipefail
+        python "$GITHUB_ACTION_PATH/scripts/action_entry.py"
