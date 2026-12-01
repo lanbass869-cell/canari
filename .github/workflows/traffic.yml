@@ -4,7 +4,8 @@ name: Traffic ledger
 # Stars and forks are both 0, so they cannot separate "nobody looked" from
 # "looked and did not care". Repo traffic is only readable with push-scoped
 # credentials, so it must be captured from CI; this writes the 14-day
-# view/clone counters into a file we can read later without a browser session.
+# view/clone counters into a file we can read later without a browser session,
+# plus the referrer list -- the only signal that says WHICH channel sent them.
 
 on:
   schedule:
@@ -37,8 +38,8 @@ jobs:
         run: |
           git config user.name "canari-scan"
           git config user.email "scan@users.noreply.github.com"
-          if [ -n "$(git status --porcelain docs/metrics/traffic-history.jsonl)" ]; then
-            git add docs/metrics/traffic-history.jsonl
+          if [ -n "$(git status --porcelain docs/metrics/traffic-history.jsonl docs/metrics/traffic-referrers)" ]; then
+            git add -A docs/metrics/traffic-history.jsonl docs/metrics/traffic-referrers
             git commit -m "data: traffic snapshot $(date -u +%Y-%m-%d)"
             git push
           else

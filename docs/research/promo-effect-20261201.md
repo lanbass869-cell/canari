@@ -118,8 +118,10 @@
 
 - **GitHub Traffic**：匿名读不到（/graphs/traffic 要登录态，本机浏览器打不开）。
   已改成从 CI 取：新增 .github/workflows/traffic.yml 与 scripts/collect_traffic.py，
-  每天 05:07 UTC 用仓库自身的 GITHUB_TOKEN 读 14 天 views / clones，追加到
-  docs/metrics/traffic-history.jsonl。**第一批数据要等 2026-12-02 05:07 UTC 之后**，
+  每天 05:07 UTC 用仓库自身的 GITHUB_TOKEN 读 14 天 views / clones，连同 star/fork/watcher
+  追加到 docs/metrics/traffic-history.jsonl；同一次运行还会存 referrer 与热门路径到
+  docs/metrics/traffic-referrers/当天日期.json —— 因为 views 涨了不能说明是谁带来看的，
+  referrer 才能。**第一批数据要等 2026-12-02 05:07 UTC 之后**，
   在那之前「有没有人看」仍然是未测项，不能用 star=0 代替。
 - **全网提及**：Bing 实测可用（搜 "canari-mcp" 返回 10 条，全是卡娜莉、Canari 骑行服、
   北极气候等同名实体，**0 条与我们相关**；整页 0 次出现我们的仓库 URL 或 PyPI 链接）。

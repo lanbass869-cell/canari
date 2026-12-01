@@ -18,6 +18,7 @@ import sys
 import urllib.request
 
 OUT = os.path.join("docs", "metrics", "traffic-history.jsonl")
+REF_DIR = os.path.join("docs", "metrics", "traffic-referrers")
 
 
 def api(path):
@@ -56,6 +57,29 @@ def main():
     with open(OUT, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
     print(json.dumps(row, indent=1))
+
+    # Referrers and popular paths are the only way to tell WHICH channel sent
+    # the eyes: an awesome-list merge and a direct search both raise views, but
+    # only one of them shows up as a referrer.
+    refs = api("/traffic/popular/referrers")
+    paths = api("/traffic/popular/paths")
+    os.makedirs(REF_DIR, exist_ok=True)
+    day = row["captured_at"][:10]
+    with open(os.path.join(REF_DIR, day + ".json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(
+            {
+                "captured_at": row["captured_at"],
+                "views_14d": row["views_14d"],
+                "views_uniques_14d": row["views_uniques_14d"],
+                "referrers": refs,
+                "paths": paths,
+            },
+            f,
+            ensure_ascii=False,
+            indent=1,
+        )
+        f.write("\n")
+    print("referrers:", [(r.get("referrer"), r.get("count"), r.get("uniques")) for r in refs])
     return 0
 
 
