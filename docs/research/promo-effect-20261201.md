@@ -116,13 +116,18 @@
 
 ## 8. 没测到的部分（口径交代）
 
-- **GitHub Traffic**：匿名读不到（/graphs/traffic 要登录态，本机浏览器打不开）。
-  已改成从 CI 取：新增 .github/workflows/traffic.yml 与 scripts/collect_traffic.py，
-  每天 05:07 UTC 用仓库自身的 GITHUB_TOKEN 读 14 天 views / clones，连同 star/fork/watcher
-  追加到 docs/metrics/traffic-history.jsonl；同一次运行还会存 referrer 与热门路径到
-  docs/metrics/traffic-referrers/当天日期.json —— 因为 views 涨了不能说明是谁带来看的，
-  referrer 才能。**第一批数据要等 2026-12-02 05:07 UTC 之后**，
-  在那之前「有没有人看」仍然是未测项，不能用 star=0 代替。
+- **GitHub Traffic：实测拿不到，原因是权限，不是渠道。**
+  本机匿名读不到 /graphs/traffic，于是改成从 CI 取：新增 .github/workflows/traffic.yml
+  与 scripts/collect_traffic.py，打算用仓库自身的 GITHUB_TOKEN 读 14 天 views / clones，
+  连同 star/fork/watcher 写进 docs/metrics/traffic-history.jsonl，referrer 写进
+  docs/metrics/traffic-referrers/当天日期.json。
+  **2026-12-01 实测：GET /repos/.../traffic/views 返回 403，body 是
+  "Resource not accessible by integration"。** 自动生成的 GITHUB_TOKEN 永远不带
+  admin 权限，而 traffic 接口要 admin。所以这条采集线在当前凭证下**不可能产出数据**：
+  不是「还没跑到」，是**根本不会跑出东西**。证据留在仓库里 ——
+  docs/metrics/traffic-probe.json，每次 push 由 ci.yml 的 traffic-check 任务重写。
+  结论：**「到底有没有人看过这个仓库」至今是未测项**，原因已定位，不是遗漏。
+  要测到它需要一个带 admin 的凭证存进仓库 secret，这一步需要人操作，没有做。
 - **全网提及**：Bing 实测可用（搜 "canari-mcp" 返回 10 条，全是卡娜莉、Canari 骑行服、
   北极气候等同名实体，**0 条与我们相关**；整页 0 次出现我们的仓库 URL 或 PyPI 链接）。
   Google / DuckDuckGo / Brave / Startpage / Mojeek / Marginalia 在本机一律空响应或机器人墙，

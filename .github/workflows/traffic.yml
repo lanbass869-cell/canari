@@ -2,10 +2,14 @@
 name: Traffic ledger
 
 # Stars and forks are both 0, so they cannot separate "nobody looked" from
-# "looked and did not care". Repo traffic is only readable with push-scoped
-# credentials, so it must be captured from CI; this writes the 14-day
-# view/clone counters into a file we can read later without a browser session,
-# plus the referrer list -- the only signal that says WHICH channel sent them.
+# "looked and did not care". Traffic is the metric that could, and it is only
+# readable with admin credentials -- measured 2026-12-01: the automatic
+# GITHUB_TOKEN gets HTTP 403 "Resource not accessible by integration" on
+# /traffic/views, /traffic/clones and /traffic/popular/*. So this job is written
+# and ready, but it cannot produce anything until an admin-scoped token is added
+# as a secret. It stays scheduled so that the day one is added, the ledger starts
+# filling without another change; until then it records the 403 in
+# docs/metrics/traffic-probe.json instead of silently doing nothing.
 
 on:
   schedule:

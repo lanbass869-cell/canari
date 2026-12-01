@@ -85,15 +85,17 @@ jobs:
         run: |
           echo "::error::expected the gate to fail on an uncovered component"
           exit 1
-  # The scheduled traffic capture rests on one unverified assumption: that a
-  # plain GITHUB_TOKEN can read the repo traffic API. That is exactly the kind of
-  # thing that fails silently - the daily job goes red and the first traffic data
-  # point never appears, with nothing telling anyone why. So every push runs the
-  # collector against the real token and commits what it got. Either we have a row
-  # of real data today instead of tomorrow, or the failure lands in a committed
-  # file where it can actually be read.
+  # Measured on 2026-12-01: the traffic endpoints answer 403 "Resource not
+  # accessible by integration" to the automatic GITHUB_TOKEN, which never carries
+  # admin access. The daily traffic capture therefore cannot run on this token at
+  # all, and a permanently red job is worse than an honestly recorded no. This job
+  # still runs the collector on every push and commits whatever it gets - a row if
+  # the endpoint ever becomes reachable, or docs/metrics/traffic-probe.json with the
+  # exact status and body if it is not. That file is the in-repo evidence for why
+  # "did anyone look at this repo" stays an open question.
   traffic-check:
     runs-on: ubuntu-24.04
+    continue-on-error: true
     permissions:
       contents: write
     steps:
@@ -101,7 +103,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Capture traffic against the real token
+      - name: Try to capture traffic
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -114,12 +116,8 @@ jobs:
           git config user.email "scan@users.noreply.github.com"
           git add -A docs/metrics
           if [ -n "$(git status --porcelain)" ]; then
-            git commit -m "data: traffic snapshot $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git commit -m "data: traffic probe $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push
-          fi
-          if [ ! -f docs/metrics/traffic-history.jsonl ]; then
-            echo "::error::traffic capture wrote no row; see docs/metrics/traffic-probe.json"
-            exit 1
           fi
   network:
     runs-on: ubuntu-24.04
