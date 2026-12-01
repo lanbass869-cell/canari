@@ -56,11 +56,16 @@ def api(path):
         with urllib.request.urlopen(req, timeout=30) as f:
             return json.load(f)
     except urllib.error.HTTPError as exc:
-        # 把失败写成 job annotation：日志在未认证时读不到（/logs 要 401/403），
-        # annotation 却能从 API 读到，失败原因才真的可见。
         detail = exc.read().decode("utf-8", "replace")[:400]
         _write_probe(path, exc.code, detail)
         print("::error::GET %s returned HTTP %s: %s" % (url, exc.code, detail),
+              file=sys.stderr)
+        raise
+    except Exception as exc:
+        # 非 HTTP 的失败（缺环境变量、解析错误、网络层异常）同样要留下证据：
+        # 只有 HTTP 失败写 probe 的话，其它崩溃在日志里，而日志要认证才能读。
+        _write_probe(path, None, "%s: %s" % (type(exc).__name__, exc))
+        print("::error::GET %s failed with %s: %s" % (url, type(exc).__name__, exc),
               file=sys.stderr)
         raise
 

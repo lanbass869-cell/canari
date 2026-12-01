@@ -39,7 +39,7 @@ jobs:
           git config user.name "canari-scan"
           git config user.email "scan@users.noreply.github.com"
           if [ -n "$(git status --porcelain docs/metrics/traffic-history.jsonl docs/metrics/traffic-referrers)" ]; then
-            git add -A docs/metrics/traffic-history.jsonl docs/metrics/traffic-referrers
+            git add -A docs/metrics
             git commit -m "data: traffic snapshot $(date -u +%Y-%m-%d)"
             git push
           else
