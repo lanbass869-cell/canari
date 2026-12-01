@@ -19,7 +19,7 @@
 | GitHub 搜「canari mcp attestation」 | 1（我们） | 同上 | 测到 |
 | Release 资产下载 | **18 次 / 4 个 release** | releases API | 测到 |
 | PyPI `canari-mcp` 30 天 | **1,059 次（去镜像）** | pypistats | 测到，但见 §3 |
-| HF 数据集 | **154 下载 / 0 like** | HF API | 测到 |
+| HF 数据集 | **843 下载 / 1 like**（12-01 复测；此前记录 154 / 0） | HF API | 测到 |
 | GitHub Traffic（views/clones/referrers） | **未取得** | /graphs/traffic 打不开（ERR_FILE_NOT_FOUND） | **没测到** |
 | 全网提及 | **未验证** | Bing 返回无关结果、DDG 返回空壳 | **没测到** |
 
@@ -59,7 +59,7 @@
 |---|---|---|
 | GitHub 仓库 | 231 commits、4 release、12 topics、徽章 | 0 star |
 | PyPI | canari-mcp 0.1.7 | 见 §3，非用户信号 |
-| HF 镜像 | 每周同步 | 154 下载 / 0 like |
+| HF 镜像 | 每周同步 | 843 下载 / 1 like（12-01 复测） |
 | punkpeye/awesome-mcp-servers | PR #19310，4 条评论 | **未合并**；维护者称数千 open PR、优先带回链的 |
 | TensorBlock/awesome-mcp-servers | PR #5914 **已合并 2026-11-14** | 已进 docs/security.md（298 条 bullet 里的一行，本次已实测存在）；非 README，故 README 搜不到 |
 | yzfly/Awesome-MCP-ZH | PR #1035 **已合并 2026-11-14** | README「安全与分析」分区有中文条目（API 实测 merged=true） |
@@ -127,3 +127,12 @@
   北极气候等同名实体，**0 条与我们相关**；整页 0 次出现我们的仓库 URL 或 PyPI 链接）。
   Google / DuckDuckGo / Brave / Startpage / Mojeek / Marginalia 在本机一律空响应或机器人墙，
   所以「其他引擎也是 0」**不算测到**，只能说 Bing 上是 0。
+
+## 9. 唯一一个非零的外部互动（12-01 复测）
+
+- HF 数据集 mcp-research-alliance/mcp-ecosystem：**likes 从 0 变成 1**，下载 154 → 843（30 天口径）。
+- 这 1 个 like 是到目前为止**所有渠道里唯一一个非零的外部互动**：0 star、0 fork、0 外部 issue、
+  Bing 0 提及，只有它有反应。
+- 但归因不了：HF 不提供点赞者列表（/likes 与 /followers 都是 404），无法判断是外部用户
+  还是 HF 自己的机器人/同组织账号。下载数更是包含爬虫与镜像同步，不能当用户数。
+- 所以这条记录的价值只有一个：**它是"值得继续观察"的唯一活体信号**，不是"推广有效"的证据。
