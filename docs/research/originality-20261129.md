@@ -95,6 +95,8 @@
 
 **artifact 里真跑过（2026-11-30）**：干净解压 canari-artifact.zip、`python unpack.py` 之后，在 `code/` 下执行 `python scripts/verdict_churn.py --store ../data/dataset` 得到 872 / 5,112，`python scripts/replay_attribution.py --store ../data/dataset` 得到 19,408 / 829 / 1,819 / 0。论文里写的两条命令不是摆设。
 
+**生产环境采纳（2026-11-30 扫描）**：当天两次扫描共产出 **2,859 条**记录，**2,859/2,859 全部带 `policy_digest`**；抽一条（`dsh_a1exsun_dsh-council_20261130T152120`）验：`policy_digest` 与 `build_digest` 均与当前代码一致，`policy.attribution()` 返回 **reproduced**。也就是说 B4 的字段不是构想——从 11-30 起，仓库里每一条新记录都写明了是哪套规则算出来的。当天判定分布：pass 1,521 / pass-with-findings 807 / unsupported 485 / fail 46。
+
 **真实扫描也验过（2026-11-30）**：用 `run_multi(npm_limit=1, pypi_limit=1)` 扫到一个临时目录，两条新记录的 `checker` 都带 `policy_digest=sha256:333879bcd82c8…` 与 `build_digest=sha256:b955585256a46…`，`policy.attribution()` 对两条都返回 `reproduced`。字段是扫描器自己写进去的，不是手工构造的样例。
 
 ### E3 90 天生存曲线（免费，等时间）
