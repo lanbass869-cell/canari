@@ -6,6 +6,9 @@ have been 0 for 23 days. Traffic is the one metric that separates "nobody looked
 from "looked and did not care" -- and it is only readable with push-scoped
 credentials, i.e. from CI, never from an anonymous machine.
 
+The same row also carries stars/forks/watchers, so the file becomes a promotion
+time series instead of a single point-in-time observation.
+
 Env: GITHUB_TOKEN, GITHUB_REPOSITORY (owner/name).
 """
 import datetime
@@ -33,6 +36,7 @@ def api(path):
 
 
 def main():
+    repo = api("")
     views = api("/traffic/views")
     clones = api("/traffic/clones")
     row = {
@@ -43,6 +47,10 @@ def main():
         "views_uniques_14d": views.get("uniques"),
         "clones_14d": clones.get("count"),
         "clones_uniques_14d": clones.get("uniques"),
+        "stars": repo.get("stargazers_count"),
+        "forks": repo.get("forks_count"),
+        "watchers": repo.get("subscribers_count"),
+        "open_issues": repo.get("open_issues_count"),
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "a", encoding="utf-8", newline="\n") as f:
