@@ -15,6 +15,7 @@ import datetime
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 OUT = os.path.join("docs", "metrics", "traffic-history.jsonl")
@@ -32,8 +33,16 @@ def api(path):
             "User-Agent": "canari-traffic",
         },
     )
-    with urllib.request.urlopen(req, timeout=30) as f:
-        return json.load(f)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as f:
+            return json.load(f)
+    except urllib.error.HTTPError as exc:
+        # 把失败写成 job annotation：日志在未认证时读不到（/logs 要 401/403），
+        # annotation 却能从 API 读到，失败原因才真的可见。
+        detail = exc.read().decode("utf-8", "replace")[:400]
+        print("::error::GET %s returned HTTP %s: %s" % (url, exc.code, detail),
+              file=sys.stderr)
+        raise
 
 
 def main():
