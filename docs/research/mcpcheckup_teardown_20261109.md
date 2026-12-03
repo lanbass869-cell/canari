@@ -146,7 +146,7 @@ IPv4 表（部分，完整表 30+ 行）：
 
 **L308**: `createProbeContext(Date.now())` — 创建探测上下文，跟踪 DNS 和重定向
 
-**L322**: `A('reachability', 'COMPLETED', 'VERIFIED')` — 只要收到了 HTTP 响应就 VERIFIED���注释："a 401/403 IS the endpoint responding, which is all this check claims"
+**L322**: `A('reachability', 'COMPLETED', 'VERIFIED')` — 只要收到了 HTTP 响应就 VERIFIED，注释："a 401/403 IS the endpoint responding, which is all this check claims"
 
 **L327-348**: 握手层凭据门控规则——server 故意将握手放在 auth 后面 → UNVERIFIED/credential_required，不是 FAILED。"we couldn't verify" 不是 "this is broken"
 

@@ -315,7 +315,7 @@ call could reach a real tool"。
    - `dnsAnswerChangedDuringProbe` → `disqualifiedFromPublication`
 
 **DoH vs 系统 DNS：** 使用 DoH 是为了防止 DNS 级别的劫持——系统 DNS 可能被
-ISP 或恶意网络修改。DoH 用 HTTPS 加密，更难篡改��
+ISP 或恶意网络修改。DoH 用 HTTPS 加密，更难篡改。
 
 **TXT 记录特殊处理：** 故意 NOT fail-closed。"For A/AAAA, 'no address' means
 there is nothing to connect to, so rejecting is right. For TXT, 'no record' is
@@ -356,7 +356,7 @@ one, and what it actually produced was UNVERIFIED rather than the intended court
 | long hex run | 32+ 位连续 hex |
 | high-entropy token | 24+ 字符且含大写+小写+数字 |
 
-### 5.2 百���比迭代解码
+### 5.2 百分比迭代解码
 
 ```typescript
 // %73k_test_ → sk_test_ → 被检测到

@@ -107,7 +107,7 @@ TrustReportEnvelopePayload
         ├── dependency_summary: DependencySummaryPayload
         ├── risk_flags: list[RiskFlagPayload]
         ├── policy: PolicyEvaluationPayload
-        ├���─ diagnostics: ReportDiagnosticsPayload
+        ├── diagnostics: ReportDiagnosticsPayload
         └── remediation: RemediationSummaryPayload
 ```
 

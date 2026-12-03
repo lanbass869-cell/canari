@@ -195,7 +195,7 @@ L2988-2989 注释：*"Per the SkillSafe ClawHavoc post-mortem, this pattern catc
 | 抑制列表 | VulnerabilitySuppression with expiry | 未来： false positive 的 suppression |
 | 评分递减聚合 | 0.65^index weighting | 可以用于 scanner adapter 的多扫描器评分 |
 
-### 从 repo-forensics 学：跨���描器关联
+### 从 repo-forensics 学：跨扫描器关联
 
 | 功能 | repo-forensics 的实现 | Canari 的实现 |
 |---|---|---|
