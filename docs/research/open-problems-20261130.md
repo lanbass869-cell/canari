@@ -1,4 +1,21 @@
 # 全网还有哪些问题我们能解决并推进
+## 更正（2026-12-03）
+
+本文里引用我们自己发到上游的两个数字/口径有错，已在上游更正，此处同步。**下面的原文照抄保留，因为本文的作用是记录"当时发了什么"，不是记录"现在认为什么是对的"。**
+
+| 位置 | 当时写的 | 实测真值 | 状态 |
+|---|---|---|---|
+| registry #1783 | 2,116 records over 468 servers | **2,315 条 bundle / 471 个 server**（截至 2026-11-30） | 已更正，issuecomment-7379486538 |
+| registry #1783 | "scanned the official registry **daily** for three weeks" | 该窗口内只有 **10 个扫描日**（11-09/10/11/23/25/26/27/28/29/30），缺 11-12..11-22 共 **11 天**、缺 11-24 共 **1 天**；11-25 起才逐日连续 | 已更正，同上 |
+| registry #1404 | "a signed **daily** scanner over four registries for three weeks" | 发评论当时（截至 11-30）的全库口径是 **13 个扫描日 / 23 天窗口**，含 9 天空洞（11-13→11-23）与 1 天空洞（11-23→11-25）；11-25 起才连续 | 已更正，issuecomment-7379699719 |
+
+两条更正都是**自我发起**：#1783 是 NagaYu 主动问『写错了请说』，#1404 没人问、也没人回过我们前 3 条评论，但夸大覆盖率的声明挂在那里就该摘掉，跟有没有人读无关。
+
+不受影响、复核后仍然成立的：`0% 带真实 artifact digest`（2,315 条里非零 sha256 恰好 0 条，逐条重推）、`4,247 / 872 / 872-of-872 / 22,056 / 1,819` 这组判定与归因数字。论文 Fig.1 从一开始就把空洞画成灰带并写明"十一次扫描 / 二十天窗口 / 从 11-25 起连续"，所以论文侧没有这个错。
+
+★根因：引用账本数字时拿了几天前的快照当现值。账本每天在动，server/bundle 数必须**每次重新推导**。
+
+---
 
 2026-11-30 · 方法：GitHub Search API（issue/PR，按更新时间排序）+ 逐条读正文、评论、PR 文件列表；arXiv 近三个月关键词扫描。数字全部来自本仓 `docs/metrics/`，可复算。
 
@@ -25,7 +42,7 @@
 | registry **#1404** | PR open，24 评论，11-26 更新 | `rule_set_ref`/`scanner_version` 是开字符串；`scanned_artifact_digest` 必填 | 872/4,247 变更、**872/872 标签未变**、1,819/1,819 重放可归因 | **打这个字段** |
 | registry **#1405** | closed（同日） | HarperZ9 的并行实现 | — | 已被 #1404 取代，不用管 |
 | registry **#1273** | issue open，10 评论 | 设计讨论，已收敛 | 同上 | 设计已定，去 PR 更有用 |
-| registry **#1783** | issue open，11 评论，11-01 | npm/PyPI 条目没有内容哈希 | **2,116 条 MCP 记录 0% 有真实 digest** | 补一组注册表侧的数 |
+| registry **#1783** | issue open，11 评论，11-01 | npm/PyPI 条目没有内容哈希 | ~~2,116 条~~ **实测 2,315 条 bundle / 471 server，0% 有真实 digest**（见第 0 节更正） | 补一组注册表侧的数 |
 | registry **#1706** | issue open，9 评论 | listing swap（1,075/41,351 换过 target） | 468 个 MCP server | 规模打不过，不做 |
 | registry **#1863** | PR open | 把第三方「MCP Transparency Log」加进社区列表（tool surface + Merkle + mcp.lock） | 我们做包字节与裁决 | 邻居，不是对手 |
 | in-toto **#67** | issue open | 支持撤销 | supersedes + 签名集合头，四种回滚修复前后 | spec 慢，长期 |
@@ -64,7 +81,9 @@
 
 ### 3.2 给 #1783（内容完整性）
 
-> One registry-side number. We scanned the official registry daily for three weeks: 2,116 records over 468 servers, and **0%** carry a real artifact digest. Not a coverage gap — the entries expose endpoints and the schema has no place for a package digest, so a client cannot check bytes even in principle.
+> One registry-side number. We scanned the official registry daily for three weeks: 2,116 records over 468 servers, and **0%** carry a real artifact digest.
+>
+> **[更正 2026-12-03]** 上面这句是当时实际发出的原文。其中 "daily for three weeks" 与 "2,116 records over 468 servers" 均不实：真值 2,315 条 bundle / 471 个 server，窗口内只有 10 个扫描日（11 天空洞）。已在上游更正。0% digest 成立。 Not a coverage gap — the entries expose endpoints and the schema has no place for a package digest, so a client cannot check bytes even in principle.
 >
 > The design constraint we hit in #1404 is worth planning for here: a required digest field cannot express "no bytes obtained", and the workaround (all-zero digest) is the silent upgrade we are all trying to avoid. Optional digest + an explicit `digest_absent_reason` keeps the absent case honest and the present case checkable.
 
@@ -152,7 +171,7 @@ A/B（同一台机、同一包、同一命令）：
 | DataDog/guarddog | https://github.com/DataDog/guarddog/issues/938 | 新 issue：非 UTF-8 区域 import 失败 + 一行修法 + A/B |
 | DataDog/guarddog | https://github.com/DataDog/guarddog/issues/939 | 新 issue：临时目录清理吞结果 + 一行修法 + A/B |
 | registry PR #1404 | https://github.com/modelcontextprotocol/registry/pull/1404#issuecomment-new | 评论：`rule_set_ref` 开字符串 → 872/1,819 的测量 + 建议允许 `sha256:<hex>` |
-| registry #1783 | https://github.com/modelcontextprotocol/registry/issues/1783 | 评论：2,116 条 MCP 记录 0% 绑定字节 + 必填 digest 的不可表达性 |
+| registry #1783 | https://github.com/modelcontextprotocol/registry/issues/1783 | 评论：~~2,116 条~~（更正为 2,315 条 / 471 server）MCP 记录 0% 绑定字节 + 必填 digest 的不可表达性；12-03 已追加更正评论 |
 | in-toto #67 | https://github.com/in-toto/attestation/issues/67 | 评论：撤销做成集合成员 + 四种回滚的修复前后 |
 
 ### 7.1 当天回报（2026-11-30）
