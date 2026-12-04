@@ -112,6 +112,47 @@
 对推广结论的影响：量级没变（仍然 0 star / 0 fork / 0 外部 issue，Action 也还没人装）。
 但方向变了：过去 15 次对外动作里，唯一带来秒级回应的不是「请看看我们」，而是**「我们发现自己写错了，这是更正」**。
 
+## 4.3 12-04 复核：昨天的台账口径是错的，而且漏掉了最大的一条
+
+昨天那份「15 处投稿」是按 `author:lanbass869-cell` 拉的——**只算我们开的帖，不算我们只评论的线程**。
+换成 `commenter:` 口径，真实参与面是 **58 个线程**；换成 `mentions:` 口径，**13 个线程有人点名过我们**。
+差距不是遗漏边角，是漏掉了整轮对外动作里最有价值的一条：
+
+### registry #1862：我们的审计变成了官方生产代码
+
+- 我们 11-17 开的 issue #1862（标题原文：*Audit: 274 registry entries reference a package version that cannot be installed (full list)*）：
+  274 条 registry 记录引用了一个任何客户端都解析不到的包版本，并给了根因拆解（npm HTTP 200 的空 tombstone、PyPI PEP 440 归一化）。
+- 维护者 rdimitrov **11-24** 点名致谢并关闭（`issuecomment-7129547709`，同日 ClosedEvent，stateReason=COMPLETED），列出**已在生产上线**的东西：
+  - **#1895** Report entries whose package is gone（已合并）
+  - **#1902** Confirm missing packages before sending sweep findings（已合并）
+  - **#1910** Preserve moderator holds on withdrawn server versions（已合并）
+  - 覆盖 npm / PyPI / NuGet / crates.io 的**每日包存在性检查**
+  - 并把「单版本下架 / PEP 440 非规范版本 / 空但仍有主的 PyPI 项目」与「整包下架」**刻意区分**，不做批量删除
+
+  ★关联方式是**他在正文里点名**：GitHub 的 `linkedPullRequests` 与 `closedByPullRequestsReferences` 两个字段都是空的，
+  也就是说 #1895/#1902/#1910 不是被机器判定为"实现了这个 issue"，而是维护者自己写的因果。
+  这仍然是强证据（他自己写的、他自己是合并者），但要按"他声称的因果"读，不是"链接图证明的因果"。
+- 口径说清楚：**这是我们的发现被别人实现，不是我们的代码被采纳**。我们自己的 4 个 registry PR（#1861 / #1868 / #1869 / #1872）**全部仍是 open，merged_at 全为 null，一个都没合**。
+  rdimitrov 总结里把 #1868 与 #1895/#1902 并列写成"已上线"，而 #1868 是我们的、还没合并——这条是他写错了，不是我们合并了。
+
+### 另一个被漏掉的点名
+
+SEP-1913（`modelcontextprotocol#1913`，80 评论长线程）里 **justrunme 11-23 明确「Agreeing with @yaotsakpo and @lanbass869-cell」**，采纳的是我们那条「asserted by the server, not checked 应该是客户端携带的一个值，而不是布尔默认」。
+我们在那个线程发了 3 条评论，其中一条被公开同意并写进了 SEP 的走向讨论。
+
+### 12-04 当天新增：0
+
+13 个点名线程逐个比对「我们最后一次发言之后有没有人回」：除 12-03 当天 NagaYu 那次之外，**没有任何新回应**。
+guarddog #940 仍然 0 评论 0 review；#1404 我们那条更正后面仍然没人说话（我们已在那儿发了 4 条，0 回复）。
+
+### 这条修正改变了什么结论
+
+量级指标一个没动：0 star / 0 fork / 0 外部 issue / Action 零装机。
+但**"有没有真东西"这个问题有了肯定答案**：官方 MCP registry 的生产环境里跑着一条由我们的审计直接催生的检测逻辑，维护者署了我们的名。这条比 4 次 awesome-list 收录加起来都实在——它是别人改了代码，不是别人给了位置。
+
+所以有效的形状现在有两个，都不是"请看看我们"：
+1. **给出一份别人复现不了但绕不开的数据**（#1862 → 生产代码）
+2. **发现自己写错了并公开更正**（#1783 → 7 分钟回应 + 对方自我更正）
 ## 5. 唯一真实的影响
 
 1. **registry issue #1783 的提案正文采纳了我们的测量**，署名 `@lanbass869-cell`（2026-11-30）。
