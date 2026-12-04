@@ -87,3 +87,39 @@ def test_recent_missing_days_is_configurable(tmp_path):
     rc_zero, out_zero = run(store, "--max-age-hours", "30", "--recent-missing-days", "0")
     assert out_zero["recent_missing_dates"] == [], out_zero
     assert rc_zero == 0
+
+
+# ---------------------------------------------------------------- today coverage
+
+def _today_stamp():
+    import datetime as _dt
+    return _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%S")
+
+
+def test_today_uncovered_does_not_fail_without_the_flag(tmp_path):
+    """Backwards compatible: the plain check is about holes behind us."""
+    last = dt.date(2026, 12, 3)
+    dates = [last - dt.timedelta(days=i) for i in range(0, 5)]
+    store = make_store(tmp_path, dates)
+    rc, out = run(store, "--max-age-hours", "1000000")
+    assert out["today_covered"] is False, out
+    assert rc == 0, "without --require-today an open day is reported, not fatal"
+
+
+def test_today_uncovered_fails_with_require_today(tmp_path):
+    last = dt.date(2026, 12, 3)
+    dates = [last - dt.timedelta(days=i) for i in range(0, 5)]
+    store = make_store(tmp_path, dates)
+    rc, out = run(store, "--max-age-hours", "1000000", "--require-today")
+    assert out["today_covered"] is False, out
+    assert rc == 1, "an uncovered today is the one case a catch-up run can still fix"
+
+
+def test_today_covered_passes(tmp_path):
+    att = tmp_path / "attestations"
+    att.mkdir(parents=True)
+    name = "pypi_demo_" + _today_stamp() + "_aaaa.bundle.json"
+    (att / name).write_text("{}", encoding="utf-8")
+    rc, out = run(str(tmp_path), "--max-age-hours", "1000000", "--require-today")
+    assert out["today_covered"] is True, out
+    assert rc == 0, out

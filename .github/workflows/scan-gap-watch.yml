@@ -3,18 +3,28 @@ name: Scan gap watch
 # The daily scan is the one asset that cannot be backfilled. A missed run used to
 # be invisible: the corpus just had one fewer date and nothing looked at it.
 #
-# It now fails on two independent things:
-#   1. record age over 14 h (the scan did not run recently);
-#   2. a scan day missing within the last 7 days (a calendar hole).
+# It now splits the two failure modes, because they deserve different reactions:
 #
-# (2) is the one that was missing. On 2026-12-02 the scheduled scan never fired at
-# all - the run history goes 12-01 23:05Z straight to 12-03 04:15Z, a 29 h gap - and
-# this job still reported green twice, because at each check the newest record was
-# under the age limit (13.75 h, then 12.9 h). The script had already printed
-# 2026-12-02 in missing_dates; it just never failed on it. Age alone cannot see a
-# lost day once the next day lands, which is exactly when the hole becomes
-# permanent. Historical holes (11-14..11-24) are tolerated so the job does not sit
-# red forever over damage that cannot be undone.
+#   1. UNREPAIRABLE - a calendar day inside the covered range has no records at
+#      all, or the newest record is older than the age limit. Fails the run.
+#      On 2026-12-02 the scheduled scan never fired at all (the run history jumps
+#      12-01 23:05Z -> 12-03 04:15Z, a 29 h gap) and this job reported green twice,
+#      because it only looked at record age: 13.75 h then 12.9 h, both under the
+#      limit. Age can never see a lost day once the next day lands, which is
+#      exactly when the hole becomes permanent.
+#   2. REPAIRABLE - today (UTC) has no records yet, but the day is still open.
+#      This job dispatches a catch-up scan and warns instead of failing, because
+#      the point is to fix it, not to report it.
+#
+# Why a catch-up is needed at all: the scheduler delivers this repo's cron runs
+# 9-19 h late (measured from bundle timestamps: 13:33, 13:44, 14:17, 15:07, 23:05
+# for a 04:37 cron), and the scan holds the concurrency group for up to 350
+# minutes with cancel-in-progress false, so a trigger that arrives while a run is
+# in flight is dropped rather than queued. One dropped trigger is one lost day.
+#
+# Historical holes (11-14..11-24) are tolerated once they age past
+# --recent-missing-days, otherwise the job would sit red forever over damage that
+# cannot be undone and everyone would learn to ignore it.
 
 on:
   schedule:
@@ -26,6 +36,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   gap:
@@ -36,5 +47,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fail if the corpus went stale
-        run: python scripts/scan_gap.py --json --max-age-hours 14 --recent-missing-days 7
+
+      - name: Check the corpus for lost days and stale records
+        id: check
+        run: |
+          python scripts/scan_gap.py --json --max-age-hours 14 \
+            --recent-missing-days 7 > gap.json
+          cat gap.json
+          # today_covered must reach GITHUB_OUTPUT or the next step never sees it;
+          # a heredoc here would also inherit this block's indentation into Python.
+          python -c "import json;print('true' if json.load(open('gap.json'))['today_covered'] else 'false')" > today.txt
+          echo "today_covered=$(cat today.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Dispatch a catch-up scan if today has no records yet
+        if: steps.check.outputs.today_covered == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          curl -fsS -X POST \
+            -H "authorization: Bearer $GH_TOKEN" \
+            -H "accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/attestation-scan.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "::warning::no records for $(date -u +%F) yet; dispatched a catch-up scan"
+
+      - name: Fail on an unrepairable hole
+        run: python scripts/scan_gap.py --max-age-hours 14 --recent-missing-days 7

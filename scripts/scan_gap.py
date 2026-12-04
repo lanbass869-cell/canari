@@ -57,6 +57,8 @@ def main(argv=None):
     ap.add_argument("--max-age-hours", type=float, default=30.0)
     ap.add_argument("--recent-missing-days", type=int, default=7,
                     help="a missing date within this many days of the newest one fails the run")
+    ap.add_argument("--require-today", action="store_true",
+                    help="also fail when no record carries today (UTC)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
 
@@ -74,9 +76,15 @@ def main(argv=None):
     recent_missing = [m for m in missing
                       if (last - dt.date.fromisoformat(m)).days <= a.recent_missing_days]
     now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+    today = now.date()
+    today_covered = today in days
     age_h = (now - newest).total_seconds() / 3600.0 if newest else None
     stale = age_h is not None and age_h > a.max_age_hours
-    failed = stale or bool(recent_missing)
+    # --require-today is the actionable half for the watchdog: a day still in
+    # progress can be repaired by dispatching a scan, while a hole behind it
+    # cannot be repaired at all.
+    today_missing = a.require_today and not today_covered
+    failed = stale or bool(recent_missing) or today_missing
 
     out = {
         "records": sum(days.values()),
@@ -89,6 +97,8 @@ def main(argv=None):
         "max_age_hours": a.max_age_hours,
         "recent_missing_days": a.recent_missing_days,
         "recent_missing_dates": recent_missing,
+        "today_utc": today.isoformat(),
+        "today_covered": today_covered,
         "stale": stale,
         "failed": failed,
     }
@@ -106,6 +116,9 @@ def main(argv=None):
             print("STALE")
         if recent_missing:
             print("CALENDAR HOLE (recent) - a scan day was lost and cannot be rebuilt")
+        print("today (%s): %s" % (out["today_utc"], "covered" if today_covered else "NO RECORDS"))
+        if today_missing:
+            print("TODAY UNCOVERED - a catch-up scan can still record this day")
         if not failed:
             print("fresh")
     return 1 if failed else 0

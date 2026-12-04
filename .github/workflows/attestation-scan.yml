@@ -18,7 +18,15 @@ name: Attestation scan (daily)
 
 on:
   schedule:
+    # Two windows on purpose. The scheduler delivers this repo's cron runs 9-19 h
+    # late (measured from bundle timestamps for a 04:37 cron: 13:33, 13:44, 14:17,
+    # 15:07, 23:05), and with cancel-in-progress false plus a 350-minute timeout a
+    # trigger that arrives while a run holds the concurrency group is dropped, not
+    # queued. One dropped trigger cost the whole 2026-12-02 record. A second window
+    # means a day needs two independent failures to end empty; a run that lands on
+    # the same date twice is harmless because only new or changed records get signed.
     - cron: "37 4 * * *"   # daily 04:37 UTC
+    - cron: "37 21 * * *"  # daily 21:37 UTC catch-up window
   workflow_dispatch:
     inputs:
       smoke:
