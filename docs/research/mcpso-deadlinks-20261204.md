@@ -140,11 +140,83 @@ qualityDetails、qualityCheckedAt、archived、lastCommitAt、lastSyncedAt、las
 下一步因此不是投递文案，而是先拿这 400 条样本里的组件名去撞 npm/PyPI，
 量出"目录里列的名字有多少在包仓库里根本不存在"，那个数才挡得住第 5.2 条的反驳。
 
+## 8. 安装引用实测：4.5% 的条目装了也装不上
+
+第 5.2 条留下的反驳是"仓库删了不代表服务没了"。这一节用另一类证据绕开它：
+**如果一条目给出的安装命令指向一个不存在的包，那条命令永远不可能成功**，与仓库去留无关。
+
+### 8.1 方法
+
+1. 从 config 里结构化解析（不是把整行命令丢进正则——command 和 args 是分开的字段，
+   第一版按命令行匹配得到 0 个结果就是这个原因）：
+   mcpServers.<name>.{command,args,url,type}
+2. 按运行器分类：npx/bunx/pnpm dlx → npm；uvx/pip/uv tool run → PyPI；
+   docker → 容器（不计入）；node/python/脚本路径 → 本地脚本（不计入）；
+   有 url 无 command → 远程端点（不计入）；config 为空 → 无引用。
+3. 严格清洗名字，**每个被丢弃的名字都记原因**（占位符 / 路径 / 版本号 / 子命令 / VCS）：
+   不做这步的话，占位符路径会变成一个假的"包不存在"。
+4. 直接用公开 registry 查存在性：npm registry.npmjs.org/<name>、PyPI /pypi/<name>/json。
+5. 交叉验证：npm 官方 search 接口取精确名匹配作为第二来源。
+
+### 8.2 结果（分母 399 条 SRS 样本）
+
+| 条目怎么装 | 条数 | 占比 |
+|---|---|---|
+| npm 包 | 108 | 27.1% |
+| 无 config | 97 | 24.3% |
+| 远程 URL（无包） | 70 | 17.5% |
+| 本地脚本（node/python/路径） | 45 | 11.3% |
+| PyPI 包 | 43 | 10.8% |
+| docker 镜像 | 20 | 5.0% |
+| 其他命令 | 16 | 4.0% |
+
+**只有 151/399 = 37.8% 的条目标注了一个可在 registry 核对的包。其余 62.2% 无法从目录自身信息装起来。**
+
+在这 151 条里：
+
+| 结果 | 条数 |
+|---|---|
+| 包存在 | 106 |
+| **包不存在** | **18** |
+| 提取到但不是合法包名（占位符/路径/子命令） | 27 |
+
+**18/399 = 4.5% 的条目，安装命令指向一个 registry 里从未存在过的包。**
+
+18 条里 npm 16、PyPI 2。样例：`@54yyyu/school-mcp`（slug `school-mcp`）、
+`@razvanmacovei/k8s-multicluster-mcp`、`mcp-simple-pubmed`、`a2db-mcp`。
+
+### 8.3 交叉验证与失效来源
+
+- npm 官方 search 对 6 个判为不存在的名字全部返回 NO_EXACT；
+  对 2 个确实存在的对照组返回 EXACT —— 说明该判据有区分力，不是一律报不存在。
+- PyPI 两个 404 复测仍 404，对照 mcp-nixos 返回 EXISTS。
+- **npmjs.com 网页端不能用作第二来源**：它对本机所有请求（含确实存在的对照组）一律返回 403，
+  用它当佐证等于自己骗自己，所以不采用。
+
+### 8.4 这条为什么比"死链"更难反驳
+
+| 说法 | 能否被"服务还在别处跑"反驳 |
+|---|---|
+| 13.8% 的 repoUrl 已 404 | 能（仓库删了，服务可能迁走） |
+| **4.5% 的安装命令指向不存在的包** | **不能**（包不存在，这条命令不可能成功） |
+| 62.2% 的条目没有可核对安装方式 | 不能（目录自己没给） |
+
+### 8.5 限制
+
+1. 分类依赖 config 的写法，other-command（16 条）没有判定，算在"无包引用"里而不是"坏"。
+2. 27 条 undecidable 是"提取到东西但不是合法包名"，**没有**计入"不存在"，避免把解析垃圾当证据。
+3. registry 存在 ≠ 能跑；本数只回答"包在不在"，不回答"装上能不能用"。
+4. 抽样比 1.96%，18 条的点估计抖动量级不小，引用时用区间而非精确值。
+
 ## 7. 复算
 
-    python scripts/audit_mcpso_srs.py            # 重抓框 + 重测（约 2-3 分钟，免费）
+    python scripts/audit_mcpso_srs.py            # 抽样框 + SRS 死链（约 2-3 分钟，免费）
     python scripts/audit_mcpso_srs.py --offline  # 用仓内框快照复现同一份样本
     python scripts/audit_mcpso_verify404.py      # 对判为死链的仓库做 API 独立复核
+    python scripts/audit_mcpso_extract.py        # 从 config 抽安装引用 + 分类
+    python scripts/audit_mcpso_pkgparse.py       # 结构化解析出包名候选
+    python scripts/audit_mcpso_registry.py       # 严格清洗 + 撞 npm/PyPI
+    python scripts/audit_mcpso_rollup.py         # 条目级汇总（复用同一套清洗函数）
 
 框快照 scripts/audit_mcpso_frame.json.gz：20,420 slug，sha256 8485168d975cd706...，
 gzip 146 KB（原 1,198 KB）。seed=20261204 下抽样序列已验证逐字可复现。

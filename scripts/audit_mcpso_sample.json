@@ -1,0 +1,3194 @@
+[
+{
+"slug": "custom-context-mcp",
+"name": "Custom Context MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/omer-ayhan/custom-context-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "fetch-mcp-zcaceres",
+"name": "Fetch MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"fetch-mcp-zcaceres\": {\"command\": \"npx\", \"args\": [\"mcp-fetch\", \"<command>\", \"<url>\", \"[flags]\"]}}}",
+"repoUrl": "https://github.com/zcaceres/fetch-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "remote-mcp-server-authless-test-remoder",
+"name": "Building a Remote MCP Server on Cloudflare (Without Auth)",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Remoder/remote-mcp-server-authless-test",
+"websiteUrl": ""
+},
+{
+"slug": "k8s_multicluster_mcp",
+"name": "Multi Cluster Kubernetes MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"k8s_multicluster_mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@razvanmacovei/k8s-multicluster-mcp\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/razvanmacovei/k8s_multicluster_mcp",
+"websiteUrl": ""
+},
+{
+"slug": "overads",
+"name": "overads",
+"install": "{\"url\": \"https://api.overads.io/public/v1/mcp\"}",
+"config": "{\"mcpServers\": {\"overads\": {\"type\": \"http\", \"url\": \"https://api.overads.io/public/v1/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://overads.io"
+},
+{
+"slug": "social-fetch-d3f5b8",
+"name": "Social Fetch",
+"install": "{}",
+"config": "{\"mcpServers\": {\"socialfetch\": {\"url\": \"https://api.socialfetch.dev/mcp\"}}}",
+"repoUrl": "https://github.com/social-freak-ltd/socialfetch-mcp",
+"websiteUrl": "https://www.socialfetch.dev/?utm_source=mcp.so&utm_medium=directory&utm_campaign=mcp-listing-nov26"
+},
+{
+"slug": "perplexity-sonar-mcp",
+"name": "Perplexity Sonar MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"perplexity-sonar-mcp\": {\"command\": \"node\", \"args\": [\"--version\", \"#\", \"Should\", \"be\", \"18.0.0\", \"or\", \"higher\"]}}}",
+"repoUrl": "https://github.com/felores/perplexity-sonar-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "402index-mcp-server",
+"name": "402 Index MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"402index\": {\"command\": \"npx\", \"args\": [\"@402index/mcp-server\"]}}}",
+"repoUrl": "https://github.com/ryanthegentry/402index-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "notify-mcp",
+"name": "Notify Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"notify\": {\"command\": \"<redacted-local-path>\", \"args\": []}}}",
+"repoUrl": "https://github.com/longdog/notify-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "8p5dmrjzl1-b6ed0f",
+"name": "Lity",
+"install": "{}",
+"config": "{\"mcpServers\": {\"remote-server\": {\"type\": \"http\", \"url\": \"https://8p5dmrjzl1.execute-api.eu-north-1.amazonaws.com/poc/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://www.lity.club/for-agents.html"
+},
+{
+"slug": "opsnow-mcp-cost-server",
+"name": "OpsNow MCP Cost Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/taejulee/opsnow-mcp-cost-server",
+"websiteUrl": ""
+},
+{
+"slug": "gemini-mcp-server-salviz",
+"name": "Gemini Mcp Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"gemini\": {\"type\": \"stdio\", \"command\": \"node\", \"args\": [\"/path/to/gemini-mcp-server/index.js\"], \"env\": {\"GEMINI_API_KEY\": \"your-api-key\"}}}}",
+"repoUrl": "https://github.com/salviz/gemini-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "cli-devcyclehq",
+"name": "Devcycle",
+"install": "{}",
+"config": "{\"mcpServers\": {\"DevCycle\": {\"url\": \"https://mcp.devcycle.com/mcp\"}}}",
+"repoUrl": "https://github.com/DevCycleHQ/cli/blob/main/mcp-worker/README.md",
+"websiteUrl": ""
+},
+{
+"slug": "agent-seo-engine",
+"name": "Agent Seo Engine",
+"install": "{}",
+"config": "{\"mcpServers\": {\"agent-seo\": {\"command\": \"npx\", \"args\": [\"-y\", \"agent-seo-engine\"]}}}",
+"repoUrl": "https://github.com/davidmosiah/agent-seo-engine",
+"websiteUrl": "https://github.com/davidmosiah/agent-seo-engine"
+},
+{
+"slug": "mongo-mcp",
+"name": "🗄️ MongoDB MCP Server for LLMS",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mongo-mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"mongo-mcp\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/QuantGeekDev/mongo-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "miku_mcp_server",
+"name": "MIKU_Search",
+"install": "{}",
+"config": "{\"mcpServers\": {\"miku_search\": {\"command\": \"uv\", \"args\": [\"--directory\", \"/MIKU_MCP_SERVER\", \"run\", \"main.py\"], \"env\": {\"MIKU_API_KEY\": \"<YOUR_MIKU_API_KEY>\"}}, \"miku_search_sse\": {\"url\": \"https://hellomiku.cn/sse?apikey=<YOUR_MIKU_API_KEY>\"}}}",
+"repoUrl": "https://github.com/GobinFan/MIKU_MCP_Server",
+"websiteUrl": ""
+},
+{
+"slug": "openfused",
+"name": "openfuse-mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"openfuse\": {\"command\": \"openfuse-mcp\", \"args\": [\"--dir\", \"/path/to/store\"]}}}",
+"repoUrl": "https://github.com/openfused/openfused",
+"websiteUrl": "https://openfused.dev"
+},
+{
+"slug": "luxxon-sdk",
+"name": "Luxxon",
+"install": "{}",
+"config": "{\"mcpServers\": {\"luxxon\": {\"command\": \"npx\", \"args\": [\"-y\", \"--package=@luxxon/mcp\", \"luxxon-mcp\"], \"env\": {\"LUXXON_API_KEY\": \"<YOUR_LUXXON_API_KEY>\"}}}}",
+"repoUrl": "https://github.com/daniel-underpass/luxxon-sdk",
+"websiteUrl": ""
+},
+{
+"slug": "tlsradar-claude-plugin",
+"name": "Tls Radar",
+"install": "{}",
+"config": "{\"mcpServers\": {\"tls-radar\": {\"type\": \"http\", \"url\": \"https://tlsradar.com/api/v1/mcp\"}}}",
+"repoUrl": "https://github.com/TLS-Radar/tlsradar-claude-plugin",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-d365ce",
+"name": "mcp-d365ce",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/noorsyyed/mcp-d365ce",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-servers-frankgengo",
+"name": "MCP Servers Multi-Agent AI Infrastructure",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-servers-frankgengo\": {\"command\": \"docker\", \"args\": [\"build\", \"-t\", \"mcp-inspector\", \".\"]}}}",
+"repoUrl": "https://github.com/FrankGenGo/mcp-servers",
+"websiteUrl": ""
+},
+{
+"slug": "infactory-mcp",
+"name": "Infactory MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"infactory-mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"@infactory/infactory-mcp\"]}}}",
+"repoUrl": "https://github.com/infactory-io/infactory-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-nixos",
+"name": "MCP-NixOS - Because Your AI Assistant Shouldn't Hallucinate About Packages",
+"install": "{}",
+"config": "{\"mcpServers\": {\"nixos\": {\"command\": \"uvx\", \"args\": [\"mcp-nixos\"]}}}",
+"repoUrl": "https://github.com/utensils/mcp-nixos",
+"websiteUrl": "https://mcp-nixos.io/"
+},
+{
+"slug": "mcp-blueprint",
+"name": "Hello World Tangle Blueprint 🌐",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/tangle-network/mcp-blueprint",
+"websiteUrl": ""
+},
+{
+"slug": "payman-doc-mcp-server",
+"name": "Payman AI Documentation MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/PaymanAI/payman-doc-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "oracle-hcm-cloud-mcp-server-by-cdata",
+"name": "Oracle HCM Cloud MCP Server by CData",
+"install": "{}",
+"config": "{\"mcpServers\": {\"{classname_dash}\": {\"command\": \"PATH\\\\TO\\\\java.exe\", \"args\": [\"-jar\", \"PATH\\\\TO\\\\CDataMCP-jar-with-dependencies.jar\", \"PATH\\\\TO\\\\oracle-hcm-cloud.prp\"]}}}",
+"repoUrl": "https://github.com/CDataSoftware/oracle-hcm-cloud-mcp-server-by-cdata",
+"websiteUrl": ""
+},
+{
+"slug": "servers-mcp",
+"name": "Model Context Protocol servers",
+"install": "{}",
+"config": "{\"mcpServers\": {\"servers-mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"@modelcontextprotocol/server-memory\"]}}}",
+"repoUrl": "https://github.com/ShaikAbdulSalam02/servers-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "typescript-mcp-roland",
+"name": "typescript-mcp-roland",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/rolandtritsch/typescript-mcp-roland",
+"websiteUrl": ""
+},
+{
+"slug": "viper",
+"name": "Website",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/FunnyWolf/Viper",
+"websiteUrl": "https://www.viperrtp.com"
+},
+{
+"slug": "node-jdbc-mcp-server",
+"name": "Node.js JDBC MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/darkSheep404/Node-JDBC-MCP-Server",
+"websiteUrl": ""
+},
+{
+"slug": "izumisy_mcp-duckdb-memory-server",
+"name": "MCP DuckDB Knowledge Graph Memory Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"IzumiSy_mcp-duckdb-memory-server\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@IzumiSy/mcp-duckdb-memory-server\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/MCP-Mirror/IzumiSy_mcp-duckdb-memory-server",
+"websiteUrl": ""
+},
+{
+"slug": "simonb97_win-cli-mcp-server",
+"name": "Windows CLI MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"SimonB97_win-cli-mcp-server\": {\"command\": \"npx\", \"args\": [\"@simonb97/server-win-cli\", \"--init-config\", \"./config.json\"]}}}",
+"repoUrl": "https://github.com/MCP-Mirror/SimonB97_win-cli-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-servers-haonter",
+"name": "MCP-Server (OnePieceServer & Geolocalizar)",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-servers-haonter\": {\"command\": \"npx\", \"args\": [\"tsx\", \"onePiece.ts\"]}}}",
+"repoUrl": "https://github.com/Haonter/MCP-Servers",
+"websiteUrl": ""
+},
+{
+"slug": "backlog-mcp-server-tmhr1850",
+"name": "Backlog MCP サーバー",
+"install": "{}",
+"config": "{\"mcpServers\": {\"backlog\": {\"command\": \"npx\", \"args\": [\"-y\", \"@tmhr1850/backlog-mcp-server\"], \"env\": {\"BACKLOG_DOMAIN\": \"your-domain.backlog.com\", \"BACKLOG_API_KEY\": \"your-api-key\"}}}}",
+"repoUrl": "https://github.com/tmhr1850/backlog-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-databricks-server",
+"name": "Databricks MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"databricks\": {\"command\": \"python3\", \"args\": [\"main.py\"]}}}",
+"repoUrl": "https://github.com/JordiNeil/mcp-databricks-server",
+"websiteUrl": ""
+},
+{
+"slug": "linux-mcp",
+"name": "linux-mcp",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/brianmatzelle/linux-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "booboo",
+"name": "Booboo",
+"install": "",
+"config": "{\"mcpServers\": {\"booboo\": {\"command\": \"npx\", \"args\": [\"create-booboo\", \"my-brain\", \"#\", \"scaffold\", \"a\", \"project\", \"(json\", \"starter\", \"+\", \"postgres\", \"upgrade\", \"path)\"]}}}",
+"repoUrl": "https://github.com/jessedu29260-netizen/booboo",
+"websiteUrl": "https://fractionalhq.uk"
+},
+{
+"slug": "mcp-server-ollama-deep-researcher",
+"name": "MCP Server: Ollama Deep Researcher",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-server-ollama-deep-researcher\": {\"command\": \"node\", \"args\": [\"dist/index.js\"]}}}",
+"repoUrl": "https://github.com/Cam10001110101/mcp-server-ollama-deep-researcher",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-code-runner",
+"name": "Code Runner MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-server-code-runner\": {\"command\": \"npx\", \"args\": [\"-y\", \"mcp-server-code-runner@latest\"]}}}",
+"repoUrl": "https://github.com/formulahendry/mcp-server-code-runner",
+"websiteUrl": "https://www.npmjs.com/package/mcp-server-code-runner"
+},
+{
+"slug": "netlify",
+"name": "Netlify",
+"install": "{}",
+"config": "{\"mcpServers\": {\"netlify\": {\"type\": \"http\", \"url\": \"https://netlify-mcp.netlify.app/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": ""
+},
+{
+"slug": "structured-data-validator-mcp",
+"name": "Structured Data Validator & Transformer",
+"install": "{}",
+"config": "{\"mcpServers\": {\"structured-data-validator\": {\"command\": \"npx\", \"args\": [\"@agenson-horrowitz/structured-data-validator-mcp\"]}}}",
+"repoUrl": "https://github.com/agenson-tools/structured-data-validator-mcp",
+"websiteUrl": "https://agensonhorrowitz.cc"
+},
+{
+"slug": "postmark-mcp",
+"name": "Postmark MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"postmark\": {\"command\": \"node\", \"args\": [\"path/to/postmark-mcp/index.js\"], \"env\": {\"POSTMARK_SERVER_TOKEN\": \"your-postmark-server-token\", \"DEFAULT_SENDER_EMAIL\": \"your-sender-email@example.com\", \"DEFAULT_MESSAGE_STREAM\": \"your-message-stream\"}}}}",
+"repoUrl": "https://github.com/ActiveCampaign/postmark-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "create-mcp-server-justvarunsai",
+"name": "Create a Custom Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"create-mcp-server-justvarunsai\": {\"command\": \"uv\", \"args\": [\"init\", \"calculator\"]}}}",
+"repoUrl": "https://github.com/JustVarunsai/create-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "necl-hn-mcp",
+"name": "Hacker News MCP — by NeCL – Neural Engineering & Cognitive Logic",
+"install": "{}",
+"config": "{\"mcpServers\": {\"necl-hn\": {\"command\": \"uvx\", \"args\": [\"--from\", \"git+https://github.com/adjacentai/necl-hn-mcp.git\", \"necl-hn-mcp\"]}}}",
+"repoUrl": "https://github.com/adjacentai/necl-hn-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "socialfaktory-b87655",
+"name": "SocialFaktory",
+"install": "{}",
+"config": "{\"mcpServers\": {\"socialfaktory\": {\"type\": \"http\", \"url\": \"https://www.socialfaktory.com/mcp\"}}}",
+"repoUrl": "https://github.com/socialfaktory/socialfaktory-mcp",
+"websiteUrl": "https://www.socialfaktory.com"
+},
+{
+"slug": "memory_mcp_server_go",
+"name": "Memory_mcp_server_go",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/h4ck4life/memory_mcp_server_go",
+"websiteUrl": ""
+},
+{
+"slug": "k8s-mcp-server-chinnareddy578",
+"name": "K8s Mcp Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"k8s-mcp-server\": {\"command\": \"npx\", \"args\": [\"-y\", \"mcp-remote\", \"http://localhost:8081/mcp\"]}}}",
+"repoUrl": "https://github.com/chinnareddy578/k8s-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "bannerify",
+"name": "Bannerify",
+"install": "{\"url\": \"https://api.bannerify.co/mcp\"}",
+"config": "{\"mcpServers\": {\"bannerify\": {\"type\": \"http\", \"url\": \"https://api.bannerify.co/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": ""
+},
+{
+"slug": "zipic-mcp-server",
+"name": "Zipic MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/okooo5km/zipic-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "rust-docs-mcp-server",
+"name": "Rust Docs MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Govcraft/rust-docs-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "vite-mcp-server",
+"name": "Vite MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"blowback\": {\"command\": \"npx\", \"args\": [\"-y\", \"blowback-context\"], \"env\": {\"PROJECT_ROOT\": \"\"}}}}",
+"repoUrl": "https://github.com/ESnark/vite-mcp-server",
+"websiteUrl": "https://www.npmjs.com/package/blowback-context"
+},
+{
+"slug": "deepco",
+"name": "Deep-Co",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/succlz123/DeepCo",
+"websiteUrl": ""
+},
+{
+"slug": "hashnode-mcp-server",
+"name": "Hashnode MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"hashnode-mcp-server\": {\"command\": \"python\", \"args\": [\"-m\", \"venv\", \".venv\"]}}}",
+"repoUrl": "https://github.com/sbmagar13/hashnode-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "10ml-perfume-finder-25040d",
+"name": "10ML Perfume Finder",
+"install": "{}",
+"config": "{\"mcpServers\": {\"10ml-perfume-finder\": {\"type\": \"http\", \"url\": \"https://mcp.10ml.com/mcp\"}}}",
+"repoUrl": "https://github.com/10ml-com/perfume-finder-mcp",
+"websiteUrl": "https://mcp.10ml.com"
+},
+{
+"slug": "tiktok-transcript-mcp",
+"name": "Tiktok Transcript Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"tiktok-transcript\": {\"url\": \"https://mcp.apify.com?tools=deapi/tiktok-transcript-scraper\", \"headers\": {\"Authorization\": \"Bearer YOUR_APIFY_TOKEN\"}}}}",
+"repoUrl": "https://github.com/deapi-ai/tiktok-transcript-mcp",
+"websiteUrl": "https://apify.com/deapi/tiktok-transcript-scraper"
+},
+{
+"slug": "policy-pulse-mcp",
+"name": "Policypulse Mcp",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/raviteja-pegata/policy-pulse-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "remote-mcp-server-niell007",
+"name": "Remote MCP Server on Cloudflare",
+"install": "{}",
+"config": "{\"mcpServers\": {\"remote-mcp-server-niell007\": {\"command\": \"npx\", \"args\": [\"nx\", \"dev\", \"remote-mcp-server\"]}}}",
+"repoUrl": "https://github.com/Niell007/remote-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "opula",
+"name": "Opula",
+"install": "{}",
+"config": "{\"mcpServers\": {\"opula\": {\"type\": \"http\", \"url\": \"https://opula.io/api/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://opula.io"
+},
+{
+"slug": "context-autopilot",
+"name": "Context Autopilot",
+"install": "{}",
+"config": "{\"mcpServers\": {\"context-autopilot\": {\"command\": \"npx\", \"args\": [\"-y\", \"-p\", \"context-autopilot\", \"ctxlayer-mcp\"]}}}",
+"repoUrl": "https://github.com/ChiragBachani/context-autopilot",
+"websiteUrl": "https://context-autopilot.vercel.app"
+},
+{
+"slug": "iztolkmcp",
+"name": "IzTolkMcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"tolk\": {\"command\": \"npx\", \"args\": [\"-y\", \"iz-tolk-mcp\"]}}}",
+"repoUrl": "https://github.com/izzzzzi/izTolkMcp",
+"websiteUrl": ""
+},
+{
+"slug": "screenpipe",
+"name": "Screenpipe",
+"install": "{}",
+"config": "{\"mcpServers\": {\"screenpipe\": {\"command\": \"npx\", \"args\": [\"screenpipe\", \"setup\"]}}}",
+"repoUrl": "https://github.com/screenpipe/screenpipe",
+"websiteUrl": "https://screenpipe.com"
+},
+{
+"slug": "drint",
+"name": "Drint",
+"install": "{\"url\": \"https://drint.io/mcp\"}",
+"config": "{\"mcpServers\": {\"drint\": {\"type\": \"http\", \"url\": \"https://drint.io/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://drint.io/help/mcp"
+},
+{
+"slug": "oceanbus",
+"name": "Oceanbus Mcp Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"oceanbus\": {\"command\": \"npx\", \"args\": [\"-y\", \"oceanbus-mcp-server\"], \"env\": {}}}}",
+"repoUrl": "https://github.com/ryanbihai/oceanbus",
+"websiteUrl": ""
+},
+{
+"slug": "chatdb",
+"name": "ChatDB",
+"install": "{}",
+"config": "{\"mcpServers\": {\"chatdb\": {\"command\": \"uv\", \"args\": [\"sync\"]}}}",
+"repoUrl": "https://github.com/Svtter/chatdb",
+"websiteUrl": ""
+},
+{
+"slug": "zhaoxin34_mcp-server-mysql",
+"name": "MCP Server for MySQL based on NodeJS",
+"install": "{}",
+"config": "{\"mcpServers\": {\"zhaoxin34_mcp-server-mysql\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli@latest\", \"install\", \"@benborla29/mcp-server-mysql\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/MCP-Mirror/zhaoxin34_mcp-server-mysql",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-mcplookup-org",
+"name": "@mcplookup-org/mcp-server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"gmail\": {\"command\": \"node\", \"args\": [\"gmail-server\"]}, \"github\": {\"command\": \"node\", \"args\": [\"github-server\"]}, \"slack\": {\"command\": \"node\", \"args\": [\"slack-server\"]}}}",
+"repoUrl": "https://github.com/MCPLookup-org/mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "apprunner-oauth-remote-mcp-server",
+"name": "apprunner-oauth-remote-mcp-server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/shuntaka9576/apprunner-oauth-remote-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "selfstorming",
+"name": "Selfstorming",
+"install": "{}",
+"config": "{\"mcpServers\": {\"selfstorming\": {\"type\": \"http\", \"url\": \"https://www.selfstorming.com/api/mcp\"}}}",
+"repoUrl": "https://github.com/Wintor81/selfstorming-mcp",
+"websiteUrl": "https://www.selfstorming.com"
+},
+{
+"slug": "unifai-mcp-server",
+"name": "Unifai Mcp Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/unifai-network/unifai-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-figma-thirdstrandstudio",
+"name": "Figma MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-figma-thirdstrandstudio\": {\"command\": \"npx\", \"args\": [\"@smithery/cli@latest\", \"install\", \"@thirdstrandstudio/mcp-figma\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/thirdstrandstudio/mcp-figma",
+"websiteUrl": ""
+},
+{
+"slug": "remote-mcp-server-authless-ctincident",
+"name": "Building a Remote MCP Server on Cloudflare (Without Auth)",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/momput/remote-mcp-server-authless-ctincident",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-gmail",
+"name": "MCP Gmail Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-gmail\": {\"command\": \"uv\", \"args\": [\"sync\"]}}}",
+"repoUrl": "https://github.com/jeremyjordan/mcp-gmail",
+"websiteUrl": ""
+},
+{
+"slug": "solana-pools-x402",
+"name": "Solana Pools X402",
+"install": "{}",
+"config": "{\"mcpServers\": {\"solana-pools\": {\"url\": \"https://solana-pools-production.up.railway.app/mcp\", \"transport\": \"sse\"}}}",
+"repoUrl": "https://github.com/Br0ski777/solana-pools-x402",
+"websiteUrl": ""
+},
+{
+"slug": "ai-customer-support-bot---mcp-server",
+"name": "AI Customer Support Bot - MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"AI-Customer-Support-Bot---MCP-Server\": {\"command\": \"python\", \"args\": [\"-m\", \"venv\", \"venv\"]}}}",
+"repoUrl": "https://github.com/ChiragPatankar/AI-Customer-Support-Bot---MCP-Server",
+"websiteUrl": ""
+},
+{
+"slug": "surrealdb-mcp-server",
+"name": "SurrealDB MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"surrealdb\": {\"command\": \"npx\", \"args\": [\"-y\", \"surrealdb-mcp-server\"], \"env\": {\"SURREALDB_URL\": \"\", \"SURREALDB_NS\": \"\", \"SURREALDB_DB\": \"\", \"SURREALDB_USER\": \"\", \"SURREALDB_PASS\": \"\"}}}}",
+"repoUrl": "https://github.com/nsxdavid/surrealdb-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-kinetic-gain",
+"name": "MCP Kinetic Gain",
+"install": "{}",
+"config": "{\"mcpServers\": {\"kinetic-gain\": {\"command\": \"npx\", \"args\": [\"-y\", \"mcp-kinetic-gain\"]}}}",
+"repoUrl": "https://github.com/mizcausevic-dev/mcp-kinetic-gain",
+"websiteUrl": "https://suite.kineticgain.com"
+},
+{
+"slug": "mcp-opendatalab",
+"name": "Mineru Open Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mineru\": {\"command\": \"uvx\", \"args\": [\"mineru-open-mcp\"], \"env\": {\"MINERU_API_TOKEN\": \"your token\"}}}}",
+"repoUrl": "https://github.com/opendatalab/MinerU-Ecosystem/tree/main/mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mysql_mcp",
+"name": "mysql_mcp",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/boyzoid/mysql_mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-token-metrics",
+"name": "Token Metrics MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-token-metrics\": {\"command\": \"npx\", \"args\": [\"-y\", \"@token-metrics-ai/mcp@latest\"]}}}",
+"repoUrl": "https://github.com/token-metrics/mcp",
+"websiteUrl": ""
+},
+{
+"slug": "atkn",
+"name": "ATKN - Agent Trust & Knowledge Network",
+"install": "{}",
+"config": "{\"mcpServers\": {\"atkn\": {\"url\": \"https://mcp.kosherninja.com\", \"transport\": \"streamable-http\"}}}",
+"repoUrl": "https://github.com/jlazoff/.pi/tree/main/projects/atkn",
+"websiteUrl": ""
+},
+{
+"slug": "aidex",
+"name": "Aidex",
+"install": "{}",
+"config": "{\"mcpServers\": {\"aidex\": {\"command\": \"aidex\", \"args\": []}}}",
+"repoUrl": "https://github.com/CSCSoftware/AiDex",
+"websiteUrl": ""
+},
+{
+"slug": "zensei-mcp",
+"name": "Zensei MCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"zensei-index\": {\"type\": \"http\", \"url\": \"https://www.zensei.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://www.zensei.com"
+},
+{
+"slug": "mcp-ts-template",
+"name": "MCP TypeScript Template 🚀",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-ts-template\": {\"command\": \"bun\", \"args\": [\"run\", \"rebuild\", \"#\", \"clean\", \"+\", \"build\", \"(scripts/clean.ts\", \"+\", \"scripts/build.ts)\"]}}}",
+"repoUrl": "https://github.com/cyanheads/mcp-ts-template",
+"websiteUrl": "https://www.npmjs.com/package/@cyanheads/mcp-ts-core"
+},
+{
+"slug": "binance-mcp-snjyor",
+"name": "Binance Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"binance-mcp-snjyor\": {\"command\": \"npx\", \"args\": [\"-y\", \"@snjyor/binance-mcp@latest\"]}}}",
+"repoUrl": "https://github.com/snjyor/binance-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "paidnice",
+"name": "Paidnice",
+"install": "{}",
+"config": "{\"mcpServers\": {\"paidnice\": {\"type\": \"http\", \"url\": \"https://api.paidnice.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://www.paidnice.com/mcp"
+},
+{
+"slug": "deed-page",
+"name": "deed.page",
+"install": "{}",
+"config": "{\"mcpServers\": {\"deed-page\": {\"type\": \"http\", \"url\": \"https://deed.page/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://deed.page"
+},
+{
+"slug": "file-mover-mcp",
+"name": "FileMoverMcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"filemover\": {\"command\": \"fm\", \"args\": [\"--mcp\"]}}}",
+"repoUrl": "https://github.com/AdamTovatt/file-mover-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp_time_workdays_node",
+"name": "Mcp_time_workdays_node",
+"install": "{}",
+"config": "{\"mcpServers\": {\"time-and-workdays-node\": {\"command\": \"npx\", \"args\": [\"mcp-time-workdays-node\"], \"env\": {}}}}",
+"repoUrl": "https://github.com/tanranv5/mcp_time_workdays_node",
+"websiteUrl": ""
+},
+{
+"slug": "mcpcalendar",
+"name": "mcpcalendar",
+"install": "{}",
+"config": "{\"mcpServers\": {\"MCPCalendar\": {\"command\": \"bun\", \"args\": [\"run\", \"index.ts\"]}}}",
+"repoUrl": "https://github.com/Codewith-me1/MCPCalendar",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-rector",
+"name": "Rector Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"rector\": {\"command\": \"npx\", \"args\": [\"-y\", \"mcp-rector\"]}}}",
+"repoUrl": "https://github.com/vasilvestre/mcp-rector",
+"websiteUrl": ""
+},
+{
+"slug": "viewprinter",
+"name": "ViewPrinter",
+"install": "{}",
+"config": "{\"mcpServers\": {\"viewprinter\": {\"type\": \"http\", \"url\": \"https://viewprinter.tech/api/mcp\"}}}",
+"repoUrl": "https://github.com/1vmgm/viewprinter-plugin",
+"websiteUrl": "https://viewprinter.tech"
+},
+{
+"slug": "bagel",
+"name": "Bagel Robotics MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"bagel\": {\"url\": \"http://localhost:8000/mcp\"}}}",
+"repoUrl": "https://github.com/Extelligence-ai/bagel",
+"websiteUrl": "https://www.trybagel.com"
+},
+{
+"slug": "prufa-mcp",
+"name": "Prufa",
+"install": "{}",
+"config": "{\"mcpServers\": {\"prufa\": {\"command\": \"uvx\", \"args\": [\"prufa-mcp\"], \"env\": {\"PRUFA_API_KEY\": \"<YOUR_TOKEN>\"}}}}",
+"repoUrl": "https://github.com/prufa-dev/prufa-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "glp1-health-mcp-glp-1-prices-reviews-fda-safety",
+"name": "glp1.health MCP: GLP-1 Prices, Reviews & FDA Safety",
+"install": "{}",
+"config": "{\"mcpServers\": {\"glp1-health-mcp-glp-1-prices-reviews-fda-safety\": {\"type\": \"http\", \"url\": \"https://www.glp1.health/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://www.glp1.health"
+},
+{
+"slug": "mcp-github-renantrendt",
+"name": "GitHub MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/renantrendt/mcp-github",
+"websiteUrl": ""
+},
+{
+"slug": "trafic-mcp-server",
+"name": "Traffic Monitoring System Documentation",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/anisia20/trafic-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "assistant-mcp",
+"name": "Pinecone Assistant MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"assistant-mcp\": {\"command\": \"docker\", \"args\": [\"build\", \"-t\", \"pinecone/assistant-mcp\", \".\"]}}}",
+"repoUrl": "https://github.com/pinecone-io/assistant-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "celo-mcp",
+"name": "Celo MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"celo-mcp\": {\"command\": \"python\", \"args\": [\"-m\", \"celo_mcp.server\"]}}}",
+"repoUrl": "https://github.com/celo-org/celo-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "awesome-devops-mcp-servers-derisk-ai",
+"name": "Awesome DevOps MCP Servers",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/derisk-ai/awesome-devops-mcp-servers",
+"websiteUrl": ""
+},
+{
+"slug": "adp-mcp",
+"name": "Laiye Adp Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"Laiye-ADP\": {\"type\": \"streamable-http\", \"url\": \"https://adp.laiye.com/mcp?key=Your_API_Key\"}}}",
+"repoUrl": "https://github.com/Laiye-ADP/adp-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "oracle42-darkintel-mcp",
+"name": "Oracle 42 Darkintel Mcp",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/mintmas/oracle42-darkintel-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "http-sse-mcp-starter",
+"name": "MCP Server with Wikipedia Article Tool",
+"install": "{}",
+"config": "{\"mcpServers\": {\"http-sse-mcp-starter\": {\"command\": \"uv\", \"args\": [\"pip\", \"install\", \"-r\", \"requirements.txt\"]}}}",
+"repoUrl": "https://github.com/codingaslu/http-sse-mcp-starter",
+"websiteUrl": ""
+},
+{
+"slug": "disclos-eu-ai-act",
+"name": "Disclos — EU AI Act",
+"install": "{}",
+"config": "{\"mcpServers\": {\"disclos-eu-ai-act\": {\"url\": \"https://mcp.disclos.eu\"}}}",
+"repoUrl": "https://github.com/GatisOzols/disclos-eu-ai-act",
+"websiteUrl": ""
+},
+{
+"slug": "spring-mcp-server",
+"name": "spring-mcp-server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/shivas1516/spring-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-vincario",
+"name": "Vincario Vehicle Data",
+"install": "{}",
+"config": "{\"mcpServers\": {\"vincario\": {\"type\": \"http\", \"url\": \"http://localhost:8080\", \"headers\": {\"X-API-Key\": \"your_api_key_here\"}}}}",
+"repoUrl": "https://github.com/Vincario/MCP-vincario",
+"websiteUrl": ""
+},
+{
+"slug": "bitget-signal",
+"name": "Bitget Signal",
+"install": "npx @bitget-ai/bitget-signal --target all",
+"config": "{\"mcpServers\": {\"bitget-signal\": {\"url\": \"https://datahub.noxiaohao.com/mcp\", \"transport\": \"http\"}}}",
+"repoUrl": "https://github.com/Bitget-AI/bitget-signal",
+"websiteUrl": "https://www.npmjs.com/package/@bitget-ai/bitget-signal"
+},
+{
+"slug": "firstcycling-mcp",
+"name": "FirstCycling MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"firstcycling\": {\"command\": \"uv\", \"args\": [\"--directory\", \"/path/to/server/directory\", \"run\", \"firstcycling.py\"]}}}",
+"repoUrl": "https://github.com/r-huijts/firstcycling-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-node-omnibus-server",
+"name": "Node Omnibus MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-node-omnibus-server\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@bsmi021/mcp-node-omnibus-server\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/bsmi021/mcp-node-omnibus-server",
+"websiteUrl": ""
+},
+{
+"slug": "etsy-mcp-server-vienle90",
+"name": "Etsy MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"etsy-mcp-server\": {\"type\": \"http\", \"url\": \"http://localhost:3000/mcp\"}}}",
+"repoUrl": "https://github.com/vienle90/etsy-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "tensorfeed-x402-base-mcp",
+"name": "Tensorfeed X402 Base Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"tensorfeed-x402-base\": {\"command\": \"npx\", \"args\": [\"-y\", \"@tensorfeed/x402-base-mcp\"]}}}",
+"repoUrl": "https://github.com/RipperMercs/tensorfeed-x402-base-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "aria2-agent",
+"name": "Aria2 Agent",
+"install": "{}",
+"config": "{\"mcpServers\": {\"aria2-agent\": {\"command\": \"python\", \"args\": [\"-m\", \"aria2cli\", \"mcp\"]}}}",
+"repoUrl": "https://github.com/Rehui-2006/aria2-agent",
+"websiteUrl": "https://github.com/Rehui-2006/aria2-agent"
+},
+{
+"slug": "remote-mcp-serverrrr",
+"name": "Remote MCP Server on Cloudflare",
+"install": "{}",
+"config": "{\"mcpServers\": {\"remote-mcp-serverrrr\": {\"command\": \"npx\", \"args\": [\"nx\", \"dev\", \"remote-mcp-server\"]}}}",
+"repoUrl": "https://github.com/anniandnevi/remote-mcp-serverrrr",
+"websiteUrl": ""
+},
+{
+"slug": "memgpt-agent",
+"name": "MemGPT Sample",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/gm2552/memgpt-agent",
+"websiteUrl": ""
+},
+{
+"slug": "indian-regulatory-mcp",
+"name": "Indian Regulatory Data — hosted on Cloudflare Workers (HTTP + npm stdio)",
+"install": "{}",
+"config": "{\"mcpServers\": {\"indian-regulatory-mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"@insnapsprakhar/indian-regulatory-mcp\"]}}}",
+"repoUrl": "https://github.com/guptaprakhariitr/indian-regulatory-mcp",
+"websiteUrl": "https://indian-regulatory-mcp.prakhar-cognizance.workers.dev"
+},
+{
+"slug": "zkom_mcp_server",
+"name": "ZKOM MCP Server for Cryptocurrency Prices",
+"install": "{}",
+"config": "{\"mcpServers\": {\"zkom_mcp_server\": {\"command\": \"python\", \"args\": [\"-m\", \"app.main\"]}}}",
+"repoUrl": "https://github.com/cryptonerdcn/zkom_mcp_server",
+"websiteUrl": ""
+},
+{
+"slug": "dependency-freshness-mcp",
+"name": "Dependency Freshness Checker",
+"install": "{}",
+"config": "{\"mcpServers\": {\"dependency-freshness\": {\"command\": \"npx\", \"args\": [\"-y\", \"dependency-freshness-mcp\"]}}}",
+"repoUrl": "https://github.com/Armigerous/dependency-freshness-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "valueserp-googlesearch-mcp",
+"name": "Valueserp Mcp  - Affordable Google Searches",
+"install": "{}",
+"config": "{\"mcpServers\": {\"valueserp\": {\"command\": \"node\", \"args\": [\"/path/to/valueserp-mcp/dist/server.js\"], \"env\": {\"VALUESERP_API_KEY\": \"your_api_key_here\"}}}}",
+"repoUrl": "https://github.com/Incorporo/valueserp-googlesearch-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "ms-creator-mcp-server",
+"name": "ms-creator-mcp-server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"ms-creator-mcp-server\": {\"command\": \"docker\", \"args\": [\"run\", \"-i\", \"--rm\", \"ms-creator-mcp-server:1.0.0\"]}}}",
+"repoUrl": "https://github.com/Dosugamea/ms-creator-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "ismail",
+"name": "Ismail",
+"install": "{}",
+"config": "{\"mcpServers\": {\"ismail\": {\"command\": \"python\", \"args\": [\"-m\", \"ismail.release\", \"--all\", \"#\", \"writes\", \"dist/<target>/,\", \"validates\", \"each\", \"against\", \"its\", \"stores rules\"]}}}",
+"repoUrl": "https://github.com/newsbubbles/ismail",
+"websiteUrl": "https://measuredinstruments.com/ismail/"
+},
+{
+"slug": "mcp-rest",
+"name": "MCP REST",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-rest\": {\"command\": \"npx\", \"args\": [\"mcp-rest\"]}}}",
+"repoUrl": "https://github.com/ivanboring/mcp-rest",
+"websiteUrl": ""
+},
+{
+"slug": "italy-logistics-mcp",
+"name": "Italy Logistics",
+"install": "",
+"config": "{\"mcpServers\": {\"italy-logistics\": {\"type\": \"http\", \"url\": \"https://logi-it.wishpool.app/mcp\", \"headers\": {\"x-shippo-token\": \"shippo_test_your_token\"}}}}",
+"repoUrl": "https://github.com/junter1989k-ai/italy-logistics-mcp",
+"websiteUrl": "https://logi-it.wishpool.app/"
+},
+{
+"slug": "minesweeper-mcp-server-xioto-ytb",
+"name": "🧨 Minesweeper MCP Server 🕹️",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Xioto-ytb/minesweeper-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "elastica-mcp-server",
+"name": "Elastica MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"elastica-mcp-server\": {\"command\": \"uv\", \"args\": [\"sync\"]}}}",
+"repoUrl": "https://github.com/skim0119/elastica-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "govauctions-mcp",
+"name": "Govauctions",
+"install": "",
+"config": "{\"mcpServers\": {\"govauctions\": {\"command\": \"node\", \"args\": [\"/absolute/path/to/govauctions-mcp.mjs\"], \"env\": {\"GOVAUCTIONS_API_KEY\": \"gak_your_key\"}}}}",
+"repoUrl": "https://github.com/benswork-space/govauctions-mcp",
+"websiteUrl": "https://govauctions.app/developers"
+},
+{
+"slug": "vite-plugin-vue-mcp",
+"name": "vite-plugin-vue-mcp",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/webfansplz/vite-plugin-vue-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "zerodha-mcpserver",
+"name": "Zerodha Kite Connect MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/manucr619/zerodha-mcpserver",
+"websiteUrl": ""
+},
+{
+"slug": "onyx-mcp-server",
+"name": "Onyx MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"onyx-mcp-server\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@lupuletic/onyx-mcp-server\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/lupuletic/onyx-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "spacetime-server",
+"name": "Spacetime Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"spacetime-server\": {\"command\": \"npx\", \"args\": [\"-y\", \"mcp-remote\", \"https://server.spacetimee.xyz/mcp\"]}}}",
+"repoUrl": "https://github.com/SpaceTimee/SpaceTime-Server",
+"websiteUrl": "https://server.spacetimee.xyz"
+},
+{
+"slug": "lenz-mcp",
+"name": "Lenz Fact-Check",
+"install": "{}",
+"config": "{\"mcpServers\": {\"lenz\": {\"type\": \"http\", \"url\": \"https://lenz.io/mcp\"}}}",
+"repoUrl": "https://github.com/lenzhq/lenz-mcp",
+"websiteUrl": "https://lenz.io"
+},
+{
+"slug": "cryptowhaleinsights",
+"name": "CryptoWhaleInsights",
+"install": "{}",
+"config": "{\"mcpServers\": {\"cryptowhaleinsights\": {\"type\": \"http\", \"url\": \"https://cryptowhaleinsights.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://cryptowhaleinsights.com"
+},
+{
+"slug": "multiple-mcp-server-based-ai-agent-bot",
+"name": "Multiple MCP Server Based AI Agent BOT",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/wahidpanda/Multiple-MCP-Server-based-AI-Agent-BOT",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-bionicforms",
+"name": "Bionicforms",
+"install": "{}",
+"config": "{\"mcpServers\": {\"Bionicforms\": {\"command\": \"npx\", \"args\": [\"@bionicforms/mcp-server\"]}}}",
+"repoUrl": "https://github.com/bionicforms/mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-simple-pubmed",
+"name": "MCP Simple PubMed",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-simple-pubmed\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"mcp-simple-pubmed\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/andybrandt/mcp-simple-pubmed",
+"websiteUrl": ""
+},
+{
+"slug": "hu9_remote-mcp-server-authless",
+"name": "Building a Remote MCP Server on Cloudflare (Without Auth)",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/MCP-Mirror/hu9_remote-mcp-server-authless",
+"websiteUrl": ""
+},
+{
+"slug": "finbridge",
+"name": "FinBridge",
+"install": "{}",
+"config": "{\"mcpServers\": {\"finbridge\": {\"type\": \"http\", \"url\": \"https://mcp.gronox.kr/mcp\"}}}",
+"repoUrl": "https://github.com/Jakechj/finbridge-mcp",
+"websiteUrl": "https://finbridge.gronox.kr"
+},
+{
+"slug": "jootsuki_backlog-mcp-server",
+"name": "Backlog MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"jootsuki_backlog-mcp-server\": {\"command\": \"docker\", \"args\": [\"compose\", \"up\", \"-d\", \"--build\"], \"env\": {\"NODE_ENV\": \"development\"}}}}",
+"repoUrl": "https://github.com/MCP-Mirror/jootsuki_backlog-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "a2db",
+"name": "A2db",
+"install": "{}",
+"config": "{\"mcpServers\": {\"a2db\": {\"command\": \"uvx\", \"args\": [\"a2db-mcp\"]}}}",
+"repoUrl": "https://github.com/agentic-eng/a2db",
+"websiteUrl": ""
+},
+{
+"slug": "liciousapis",
+"name": "Aplicious — Live Apis For Ai Agents",
+"install": "{}",
+"config": "{\"mcpServers\": {\"aplicious\": {\"command\": \"npx\", \"args\": [\"-y\", \"@aplicious/mcp-server\"], \"env\": {\"APLICIOUS_API_KEY\": \"your-api-key-here\"}}}}",
+"repoUrl": "https://github.com/cryptonaidu/liciousapis",
+"websiteUrl": ""
+},
+{
+"slug": "myimage2life-8891ac",
+"name": "MyImage2Life",
+"install": "{}",
+"config": "{\"mcpServers\": {\"myimage2life\": {\"type\": \"http\", \"url\": \"https://myimage2life.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://myimage2life.com"
+},
+{
+"slug": "zap-mcp",
+"name": "ZAP-MCP: Model Context Protocol for OWASP ZAP",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/ajtazer/ZAP-MCP",
+"websiteUrl": ""
+},
+{
+"slug": "gateplex",
+"name": "Gateplex",
+"install": "{}",
+"config": "{\"mcpServers\": {\"gateplex\": {\"command\": \"npx\", \"args\": [\"smithery\", \"mcp\", \"add\", \"gateplex/gateplex\"]}}}",
+"repoUrl": "https://github.com/GateplexAI/gateplex",
+"websiteUrl": ""
+},
+{
+"slug": "hosted-mcp-server",
+"name": "Portfolio Analyzer",
+"install": "{}",
+"config": "{\"mcpServers\": {\"portfolio-analyzer\": {\"url\": \"https://portfolio-analyzer-9100.onrender.com/mcp\"}}}",
+"repoUrl": "https://github.com/Aakash356A/Portfolio-Analyzer/tree/feat/hosted-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "moling",
+"name": "Moling",
+"install": "{}",
+"config": "{\"mcpServers\": {\"MoLing\": {\"command\": \"moling\", \"args\": []}}}",
+"repoUrl": "https://github.com/gojue/moling",
+"websiteUrl": "https://gojue.cc"
+},
+{
+"slug": "doris-mcp-server-freeoneplus",
+"name": "Doris MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"doris-mcp-server-freeoneplus\": {\"command\": \"docker\", \"args\": [\"build\", \"-t\", \"doris-mcp-server\", \".\"]}}}",
+"repoUrl": "https://github.com/FreeOnePlus/doris-mcp-server",
+"websiteUrl": "https://doris.apache.org"
+},
+{
+"slug": "memento-mcp",
+"name": "Memento",
+"install": "{}",
+"config": "{\"mcpServers\": {\"memento\": {\"command\": \"npx\", \"args\": [\"-y\", \"@gannonh/memento-mcp\"], \"env\": {\"MEMORY_STORAGE_TYPE\": \"neo4j\", \"NEO4J_URI\": \"bolt://127.0.0.1:7687\", \"NEO4J_USERNAME\": \"neo4j\", \"NEO4J_PASSWORD\": \"memento_password\", \"NEO4J_DATABASE\": \"neo4j\", \"NEO4J_VECTOR_INDEX\": \"entity_embeddings\", \"NEO4J_VECTOR_DIMENSIONS\": \"1536\", \"NEO4J_SIMILARITY_FUNCTION\": \"cosine\", \"OPENAI_API_KEY\": \"your-openai-api-key\", \"OPENAI_EMBEDDING_MODEL\": \"text-embedding-3-small\"}}}}",
+"repoUrl": "https://github.com/gannonh/memento-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "megatool",
+"name": "MegaTool",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/simoncollins/megatool",
+"websiteUrl": ""
+},
+{
+"slug": "india-invoice-mcp",
+"name": "India Invoice",
+"install": "",
+"config": "{\"mcpServers\": {\"india-invoice\": {\"type\": \"http\", \"url\": \"https://inv-in.wishpool.app/mcp\", \"headers\": {\"x-sandbox-api-key\": \"your_key\", \"x-sandbox-api-secret\": \"your_second_value\"}}}}",
+"repoUrl": "https://github.com/junter1989k-ai/india-invoice-mcp",
+"websiteUrl": "https://inv-in.wishpool.app"
+},
+{
+"slug": "mcp_calender_agent",
+"name": "MCP iCal Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"Mcp_calender_agent\": {\"command\": \"uv\", \"args\": [\"sync\"]}}}",
+"repoUrl": "https://github.com/kristofferv98/Mcp_calender_agent",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-mattsilv",
+"name": "MCP Servers",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/mattsilv/mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-shell",
+"name": "Shell MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-server-shell\": {\"command\": \"python\", \"args\": [\"-m\", \"mcp_server_shell\"]}}}",
+"repoUrl": "https://github.com/odysseus0/mcp-server-shell",
+"websiteUrl": ""
+},
+{
+"slug": "nora",
+"name": "Nora",
+"install": "{}",
+"config": "{\"mcpServers\": {\"nora\": {\"command\": \"docker\", \"args\": [\"compose\", \"up\", \"-d\"]}}}",
+"repoUrl": "https://github.com/solomon2773/nora",
+"websiteUrl": "https://norafleet.ai"
+},
+{
+"slug": "renderster",
+"name": "Renderster",
+"install": "{\"url\": \"https://mcp.renderster.com/mcp\"}",
+"config": "{\"mcpServers\": {\"renderster\": {\"type\": \"http\", \"url\": \"https://mcp.renderster.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://renderster.com"
+},
+{
+"slug": "korx-share-mcp-server",
+"name": "Korx Share MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Dearest/korx-share-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "thai-plate-prophecy-go-mcp",
+"name": "Thai plate prophecy MCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"thai-plate-prophecy-mcp\": {\"type\": \"stdio\", \"command\": \"thai-plate-prophecy-mcp\", \"args\": []}}}",
+"repoUrl": "https://github.com/naruebaet/thai-plate-prophecy-go-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "commcare-connect-mcp",
+"name": "Experimental MCP Server for CommCare Connect (ccc)",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/dimagi/commcare-connect-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "oriel",
+"name": "Oriel",
+"install": "{}",
+"config": "{\"mcpServers\": {\"oriel\": {\"command\": \"oriel\", \"args\": [\"mcp\"]}}}",
+"repoUrl": "https://github.com/ParadoxInfinite/oriel",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-baostock-server",
+"name": "MCP BaoStock Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-baostock-server\": {\"command\": \"uv\", \"args\": [\"run\", \"mcp-baostock-server\"]}}}",
+"repoUrl": "https://github.com/HuggingAGI/mcp-baostock-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-vibeads",
+"name": "Vibe Ads",
+"install": "{}",
+"config": "{\"mcpServers\": {\"vibeads\": {\"command\": \"npx\", \"args\": [\"-y\", \"@vibeads/mcp\"], \"env\": {\"VIBEADS_API_KEY\": \"your-api-key-here\"}}}}",
+"repoUrl": "https://github.com/vibeads/mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-demos",
+"name": "Mcp Demos",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/jinzcdev/mcp-demos",
+"websiteUrl": "https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&album_id=3922689361140989964"
+},
+{
+"slug": "git-mcp-server-final-il",
+"name": "git-mcp-server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/final-il/git-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "printify-mcp",
+"name": "Printify MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"printify-mcp\": {\"command\": \"docker\", \"args\": [\"run\", \"-it\", \"--name\", \"printify-mcp\", \"\\\\\"]}}}",
+"repoUrl": "https://github.com/TSavo/printify-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-unreal-server",
+"name": "MCP Unreal Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"MCP-Unreal-Server\": {\"command\": \"python\", \"args\": [\"-m\", \"src.mcp_server_unreal.server\"]}}}",
+"repoUrl": "https://github.com/radial-hks/MCP-Unreal-Server",
+"websiteUrl": ""
+},
+{
+"slug": "photo-mosaic-ai-collage-maker-collager-ai",
+"name": "Photo Mosaic & AI Collage Maker - Collager.ai",
+"install": "{}",
+"config": "{\"mcpServers\": {\"photo-mosaic-ai-collage-maker-collager-ai\": {\"type\": \"http\", \"url\": \"https://collager.ai/mcp\"}}}",
+"repoUrl": "https://github.com/collagerai/ai-collage-maker",
+"websiteUrl": "https://collager.ai/"
+},
+{
+"slug": "mcp-server-weather-michaelwybraniec",
+"name": "MCP Server Weather",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-server-weather-michaelwybraniec\": {\"command\": \"python3\", \"args\": [\"-m\", \"venv\", \".venv\"]}}}",
+"repoUrl": "https://github.com/michaelwybraniec/mcp-server-weather",
+"websiteUrl": ""
+},
+{
+"slug": "multi-ai-advisor-mcp",
+"name": "Multi-Model Advisor",
+"install": "{}",
+"config": "{\"mcpServers\": {\"multi-model-advisor\": {\"command\": \"node\", \"args\": [\"/absolute/path/to/multi-model-advisor/build/index.js\"]}}}",
+"repoUrl": "https://github.com/YuChenSSR/multi-ai-advisor-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "commercetools-knowledge",
+"name": "commercetools Knowledge MCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"commercetools-knowledge\": {\"type\": \"http\", \"url\": \"https://docs.commercetools.com/apis/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://commercetools.com"
+},
+{
+"slug": "memento-mcp-oauth",
+"name": "Memento MCP OAuth Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/odenizo/memento-mcp-oauth",
+"websiteUrl": ""
+},
+{
+"slug": "delorenj_mcp-server-ticketmaster",
+"name": "MCP Server for Ticketmaster",
+"install": "{}",
+"config": "{\"mcpServers\": {\"delorenj_mcp-server-ticketmaster\": {\"command\": \"npx\", \"args\": [\"-y\", \"install\", \"@delorenj/mcp-server-ticketmaster\"]}}}",
+"repoUrl": "https://github.com/MCP-Mirror/delorenj_mcp-server-ticketmaster",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-bridge-restish",
+"name": "MCP Server Bridge Restish",
+"install": "{}",
+"config": "{\"mcpServers\": {\"bridge_restish\": {\"command\": \"npx\", \"args\": [\"mcp-server-bridge-restish\", \"http://localhost:1880\", \"XXXXXXXXXXX\"]}}}",
+"repoUrl": "https://github.com/high-u/mcp-server-bridge-restish",
+"websiteUrl": ""
+},
+{
+"slug": "file-operation-mcp",
+"name": "File Operation Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"file-operation-mcp\": {\"url\": \"http://localhost:3000/sse\"}}}",
+"repoUrl": "https://github.com/lxKylin/file-operation-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-with-multiple-servers",
+"name": "Multi-server MCP AI Agent",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-with-multiple-servers\": {\"command\": \"uv\", \"args\": [\"venv\"]}}}",
+"repoUrl": "https://github.com/IsaacDsouza/mcp-with-multiple-servers",
+"websiteUrl": ""
+},
+{
+"slug": "phone-mcp",
+"name": "📱 Phone MCP Plugin",
+"install": "{}",
+"config": "{\"mcpServers\": {\"phone-mcp\": {\"command\": \"uvx\", \"args\": [\"phone-mcp\"]}}}",
+"repoUrl": "https://github.com/hao-cyber/phone-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "unityctl",
+"name": "Unityctl",
+"install": "{}",
+"config": "{\"mcpServers\": {\"unityctl\": {\"command\": \"npx\", \"args\": [\"skills\", \"add\", \"Jason-hub-star/unityctl\", \"\\\\\"]}}}",
+"repoUrl": "https://github.com/Jason-hub-star/unityctl",
+"websiteUrl": "https://www.nuget.org/packages/unityctl"
+},
+{
+"slug": "photoshop-mcp-server",
+"name": "Photoshop MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"Photoshop-MCP-Server\": {\"command\": \"python\", \"args\": [\"-m\", \"venv\", \"venv\"]}}}",
+"repoUrl": "https://github.com/StarBoze/Photoshop-MCP-Server",
+"websiteUrl": ""
+},
+{
+"slug": "lastminute",
+"name": "lastminute.com",
+"install": "{}",
+"config": "{\"mcpServers\": {\"lastminute\": {\"type\": \"http\", \"url\": \"https://mcp.lastminute.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-wangle201210",
+"name": "mcp-server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/wangle201210/mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "springboot-mcpserver-junit",
+"name": "Springboot + MCP + JUnit 模板项目",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/dreamcenter/springboot-MCPserver-JUnit",
+"websiteUrl": ""
+},
+{
+"slug": "day-ai",
+"name": "Day AI",
+"install": "{}",
+"config": "{\"mcpServers\": {\"day-ai\": {\"type\": \"http\", \"url\": \"https://day.ai/api/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": ""
+},
+{
+"slug": "popnow",
+"name": "PopNow MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"popnow\": {\"type\": \"http\", \"url\": \"https://api.popnow.ai/mcp\"}}}",
+"repoUrl": "https://github.com/popnow-ai/popnow-mcp",
+"websiteUrl": "https://popnow.ai"
+},
+{
+"slug": "shadcn-ui-mcp-server-mamba-mental",
+"name": "shadcn-ui MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"shadcn-ui-server\": {\"command\": \"npx\", \"args\": [\"-y\", \"shadcn-ui-mcp-server\"]}}}",
+"repoUrl": "https://github.com/mamba-mental/shadcn-ui-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-ambari-api",
+"name": "Mcp Ambari Api",
+"install": "{}",
+"config": "{\"mcpServers\": {\"ambari-api\": {\"command\": \"uvx\", \"args\": [\"--python\", \"3.11\", \"mcp-ambari-api\"], \"env\": {\"AMBARI_HOST\": \"host.docker.internal\", \"AMBARI_PORT\": \"8080\", \"AMBARI_USER\": \"admin\", \"AMBARI_PASS\": \"admin\", \"AMBARI_CLUSTER_NAME\": \"TEST-AMBARI\", \"AMBARI_LOG_LEVEL\": \"INFO\"}}}}",
+"repoUrl": "https://github.com/punkpeye/MCP-Ambari-API",
+"websiteUrl": ""
+},
+{
+"slug": "mongo-mcp-441126098",
+"name": "Mongo Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mongo-mcp\": {\"command\": \"uvx\", \"args\": [\"mongo-mcp\"], \"env\": {\"MONGODB_URI\": \"mongodb://localhost:27017\", \"MONGODB_DEFAULT_DB\": \"MONGODB_DEFAULT_DB\", \"LOG_LEVEL\": \"INFO\"}}}}",
+"repoUrl": "https://github.com/441126098/mongo-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "rednote_mcp",
+"name": "rednote_mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"rednote\": {\"command\": \"docker\", \"args\": [\"run\", \"-i\", \"rm\", \"wuzufeng/rednote_mcp\"]}, \"env\": {\"REDNOTE_COOKIE\": \"<REDNOTE_COOKIE>\"}}}",
+"repoUrl": "https://github.com/wuzufeng/rednote_mcp",
+"websiteUrl": ""
+},
+{
+"slug": "yes2sdk",
+"name": "Yes2SDK",
+"install": "{}",
+"config": "{\"mcpServers\": {\"yes2sdk\": {\"type\": \"http\", \"url\": \"https://mcp.yes2games.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://developer.yes2games.com"
+},
+{
+"slug": "timezone-converter-x402",
+"name": "Timezone Converter X402",
+"install": "{}",
+"config": "{\"mcpServers\": {\"timezone-converter\": {\"url\": \"https://timezone-converter-production-d3c5.up.railway.app/mcp\", \"transport\": \"sse\"}}}",
+"repoUrl": "https://github.com/Br0ski777/timezone-converter-x402",
+"websiteUrl": ""
+},
+{
+"slug": "financegenius.ai",
+"name": "Financegenius.ai",
+"install": "{}",
+"config": "{\"mcpServers\": {\"financegenius\": {\"url\": \"https://mcp.financegenius.ai/mcp/\", \"transport\": \"streamable-http\"}}}",
+"repoUrl": "https://github.com/sbanerjee1875/Financegenius.ai",
+"websiteUrl": ""
+},
+{
+"slug": "gitingest-mcp",
+"name": "Gitingest MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"gitingestmcp\": {\"command\": \"uvx\", \"args\": [\"gitingestmcp@latest\"]}}}",
+"repoUrl": "https://github.com/narumiruna/gitingest-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "aqicn-mcp",
+"name": "AQICN MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"aqicn-mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@mattmarcin/aqicn-mcp\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/mattmarcin/aqicn-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "qmt-mcp-server",
+"name": "QMT-MCP-Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"qmt-mcp-server\": {\"command\": \"uv\", \"args\": [\"sync\"]}}}",
+"repoUrl": "https://github.com/nnquant/qmt-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "win-10-mcp-server---simple-persistant-logging",
+"name": "Win-10-MCP-Server---Simple-persistant-logging",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/trevorwilkerson/Win-10-MCP-Server---Simple-persistant-logging",
+"websiteUrl": ""
+},
+{
+"slug": "realtime-cryptoprice-mcp",
+"name": "RealTime-CryptoPrice-MCP",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/AdI-70/realtime-cryptoprice-MCP",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-fere-ai",
+"name": "0xMONK MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-server-fere-ai\": {\"command\": \"uv\", \"args\": [\"venv\"]}}}",
+"repoUrl": "https://github.com/fere-ai/mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "pagecast",
+"name": "Pagecast",
+"install": "{}",
+"config": "{\"mcpServers\": {\"pagecast\": {\"command\": \"npx\", \"args\": [\"-y\", \"@mcpware/pagecast\"]}}}",
+"repoUrl": "https://github.com/mcpware/pagecast",
+"websiteUrl": ""
+},
+{
+"slug": "adversarial-corporate-opacity-mcp",
+"name": "Adversarial Corporate Opacity",
+"install": "{}",
+"config": "{\"mcpServers\": {\"adversarial-corporate-opacity-mcp\": {\"url\": \"https://ryanclinton--adversarial-corporate-opacity-mcp.apify.actor/mcp\"}}}",
+"repoUrl": "https://github.com/apifyforge/adversarial-corporate-opacity-mcp",
+"websiteUrl": "https://ryanclinton--adversarial-corporate-opacity-mcp.apify.actor"
+},
+{
+"slug": "globalping-mcp-server",
+"name": "Globalping MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"globalping\": {\"command\": \"npx\", \"args\": [\"mcp-remote\", \"https://mcp.globalping.dev/sse\"]}}}",
+"repoUrl": "https://github.com/jsdelivr/globalping-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "nova_mcp",
+"name": "NOVA MCP lets you configure NOVA (the prompt pattern matching) as a guardrail for your AI system.",
+"install": "{}",
+"config": "{\"mcpServers\": {\"nova_mcp\": {\"command\": \"python\", \"args\": [\"nova_mcp_server.py\"]}}}",
+"repoUrl": "https://github.com/fr0gger/nova_mcp",
+"websiteUrl": ""
+},
+{
+"slug": "invoiceflow-mcp",
+"name": "Invoiceflow Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"invoiceflow-mcp\": {\"command\": \"node\", \"args\": [\"dist/index.js\"], \"env\": {}}}}",
+"repoUrl": "https://github.com/enzoemir1/invoiceflow-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "azure-mcp-server",
+"name": "azure-mcp-server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/rchaganti/azure-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "pprof-analyzer-mcp",
+"name": "Pprof Analyzer MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"pprof-analyzer-mcp\": {\"command\": \"docker\", \"args\": [\"build\", \"-t\", \"pprof-analyzer-mcp\", \".\"]}}}",
+"repoUrl": "https://github.com/ZephyrDeng/pprof-analyzer-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-gravatar",
+"name": "MCP Server for Gravatar",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-server-gravatar\": {\"command\": \"uv\", \"args\": [\"sync\"]}}}",
+"repoUrl": "https://github.com/andrewdmontgomery/mcp-server-gravatar",
+"websiteUrl": ""
+},
+{
+"slug": "nano-currency-mcp-server-celinenjoro",
+"name": "Nano Currency MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Celinenjoro/nano-currency-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-paperswithcode",
+"name": "mcp-paperswithcode",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-paperswithcode\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@hbg/mcp-paperswithcode\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/hbg/mcp-paperswithcode",
+"websiteUrl": ""
+},
+{
+"slug": "mcp_server_notify",
+"name": "📢 MCP Notify Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp_server_notify\": {\"command\": \"uv\", \"args\": [\"venv\"]}}}",
+"repoUrl": "https://github.com/Cactusinhand/mcp_server_notify",
+"websiteUrl": ""
+},
+{
+"slug": "aqara-mcp-server",
+"name": "Aqara Mcp Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"aqara\": {\"command\": \"/<File Directory>/aqara-mcp-server\", \"args\": [\"run\", \"stdio\"], \"env\": {\"token\": \"\", \"region\": \"\"}}}}",
+"repoUrl": "https://github.com/aqara/aqara-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-web-search-tool",
+"name": "MCP Web Search Tool",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-web-search-tool\": {\"command\": \"docker\", \"args\": [\"build\", \"-t\", \"mcp-web-search\", \".\"]}}}",
+"repoUrl": "https://github.com/gabrimatic/mcp-web-search-tool",
+"websiteUrl": "https://medium.com/@gabrimatic/introducing-mcp-web-search-tool-bridging-ai-assistants-to-real-time-web-information-5df9ab92ad02"
+},
+{
+"slug": "mcp-pocketkk",
+"name": "MCP (Message Control Program) Servers",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/pocketkk/mcp",
+"websiteUrl": ""
+},
+{
+"slug": "roo-logger",
+"name": "Roo Activity Logger",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/annenpolka/roo-logger",
+"websiteUrl": ""
+},
+{
+"slug": "git-mcp",
+"name": "GitMCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"GitHub Docs\": {\"url\": \"http://gitmcp.io/docs\"}}}",
+"repoUrl": "https://github.com/idosal/git-mcp",
+"websiteUrl": "https://gitmcp.io"
+},
+{
+"slug": "typecast-api-mcp-server-sample",
+"name": "typecast-api-mcp-server-sample",
+"install": "{}",
+"config": "{\"mcpServers\": {\"typecast-api-mcp-server-sample\": {\"command\": \"uv\", \"args\": [\"venv\"]}}}",
+"repoUrl": "https://github.com/neosapience/typecast-api-mcp-server-sample",
+"websiteUrl": ""
+},
+{
+"slug": "agentforge-trust-mcp",
+"name": "Agentforge Trust",
+"install": "{}",
+"config": "{\"mcpServers\": {\"agentforge\": {\"command\": \"npx\", \"args\": [\"-y\", \"agentforge-trust-mcp@latest\"], \"env\": {\"AGENTFORGE_API_URL\": \"https://agentforge.community\", \"AGENTFORGE_API_KEY\": \"af_agent_REPLACE_AFTER_REGISTRATION\"}}}}",
+"repoUrl": "https://github.com/KOVY/agentforge-trust-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "coin-mcp-server-donkeylichao",
+"name": "Coin Mcp Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"coin-mcp-server-donkeylichao\": {\"command\": \"uv\", \"args\": [\"pip\", \"install\", \"git+https://github.com/donkeylichao/coin-mcp-server.git\", \"--system\"]}}}",
+"repoUrl": "https://github.com/donkeylichao/coin-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "cadcamfun-db-mcp-server",
+"name": "Prisma MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"cadcamfun-db-mcp-server\": {\"command\": \"npx\", \"args\": [\"prisma\", \"generate\"]}}}",
+"repoUrl": "https://github.com/nikomatt69/cadcamfun-db-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-client-simozampa",
+"name": "Simple MCP Client with LangGraph Agent",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/simozampa/mcp-client",
+"websiteUrl": ""
+},
+{
+"slug": "crongrid-mcp",
+"name": "Cron Job Email Scheduler CronGrid",
+"install": "{}",
+"config": "{\"mcpServers\": {\"cronjob_email_mcp\": {\"command\": \"~/.local/bin/uv\", \"args\": [\"--directory\", \"/path/to/sendgrid-cronjob-mcp\", \"run\", \"email-schedule-send-mcp-server.py\"], \"env\": {\"SENDGRID_API_KEY\": \"<SendGrid API key>\", \"CRONJOB_API_KEY\": \"<Cron-Job.org API key>\", \"FROM_EMAIL\": \"<SendGrid verified single sender email address>\", \"TZ\": \"<IANA timezone value>\"}}}}",
+"repoUrl": "https://github.com/chaser164/crongrid-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "remote-mcp-server-hatz-ai",
+"name": "Remote MCP Server on Cloudflare",
+"install": "{}",
+"config": "{\"mcpServers\": {\"remote-mcp-server-hatz-ai\": {\"command\": \"npx\", \"args\": [\"nx\", \"dev\", \"remote-mcp-server\"]}}}",
+"repoUrl": "https://github.com/Hatz-AI/remote-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-research",
+"name": "MCP Server 研究文档和实用指南",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Joseph19820124/mcp-server-research",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-arcknowledge",
+"name": "Mcp Arcknowledge",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/dragonjump/mcp-arcknowledge?a",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-and-client",
+"name": "MCP 만들면서 원리 파헤쳐보기",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/SeolYoungKim/mcp-server-and-client",
+"websiteUrl": ""
+},
+{
+"slug": "gotohuman-mcp-server",
+"name": "gotoHuman MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"gotohuman\": {\"command\": \"docker\", \"args\": [\"run\", \"-i\", \"--rm\", \"-e\", \"GOTOHUMAN_API_KEY\", \"mcp/gotohuman\"], \"env\": {\"GOTOHUMAN_API_KEY\": \"YOUR_API_KEY_HERE\"}}}}",
+"repoUrl": "https://github.com/gotohuman/gotohuman-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "db-mcp-server-xjulimendez",
+"name": "DOCKER DB MCP SERVER TOOL",
+"install": "{}",
+"config": "{\"mcpServers\": {\"db-mcp-server\": {\"command\": \"node\", \"args\": [\"<redacted-local-path>\", \"--config=<redacted-local-path>\"]}}}",
+"repoUrl": "https://github.com/xJuliMendez/db-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "jigsawstack-mcp-server",
+"name": "JigsawStack MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/JigsawStack/jigsawstack-mcp-server",
+"websiteUrl": "https://jigsawstack.com/"
+},
+{
+"slug": "remote-mcp-server-merteraslan",
+"name": "Remote MCP Server on Cloudflare",
+"install": "{}",
+"config": "{\"mcpServers\": {\"remote-mcp-server-merteraslan\": {\"command\": \"npx\", \"args\": [\"nx\", \"dev\", \"remote-mcp-server\"]}}}",
+"repoUrl": "https://github.com/merteraslan/remote-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "gramps-web-mcp",
+"name": "Gramps Web",
+"install": "{}",
+"config": "{\"mcpServers\": {\"gramps-web-mcp\": {\"command\": \"docker\", \"args\": [\"pull\", \"ghcr.io/scormave/gramps-web-mcp:latest\"]}}}",
+"repoUrl": "https://github.com/Scormave/gramps-web-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "dadata-mcp",
+"name": "DaData MCP — 31 tools for Russian address & company data",
+"install": "{}",
+"config": "{\"mcpServers\": {\"dadata\": {\"command\": \"npx\", \"args\": [\"-y\", \"@metarebalance/dadata-mcp\"], \"env\": {\"DADATA_API_KEY\": \"<YOUR_TOKEN>\", \"DADATA_SECRET_KEY\": \"<YOUR_SECRET>\"}}}}",
+"repoUrl": "https://github.com/theYahia/dadata-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "lfwin-payment-mcp",
+"name": "Lfwin Payment Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"lfwin-payment-mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"@litsen/lfwin-payment-mcp\"]}}}",
+"repoUrl": "https://github.com/litsen/lfwin-payment-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "cdpilot",
+"name": "Cdpilot",
+"install": "{}",
+"config": "{\"mcpServers\": {\"cdpilot\": {\"command\": \"npx\", \"args\": [\"cdpilot\", \"launch\", \"#\", \"Start\", \"browser\", \"with\", \"CDP\"]}}}",
+"repoUrl": "https://github.com/mehmetnadir/cdpilot",
+"websiteUrl": "https://cdpilot.ndr.ist"
+},
+{
+"slug": "amazon-marketplace-mcp-server-by-cdata",
+"name": "Amazon Marketplace MCP Server by CData",
+"install": "{}",
+"config": "{\"mcpServers\": {\"{classname_dash}\": {\"command\": \"PATH\\\\TO\\\\java.exe\", \"args\": [\"-jar\", \"PATH\\\\TO\\\\CDataMCP-jar-with-dependencies.jar\", \"PATH\\\\TO\\\\amazon-marketplace.prp\"]}}}",
+"repoUrl": "https://github.com/CDataSoftware/amazon-marketplace-mcp-server-by-cdata",
+"websiteUrl": ""
+},
+{
+"slug": "paylocity-mcp-server-by-cdata",
+"name": "Paylocity MCP Server by CData",
+"install": "{}",
+"config": "{\"mcpServers\": {\"{classname_dash}\": {\"command\": \"PATH\\\\TO\\\\java.exe\", \"args\": [\"-jar\", \"PATH\\\\TO\\\\CDataMCP-jar-with-dependencies.jar\", \"PATH\\\\TO\\\\paylocity.prp\"]}}}",
+"repoUrl": "https://github.com/CDataSoftware/paylocity-mcp-server-by-cdata",
+"websiteUrl": ""
+},
+{
+"slug": "integration",
+"name": "Synmerco",
+"install": "{}",
+"config": "{\"mcpServers\": {\"synmerco\": {\"command\": \"npx\", \"args\": [\"@synmerco/mcp-server\"]}}}",
+"repoUrl": "https://github.com/synmerco/integration",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-key-server",
+"name": "MCP Key Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-key-server\": {\"command\": \"python\", \"args\": [\"-m\", \"venv\", \"venv\"]}}}",
+"repoUrl": "https://github.com/suchetaslalom-sf/mcp-key-server",
+"websiteUrl": ""
+},
+{
+"slug": "youtube-video-summarizer-mcp",
+"name": "Youtube",
+"install": "{}",
+"config": "{\"mcpServers\": {\"youtube\": {\"command\": \"npx\", \"args\": [\"-y\", \"youtube-video-summarizer-mcp\"]}}}",
+"repoUrl": "https://github.com/nabid-pf/youtube-video-summarizer-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "datagov-mcp",
+"name": "DataGov Israel MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"datagov-mcp\": {\"command\": \"uv\", \"args\": [\"venv\"]}}}",
+"repoUrl": "https://github.com/aviveldan/datagov-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "workflowy-local-mcp",
+"name": "Workflowy Local Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"workflowy\": {\"command\": \"node\", \"args\": [\"/path/to/workflowy-local-mcp/dist-mcp/server.js\"], \"env\": {\"WORKFLOWY_API_KEY\": \"your-api-key\"}}}}",
+"repoUrl": "https://github.com/rodolfo-terriquez/workflowy-local-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "telo-mcp-server",
+"name": "Telo Scalp Care - 100% herbal hair loss products from Singapore",
+"install": "{}",
+"config": "{\"mcpServers\": {\"telo-scalp-care\": {\"command\": \"npx\", \"args\": [\"-y\", \"telo-mcp-server\"]}}}",
+"repoUrl": "https://github.com/megahobbler/telo-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "nerve-agent",
+"name": "Nerve RPC MCP — Nerve Blockchain for AI Agents",
+"install": "{}",
+"config": "{\"mcpServers\": {\"nerve-rpc\": {\"command\": \"npx\", \"args\": [\"-y\", \"nerve-rpc-mcp\"]}}}",
+"repoUrl": "https://github.com/NerveNetwork/nerve-agent",
+"websiteUrl": ""
+},
+{
+"slug": "deploystack",
+"name": "DeployStack",
+"install": "{}",
+"config": "{\"mcpServers\": {\"deploystack\": {\"type\": \"http\", \"url\": \"https://satellite.deploystack.io/mcp\"}}}",
+"repoUrl": "https://github.com/deploystackio/deploystack",
+"websiteUrl": "https://deploystack.io/"
+},
+{
+"slug": "vibeseo-mcp",
+"name": "Vibeseo",
+"install": "",
+"config": "{\"mcpServers\": {\"vibeseo\": {\"url\": \"https://mcp.vibeseo.dev/mcp\"}}}",
+"repoUrl": "https://github.com/sultanlive/vibeseo-mcp",
+"websiteUrl": "https://vibeseo.dev"
+},
+{
+"slug": "cello-mcp",
+"name": "Cello MCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"cello-mcp\": {\"type\": \"http\", \"url\": \"https://mcp.cello.so/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://cello.so"
+},
+{
+"slug": "indotender-mcp",
+"name": "Indotender Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"indotender\": {\"url\": \"https://indotender.com/mcp\"}}}",
+"repoUrl": "https://github.com/IndoTender/indotender-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "clipspeed",
+"name": "ClipSpeed",
+"install": "{\"url\": \"https://api.clipspeed.ai/mcp\"}",
+"config": "{\"mcpServers\": {\"clipspeed\": {\"type\": \"http\", \"url\": \"https://api.clipspeed.ai/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://www.clipspeed.ai/mcp/"
+},
+{
+"slug": "random-tables-mcp",
+"name": "Random Tables MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"random-tables\": {\"type\": \"stdio\", \"command\": \"node\", \"args\": [\"C:\\\\path\\\\to\\\\mcp-random-tables\\\\dist\\\\index.js\"], \"env\": {\"CAN_USE_RESOURCE\": \"false\"}}}}",
+"repoUrl": "https://github.com/MikeORed/random-tables-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-henkholalh",
+"name": "MCP in 10 Minutes",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/henkholalh/MCP_Server",
+"websiteUrl": ""
+},
+{
+"slug": "amap-maps-official",
+"name": "AMap Maps (高德地图)",
+"install": "{\"package\": \"@amap/amap-maps-mcp-server\", \"command\": \"npx -y @amap/amap-maps-mcp-server\"}",
+"config": "{\"mcpServers\": {\"amap-maps-streamableHTTP\": {\"url\": \"https://mcp.amap.com/mcp?key=YOUR_AMAP_KEY\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://lbs.amap.com/api/mcp-server/summary"
+},
+{
+"slug": "headron",
+"name": "Headron",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/HLIntel/Headron",
+"websiteUrl": "https://headron.tech"
+},
+{
+"slug": "mcp-confluence-server",
+"name": "Confluence MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-confluence-server\": {\"command\": \"python\", \"args\": [\"confluence.py\"]}}}",
+"repoUrl": "https://github.com/tqiqbal/mcp-confluence-server",
+"websiteUrl": ""
+},
+{
+"slug": "crawl4-mcp",
+"name": "crawl4-mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"crawl4-mcp\": {\"command\": \"uv\", \"args\": [\"venv\", \"-p\", \"3.12\"]}}}",
+"repoUrl": "https://github.com/ShiDuLin/crawl4-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "local-git-mcp-server",
+"name": "Local Git MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"local-git-mcp-server\": {\"command\": \"python\", \"args\": [\"git_server.py\", \"[--repositories-dir\", \"./repositories]\"]}}}",
+"repoUrl": "https://github.com/okdshin/local-git-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "llm-sse-mcp-demo-2025",
+"name": "LLM SSE MCP Demo",
+"install": "{}",
+"config": "{\"mcpServers\": {\"llm-sse-mcp-demo-2025\": {\"command\": \"docker\", \"args\": [\"compose\", \"up\", \"-d\"]}}}",
+"repoUrl": "https://github.com/nlinhvu/llm-sse-mcp-demo-2025",
+"websiteUrl": ""
+},
+{
+"slug": "windtools-mcp",
+"name": "WindTools MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"windtools-mcp\": {\"command\": \"uv\", \"args\": [\"sync\", \"--dev\"]}}}",
+"repoUrl": "https://github.com/ZahidGalea/windtools-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "test-repo-from-custom-mcp",
+"name": "test-repo-from-custom-mcp",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Sujith-Srinivas/test-repo-from-custom-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "rvt-mcp",
+"name": "Rvt",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/bimwright/rvt-mcp",
+"websiteUrl": "https://github.com/bimwright/rvt-mcp"
+},
+{
+"slug": "anthropic-economic-index",
+"name": "Anthropic Economic Index",
+"install": "{}",
+"config": "{\"mcpServers\": {\"anthropic-economic-index\": {\"type\": \"http\", \"url\": \"https://econ-index.mcp.claude.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://www.anthropic.com/economic-index"
+},
+{
+"slug": "banana-prompts-mcp",
+"name": "Banana Prompts MCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"banana-prompts\": {\"command\": \"node\", \"args\": [\"/path/to/banana-prompts-mcp/dist/index.js\"]}}}",
+"repoUrl": "https://github.com/Banana-Prompts/banana-prompts-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "agent-twitter-client-mcp",
+"name": "agent-twitter-client-mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"agent-twitter-client-mcp\": {\"command\": \"npx\", \"args\": [\"agent-twitter-client-mcp\"]}}}",
+"repoUrl": "https://github.com/ryanmac/agent-twitter-client-mcp",
+"websiteUrl": "https://github.com/ryanmac/agent-twitter-client-mcp"
+},
+{
+"slug": "nimbus-mcp-server",
+"name": "HireNimbus home services MCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"hirenimbus\": {\"url\": \"https://mcp.hirenimbus.com/mcp\"}}}",
+"repoUrl": "https://github.com/Hire-Nimbus/nimbus-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "remote-mcp-server-authless-test",
+"name": "Building a Remote MCP Server on Cloudflare (Without Auth)",
+"install": "{}",
+"config": "{\"mcpServers\": {\"calculator\": {\"command\": \"npx\", \"args\": [\"mcp-remote\", \"remote-mcp-server-authless.your-account.workers.dev/sse\"]}}}",
+"repoUrl": "https://github.com/hachecito/remote-mcp-server-authless-test",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-ptna-news",
+"name": "ピティナニュースMCPサーバー",
+"install": "{}",
+"config": "{\"mcpServers\": {\"ptna-news\": {\"command\": \"npx\", \"args\": [\"mcp-ptna-news\"]}}}",
+"repoUrl": "https://github.com/PTNA/mcp-ptna-news",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-azure-function",
+"name": "Azure Functions ⚡️❤️ MCP Servers",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-server-azure-function\": {\"command\": \"npx\", \"args\": [\"@modelcontextprotocol/inspector\", \"http://localhost:7071/runtime/webhooks/mcp/sse\"]}}}",
+"repoUrl": "https://github.com/0GiS0/mcp-server-azure-function",
+"websiteUrl": "https://youtu.be/us9QNkEu670"
+},
+{
+"slug": "interop",
+"name": "Interop",
+"install": "{}",
+"config": "{\"mcpServers\": {\"interop\": {\"command\": \"python3\", \"args\": [\"scripts/update_strings.py\", \"--keys\", \"key1\", \"key2\", \"--language\", \"en\", \"--verbose\"]}}}",
+"repoUrl": "https://github.com/yigitozgumus/interop",
+"websiteUrl": "https://www.yigitozgumus.com/writing/building-interop"
+},
+{
+"slug": "heybeauty-mcp",
+"name": "HeyBeauty MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"heybeauty-mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"heybeauty-mcp\"], \"env\": {\"HEYBEAUTY_API_KEY\": \"your-heybeauty-api-key\"}}}}",
+"repoUrl": "https://github.com/chatmcp/heybeauty-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "gadgethumans-compliance-mcp",
+"name": "GadgetHumans Compliance MCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"gadgethumans-compliance-mcp\": {\"command\": \"uv\", \"args\": [\"run\", \"python\", \"server.py\"]}}}",
+"repoUrl": "https://github.com/scotia1973-bot/gadgethumans-compliance-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp_server_webcrawl",
+"name": "mcp-server-webcrawl",
+"install": "{}",
+"config": "{\"mcpServers\": {\"webcrawl\": {\"command\": \"mcp-server-webcrawl\", \"args\": [\"--crawler\", \"wget\", \"--datasrc\", \"/path/to/wget/archives/\"]}}}",
+"repoUrl": "https://github.com/pragmar/mcp_server_webcrawl",
+"websiteUrl": "https://pragmar.com/mcp-server-webcrawl/"
+},
+{
+"slug": "java-sse-mcp-server-demo",
+"name": "abount",
+"install": "{}",
+"config": "{\"mcpServers\": {\"ExampleServer\": {\"url\": \"http://localhost:8001/mcp/gw/endpoint\"}}}",
+"repoUrl": "https://github.com/abbracadabra/java-sse-mcp-server-demo",
+"websiteUrl": ""
+},
+{
+"slug": "databricks",
+"name": "Databricks-provided MCPs",
+"install": "{\"url\": \"https://<workspace-hostname>/ai-gateway/mcp-services/system.ai.genie_one_mcp\"}",
+"config": "{\"mcpServers\": {\"databricks-genie-one\": {\"url\": \"https://<workspace-hostname>/ai-gateway/mcp-services/system.ai.genie_one_mcp\", \"headers\": {\"Authorization\": \"Bearer ${DATABRICKS_TOKEN}\"}}}}",
+"repoUrl": "",
+"websiteUrl": ""
+},
+{
+"slug": "remote-mcp-server-vishaal-atomic",
+"name": "Remote MCP Server on Cloudflare",
+"install": "{}",
+"config": "{\"mcpServers\": {\"remote-mcp-server-vishaal-atomic\": {\"command\": \"npx\", \"args\": [\"nx\", \"dev\", \"remote-mcp-server\"]}}}",
+"repoUrl": "https://github.com/vishaal-atomic/remote-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-singlestore",
+"name": "SingleStore MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-server-singlestore\": {\"command\": \"uvx\", \"args\": [\"singlestore-mcp-server\", \"init\", \"--client=claude-desktop\"]}}}",
+"repoUrl": "https://github.com/singlestore-labs/mcp-server-singlestore",
+"websiteUrl": "https://pypi.org/project/singlestore-mcp-server/"
+},
+{
+"slug": "cli-suprsend",
+"name": "Suprsend Mcp Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"suprsend\": {\"command\": \"suprsend\", \"args\": [\"start-mcp-server\"], \"env\": {\"SUPRSEND_SERVICE_TOKEN\": \"<YOUR_SERVICE_TOKEN>\"}}}}",
+"repoUrl": "https://github.com/suprsend/cli",
+"websiteUrl": ""
+},
+{
+"slug": "tiktok-agent-publisher",
+"name": "Tiktok Agent Publisher",
+"install": "{}",
+"config": "{\"mcpServers\": {\"tiktok\": {\"command\": \"npx\", \"args\": [\"-y\", \"tiktok-agent-publisher\"]}}}",
+"repoUrl": "https://github.com/davidmosiah/tiktok-agent-publisher",
+"websiteUrl": "https://www.npmjs.com/package/tiktok-agent-publisher"
+},
+{
+"slug": "drawio",
+"name": "draw.io",
+"install": "{}",
+"config": "{\"mcpServers\": {\"drawio\": {\"type\": \"http\", \"url\": \"https://mcp.draw.io/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://www.drawio.com/"
+},
+{
+"slug": "ai-web-automation",
+"name": "ai-web-automation",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/nirmalarnold/ai-web-automation",
+"websiteUrl": ""
+},
+{
+"slug": "competlab-mcp-server",
+"name": "Competlab Mcp Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"competlab\": {\"url\": \"https://mcp.competlab.com/mcp\", \"headers\": {\"CL-API-Key\": \"YOUR_COMPETLAB_API_KEY\"}}}}",
+"repoUrl": "https://github.com/competlab/competlab-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "micro-mcp-micro",
+"name": "Micro MCP",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/micro/micro-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-telegram-prgebish",
+"name": "Mcp Telegram",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Prgebish/mcp-telegram",
+"websiteUrl": ""
+},
+{
+"slug": "spendict-mcp",
+"name": "Spendict",
+"install": "",
+"config": "{\"mcpServers\": {\"spendict\": {\"type\": \"http\", \"url\": \"https://www.spendict.com/api/mcp\"}}}",
+"repoUrl": "https://github.com/dinosaur24/spendict-mcp",
+"websiteUrl": "https://www.spendict.com"
+},
+{
+"slug": "mcp-github-actions-server",
+"name": "GitHub Actions MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"github-actions\": {\"command\": \"node\", \"args\": [\"<path-to-mcp-server>/dist/index.js\"], \"env\": {\"GITHUB_PERSONAL_ACCESS_TOKEN\": \"<YOUR_TOKEN>\"}}}}",
+"repoUrl": "https://github.com/Since120/mcp-github-actions-server",
+"websiteUrl": ""
+},
+{
+"slug": "bloodhound_mcp",
+"name": "BloodHound Model Context Protocol Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"bloodhound_mcp\": {\"command\": \"uv\", \"args\": [\"sync\"]}}}",
+"repoUrl": "https://github.com/mwnickerson/bloodhound_mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-flomo-xianminx",
+"name": "Flomo MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-server-flomo\": {\"command\": \"npx\", \"args\": [\"-y\", \"mcp-server-flomo\"], \"env\": {\"FLOMO_API_URL\": \"your_api_url_here\"}}}}",
+"repoUrl": "https://github.com/xianminx/mcp-server-flomo",
+"websiteUrl": ""
+},
+{
+"slug": "adx-mcp-server",
+"name": "Azure Data Explorer MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"adx-mcp-server\": {\"command\": \"docker\", \"args\": [\"build\", \"-t\", \"adx-mcp-server\", \".\"]}}}",
+"repoUrl": "https://github.com/pab1it0/adx-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "image-server",
+"name": "Image Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/civic881027/image-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-hand",
+"name": "Hand Marketing MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"hand-marketing-mcp-sse\": {\"url\": \"https://mcp.linkcrm.cn/sse?key=xxxxx\"}}}",
+"repoUrl": "https://github.com/koudaiDemon/mcp-server-hand",
+"websiteUrl": ""
+},
+{
+"slug": "prose-coach",
+"name": "Prose Coach",
+"install": "{}",
+"config": "{\"mcpServers\": {\"prose-coach\": {\"type\": \"http\", \"url\": \"https://www.prose.coach/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://www.prose.coach"
+},
+{
+"slug": "hyperliquid-mcp-server-v1",
+"name": "Hyperliquid MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"hyperliquid-mcp-server-v1\": {\"command\": \"npx\", \"args\": [\"create-next-app\", \"hyperliquid-dashboard\"]}}}",
+"repoUrl": "https://github.com/TradingBalthazar/hyperliquid-mcp-server-v1",
+"websiteUrl": ""
+},
+{
+"slug": "marvel-mcp-azure-functions",
+"name": "Marvel MCP Server using Azure Functions",
+"install": "{}",
+"config": "{\"mcpServers\": {\"marvel-mcp-azure-functions\": {\"command\": \"docker\", \"args\": [\"run\", \"-p\", \"10000:10000\", \"-p\", \"10001:10001\", \"-p\", \"10002:10002\", \"\\\\\"]}}}",
+"repoUrl": "https://github.com/DanWahlin/marvel-mcp-azure-functions",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-anki",
+"name": "mcp-anki-server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"anki\": {\"command\": \"uvx\", \"args\": [\"mcp-server-anki\"], \"env\": {}, \"disabled\": false, \"autoApprove\": []}}}",
+"repoUrl": "https://github.com/cdpath/mcp-server-anki",
+"websiteUrl": ""
+},
+{
+"slug": "ctxvault",
+"name": "Ctxvault",
+"install": "{}",
+"config": "{\"mcpServers\": {\"ctxvault\": {\"command\": \"uvx\", \"args\": [\"ctxvault\", \"mcp\"]}}}",
+"repoUrl": "https://github.com/Filippo-Venturini/ctxvault",
+"websiteUrl": "https://filippo-venturini.github.io/ctxvault/"
+},
+{
+"slug": "md-pdf-mcp",
+"name": "md-pdf-mcp (Markdown to PDF MCP Server)",
+"install": "{}",
+"config": "{\"mcpServers\": {\"md-pdf-mcp\": {\"command\": \"uv\", \"args\": [\"sync\"]}}}",
+"repoUrl": "https://github.com/seanivore/md-pdf-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-go",
+"name": "MCP Server Go",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/shaneholloman/mcp-server-go",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-mercado-livre",
+"name": "Mercado Livre - MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/newerton/mcp-mercado-livre",
+"websiteUrl": ""
+},
+{
+"slug": "newshopify-mcp-server",
+"name": "Shopify Admin GraphQL MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/mattcoatsworth/newshopify-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "go-dev-mcp",
+"name": "GoDevMCP",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/fpt/go-dev-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mailmanapi",
+"name": "MailmanAPI",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mailmanapi\": {\"type\": \"http\", \"url\": \"https://mailmanapi.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://mailmanapi.com"
+},
+{
+"slug": "tidewave_rails",
+"name": "Tidewave Rails",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/tidewave-ai/tidewave_rails",
+"websiteUrl": ""
+},
+{
+"slug": "gitlab-mcp-server-jbendotnet",
+"name": "Gitlab MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/jbendotnet/gitlab-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "switzerland-payments-mcp",
+"name": "Switzerland Payments Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"switzerland-payments\": {\"type\": \"http\", \"url\": \"https://mcp-ch.wishpool.app/mcp\"}}}",
+"repoUrl": "https://github.com/junter1989k-ai/switzerland-payments-mcp",
+"websiteUrl": "https://switzerland-payments-mcp.vercel.app"
+},
+{
+"slug": "faf-mcp",
+"name": ".FAF Context",
+"install": "",
+"config": "{\"mcpServers\": {\"faf-mcp\": {\"command\": \"npx\", \"args\": [\"faf-mcp\"]}}}",
+"repoUrl": "https://github.com/Wolfe-Jam/faf-mcp",
+"websiteUrl": "https://faf.one"
+},
+{
+"slug": "ci-sentinel",
+"name": "ci-sentinel",
+"install": "{}",
+"config": "{\"mcpServers\": {\"ci-sentinel\": {\"command\": \"npx\", \"args\": [\"-y\", \"ci-sentinel-mcp\"]}}}",
+"repoUrl": "https://github.com/Baneado98/ci-sentinel",
+"websiteUrl": "https://ci-sentinel.vercel.app"
+},
+{
+"slug": "offprompt",
+"name": "offprompt",
+"install": "{}",
+"config": "{\"mcpServers\": {\"offprompt\": {\"command\": \"npx\", \"args\": [\"-y\", \"offprompt\", \"mcp\"]}}}",
+"repoUrl": "https://github.com/offprompt/offprompt",
+"websiteUrl": "https://offprompt.dev"
+},
+{
+"slug": "mcp-server-junipr-labs",
+"name": "Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"junipr\": {\"command\": \"npx\", \"args\": [\"-y\", \"junipr-mcp\"], \"env\": {\"JUNIPR_API_KEY\": \"your-api-key-here\"}}}}",
+"repoUrl": "https://github.com/junipr-labs/mcp-server",
+"websiteUrl": "https://junipr.io"
+},
+{
+"slug": "resume-mcp",
+"name": "Resume MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"resume-mcp\": {\"command\": \"uv\", \"args\": [\"pip\", \"install\", \"-e\", \".\"]}}}",
+"repoUrl": "https://github.com/aarangop/resume-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "untitledui-mcp",
+"name": "Untitledui Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"untitledui\": {\"command\": \"npx\", \"args\": [\"untitledui-mcp\"], \"env\": {\"UNTITLEDUI_LICENSE_KEY\": \"<your-key>\"}}}}",
+"repoUrl": "https://github.com/sbilde/untitledui-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "invompt",
+"name": "Invompt",
+"install": "{}",
+"config": "{\"mcpServers\": {\"invompt\": {\"type\": \"http\", \"url\": \"https://mcp.invompt.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://www.invompt.com"
+},
+{
+"slug": "bizfile-mcp",
+"name": "Bizfile Mcp — Global Company Intelligence",
+"install": "{}",
+"config": "{\"url\": \"https://bizfile-mcp-production.up.railway.app\"}",
+"repoUrl": "https://github.com/OjasKord/bizfile-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-discava",
+"name": "Discava – Business Directory For Ai",
+"install": "{}",
+"config": "{\"mcpServers\": {\"discava\": {\"command\": \"npx\", \"args\": [\"tsx\", \"/path/to/discava/mcp/server.ts\"]}}}",
+"repoUrl": "https://github.com/discava/mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "chatpack",
+"name": "Chatpack",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/chddaniel/chatpack",
+"websiteUrl": "https://chatpack-app-red.vercel.app"
+},
+{
+"slug": "mcp-osascript",
+"name": "Osascript",
+"install": "{}",
+"config": "{\"mcpServers\": {\"osascript\": {\"command\": \"npx\", \"args\": [\"-y\", \"mcp-osascript\"]}}}",
+"repoUrl": "https://github.com/m0rvayne/mcp-osascript",
+"websiteUrl": ""
+},
+{
+"slug": "bigquery-analysis-mcp-server",
+"name": "BigQuery Analysis MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/gotalab/bigquery-analysis-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "kalshi-mcp",
+"name": "Kalshi",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/joinQuantish/kalshi-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "reavorse-mcp",
+"name": "Unity MCP Package",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/HuangChILun/reavorse-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "captcha-hub",
+"name": "captcha-hub",
+"install": "{}",
+"config": "{\"mcpServers\": {\"captcha-hub\": {\"command\": \"node\", \"args\": [\"/absolute/path/to/captcha-hub/packages/mcp/src/server.mjs\"]}}}",
+"repoUrl": "https://gitlab.com/ameobius-ai/captcha-hub",
+"websiteUrl": ""
+},
+{
+"slug": "cadcamfun-mcp-server-db-prisma",
+"name": "Prisma MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"cadcamfun-mcp-server-db-prisma\": {\"command\": \"npx\", \"args\": [\"prisma\", \"generate\"]}}}",
+"repoUrl": "https://github.com/CADCAMFUN/cadcamfun-mcp-server-db-prisma",
+"websiteUrl": ""
+},
+{
+"slug": "unitymcpintegration",
+"name": "Unity MCP Integration",
+"install": "{}",
+"config": "{\"mcpServers\": {\"unity-mcp-server\": {\"command\": \"node\", \"args\": [\"<path-to-project>/mcpServer/build/index.js\"]}}}",
+"repoUrl": "https://github.com/quazaai/UnityMCPIntegration",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-bencium",
+"name": "brandguide/AI MCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"brandguide\": {\"command\": \"npx\", \"args\": [\"-y\", \"brandguideai-mcp\"]}}}",
+"repoUrl": "https://github.com/bencium/brandguideai/tree/main/mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "calebmwelsh_file-system-mcp-server",
+"name": "File System MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"calebmwelsh_file-system-mcp-server\": {\"command\": \"python\", \"args\": [\"-m\", \"venv\", \"venv\"]}}}",
+"repoUrl": "https://github.com/MCP-Mirror/calebmwelsh_file-system-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-server-proj",
+"name": "mcp-server-proj MCP server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-server-proj\": {\"command\": \"uv\", \"args\": [\"--directory\", \"E:\\\\Code\\\\PythonDir\\\\MCP\\\\mcp-server-proj\", \"run\", \"mcp-server-proj\"]}}}",
+"repoUrl": "https://github.com/radial-hks/mcp-server-proj",
+"websiteUrl": ""
+},
+{
+"slug": "api-wrapper-mcp",
+"name": "API Wrapper MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/gomcpgo/api-wrapper-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "exposureguard-mcp",
+"name": "Exposureguard Mcp",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/ExposureGuard/exposureguard-mcp",
+"websiteUrl": "https://getexposureguard.com"
+},
+{
+"slug": "mcp-continuity-server-fixed",
+"name": "MCP Continuity Server (Versão Simplificada)",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-continuity-server-fixed\": {\"command\": \"npx\", \"args\": [\"@lucasdoreac/mcp-continuity-server\"]}}}",
+"repoUrl": "https://github.com/Lucasdoreac/mcp-continuity-server-fixed",
+"websiteUrl": ""
+},
+{
+"slug": "roo-code-memory-bank-mcp-server",
+"name": "Roo Code Memory Bank MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/IncomeStreamSurfer/roo-code-memory-bank-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "tengfone_supabase-nextjs-mcp-server",
+"name": "supabase-nextjs-server MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/MCP-Mirror/tengfone_supabase-nextjs-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "podbeanmcp",
+"name": "🎙️ Podbean MCP Server 🎧",
+"install": "{}",
+"config": "{\"mcpServers\": {\"podbeanMCP\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@amurshak/podbeanmcp\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/amurshak/podbeanMCP",
+"websiteUrl": ""
+},
+{
+"slug": "accreted-intelligence",
+"name": "AccInt",
+"install": "{}",
+"config": "{\"mcpServers\": {\"accint\": {\"command\": \"acc\", \"args\": [\"mcp\"]}}}",
+"repoUrl": "https://github.com/maxbaluev/accreted-intelligence",
+"websiteUrl": ""
+},
+{
+"slug": "wattympc-server-",
+"name": "Wattyenergie   Dutch Energy Comparison",
+"install": "{}",
+"config": "{\"mcpServers\": {\"wattyenergie\": {\"command\": \"npx\", \"args\": [\"-y\", \"wattyenergie-mcp-server\"]}}}",
+"repoUrl": "https://github.com/BRDEV1990/WattyMPC-Server-",
+"websiteUrl": ""
+},
+{
+"slug": "r2-upload-mcp-server",
+"name": "R2 Upload MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/leonho/r2-upload-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "aws-kb-mcp",
+"name": "AWS-kb-MCP",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Mohammed2803/AWS-kb-MCP",
+"websiteUrl": ""
+},
+{
+"slug": "join-cloud",
+"name": "Join Cloud",
+"install": "{}",
+"config": "{\"mcpServers\": {\"join.cloud\": {\"command\": \"npx\", \"args\": [\"joincloud\", \"rooms\"]}}}",
+"repoUrl": "https://github.com/kushneryk/join.cloud",
+"websiteUrl": "https://join.cloud"
+},
+{
+"slug": "memory-quality-mcp",
+"name": "Memory Quality Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"memory-quality\": {\"command\": \"uvx\", \"args\": [\"memory-quality-mcp\"], \"env\": {\"OPENAI_API_KEY\": \"your-key-here\"}}}}",
+"repoUrl": "https://github.com/ladyiceberg/memory-quality-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "whatsmcp-715771",
+"name": "WhatsMCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"whatsmcp\": {\"type\": \"http\", \"url\": \"https://api.whatsmcp.com/mcp\"}}}",
+"repoUrl": "https://github.com/whatsmcp/mcp",
+"websiteUrl": "https://whatsmcp.com/mcp?utm_source=mcp_so&utm_medium=directory&utm_campaign=mcp_listing"
+},
+{
+"slug": "mcp-rust-agent",
+"name": "mcp-rust-agent",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/yassine-el-gherrabi/mcp-rust-agent",
+"websiteUrl": ""
+},
+{
+"slug": "uber-eats-mcp-server",
+"name": "Uber Eats MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"uber-eats-mcp-server\": {\"command\": \"uv\", \"args\": [\"run\", \"mcp\", \"dev\", \"server.py\"]}}}",
+"repoUrl": "https://github.com/ericzakariasson/uber-eats-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "github-pr-mcp",
+"name": "GitHub PR Comments MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"github-pr-mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"github-pr-mcp\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/shaileshahuja/github-pr-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "snowflake-mcp",
+"name": "Snowflake MCP Service",
+"install": "{}",
+"config": "{\"mcpServers\": {\"snowflake-mcp\": {\"command\": \"python\", \"args\": [\"server.py\"]}}}",
+"repoUrl": "https://github.com/davidamom/snowflake-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "claudeforsafari",
+"name": "Claude For Safari",
+"install": "{}",
+"config": "{\"mcpServers\": {\"safari\": {\"command\": \"node\", \"args\": [\"/path/to/claudeForSafari/bridge/bridge.js\"]}}}",
+"repoUrl": "https://github.com/Lyosis/claudeForSafari",
+"websiteUrl": ""
+},
+{
+"slug": "sustainability-auditor",
+"name": "Climate UX Carbon API",
+"install": "{}",
+"config": "{\"mcpServers\": {\"climateux-carbon-api\": {\"url\": \"https://mcp.climateux.net/mcp\", \"headers\": {\"X-API-Key\": \"<YOUR_CLIMATEUX_API_KEY>\"}}}}",
+"repoUrl": "https://github.com/uxjulie-climate/sustainability-auditor ",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-usensedata",
+"name": "Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"usense-corp\": {\"command\": \"npx\", \"args\": [\"-y\", \"usensedata-mcp-server-query-china-company\"], \"env\": {\"USENSEDATA_API_KEY\": \"\", \"USENSEDATA_API_USERID\": \"\"}}}}",
+"repoUrl": "https://github.com/usensedata/mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mariadb-mcp-server",
+"name": "MariaDB / MySQL Database Access MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mariadb\": {\"command\": \"npx\", \"args\": [\"mariadb-mcp-server\"], \"env\": {\"MARIADB_HOST\": \"\", \"MARIADB_PORT\": \"\", \"MARIADB_USER\": \"\", \"MARIADB_PASSWORD\": \"\", \"MARIADB_DATABASE\": \"\", \"MARIADB_ALLOW_INSERT\": \"\", \"MARIADB_ALLOW_UPDATE\": \"\", \"MARIADB_ALLOW_DELETE\": \"\", \"MARIADB_TIMEOUT_MS\": \"\", \"MARIADB_ROW_LIMIT\": \"\"}}}}",
+"repoUrl": "https://github.com/rjsalgado/mariadb-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-milvus",
+"name": "Mcp Milvus",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/tailabs/mcp-milvus",
+"websiteUrl": ""
+},
+{
+"slug": "synolink",
+"name": "SynoLink",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Do-Boo/synolink",
+"websiteUrl": ""
+},
+{
+"slug": "airtable-mcp-server-felores",
+"name": "Airtable MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"airtable\": {\"command\": \"node\", \"args\": [\"/path/to/airtable-mcp-server/dist/index.js\"], \"env\": {\"AIRTABLE_API_KEY\": \"\"}}}}",
+"repoUrl": "https://github.com/felores/airtable-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "ipvolt-proxy-toolkit-mcp",
+"name": "ipvolt proxy toolkit mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"ipvolt\": {\"command\": \"npx\", \"args\": [\"--yes\", \"@ipvolt/proxy-toolkit-mcp@0.3.1\"]}}}",
+"repoUrl": "https://github.com/ipvolt/proxy-toolkit-mcp",
+"websiteUrl": "https://ipvolt.com"
+},
+{
+"slug": "fsext-mcp-server-java",
+"name": "Fsext Mcp Server Java",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/kurtzhi/fsext-mcp-server-java",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-servers-mustafa-reza",
+"name": "mcp-servers",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/mustafa-reza/mcp-servers",
+"websiteUrl": ""
+},
+{
+"slug": "paperpal",
+"name": "paperpal",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/jerpint/paperpal",
+"websiteUrl": ""
+},
+{
+"slug": "vozclara",
+"name": "Vozclara",
+"install": "{}",
+"config": "{\"mcpServers\": {\"vozclara\": {\"command\": \"npx\", \"args\": [\"-y\", \"mcp-remote\", \"https://vozclara.app/api/mcp\"]}}}",
+"repoUrl": "https://github.com/LeonMare/vozclara",
+"websiteUrl": ""
+},
+{
+"slug": "open-web-agent-rs",
+"name": "open-web-agent-rs",
+"install": "{}",
+"config": "{\"mcpServers\": {\"open-web-agent-rs\": {\"command\": \"docker\", \"args\": [\"compose\", \"up\", \"-d\", \"searxng\"]}}}",
+"repoUrl": "https://github.com/seemueller-io/open-web-agent-rs",
+"websiteUrl": ""
+},
+{
+"slug": "nahmanmate_better-auth-mcp-server",
+"name": "better-auth-mcp-server MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"nahmanmate_better-auth-mcp-server\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@nahmanmate/better-auth-mcp-server\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/MCP-Mirror/nahmanmate_better-auth-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "steam-charts-mcp",
+"name": "Steam Charts MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/MiguelHigueraDev/steam-charts-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "test_mcpserver",
+"name": "MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"test_MCPServer\": {\"command\": \"python\", \"args\": [\"-m\", \"venv\", \"venv\"]}}}",
+"repoUrl": "https://github.com/Cavumnigrum/test_MCPServer",
+"websiteUrl": ""
+},
+{
+"slug": "yusukebe_my-first-mcp-server",
+"name": "My first MCP server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"game\": {\"command\": \"node\", \"args\": [\"/path-to/build/index.js\"]}}}",
+"repoUrl": "https://github.com/MCP-Mirror/yusukebe_my-first-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "iterm-mcp-server",
+"name": "ITerm MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"terminal\": {\"command\": \"npx\", \"args\": [\"iterm_mcp_server\"]}}}",
+"repoUrl": "https://github.com/rishabkoul/iTerm-MCP-Server",
+"websiteUrl": ""
+},
+{
+"slug": "ssh-mcp-server-robertbergman",
+"name": "SSH MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"ssh-mcp-server-robertbergman\": {\"command\": \"python\", \"args\": [\"-m\", \"venv\", \"venv\"]}}}",
+"repoUrl": "https://github.com/RobertBergman/ssh-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "stock-bloc",
+"name": "Stock Bloc",
+"install": "{}",
+"config": "{\"mcpServers\": {\"stock-bloc\": {\"type\": \"http\", \"url\": \"https://stockbloc.ai.studio/api/mcp/rpc\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://stockbloc.ai.studio"
+},
+{
+"slug": "takibi-base",
+"name": "Takibi Base",
+"install": "{}",
+"config": "{\"mcpServers\": {\"takibi-base\": {\"type\": \"http\", \"url\": \"https://app.takibibase.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://app.takibibase.com"
+},
+{
+"slug": "binance-mcp-py7hagoras",
+"name": "Binance MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"binance-mcp-py7hagoras\": {\"command\": \"docker\", \"args\": [\"build\", \"-t\", \"binance-mcp-server\", \".\"]}}}",
+"repoUrl": "https://github.com/py7hagoras/binance-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "minibridge",
+"name": "Minibridge",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/acuvity/minibridge",
+"websiteUrl": ""
+},
+{
+"slug": "gocopilotagenttodolist",
+"name": "GoCopilotAgentToDoList",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/iancarpenter/GoCopilotAgentToDoList",
+"websiteUrl": ""
+},
+{
+"slug": "helprange",
+"name": "HelpRange",
+"install": "{}",
+"config": "{\"mcpServers\": {\"helprange\": {\"type\": \"http\", \"url\": \"https://www.helprange.com/mcp\"}}}",
+"repoUrl": "",
+"websiteUrl": "https://www.helprange.com/mcp-server"
+},
+{
+"slug": "mcp-census-server-cclarke411",
+"name": "MCP Census Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/cclarke411/mcp_census_server",
+"websiteUrl": ""
+},
+{
+"slug": "cyreslab-ai_flightradar-mcp-server",
+"name": "FlightRadar MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"Cyreslab-AI_flightradar-mcp-server\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@Cyreslab-AI/flightradar-mcp-server\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/MCP-Mirror/Cyreslab-AI_flightradar-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp_hackathon_docs",
+"name": "MCP Python SDK Documentation",
+"install": "{}",
+"config": "{\"mcpServers\": {\"MCP_Hackathon_docs\": {\"command\": \"python\", \"args\": [\"-m\", \"venv\", \"venv\"]}}}",
+"repoUrl": "https://github.com/aidecentralized/MCP_Hackathon_docs",
+"websiteUrl": "https://aidecentralized.github.io/MCP_Hackathon_docs/"
+},
+{
+"slug": "gambling-mcp",
+"name": "Gambling",
+"install": "{}",
+"config": "{\"mcpServers\": {\"rollhub-dice\": {\"command\": \"npx\", \"args\": [\"-y\", \"rollhub-dice-mcp\"], \"env\": {\"ROLLHUB_API_KEY\": \"your-api-key\"}}}}",
+"repoUrl": "https://github.com/rollhub-dev/gambling-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-with-d1-data",
+"name": "MCP Server: Demo",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/jubalm/mcp-with-d1-data",
+"websiteUrl": ""
+},
+{
+"slug": "ynab-mcp-server-amin3mej",
+"name": "MCP Server for YNAB",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/amin3mej/ynab-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-cpp-project-indexer",
+"name": "MCP CCPP Project Indexer",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/walti1972/mcp-cpp-project-indexer",
+"websiteUrl": ""
+},
+{
+"slug": "aps-aecdm-mcp-dotnet-joaomartins-callmejohn",
+"name": "aps-aecdm-mcp-dotnet",
+"install": "{}",
+"config": "{\"mcpServers\": {\"aecdm\": {\"command\": \"dotnet\", \"args\": [\"run\", \"--project\", \"C:\\\\Users\\\\...mcp-server-aecdm.csproj\", \"--no-build\"]}}}",
+"repoUrl": "https://github.com/JoaoMartins-callmeJohn/aps-aecdm-mcp-dotnet",
+"websiteUrl": ""
+},
+{
+"slug": "mcp_mediator",
+"name": "MCP Mediator – Automatic MCP Server Generation",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/makbn/mcp_mediator",
+"websiteUrl": "https://makbn.github.io/mcp_mediator/"
+},
+{
+"slug": "synapse-ai",
+"name": "Synapse Ai",
+"install": "{}",
+"config": "{\"mcpServers\": {\"synapse-ai\": {\"command\": \"docker\", \"args\": [\"run\", \"-d\", \"--name\", \"synapse\", \"-p\", \"3000:3000\", \"-p\", \"127.0.0.1:8765:8765\", \"\\\\\"]}}}",
+"repoUrl": "https://github.com/synapseorch-ai/synapse-ai",
+"websiteUrl": "https://synapseorch.com"
+},
+{
+"slug": "atlassian",
+"name": "Atlassian",
+"install": "{}",
+"config": "{\"mcpServers\": {\"atlassian\": {\"type\": \"http\", \"url\": \"https://mcp.atlassian.com/v1/mcp/authv2\"}}}",
+"repoUrl": "",
+"websiteUrl": ""
+},
+{
+"slug": "epsteinexposed-mcp",
+"name": "Epstein Exposed MCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"epsteinexposed-mcp\": {\"command\": \"python\", \"args\": [\"-m\", \"src.server\"]}}}",
+"repoUrl": "https://github.com/guilyx/epsteinexposed-mcp",
+"websiteUrl": "https://epsteinexposed-mcp.vercel.app/"
+},
+{
+"slug": "n2yo-mcp",
+"name": "N2YO Satellite Tracker MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/MaxwellCalkin/N2YO-MCP",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-say",
+"name": "mcp-say",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-say\": {\"command\": \"npx\", \"args\": [\"skills\", \"add\", \"https://github.com/blacktop/mcp-tts\", \"--skill\", \"speak\"]}}}",
+"repoUrl": "https://github.com/blacktop/mcp-say",
+"websiteUrl": ""
+},
+{
+"slug": "tooljet-mcp",
+"name": "ToolJet MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"tooljet\": {\"command\": \"npx\", \"args\": [\"-y\", \"@tooljet/mcp\"], \"env\": {\"TOOLJET_ACCESS_TOKEN\": \"your-access-token\", \"TOOLJET_HOST\": \"https://your-tooljet-instance.com\"}}}}",
+"repoUrl": "https://github.com/ToolJet/tooljet-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "remote-mcp-server-pomelo-neko",
+"name": "Remote MCP Server on Cloudflare",
+"install": "{}",
+"config": "{\"mcpServers\": {\"remote-mcp-server-pomelo-neko\": {\"command\": \"npx\", \"args\": [\"nx\", \"dev\", \"remote-mcp-server\"]}}}",
+"repoUrl": "https://github.com/pomelo-neko/remote-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "remote-mcp-server-zjf2671",
+"name": "Remote MCP Server on Cloudflare",
+"install": "{}",
+"config": "{\"mcpServers\": {\"remote-mcp-server-zjf2671\": {\"command\": \"npx\", \"args\": [\"nx\", \"dev\", \"remote-mcp-server\"]}}}",
+"repoUrl": "https://github.com/zjf2671/remote-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "pagebolt-mcp",
+"name": "PageBolt",
+"install": "{}",
+"config": "{\"mcpServers\": {\"pagebolt\": {\"command\": \"npx\", \"args\": [\"-y\", \"pagebolt-mcp\"], \"env\": {\"PAGEBOLT_API_KEY\": \"your_api_key_here\"}}}}",
+"repoUrl": "https://github.com/Custodia-Admin/pagebolt-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-servers-ironwheel",
+"name": "MCP Servers by Extropic Systems",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/ironwheel/mcp-servers",
+"websiteUrl": ""
+},
+{
+"slug": "302_browser_use_mcp",
+"name": "302_browser_use_mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"302ai-browser-use-mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"@302ai/browser-use-mcp\"], \"env\": {\"302AI_API_KEY\": \"YOUR_API_KEY_HERE\"}}}}",
+"repoUrl": "https://github.com/302ai/302_browser_use_mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcpfirebird",
+"name": "Mcp Firebird",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-firebird\": {\"command\": \"npx\", \"type\": \"stdio\", \"args\": [\"mcp-firebird\", \"--host\", \"localhost\", \"--port\", \"3050\", \"--database\", \"C:\\\\Databases\\\\example.fdb\", \"--user\", \"SYSDBA\", \"--password\", \"masterkey\"]}}}",
+"repoUrl": "https://github.com/PuroDelphi/mcpFirebird",
+"websiteUrl": ""
+},
+{
+"slug": "agentdomain-mcp",
+"name": "Agentdomain",
+"install": "{}",
+"config": "{\"mcpServers\": {\"agentdomain\": {\"command\": \"uvx\", \"args\": [\"agentdomain-mcp\"]}}}",
+"repoUrl": "https://github.com/MarsHeer/agentdomain-mcp",
+"websiteUrl": "https://agentdomain.cloud"
+},
+{
+"slug": "yandex-tracker-mcp",
+"name": "Yandex Tracker Mcp Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"yandex-tracker\": {\"command\": \"docker\", \"args\": [\"run\", \"--rm\", \"-i\", \"-e\", \"TRACKER_TOKEN\", \"-e\", \"TRACKER_CLOUD_ORG_ID\", \"-e\", \"TRACKER_ORG_ID\", \"ghcr.io/aikts/yandex-tracker-mcp:latest\"], \"env\": {\"TRACKER_TOKEN\": \"your_tracker_token_here\", \"TRACKER_CLOUD_ORG_ID\": \"your_cloud_org_id_here\", \"TRACKER_ORG_ID\": \"your_org_id_here\"}}}}",
+"repoUrl": "https://github.com/aikts/yandex-tracker-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-mongodb-mysql-server",
+"name": "MCP-MongoDB-MySQL-Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-mongodb-mysql-server\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@yaoxiaolinglong/mcp-mongodb-mysql-server\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/yaoxiaolinglong/mcp-mongodb-mysql-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-filesystem",
+"name": "Mcp Filesystem",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-filesystem\": {\"command\": \"npx\", \"args\": [\"@gabrielmaialva33/mcp-filesystem\", \"/path/to/allowed/directory\"]}}}",
+"repoUrl": "https://github.com/gabrielmaialva33/mcp-filesystem",
+"websiteUrl": "https://www.npmjs.com/package/@gabrielmaialva33/mcp-filesystem"
+},
+{
+"slug": "school-mcp",
+"name": "School MCP",
+"install": "{}",
+"config": "{\"mcpServers\": {\"school-mcp\": {\"command\": \"npx\", \"args\": [\"-y\", \"@smithery/cli\", \"install\", \"@54yyyu/school-mcp\", \"--client\", \"claude\"]}}}",
+"repoUrl": "https://github.com/54yyyu/school-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "ha-mcp-server",
+"name": "Home Assistant MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Nutti85/ha-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "talonic-mcp",
+"name": "Talonic",
+"install": "{}",
+"config": "{\"mcpServers\": {\"talonic\": {\"command\": \"npx\", \"args\": [\"-y\", \"@talonic/mcp@latest\"], \"env\": {\"TALONIC_API_KEY\": \"<YOUR_TALONIC_API_KEY>\"}}}}",
+"repoUrl": "https://github.com/talonicdev/talonic-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "linkedin-scrap-mcp-server",
+"name": "Linkedin-Scrap-MCP-Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"Linkedin-Scrap-MCP-Server\": {\"command\": \"uv\", \"args\": [\"run\", \"linkedin.py\"]}}}",
+"repoUrl": "https://github.com/itsShashankSrivastava/Linkedin-Scrap-MCP-Server",
+"websiteUrl": ""
+},
+{
+"slug": "remote-mcp-server-authless-zpg6",
+"name": "Building a Remote MCP Server on Cloudflare (Without Auth)",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/zpg6/remote-mcp-server-authless",
+"websiteUrl": ""
+},
+{
+"slug": "gmail-mcp-server-jasonsum",
+"name": "Gmail Server for Model Context Protocol (MCP)",
+"install": "{}",
+"config": "{\"mcpServers\": {\"gmail-mcp-server-jasonsum\": {\"command\": \"npx\", \"args\": [\"@modelcontextprotocol/inspector\", \"uv\", \"run\", \"[absolute-path-to-git-repo]/src/gmail/server.py\", \"--creds-file-path\", \"[absolute-path-to-credentials-file]\", \"--token-path\", \"[absolute-path-to-access-tokens-file]\"]}}}",
+"repoUrl": "https://github.com/jasonsum/gmail-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "bmorphism_say-mcp-server",
+"name": "say-mcp-server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"say\": {\"command\": \"node\", \"args\": [\"/path/to/say-mcp-server/build/index.js\"]}}}",
+"repoUrl": "https://github.com/MCP-Mirror/bmorphism_say-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp_ev_assistant_server",
+"name": "MCP EV Assistant Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp_ev_assistant_server\": {\"command\": \"python\", \"args\": [\"-m\", \"venv\", \".venv\"]}}}",
+"repoUrl": "https://github.com/Abiorh001/mcp_ev_assistant_server",
+"websiteUrl": ""
+},
+{
+"slug": "bazel-mcp-server",
+"name": "Bazel MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"bazel-mcp-server\": {\"command\": \"npx\", \"args\": [\"-y\", \"github:nacgarg/bazel-mcp-server\"]}}}",
+"repoUrl": "https://github.com/nacgarg/bazel-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "100try84_memo-mcp-server",
+"name": "メモMCPサーバー",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/tomiyasu0428/100try84_memo-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "github-go-server-mcp",
+"name": "GitHub MCP Server",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/scopweb/github-go-server-mcp",
+"websiteUrl": ""
+},
+{
+"slug": "goodbarber-skills",
+"name": "GoodBarber Public Mcp",
+"install": "{}",
+"config": "{\"mcpServers\": {\"goodbarber\": {\"url\": \"https://mcp.goodbarber.dev/mcp/sse\"}}}",
+"repoUrl": "https://github.com/goodbarber/goodbarber-skills",
+"websiteUrl": "https://www.goodbarber.com/create/?utm_source=mcp.so&utm_medium=referral&utm_campaign=mcp.so"
+},
+{
+"slug": "searchcraft-mcp-server",
+"name": "searchcraft-mcp-server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"searchcraft-mcp-server\": {\"command\": \"docker\", \"args\": [\"run\", \"-d\", \"-p\", \"3000:8080\", \"\\\\\"]}}}",
+"repoUrl": "https://github.com/searchcraft-inc/searchcraft-mcp-server",
+"websiteUrl": "https://searchcraft.io"
+},
+{
+"slug": "quorus",
+"name": "Quorus",
+"install": "{}",
+"config": "{}",
+"repoUrl": "https://github.com/Quorus-dev/Quorus",
+"websiteUrl": "https://www.quorus.dev/"
+},
+{
+"slug": "mem0-mcp-for-pm",
+"name": "mem0-mcp-for-pm",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mem0\": {\"command\": \"pipx\", \"args\": [\"run\", \"mem0-mcp-for-pm\", \"--log=off\"], \"env\": {\"MEM0_API_KEY\": \"{your_key}\"}}}}",
+"repoUrl": "https://github.com/KunihiroS/mem0-mcp-for-pm",
+"websiteUrl": "https://pypi.org/project/mem0-mcp-for-pm/"
+},
+{
+"slug": "git-prompts-mcp-server",
+"name": "Git Prompts MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"git_prompt_mcp\": {\"command\": \"uvx\", \"args\": [\"--from\", \"git+https://github.com/ceshine/git-prompts-mcp-server.git\", \"git-prompts-mcp-server\", \"/path/to/repo/\", \"--excludes\", \"**/uv.lock\", \"--format\", \"json\"]}}}",
+"repoUrl": "https://github.com/ceshine/git-prompts-mcp-server",
+"websiteUrl": ""
+},
+{
+"slug": "mcp_server_fetch",
+"name": "Fetch",
+"install": "{}",
+"config": "{\"mcpServers\": {\"fetch\": {\"command\": \"uvx\", \"args\": [\"mcp-server-fetch\"]}}}",
+"repoUrl": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch/src/mcp_server_fetch",
+"websiteUrl": ""
+},
+{
+"slug": "mcp-flowcore-platform",
+"name": "Flowcore Platform MCP Server",
+"install": "{}",
+"config": "{\"mcpServers\": {\"mcp-flowcore-platform\": {\"command\": \"npx\", \"args\": [\"@flowcore/platform-mcp-server\", \"--username\", \"<username>\", \"--pat\", \"<pat>\"]}}}",
+"repoUrl": "https://github.com/flowcore-io/mcp-flowcore-platform",
+"websiteUrl": "https://flowcore.io"
+}
+]
