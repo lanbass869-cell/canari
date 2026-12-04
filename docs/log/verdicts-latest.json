@@ -6,38 +6,38 @@
   "last_head": {
    "body": {
     "log_id": "canari-snapshot-log",
-    "prev": "f41365ed77dd3ce562aab03143b73043c2c7f8fe1a8ba8cd91a3f2b2d132dd2c",
-    "root": "32b850641908cf1c41ddf1d167f454ff3f3e0755d71be25a9ea7ad101b9da456",
-    "size": 77,
+    "prev": "a16ec73f4c3dc13ccfc2e46953544328d2bcb6cfd16e54fdde52f941a6713bc1",
+    "root": "511ca850a0151198ba345c16082059faed25634e82d48a077eaf77fb3ea53999",
+    "size": 79,
     "spec": "canari-append-only-log/v1",
-    "timestamp": "2026-12-03T03:53:53Z"
+    "timestamp": "2026-12-04T05:16:23Z"
    },
    "signature": {
     "keyid": "81a26c41adc140bacd06c98472a2260a9d75fb18cdc39ccda903129fa78c922b",
     "scheme": "ed25519",
-    "sig": "993f3b458571a9a81e0186bcf14b0d5211f9cb833f23b7547473606e60033bdf318990411b86192ec225e9d5f50634823b7fea15abba12dbdd090e38f232040e"
+    "sig": "86c4a4a0010fba55bf5249ce9b6ef65afb8579529f30650e171d84fb9c9ba00bf122f4c55e259eca7170da55eb055ab3a4a863f933ea443f4fe73e676d2d6e08"
    }
   },
   "ok": true,
-  "root": "32b850641908cf1c41ddf1d167f454ff3f3e0755d71be25a9ea7ad101b9da456",
-  "size": 77,
+  "root": "511ca850a0151198ba345c16082059faed25634e82d48a077eaf77fb3ea53999",
+  "size": 79,
   "unchained_heads": 4
  },
  "head": {
   "body": {
    "log_id": "canari-snapshot-log",
-   "prev": "f41365ed77dd3ce562aab03143b73043c2c7f8fe1a8ba8cd91a3f2b2d132dd2c",
-   "root": "32b850641908cf1c41ddf1d167f454ff3f3e0755d71be25a9ea7ad101b9da456",
-   "size": 77,
+   "prev": "a16ec73f4c3dc13ccfc2e46953544328d2bcb6cfd16e54fdde52f941a6713bc1",
+   "root": "511ca850a0151198ba345c16082059faed25634e82d48a077eaf77fb3ea53999",
+   "size": 79,
    "spec": "canari-append-only-log/v1",
-   "timestamp": "2026-12-03T03:53:53Z"
+   "timestamp": "2026-12-04T05:16:23Z"
   },
   "signature": {
    "keyid": "81a26c41adc140bacd06c98472a2260a9d75fb18cdc39ccda903129fa78c922b",
    "scheme": "ed25519",
-   "sig": "993f3b458571a9a81e0186bcf14b0d5211f9cb833f23b7547473606e60033bdf318990411b86192ec225e9d5f50634823b7fea15abba12dbdd090e38f232040e"
+   "sig": "86c4a4a0010fba55bf5249ce9b6ef65afb8579529f30650e171d84fb9c9ba00bf122f4c55e259eca7170da55eb055ab3a4a863f933ea443f4fe73e676d2d6e08"
   }
  },
  "log_dir": "/home/runner/work/canari/canari/docs/log",
- "size": 77
+ "size": 79
 }
