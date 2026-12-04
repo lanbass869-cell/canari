@@ -5,11 +5,20 @@ The daily scan is the one asset in this project that cannot be backfilled: a day
 without a scan is a day of registry state nobody can reconstruct. Until now a
 missed run was invisible - the corpus simply had one fewer date, and nothing
 looked at that. This script does look: it reports every date with no record, and
-fails when the newest record is older than a threshold.
+fails when either the newest record is older than a threshold, or a date that is
+still recent is missing.
 
-    python scripts/scan_gap.py                     # human summary, exit 1 if stale
+The second half matters. Reporting `missing_dates` without failing on it was the
+bug: on 2026-12-03 the script printed 2026-12-02 as missing and still exited 0,
+because the newest record was only 12.9 h old. A calendar hole that is merely
+printed is a hole nobody acts on. Historical holes (11-14..11-24, un-backfillable
+because registries deleted those packages) are tolerated once they age past
+`--recent-missing-days`, so the check stays meaningful instead of permanently red.
+
+    python scripts/scan_gap.py                     # human summary, exit 1 if stale or short
     python scripts/scan_gap.py --json              # machine output
-    python scripts/scan_gap.py --max-age-hours 48  # looser threshold
+    python scripts/scan_gap.py --max-age-hours 48  # looser age threshold
+    python scripts/scan_gap.py --recent-missing-days 0   # only "yesterday" counts
 
 Dates come from the bundle filenames (_YYYYMMDDTHHMMSS_), which is what the
 scanner writes; the mtime is not used, because a checkout rewrites it.
@@ -46,6 +55,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="scan-gap")
     ap.add_argument("--store", default=os.path.join(ROOT, "dataset"))
     ap.add_argument("--max-age-hours", type=float, default=30.0)
+    ap.add_argument("--recent-missing-days", type=int, default=7,
+                    help="a missing date within this many days of the newest one fails the run")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
 
@@ -60,9 +71,12 @@ def main(argv=None):
         if d not in days:
             missing.append(d.isoformat())
         d += dt.timedelta(days=1)
+    recent_missing = [m for m in missing
+                      if (last - dt.date.fromisoformat(m)).days <= a.recent_missing_days]
     now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
     age_h = (now - newest).total_seconds() / 3600.0 if newest else None
     stale = age_h is not None and age_h > a.max_age_hours
+    failed = stale or bool(recent_missing)
 
     out = {
         "records": sum(days.values()),
@@ -73,7 +87,10 @@ def main(argv=None):
         "newest_stamp_utc": newest.isoformat() + "Z" if newest else None,
         "age_hours": round(age_h, 1) if age_h is not None else None,
         "max_age_hours": a.max_age_hours,
+        "recent_missing_days": a.recent_missing_days,
+        "recent_missing_dates": recent_missing,
         "stale": stale,
+        "failed": failed,
     }
     if a.json:
         print(json.dumps(out, indent=1))
@@ -83,8 +100,15 @@ def main(argv=None):
         print("missing dates: %s" % (", ".join(missing) if missing else "none"))
         print("newest record: %s (%.1f h old; limit %.0f h)"
               % (out["newest_stamp_utc"], age_h or 0.0, a.max_age_hours))
-        print("STALE" if stale else "fresh")
-    return 1 if stale else 0
+        recent_line = ", ".join(recent_missing) if recent_missing else "none"
+        print("missing within %d days: %s" % (a.recent_missing_days, recent_line))
+        if stale:
+            print("STALE")
+        if recent_missing:
+            print("CALENDAR HOLE (recent) - a scan day was lost and cannot be rebuilt")
+        if not failed:
+            print("fresh")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

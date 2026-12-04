@@ -2,9 +2,19 @@ name: Scan gap watch
 
 # The daily scan is the one asset that cannot be backfilled. A missed run used to
 # be invisible: the corpus just had one fewer date and nothing looked at it.
-# This job runs after the scan window and fails when the newest record is older
-# than 30 hours, so a silent gap turns into a red build (and a notice to the
-# owner) instead of a thinner dataset.
+#
+# It now fails on two independent things:
+#   1. record age over 14 h (the scan did not run recently);
+#   2. a scan day missing within the last 7 days (a calendar hole).
+#
+# (2) is the one that was missing. On 2026-12-02 the scheduled scan never fired at
+# all - the run history goes 12-01 23:05Z straight to 12-03 04:15Z, a 29 h gap - and
+# this job still reported green twice, because at each check the newest record was
+# under the age limit (13.75 h, then 12.9 h). The script had already printed
+# 2026-12-02 in missing_dates; it just never failed on it. Age alone cannot see a
+# lost day once the next day lands, which is exactly when the hole becomes
+# permanent. Historical holes (11-14..11-24) are tolerated so the job does not sit
+# red forever over damage that cannot be undone.
 
 on:
   schedule:
@@ -27,4 +37,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fail if the corpus went stale
-        run: python scripts/scan_gap.py --json --max-age-hours 14
+        run: python scripts/scan_gap.py --json --max-age-hours 14 --recent-missing-days 7

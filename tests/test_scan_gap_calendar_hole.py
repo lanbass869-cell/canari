@@ -1,0 +1,89 @@
+
+# -*- coding: utf-8 -*-
+"""scan_gap must fail on a lost scan day, not merely print it.
+
+The bug this pins down: missing_dates was computed and reported, but the exit
+code only looked at record age. On 2026-12-03 the daily scan for 2026-12-02 had
+never fired, the script named that hole in its own output, and still exited 0 -
+because the newest record was only 12.9 h old. A watchdog that prints the thing
+it exists to catch is not a watchdog.
+
+The other direction matters just as much: 11-14..11-24 are permanently missing
+and cannot be backfilled (registries deleted those packages). If any historical
+hole failed the run, the check would be red forever and get ignored. So only a
+hole within recent_missing_days of the newest record fails.
+"""
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+
+SCRIPT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                      "scripts", "scan_gap.py")
+
+
+def make_store(tmp_path, dates):
+    """Create a dataset-shaped store with one bundle per date in dates."""
+    att = tmp_path / "attestations"
+    att.mkdir(parents=True)
+    for d in dates:
+        name = "pypi_demo_%sT040000_deadbeef.bundle.json" % d.strftime("%Y%m%d")
+        (att / name).write_text("{}", encoding="utf-8")
+    return str(tmp_path)
+
+
+def run(store, *extra):
+    p = subprocess.run([sys.executable, SCRIPT, "--store", store, "--json"] + list(extra),
+                       capture_output=True, text=True)
+    return p.returncode, json.loads(p.stdout)
+
+
+def test_recent_hole_fails_even_when_records_are_fresh(tmp_path):
+    last = dt.date(2026, 12, 3)
+    dates = [last - dt.timedelta(days=i) for i in (0, 2, 3, 4, 5)]
+    store = make_store(tmp_path, dates)
+    rc, out = run(store, "--max-age-hours", "30")
+    assert "2026-12-02" in out["missing_dates"], out
+    assert out["recent_missing_dates"] == ["2026-12-02"], out
+    assert out["stale"] is False, out
+    assert rc == 1, "a lost scan day must fail the run, not just be printed"
+
+
+def test_historical_hole_is_tolerated(tmp_path):
+    last = dt.date(2026, 12, 3)
+    dates = [last - dt.timedelta(days=i) for i in range(0, 10)]
+    dates.append(last - dt.timedelta(days=30))
+    store = make_store(tmp_path, dates)
+    rc, out = run(store, "--max-age-hours", "30")
+    assert out["missing_dates"], "the old hole should still be reported"
+    assert out["recent_missing_dates"] == [], out
+    assert rc == 0, "an un-backfillable old hole must not keep the watchdog red forever"
+
+
+def test_still_fails_on_stale_records(tmp_path):
+    store = make_store(tmp_path, [dt.date(2026, 1, 1)])
+    rc, out = run(store, "--max-age-hours", "1")
+    assert out["missing_dates"] == [], out
+    assert out["stale"] is True, out
+    assert rc == 1
+
+
+def test_no_holes_and_fresh_exits_zero(tmp_path):
+    last = dt.date(2026, 12, 3)
+    dates = [last - dt.timedelta(days=i) for i in range(0, 6)]
+    store = make_store(tmp_path, dates)
+    rc, out = run(store, "--max-age-hours", "30")
+    assert out["missing_dates"] == [] and out["recent_missing_dates"] == [], out
+    assert rc == 0
+
+
+def test_recent_missing_days_is_configurable(tmp_path):
+    last = dt.date(2026, 12, 3)
+    dates = [last - dt.timedelta(days=i) for i in (0, 2, 3, 4, 5)]
+    store = make_store(tmp_path, dates)
+    rc_wide, _ = run(store, "--max-age-hours", "30", "--recent-missing-days", "14")
+    assert rc_wide == 1
+    rc_zero, out_zero = run(store, "--max-age-hours", "30", "--recent-missing-days", "0")
+    assert out_zero["recent_missing_dates"] == [], out_zero
+    assert rc_zero == 0
