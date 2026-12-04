@@ -16,6 +16,12 @@
    （82/400；CI 16.83% - 24.73%），外推约 **4,186 条**（区间 3,437 - 5,049）。
    构成：无 repoUrl 30 条（7.50%）+ 有 repoUrl 但仓库已 404 的 51 条（12.75%）
    + repoUrl 本身畸形 1 条（0.25%）。三者实测互斥（无 repoUrl 与死链交集 = 0）。
+5. **最硬的一条（第 7 节）：18/399 = 4.5% 的条目，安装命令指向一个 registry 里
+   从未存在过的包**（npm 16 / PyPI 2）。这条不受"仓库删了但服务还在别处跑"的反驳影响——
+   包不存在，那条命令永远装不上。交叉验证：npm 官方 search 对 6 个名字全部 NO_EXACT，
+   对 2 个对照 EXACT。
+6. **62.2% 的条目根本没给出可在 registry 核对的安装方式**：无 config 24.3% + 远程 URL 17.5%
+   + 本地脚本 11.3% + docker 5.0% + 其他 4.0%。只有 37.8% 的条目能被外部核对。
 
 ## 1. 撤回：本文第一版给出的 6.27% 是错的
 
@@ -137,15 +143,27 @@ qualityDetails、qualityCheckedAt、archived、lastCommitAt、lastSyncedAt、las
 而 mcp.so 98% 的条目没有 install 字段，所以**这个问题在 mcp.so 的数据上无法回答**——
 这恰恰是可以投递的理由本身：他们缺的不是我们的判定，是我们有的那份包存在性数据。
 
-下一步因此不是投递文案，而是先拿这 400 条样本里的组件名去撞 npm/PyPI，
-量出"目录里列的名字有多少在包仓库里根本不存在"，那个数才挡得住第 5.2 条的反驳。
+**这一步已经做完了，见第 7 节。** 结果：18/399 = **4.5%** 的条目安装命令指向一个
+registry 里从未存在过的包；另有 62.2% 的条目根本没给出可在 registry 核对的安装方式。
+这两个数都不受"仓库删了但服务还在别处跑"的反驳影响——包不存在，命令就不可能成功；
+目录没给安装方式，就无从复核。
 
-## 8. 安装引用实测：4.5% 的条目装了也装不上
+所以现在**证据侧已经齐了**，卡的只剩两件非数据的事：
+
+1. **投递对象**：mcp.so 的 repo 里只有一个 1,700 条评论的"提交你的 server"issue，
+   那是投递通道不是放审计的地方。要先用 README 给的 Telegram / Discord 找到真正接反馈的人。
+2. **投递姿态**：这三个数指向同一个结论——这个目录对 62% 的条目不提供可核对的安装方式，
+   对 4.5% 提供了错的。这个结论对他们是有用的（他们自己的 qualityScore / archived 字段空着），
+   但怎么说才不像是指着鼻子骂，需要先确认对方是谁、用什么语气。
+
+在这两件事确认之前，本文只留在仓里，不对外发。
+
+## 7. 安装引用实测：4.5% 的条目装了也装不上
 
 第 5.2 条留下的反驳是"仓库删了不代表服务没了"。这一节用另一类证据绕开它：
 **如果一条目给出的安装命令指向一个不存在的包，那条命令永远不可能成功**，与仓库去留无关。
 
-### 8.1 方法
+### 7.1 方法
 
 1. 从 config 里结构化解析（不是把整行命令丢进正则——command 和 args 是分开的字段，
    第一版按命令行匹配得到 0 个结果就是这个原因）：
@@ -158,7 +176,7 @@ qualityDetails、qualityCheckedAt、archived、lastCommitAt、lastSyncedAt、las
 4. 直接用公开 registry 查存在性：npm registry.npmjs.org/<name>、PyPI /pypi/<name>/json。
 5. 交叉验证：npm 官方 search 接口取精确名匹配作为第二来源。
 
-### 8.2 结果（分母 399 条 SRS 样本）
+### 7.2 结果（分母 399 条 SRS 样本）
 
 | 条目怎么装 | 条数 | 占比 |
 |---|---|---|
@@ -185,7 +203,7 @@ qualityDetails、qualityCheckedAt、archived、lastCommitAt、lastSyncedAt、las
 18 条里 npm 16、PyPI 2。样例：`@54yyyu/school-mcp`（slug `school-mcp`）、
 `@razvanmacovei/k8s-multicluster-mcp`、`mcp-simple-pubmed`、`a2db-mcp`。
 
-### 8.3 交叉验证与失效来源
+### 7.3 交叉验证与失效来源
 
 - npm 官方 search 对 6 个判为不存在的名字全部返回 NO_EXACT；
   对 2 个确实存在的对照组返回 EXACT —— 说明该判据有区分力，不是一律报不存在。
@@ -193,7 +211,7 @@ qualityDetails、qualityCheckedAt、archived、lastCommitAt、lastSyncedAt、las
 - **npmjs.com 网页端不能用作第二来源**：它对本机所有请求（含确实存在的对照组）一律返回 403，
   用它当佐证等于自己骗自己，所以不采用。
 
-### 8.4 这条为什么比"死链"更难反驳
+### 7.4 这条为什么比"死链"更难反驳
 
 | 说法 | 能否被"服务还在别处跑"反驳 |
 |---|---|
@@ -201,14 +219,14 @@ qualityDetails、qualityCheckedAt、archived、lastCommitAt、lastSyncedAt、las
 | **4.5% 的安装命令指向不存在的包** | **不能**（包不存在，这条命令不可能成功） |
 | 62.2% 的条目没有可核对安装方式 | 不能（目录自己没给） |
 
-### 8.5 限制
+### 7.5 限制
 
 1. 分类依赖 config 的写法，other-command（16 条）没有判定，算在"无包引用"里而不是"坏"。
 2. 27 条 undecidable 是"提取到东西但不是合法包名"，**没有**计入"不存在"，避免把解析垃圾当证据。
 3. registry 存在 ≠ 能跑；本数只回答"包在不在"，不回答"装上能不能用"。
 4. 抽样比 1.96%，18 条的点估计抖动量级不小，引用时用区间而非精确值。
 
-## 7. 复算
+## 8. 复算
 
     python scripts/audit_mcpso_srs.py            # 抽样框 + SRS 死链（约 2-3 分钟，免费）
     python scripts/audit_mcpso_srs.py --offline  # 用仓内框快照复现同一份样本
