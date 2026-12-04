@@ -161,7 +161,7 @@ guarddog #940 仍然 0 评论 0 review；#1404 我们那条更正后面仍然没
 所以缺的不是代码质量，是**一个决定**：要么合并，要么由我们主动关掉并指向 #1895/#1902。
 比 §4.3 的说法更准确的一句话是：**我们的 PR 被认真审过、意见全改完、拿到了 LGTM 措辞，然后停在原地 5 天没人再碰。**
 
-已写好回复 rdimitrov 的评论（同时纠正他把 #1868 当作已上线、并提出请对这 4 个 PR 给个处置），存在 `docs/research/replies/1862-reply-rdimitrov-20261204.md`。**没发出去**：GitHub API 无可用凭证（PAT 401、MCP 通道 401、core 限额归零），唯一通道是带登录态的 Edge，而它当时 0 窗口，用 Start-Process 拉起浏览器被安全策略拒绝。
+已发出回复 rdimitrov 的评论（纠正他把 #1868 当作已上线 + 请对这 4 个 PR 给个合并或关闭的决定）：`issuecomment-7399023892`，2026-12-04 10:30 北京时间，该 issue 评论数 4→5，正文与 `docs/research/replies/1862-reply-rdimitrov-20261204.md` 逐字一致。通道是 Edge Bridge——API 侧三条路全断（PAT 401、MCP 401、core 限额 0），而浏览器通道不受限额影响，这也是本机目前唯一能对外写 GitHub 的口子。
 ### 这条修正改变了什么结论
 
 量级指标一个没动：0 star / 0 fork / 0 外部 issue / Action 零装机。

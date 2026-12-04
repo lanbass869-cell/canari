@@ -1,6 +1,6 @@
 # 回复 registry #1862（rdimitrov 的上线总结）
 
-> 状态：**已写好、尚未发出**。发送需要带登录态的浏览器（GitHub API 无可用凭证，`~/.git-credentials` 里的 PAT 返回 401），而本机 Edge 当时没有窗口，用 Start-Process 拉起浏览器被安全策略拒绝。
+> 状态：**已发出** 2026-12-04 10:30:52（北京时间）。链接：https://github.com/modelcontextprotocol/registry/issues/1862#issuecomment-7399023892（该 issue 评论数 4 → 5，正文与下方稿子逐字一致，textarea 提交后已清空）。发送通道：Edge Bridge（GitHub API 无可用凭证：PAT 401、MCP 401、core 限额 0）。
 > 目标：https://github.com/modelcontextprotocol/registry/issues/1862
 
 ---
