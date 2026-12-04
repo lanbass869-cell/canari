@@ -145,6 +145,23 @@ SEP-1913（`modelcontextprotocol#1913`，80 评论长线程）里 **justrunme 11
 13 个点名线程逐个比对「我们最后一次发言之后有没有人回」：除 12-03 当天 NagaYu 那次之外，**没有任何新回应**。
 guarddog #940 仍然 0 评论 0 review；#1404 我们那条更正后面仍然没人说话（我们已在那儿发了 4 条，0 回复）。
 
+### 12-04 再核：那 4 个 open PR 的真实状态比"没人理"好，也比"没希望"更可操作
+
+§4.3 只写到"我们 4 个 PR 全部 open"就停了。把 review 正文逐字读完后，实际情况是：
+
+| PR | review | 我们有没有改 | 之后 |
+|---|---|---|---|
+| **#1868** | JosephDoUrden 11-26，本地跑 `go test ./internal/validators/registries/...` 全绿，并用真实 npm 包验证行为；**提了一个具体修改要求**：tombstone GET 会解码整个 packument，多版本包上约 **97 MB** 分配，建议用 `io.LimitReader(resp.Body, 1<<20)`（与 main 上 `confirmMissingPackage` 同一个上限），降到约 4 MB | **已改**，commit `edd8050`，并回复"Done in edd8050" 并补了一个性质说明 | 其余部分评审原话 **"Looks good otherwise."** |
+| **#1869** | JosephDoUrden 11-27，三个新测试 head 上全过、base 上全挂；合入当前 main 后 `go test -race` auth 包 **63/63**（跳过 OIDC）；另测了 CRLF-only / Content-Length 0 + chunked / 恒空端点 / backoff 中取消；**提了一个改注释的要求**（超时中断本来就以读错误返回，不是空串），并指出 CI flake 已在 main 的 #1865 修掉 | **已改**，commit `f6b4940`，回复"Reworded in f6b4940" | 评审原话 **"Otherwise LGTM."** |
+| #1861 / #1872 | 无 review | — | — |
+
+**必须说准的边界**：两条 review 的正式状态都是 **COMMENTED，不是 approve**。"Otherwise LGTM" 写在一条 comment-review 的正文里，不构成正式批准，我也不能这么报。
+而且我们提交 `edd8050` / `f6b4940` 之后，**评审者没有再回来看过**（各自仍只有 1 条 review）。
+
+所以缺的不是代码质量，是**一个决定**：要么合并，要么由我们主动关掉并指向 #1895/#1902。
+比 §4.3 的说法更准确的一句话是：**我们的 PR 被认真审过、意见全改完、拿到了 LGTM 措辞，然后停在原地 5 天没人再碰。**
+
+已写好回复 rdimitrov 的评论（同时纠正他把 #1868 当作已上线、并提出请对这 4 个 PR 给个处置），存在 `docs/research/replies/1862-reply-rdimitrov-20261204.md`。**没发出去**：GitHub API 无可用凭证（PAT 401、MCP 通道 401、core 限额归零），唯一通道是带登录态的 Edge，而它当时 0 窗口，用 Start-Process 拉起浏览器被安全策略拒绝。
 ### 这条修正改变了什么结论
 
 量级指标一个没动：0 star / 0 fork / 0 外部 issue / Action 零装机。
