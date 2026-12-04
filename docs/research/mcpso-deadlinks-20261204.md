@@ -149,5 +149,15 @@ qualityDetails、qualityCheckedAt、archived、lastCommitAt、lastSyncedAt、las
 框快照 scripts/audit_mcpso_frame.json.gz：20,420 slug，sha256 8485168d975cd706...，
 gzip 146 KB（原 1,198 KB）。seed=20261204 下抽样序列已验证逐字可复现。
 
+**但要分清两件事，本文犯过一次把二者混为一谈的错：**
+
+| 东西 | 可复现性 | 实测证据 |
+|---|---|---|
+| 框 + 样本 | **逐字可复现**（有快照、有种子） | --offline 两次都选出同样的 400 条 |
+| 测量结果 | **不可逐字复现**（要问活的 GitHub / mcp.so） | 同一份样本跑出过 51/369 = 13.82% 和 51/368 = 13.86%（后者含 1 次瞬时 NETERR，分子相同、分母变了） |
+
+所以引用时请用区间而不是把点估计取到两位小数；NETERR / MALFORMED 一律从分母剔除，
+不计入"活"也不计入"死"——否则一个死链率会变成我们网络质量的函数。
+
 第一版用的 audit_mcpso_tiers.py / audit_mcpso_estimate.py 已删除——它们实现的是非概率
 抽样，留着会让人以为那组撤回的数还能复算。

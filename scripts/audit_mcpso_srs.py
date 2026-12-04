@@ -15,10 +15,18 @@ retracted, in docs/research/mcpso-deadlinks-20261204.md):
   ~20.4k unique server-detail URLs. (Note: the locs contain XML-escaped &amp; -
   html.unescape is required or every page request silently returns page 1.)
 
-Reproducibility: the frame is snapshotted in audit_mcpso_frame.json.gz and the
-sample is drawn with a fixed seed, so the numbers below can be re-derived exactly
-with --offline. Without --offline the script re-fetches the live directory; the
-site grows continuously, so the frame count and hence the point estimate drift.
+Reproducibility - two different things, and only one of them is exact:
+  * the FRAME and the SAMPLE are byte-reproducible: the 20,420-slug snapshot is
+    committed in audit_mcpso_frame.json.gz (sha256 8485168d975cd706...) and the
+    400 entries are drawn with seed=20261204. --offline reuses the committed
+    frame, so it selects the identical 400 slugs.
+  * the MEASUREMENT is NOT bit-reproducible, because it asks GitHub and mcp.so
+    live. Re-running on the same sample gave 51/369 = 13.82% and, once with a
+    single transient NETERR, 51/368 = 13.86%. Same numerator, different
+    denominator. So quote the CI, not the point estimate to 2 decimals, and treat
+    NETERR/MALFORMED rows as excluded rather than alive.
+The directory also grows (API total 21,058 -> 21,059 during the audit), so the
+absolute entry counts are a 2026-12-04 snapshot, not a constant.
 
 Cost: free (public endpoints, no key). Runtime ~2 min for the default sample.
 """
@@ -145,6 +153,8 @@ def main(argv=None):
         print('  %-10s %d' % (k, v))
 
     classifiable = states['ALIVE'] + states['ARCHIVED'] + states['HTTP404']
+    # classifiable excludes NETERR/MALFORMED on purpose: an unreachable repo is not a
+    # dead one, and counting it either way would make the rate depend on our network.
     dead = states['ARCHIVED'] + states['HTTP404']
     p, lo, hi = wilson(dead, classifiable)
     print('\nDEAD among classifiable: %d/%d = %.2f%%  (Wilson 95%% CI %.2f%% - %.2f%%)'
