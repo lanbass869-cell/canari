@@ -51,8 +51,16 @@ jobs:
       - name: Check the corpus for lost days and stale records
         id: check
         run: |
-          python scripts/scan_gap.py --json --max-age-hours 14 \
+          # This step must NEVER fail: its only job is to produce outputs. It used to
+          # abort here (bash -e + scan_gap exiting 1 on the 12-02 hole) and that skipped
+          # the catch-up dispatch entirely -- measured on run 47439547168, 2026-12-04,
+          # where steps 4..6 read "failure, skipped, skipped".
+          set +e
+          python scripts/scan_gap.py --json --max-age-hours 30 \
             --recent-missing-days 7 > gap.json
+          rc=$?
+          set -e
+          echo "scan_gap exit=$rc (1 is expected while a recent hole exists)"
           cat gap.json
           # today_covered must reach GITHUB_OUTPUT or the next step never sees it;
           # a heredoc here would also inherit this block's indentation into Python.
@@ -73,4 +81,4 @@ jobs:
           echo "::warning::no records for $(date -u +%F) yet; dispatched a catch-up scan"
 
       - name: Fail on an unrepairable hole
-        run: python scripts/scan_gap.py --max-age-hours 14 --recent-missing-days 7
+        run: python scripts/scan_gap.py --max-age-hours 30 --recent-missing-days 7

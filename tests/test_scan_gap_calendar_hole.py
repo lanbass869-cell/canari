@@ -33,6 +33,17 @@ def make_store(tmp_path, dates):
     return str(tmp_path)
 
 
+def _last_day():
+    """Anchor the fixtures to the real clock.
+
+    These tests used a hardcoded 2026-12-03. They verified holes, but the same
+    fixtures were also judged by --max-age-hours, so two days later every one of
+    them went red for staleness and the hole assertions stopped meaning anything.
+    Relative dates keep the age axis constant across the calendar.
+    """
+    return dt.datetime.now(dt.timezone.utc).date()
+
+
 def run(store, *extra):
     p = subprocess.run([sys.executable, SCRIPT, "--store", store, "--json"] + list(extra),
                        capture_output=True, text=True)
@@ -40,18 +51,19 @@ def run(store, *extra):
 
 
 def test_recent_hole_fails_even_when_records_are_fresh(tmp_path):
-    last = dt.date(2026, 12, 3)
+    last = _last_day()
     dates = [last - dt.timedelta(days=i) for i in (0, 2, 3, 4, 5)]
     store = make_store(tmp_path, dates)
     rc, out = run(store, "--max-age-hours", "30")
-    assert "2026-12-02" in out["missing_dates"], out
-    assert out["recent_missing_dates"] == ["2026-12-02"], out
+    hole = (last - dt.timedelta(days=1)).isoformat()
+    assert hole in out["missing_dates"], out
+    assert out["recent_missing_dates"] == [hole], out
     assert out["stale"] is False, out
     assert rc == 1, "a lost scan day must fail the run, not just be printed"
 
 
 def test_historical_hole_is_tolerated(tmp_path):
-    last = dt.date(2026, 12, 3)
+    last = _last_day()
     dates = [last - dt.timedelta(days=i) for i in range(0, 10)]
     dates.append(last - dt.timedelta(days=30))
     store = make_store(tmp_path, dates)
@@ -70,7 +82,7 @@ def test_still_fails_on_stale_records(tmp_path):
 
 
 def test_no_holes_and_fresh_exits_zero(tmp_path):
-    last = dt.date(2026, 12, 3)
+    last = _last_day()
     dates = [last - dt.timedelta(days=i) for i in range(0, 6)]
     store = make_store(tmp_path, dates)
     rc, out = run(store, "--max-age-hours", "30")
@@ -79,7 +91,7 @@ def test_no_holes_and_fresh_exits_zero(tmp_path):
 
 
 def test_recent_missing_days_is_configurable(tmp_path):
-    last = dt.date(2026, 12, 3)
+    last = _last_day()
     dates = [last - dt.timedelta(days=i) for i in (0, 2, 3, 4, 5)]
     store = make_store(tmp_path, dates)
     rc_wide, _ = run(store, "--max-age-hours", "30", "--recent-missing-days", "14")
@@ -98,7 +110,7 @@ def _today_stamp():
 
 def test_today_uncovered_does_not_fail_without_the_flag(tmp_path):
     """Backwards compatible: the plain check is about holes behind us."""
-    last = dt.date(2026, 12, 3)
+    last = _last_day() - dt.timedelta(days=1)
     dates = [last - dt.timedelta(days=i) for i in range(0, 5)]
     store = make_store(tmp_path, dates)
     rc, out = run(store, "--max-age-hours", "1000000")
@@ -107,7 +119,7 @@ def test_today_uncovered_does_not_fail_without_the_flag(tmp_path):
 
 
 def test_today_uncovered_fails_with_require_today(tmp_path):
-    last = dt.date(2026, 12, 3)
+    last = _last_day() - dt.timedelta(days=1)
     dates = [last - dt.timedelta(days=i) for i in range(0, 5)]
     store = make_store(tmp_path, dates)
     rc, out = run(store, "--max-age-hours", "1000000", "--require-today")
