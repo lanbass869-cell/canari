@@ -174,6 +174,13 @@ jobs:
         # MANIFEST, so a rollback is detectable (2026-11-29).
         run: python scripts/sync_dataset.py
 
+      - name: Verify every published bundle
+        # 44,642 bundles verify against dataset/public_key.json in 2.5 s with 8
+        # workers (measured 2026-12-05). One unverifiable bundle makes a
+        # consumer's gate answer BLOCK for that component, and until now no step
+        # looked at more than the head of the store.
+        run: python scripts/verify_all_bundles.py --store dataset --workers 8
+
       - name: Verify the published copy against its head
         # The copy, not just the working store, must match; a half-finished
         # publish cannot pass this.
