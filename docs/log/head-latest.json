@@ -6,36 +6,36 @@
   "last_head": {
    "body": {
     "log_id": "canari-snapshot-log",
-    "prev": "a16ec73f4c3dc13ccfc2e46953544328d2bcb6cfd16e54fdde52f941a6713bc1",
-    "root": "511ca850a0151198ba345c16082059faed25634e82d48a077eaf77fb3ea53999",
-    "size": 79,
+    "prev": "25be5148fe5773fdb6b08b083ea2613a1de4e64890f3cbac73353822329129dc",
+    "root": "c3cf63a1f49e563ebb65112d76a546fff7feb1343012b4428c24ba3352c1ed9c",
+    "size": 82,
     "spec": "canari-append-only-log/v1",
-    "timestamp": "2026-12-04T05:16:23Z"
+    "timestamp": "2026-12-05T13:25:01Z"
    },
    "signature": {
     "keyid": "81a26c41adc140bacd06c98472a2260a9d75fb18cdc39ccda903129fa78c922b",
     "scheme": "ed25519",
-    "sig": "86c4a4a0010fba55bf5249ce9b6ef65afb8579529f30650e171d84fb9c9ba00bf122f4c55e259eca7170da55eb055ab3a4a863f933ea443f4fe73e676d2d6e08"
+    "sig": "d2ff0c20a34c4038905b08729e691883ccfd34b598e8cc35ede80e115b19eab7590df6d6079d99759ecc5bb0cb0f98973ea3bed9819fff1e059672f674afeb0b"
    }
   },
   "ok": true,
-  "root": "1e2c45094041752c400daa6e892ba3b00dbd1f2ba4b56ba4e470c4977a4d0608",
-  "size": 80,
+  "root": "e5fb70728433807468eb6efa61a939217a6afeef2b513fdc532e67ebe3b3d470",
+  "size": 83,
   "unchained_heads": 4
  },
  "head": {
   "body": {
    "log_id": "canari-snapshot-log",
-   "prev": "a16ec73f4c3dc13ccfc2e46953544328d2bcb6cfd16e54fdde52f941a6713bc1",
-   "root": "511ca850a0151198ba345c16082059faed25634e82d48a077eaf77fb3ea53999",
-   "size": 79,
+   "prev": "25be5148fe5773fdb6b08b083ea2613a1de4e64890f3cbac73353822329129dc",
+   "root": "c3cf63a1f49e563ebb65112d76a546fff7feb1343012b4428c24ba3352c1ed9c",
+   "size": 82,
    "spec": "canari-append-only-log/v1",
-   "timestamp": "2026-12-04T05:16:23Z"
+   "timestamp": "2026-12-05T13:25:01Z"
   },
   "signature": {
    "keyid": "81a26c41adc140bacd06c98472a2260a9d75fb18cdc39ccda903129fa78c922b",
    "scheme": "ed25519",
-   "sig": "86c4a4a0010fba55bf5249ce9b6ef65afb8579529f30650e171d84fb9c9ba00bf122f4c55e259eca7170da55eb055ab3a4a863f933ea443f4fe73e676d2d6e08"
+   "sig": "d2ff0c20a34c4038905b08729e691883ccfd34b598e8cc35ede80e115b19eab7590df6d6079d99759ecc5bb0cb0f98973ea3bed9819fff1e059672f674afeb0b"
   }
  }
 }
