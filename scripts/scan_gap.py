@@ -2,23 +2,25 @@
 """scan_gap.py - turn a silent missed scan into a red build.
 
 The daily scan is the one asset in this project that cannot be backfilled: a day
-without a scan is a day of registry state nobody can reconstruct. Until now a
-missed run was invisible - the corpus simply had one fewer date, and nothing
-looked at that. This script does look: it reports every date with no record, and
-fails when either the newest record is older than a threshold, or a date that is
-still recent is missing.
+without a scan is a day of registry state nobody can reconstruct. This script
+looks for three ways a day can go missing, because they fail differently:
 
-The second half matters. Reporting `missing_dates` without failing on it was the
-bug: on 2026-12-03 the script printed 2026-12-02 as missing and still exited 0,
-because the newest record was only 12.9 h old. A calendar hole that is merely
-printed is a hole nobody acts on. Historical holes (11-14..11-24, un-backfillable
-because registries deleted those packages) are tolerated once they age past
-`--recent-missing-days`, so the check stays meaningful instead of permanently red.
+1. NO RECORD AT ALL. Reported as a hole; a hole still inside
+   --recent-missing-days fails the run. Older holes (11-14..11-24, un-backfillable
+   because registries deleted those packages) are reported but tolerated, or the
+   check would sit red forever and get ignored.
+2. A THIN DAY. 2026-11-11 has 5 records and 2026-11-12 has 73, against a
+   steady-state ~1,430/day. Both counted as "covered" for as long as existence
+   was the only test, which is how a nearly-empty day passes for a good one.
+   A day is thin when it falls under --min-day-ratio of the median day count;
+   only thin days inside the recent window fail, for the same reason as above.
+3. A STALE corpus: the newest record is older than --max-age-hours.
 
-    python scripts/scan_gap.py                     # human summary, exit 1 if stale or short
+    python scripts/scan_gap.py                     # human summary, exit 1 if bad
     python scripts/scan_gap.py --json              # machine output
     python scripts/scan_gap.py --max-age-hours 48  # looser age threshold
     python scripts/scan_gap.py --recent-missing-days 0   # only "yesterday" counts
+    python scripts/scan_gap.py --min-day-ratio 0   # existence only, no volume check
 
 Dates come from the bundle filenames (_YYYYMMDDTHHMMSS_), which is what the
 scanner writes; the mtime is not used, because a checkout rewrites it.
@@ -30,6 +32,7 @@ import glob
 import json
 import os
 import re
+import statistics
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -51,12 +54,30 @@ def scan(store):
     return days, newest
 
 
+def thin_days(days, ratio):
+    """Days whose bundle count collapses relative to the median day.
+
+    The median, not the mean, because two full-corpus runs (13,247 and 11,570)
+    would drag a mean up and make ordinary days look thin. The floor of 1 keeps
+    synthetic stores from failing on rounding.
+    """
+    if ratio <= 0 or not days:
+        return [], None, None
+    counts = [days[d] for d in days]
+    median = statistics.median(counts)
+    floor = max(1.0, median * ratio)
+    thin = [d for d in sorted(days) if days[d] < floor]
+    return thin, median, floor
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="scan-gap")
     ap.add_argument("--store", default=os.path.join(ROOT, "dataset"))
     ap.add_argument("--max-age-hours", type=float, default=30.0)
     ap.add_argument("--recent-missing-days", type=int, default=7,
                     help="a missing date within this many days of the newest one fails the run")
+    ap.add_argument("--min-day-ratio", type=float, default=0.25,
+                    help="a day under this fraction of the median day count is thin; 0 disables")
     ap.add_argument("--require-today", action="store_true",
                     help="also fail when no record carries today (UTC)")
     ap.add_argument("--json", action="store_true")
@@ -75,6 +96,9 @@ def main(argv=None):
         d += dt.timedelta(days=1)
     recent_missing = [m for m in missing
                       if (last - dt.date.fromisoformat(m)).days <= a.recent_missing_days]
+    thin, median, floor = thin_days(days, a.min_day_ratio)
+    thin_recent = [t.isoformat() for t in thin
+                   if (last - t).days <= a.recent_missing_days]
     now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
     today = now.date()
     today_covered = today in days
@@ -84,7 +108,7 @@ def main(argv=None):
     # progress can be repaired by dispatching a scan, while a hole behind it
     # cannot be repaired at all.
     today_missing = a.require_today and not today_covered
-    failed = stale or bool(recent_missing) or today_missing
+    failed = stale or bool(recent_missing) or bool(thin_recent) or today_missing
 
     out = {
         "records": sum(days.values()),
@@ -97,6 +121,10 @@ def main(argv=None):
         "max_age_hours": a.max_age_hours,
         "recent_missing_days": a.recent_missing_days,
         "recent_missing_dates": recent_missing,
+        "median_records_per_day": median,
+        "thin_floor": floor,
+        "thin_dates": [t.isoformat() for t in thin],
+        "thin_recent_dates": thin_recent,
         "today_utc": today.isoformat(),
         "today_covered": today_covered,
         "stale": stale,
@@ -112,10 +140,15 @@ def main(argv=None):
               % (out["newest_stamp_utc"], age_h or 0.0, a.max_age_hours))
         recent_line = ", ".join(recent_missing) if recent_missing else "none"
         print("missing within %d days: %s" % (a.recent_missing_days, recent_line))
+        if median is not None:
+            print("median %.0f records/day; thin floor %.0f" % (median, floor))
+            print("thin days: %s" % (", ".join(out["thin_dates"]) if thin else "none"))
         if stale:
             print("STALE")
         if recent_missing:
             print("CALENDAR HOLE (recent) - a scan day was lost and cannot be rebuilt")
+        if thin_recent:
+            print("THIN DAY (recent) - the day recorded far less than a normal scan")
         print("today (%s): %s" % (out["today_utc"], "covered" if today_covered else "NO RECORDS"))
         if today_missing:
             print("TODAY UNCOVERED - a catch-up scan can still record this day")

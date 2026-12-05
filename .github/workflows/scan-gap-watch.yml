@@ -91,5 +91,9 @@ jobs:
             -d '{"ref":"main"}'
           echo "::warning::no records for $(date -u +%F) yet; dispatched a catch-up scan"
 
-      - name: Fail on an unrepairable hole
+      - name: Fail on an unrepairable hole or a thin day
+        # "Has a record" is not the same as "was scanned". 2026-11-11 holds 5
+        # bundles and 11-12 holds 73 against a median of 1,430/day, and the older
+        # check called both covered. scan_gap.py now also fails when a day inside
+        # the recent window fell under 25% of the median day count.
         run: python scripts/scan_gap.py --max-age-hours 30 --recent-missing-days 7
