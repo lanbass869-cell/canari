@@ -16,11 +16,22 @@ name: Scan gap watch
 #      This job dispatches a catch-up scan and warns instead of failing, because
 #      the point is to fix it, not to report it.
 #
-# Why a catch-up is needed at all: the scheduler delivers this repo's cron runs
-# 9-19 h late (measured from bundle timestamps: 13:33, 13:44, 14:17, 15:07, 23:05
-# for a 04:37 cron), and the scan holds the concurrency group for up to 350
-# minutes with cancel-in-progress false, so a trigger that arrives while a run is
-# in flight is dropped rather than queued. One dropped trigger is one lost day.
+# Why a catch-up is needed at all: scheduled runs here are not dependable.
+# Measured 2026-12-05 over the nine scheduled runs of the preceding 30 days
+# (scripts/measure_scan_slots.py): all nine succeeded and finished in 11.3-19.8
+# min (mean 14.4), yet gaps between consecutive runs reached 26.4, 29.2 and 31.0
+# h, and 2026-12-02 got no run at all. Delivery lands in two clusters, 03-05 and
+# 13-16 UTC, for slots at 04:37 and 21:37.
+#
+# The 350-minute figure in attestation-scan.yml is a timeout, not a hold time --
+# quoting it as "holds the group for up to 350 minutes" overstated the collision
+# window by more than an order of magnitude. A trigger is dropped when it lands
+# during a ~15-minute run, or while one other run is already pending, because
+# cancel-in-progress is false and only one run may wait.
+#
+# attestation-scan.yml also carries a second cron window (21:37). It was added
+# 2026-12-04, so there are two runs behind it and no evidence yet about whether
+# it lifts the delivery rate. Do not count on it.
 #
 # Historical holes (11-14..11-24) are tolerated once they age past
 # --recent-missing-days, otherwise the job would sit red forever over damage that
