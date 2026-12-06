@@ -147,3 +147,12 @@ def test_expired_baseline_fails_the_run(tmp_path):
         {"rule": "FAIL-ON-UNKNOWN", "registry": "npm", "component": "b",
          "expires_on": "2020-01-01"}]}), encoding="utf-8")
     assert sa.main(["--store", str(tmp_path), "--baseline", str(base)]) == 1
+
+def test_a_corrupt_bundle_is_a_finding_not_a_crash(tmp_path):
+    # A store holding a truncated file is exactly the state a reader would trip
+    # over. The audit used to raise JSONDecodeError out of the CLI.
+    (tmp_path / "broken.bundle.json").write_text('{"payload": {', encoding="utf-8")
+    v = sa.audit(str(tmp_path))
+    assert [x["rule"] for x in v] == ["UNREADABLE-BUNDLE"]
+    assert "JSONDecodeError" in v[0]["reason"]
+    assert sa.main(["--store", str(tmp_path), "--baseline", ""]) == 1

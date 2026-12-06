@@ -29,16 +29,32 @@ VERDICTS = ("pass", "pass-with-findings", "fail", "unsupported", "error")
 INCONCLUSIVE = ("verdict=unknown", "inconclusive", "state=unknown")
 
 
-def _iter_payloads(store):
-    # recursive: `dataset/` keeps bundles in dataset/attestations/, and a
-    # non-recursive glob audited zero files there and reported success. A check
-    # that inspects nothing must never look like a check that passed.
+def _read_all(store):
+    """Return (readable, unreadable) -- a broken file is a finding, not a crash.
+
+    recursive: `dataset/` keeps bundles in dataset/attestations/, and a
+    non-recursive glob audited zero files there and reported success. A check
+    that inspects nothing must never look like a check that passed.
+    """
+    readable, unreadable = [], []
     for path in sorted(glob.glob(os.path.join(store, "**", "*.bundle.json"), recursive=True)):
-        with open(path, "r", encoding="utf-8") as f:
-            doc = json.load(f)
-        payload = doc.get("payload")
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                doc = json.load(f)
+        except Exception as e:
+            unreadable.append((os.path.basename(path), "%s: %s" % (type(e).__name__, e)))
+            continue
+        payload = doc.get("payload") if isinstance(doc, dict) else None
         if isinstance(payload, dict):
-            yield os.path.basename(path), payload
+            readable.append((os.path.basename(path), payload))
+        else:
+            unreadable.append((os.path.basename(path), "no payload object"))
+    return readable, unreadable
+
+
+def _iter_payloads(store):
+    for item in _read_all(store)[0]:
+        yield item
 
 
 def _has_any_bundle(store):
@@ -71,7 +87,12 @@ def latest_per_component(store):
 def audit(store, latest_only=False):
     """Return a list of violations, each a dict with rule/reason/target."""
     out = []
-    source = latest_per_component(store) if latest_only else _iter_payloads(store)
+    readable, unreadable = _read_all(store)
+    for fname, err in unreadable:
+        out.append({"rule": "UNREADABLE-BUNDLE", "registry": "?", "component": fname,
+                    "check": None, "reason": err, "bundle": fname})
+    source = (latest_per_component(store) if latest_only
+              else [item for item in readable])
     for fname, p in source:
         subj = p.get("subject") or {}
         name = subj.get("name") or fname
