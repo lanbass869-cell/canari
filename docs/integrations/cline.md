@@ -91,6 +91,20 @@ canari-mcp-gate --store out --on-unknown block --registry npm --name never-seen 
 
 ## Verification performed (2026-11-17)
 
+> **Note (2026-12-06).** The argv below is a record of what was run that day, on
+> that machine -- the absolute paths in it no longer exist, so do not copy them
+> as a config template. The portable form is the console script, with the store
+> defaulting to the snapshot inside the package:
+>
+> ```
+> command: canari-mcp-gate
+> args:    ['--', 'npx', '-y', 'some-server']
+> ```
+>
+> The tool count has also moved on: the server exposed three tools at 0.1.3 and
+> exposes four now (the fourth is `receipt_lookup`, which answers from the
+> published index without a local store).
+
 Cline was not installed on the machine used to develop this, so the end-to-end
 check was run against **dsh** (`@deepseek-ai/dsh` 0.1.5-rc.1), which speaks the
 same stdio MCP transport.

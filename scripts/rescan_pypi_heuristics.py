@@ -15,7 +15,7 @@ import os
 import sys
 import time
 
-sys.path.insert(0, r"E:\Temp\tbdig\canari")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from canari.baseline import _now, _expiry, _PREDICATE_TYPE
 from canari.signing import load_or_generate_keypair, export_public_key, sign_attestation
 from canari.state import StateStore
@@ -26,7 +26,7 @@ from canari.pypi_native import ingest_pypi
 from canari.npm_enum import _opener, UA
 import urllib.request
 
-OUT = r"E:\Temp\tbdig\canari\out"
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "out")
 ATT = os.path.join(OUT, "attestations")
 LOG = open(os.path.join(OUT, "rescan_pypi.log"), "w", encoding="utf-8")
 
