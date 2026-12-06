@@ -29,6 +29,19 @@ is gone and the release has to rotate (publish the new `release_public_key.json`
 in the same release, and say so in the notes -- old releases keep verifying
 against the old key that is already published).
 
+## 1b. Copy the signed set into release-assets/ (scripted)
+
+```
+python scripts/prepare_release_assets.py --tag v0.1.9
+```
+
+Copies `SHA256SUMS`, `SHA256SUMS.sig` and `release_public_key.json` out of
+`dist/`, writes `release-assets/RELEASE`, and then verifies **from the copies**:
+the signature must match the copied public key, and every listed artifact must
+carry the tag's version. This is the step that was skipped on 2026-12-06; the
+stale public key would have been caught by the attach workflow at upload time,
+after the tag and the PyPI upload. Commit the result before tagging.
+
 ## 2. Publish to PyPI (scripted since 2026-11-10)
 
 ```
