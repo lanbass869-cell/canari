@@ -329,7 +329,7 @@ recorded but never accumulate: "we could not look" is not "it is broken".
 | tool | answers |
 |---|---|
 | `gate_check` | what the ledger says about one component, as ALLOW / REVIEW / BLOCK |
-| `verify_bundle` | is this bundle's signature and schema intact, offline |
+| `verify_bundle` | is this bundle's signature and schema intact, offline -- takes the bundle object that `receipt_lookup` returns, or a path |
 | `store_summary` | what the store covers, per registry and per verdict |
 | `receipt_lookup` | what the *published* index says about a component, with no local store; `evidence=true` also fetches the bundle and checks both digests |
 

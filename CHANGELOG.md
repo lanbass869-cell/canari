@@ -38,6 +38,10 @@ tags and to the GitHub releases; a tag is only cut after CI is green on it.
 - Fix: the README listed three MCP tools. The server has exposed four since
   `receipt_lookup` landed, and that is the only one that works without a local
   store. A test now pins the list to `mcp_server.TOOLS`, in both directions.
+- Fix: `verify_bundle` could not verify what `receipt_lookup` returns. It took
+  only a path and required a `key_path`, so an agent holding the bundle object had
+  to write a temp file and find the key the server had just used itself. It now
+  accepts the object inline and falls back to the store's `public_key.json`.
 
 ## 0.1.8
 

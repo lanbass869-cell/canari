@@ -43,11 +43,17 @@ TOOLS = [
                      "required": ["registry", "name"]}},
     {"name": "verify_bundle",
      "description": "Offline verification of one canari bundle: DSSE/Ed25519 "
-                    "signature + schema + per-check breakdown.",
+                    "signature + schema + per-check breakdown. Takes the bundle "
+                    "inline (what receipt_lookup returns) or a path to one.",
      "inputSchema": {"type": "object",
-                     "properties": {"bundle_path": {"type": "string"},
-                                    "key_path": {"type": "string"}},
-                     "required": ["bundle_path", "key_path"]}},
+                     "properties": {"bundle": {"type": "object",
+                                               "description": "the bundle object, "
+                                                              "e.g. receipt.attestation_envelope"},
+                                    "bundle_path": {"type": "string"},
+                                    "key_path": {"type": "string",
+                                                 "description": "omit to use the key "
+                                                                "that belongs to the store"}},
+                     "required": []}},
     {"name": "store_summary",
      "description": "Coverage summary of the local ledger store plus the latest "
                     "drift headline (verdict flips / silent changes).",
@@ -79,14 +85,24 @@ def _tool_gate_check(args, store, key):
 def _tool_verify_bundle(args, store, key):
     from canari.schema import validate_attestation
     from canari.signing import verify_signed
-    try:
-        with open(args["bundle_path"], "r", encoding="utf-8") as f:
-            b = json.load(f)
-    except Exception as e:
-        return {"ok": False, "error": "cannot read bundle: %s" % e}
+    # Inline or path. An agent that just called receipt_lookup(evidence=true) is
+    # holding the bundle; requiring it to write a temp file first is the kind of
+    # friction that leaves a tool unused.
+    if isinstance(args.get("bundle"), dict):
+        b = args["bundle"]
+    elif args.get("bundle_path"):
+        try:
+            with open(args["bundle_path"], "r", encoding="utf-8") as f:
+                b = json.load(f)
+        except Exception as e:
+            return {"ok": False, "error": "cannot read bundle: %s" % e}
+    else:
+        return {"ok": False,
+                "error": "pass bundle (the object) or bundle_path (a file)"}
     kp = args.get("key_path") or key
     if not kp:
-        return {"ok": False, "error": "no key_path given and no server default key"}
+        return {"ok": False,
+                "error": "no key_path given and the store has no public_key.json"}
     try:
         with open(kp, "r", encoding="utf-8") as f:
             pub = json.load(f)
