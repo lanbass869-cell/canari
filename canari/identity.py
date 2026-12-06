@@ -307,7 +307,13 @@ def _sign_cmd(a):
     conflicts = find_conflicts(records)
     out_dir = a.out or _os.path.join(a.store, "identity")
     observed = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    written, errors = sign_claims(built["clusters"], conflicts, observed, a.key, out_dir)
+    try:
+        written, errors = sign_claims(built["clusters"], conflicts, observed, a.key, out_dir)
+    except RuntimeError as e:
+        # A missing or unreadable private key is an I/O error, not a crash:
+        # it used to escape as a traceback out of the CLI (measured 2026-12-06).
+        print("identity error: %s" % e, file=sys.stderr)
+        return 3
     report = {"clusters": len(built["clusters"]), "signed": len(written),
               "errors": errors, "out": out_dir,
               "without_repository": built["without_repository"]}

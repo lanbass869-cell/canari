@@ -83,7 +83,14 @@ def cmd_audit(a):
 
 def cmd_bundle(a):
     L = open_log(a.dir, log_id=a.log_id)
-    b = L.export_bundle(a.index)
+    # An index outside the signed head is a usage error: the library raises
+    # IndexError, and letting it escape printed a traceback out of a CLI whose
+    # docstring promises "3 = usage or I/O error" (measured 2026-12-06).
+    try:
+        b = L.export_bundle(a.index)
+    except IndexError as e:
+        print("log error: %s" % e, file=sys.stderr)
+        return 3
     text = json.dumps(b, ensure_ascii=False, indent=1, sort_keys=True)
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:
