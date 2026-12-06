@@ -5,7 +5,15 @@ tags and to the GitHub releases; a tag is only cut after CI is green on it.
 
 ## Unreleased
 
-- Nothing yet.
+- `canari-ingest-sarif --host-class`: record what the scanner actually scanned.
+  Before this, every ingested report was written as `host.class = "mcp"`, so a
+  SkillSpector skill scan and a bandit package scan both claimed to be an MCP
+  server. Default is now `generic` (honest: the report does not say), with
+  `mcp` / `agent-skill` / `dsh-plugin` / `dataset` available and validated
+  against the schema enum.
+- Interop is now tested against a real scanner: SkillSpector 2.13.8's own SARIF
+  (8 results, 7 rules, YARA included) is a fixture and must still produce a
+  failing attestation with the scanner's rule ids intact.
 
 ## 0.1.8
 

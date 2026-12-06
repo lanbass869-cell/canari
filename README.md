@@ -232,10 +232,21 @@ normal Canari bundle:
 canari-ingest-sarif \
   --sarif skillspector.sarif \
   --name @modelcontextprotocol/server-filesystem --version 2025.1.0 \
-  --registry npm \
+  --registry npm --host-class mcp \
   --artifact-sha256 <sha256 of the scanned artifact> \
   --key out/private_key.pem --out out/attestations
 ```
+
+`--host-class` says what the scanner scanned (`mcp`, `agent-skill`,
+`dsh-plugin`, `generic`, `dataset`). It defaults to `generic` because an
+ingested report does not tell us; before 0.1.9 every ingest was recorded as
+`mcp`, which was a claim about skill and repository scans that nothing supported.
+
+Interop is checked against the scanner's real output, not a hand-written SARIF:
+`tests/fixtures/sarif/skillspector-2.13.8-sample-skill.sarif` is an unmodified
+report from SkillSpector 2.13.8 on a deliberately unsafe sample skill, and
+`tests/test_sarif_ingest_skillspector.py` asserts that its 8 results survive as
+9 checks with the scanner's own rule ids.
 
 Rules it enforces, so the ledger cannot become a rubber stamp:
 

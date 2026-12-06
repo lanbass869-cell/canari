@@ -286,8 +286,12 @@ def bandit_to_checks(doc):
     return checks, scan_verdict, "bandit", version, meta
 
 
+HOST_CLASSES = ("mcp", "agent-skill", "dsh-plugin", "generic", "dataset")
+
+
 def build_attestation(report, name, registry, artifact_sha256, version="",
-                      expires_in_days=DEFAULT_TTL_DAYS, now=None):
+                      expires_in_days=DEFAULT_TTL_DAYS, now=None,
+                      host_class="generic"):
     """Build (unsigned) attestation dict from an external scan report.
 
     Accepts SARIF 2.1.0 or bandit JSON; the format is detected from the document.
@@ -301,6 +305,9 @@ def build_attestation(report, name, registry, artifact_sha256, version="",
                          "scanned artifact's digest cannot be bound to anything")
     if len(artifact_sha256) != 64 or any(c not in "0123456789abcdef" for c in artifact_sha256.lower()):
         raise ValueError("artifact_sha256 must be 64 lowercase hex characters")
+    if host_class not in HOST_CLASSES:
+        raise ValueError("host_class must be one of %s, not %r"
+                         % (", ".join(HOST_CLASSES), host_class))
 
     if fmt == "sarif":
         checks, verdict, tool_name, tool_version, meta = sarif_to_checks(report)
@@ -320,7 +327,7 @@ def build_attestation(report, name, registry, artifact_sha256, version="",
             "artifact_sha256": artifact_sha256.lower(),
             "maintainers": [],
         },
-        "host": {"class": "mcp", "host_version": tool_version},
+        "host": {"class": host_class, "host_version": tool_version},
         "scenario_sha256": scenario,
         "checks": checks,
         "verdict": verdict,
@@ -339,12 +346,13 @@ def build_attestation(report, name, registry, artifact_sha256, version="",
 
 
 def ingest(sarif_path, name, registry, artifact_sha256, key_path, out_dir,
-           version="", expires_in_days=DEFAULT_TTL_DAYS):
+           version="", expires_in_days=DEFAULT_TTL_DAYS, host_class="generic"):
     """Read SARIF, sign an attestation, write the bundle. Returns the path."""
     with open(sarif_path, "r", encoding="utf-8") as f:
         report = json.load(f)
     att = build_attestation(report, name, registry, artifact_sha256,
-                            version=version, expires_in_days=expires_in_days)
+                            version=version, expires_in_days=expires_in_days,
+                            host_class=host_class)
     # The output directory must exist before the keypair helper writes priv.pem
     # into it: `canari-ingest-sarif --out <new dir>` used to die with
     # FileNotFoundError after reading the report (measured 2026-11-24).
@@ -387,12 +395,16 @@ def main(argv=None):
     ap.add_argument("--key", required=True, help="private key PEM (created if absent)")
     ap.add_argument("--out", default="out/attestations", help="output directory")
     ap.add_argument("--expires-in-days", type=int, default=DEFAULT_TTL_DAYS)
+    ap.add_argument("--host-class", default="generic", choices=list(HOST_CLASSES),
+                    help="what the scanner scanned (schema enum); default generic, "
+                         "because an ingested report does not say")
     a = ap.parse_args(argv)
 
     try:
         path, verdict = ingest(a.sarif, a.name, a.registry, a.artifact_sha256,
                                a.key, a.out, version=a.version,
-                               expires_in_days=a.expires_in_days)
+                               expires_in_days=a.expires_in_days,
+                               host_class=a.host_class)
     except ValueError as e:
         print("error: %s" % e, file=sys.stderr)
         return 2
