@@ -324,8 +324,18 @@ recorded but never accumulate: "we could not look" is not "it is broken".
 
 ### 4. Use it from any MCP host (dsh, Codex, Claude, ...)
 
-`canari-mcp` speaks MCP over stdio (zero dependencies) and exposes three tools:
-`gate_check`, `verify_bundle`, `store_summary`.
+`canari-mcp` speaks MCP over stdio and exposes four tools:
+
+| tool | answers |
+|---|---|
+| `gate_check` | what the ledger says about one component, as ALLOW / REVIEW / BLOCK |
+| `verify_bundle` | is this bundle's signature and schema intact, offline |
+| `store_summary` | what the store covers, per registry and per verdict |
+| `receipt_lookup` | what the *published* index says about a component, with no local store; `evidence=true` also fetches the bundle and checks both digests |
+
+The package has two dependencies, `jsonschema` and `in-toto`; the MCP server
+itself imports nothing outside the standard library and talks to no network --
+except `receipt_lookup`, whose entire job is to ask the published index.
 
 ```json
 {

@@ -35,6 +35,9 @@ tags and to the GitHub releases; a tag is only cut after CI is green on it.
   a factor of three, and a test now pins all five numbers to the snapshot.
 - `canari-toolset-digest` and `python -m canari` had no tests at all; they have
   nine and one, and the first one is at 100% line coverage.
+- Fix: the README listed three MCP tools. The server has exposed four since
+  `receipt_lookup` landed, and that is the only one that works without a local
+  store. A test now pins the list to `mcp_server.TOOLS`, in both directions.
 
 ## 0.1.8
 
