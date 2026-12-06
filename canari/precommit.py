@@ -38,6 +38,10 @@ def deps_from_package_json(text):
         doc = json.loads(text)
     except Exception:
         return []
+    if not isinstance(doc, dict):
+        # "0" and "[]" are valid JSON and not a package.json. Fuzzing found the
+        # AttributeError; the parser's contract is to return nothing, not raise.
+        return []
     out = []
     for field in ("dependencies", "devDependencies", "peerDependencies"):
         for name in (doc.get(field) or {}):
