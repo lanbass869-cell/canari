@@ -40,7 +40,7 @@ is not evidence of anything.
 
 <h2>Use it</h2>
 <pre># gate an MCP server before it starts, from an existing client config
-pip install canari-mcp==0.1.4
+pip install canari-mcp
 canari-mcp-gate --store /path/to/store -- npx -y @modelcontextprotocol/server-filesystem /tmp
 
 # verify a record offline, given the published public key
@@ -58,8 +58,10 @@ signed and has not changed since.</p>
 
 <h2>Limits, stated up front</h2>
 <ul>
-<li>Records cover the components we have actually scanned &mdash; currently 1,311 deep scans plus
-metadata for ~22,000 registry entries. Anything else returns "no record", which is not a verdict.</li>
+<li>Records cover the components we have actually scanned &mdash; 4,590 components in the
+0.1.9 wheel (2026-12-06): 2,932 npm packages, 663 PyPI projects, 474 of the MCP Registry's
+22,384 servers, and 521 dsh plugins. Anything else returns "no record", which is not a
+verdict.</li>
 <li>An append-only log proves a record has not changed. It does not prove the record was right.</li>
 <li>Third-party scanners have their own false positives and false negatives; we inherit both.
 Where a scanner reported nothing, the record says so rather than claiming a pass.</li>

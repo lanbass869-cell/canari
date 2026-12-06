@@ -55,3 +55,21 @@ def test_readme_component_counts_match_the_snapshot():
     ]
     missing = [p for p in phrases if p not in readme]
     assert not missing, "README is missing or misstates: %s" % missing
+
+    # The published landing page repeated these numbers with a stale value
+    # (1,311) and pinned an old package version. Same guard, second surface.
+    site_path = os.path.join(ROOT, "docs", "index.html")
+    if os.path.exists(site_path):
+        site = io.open(site_path, encoding="utf-8").read()
+        site = re.sub(r"\s+", " ", site)
+        site_phrases = [
+            "%s components" % format(total, ","),
+            "%s npm packages" % format(by["npm"], ","),
+            "%s PyPI projects" % format(by["pypi"], ","),
+            "%s of the MCP Registry" % format(by["mcp-registry"], ","),
+            "%s dsh plugins" % format(by["dsh-registry"], ","),
+        ]
+        site_missing = [p for p in site_phrases if p not in site]
+        assert not site_missing, "docs/index.html is missing or misstates: %s" % site_missing
+        assert "pip install canari-mcp==" not in site, (
+            "the landing page pins a package version; unpinned, it cannot go stale")
