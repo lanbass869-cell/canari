@@ -615,7 +615,7 @@ dependency is added rather than on the next push:
 ```yaml
 repos:
   - repo: https://github.com/lanbass869-cell/canari
-    rev: v1
+    rev: v0.1.8
     hooks:
       - id: canari-gate        # requirements*.txt, pyproject.toml, package.json
 ```

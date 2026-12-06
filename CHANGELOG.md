@@ -5,11 +5,27 @@ tags and to the GitHub releases; a tag is only cut after CI is green on it.
 
 ## Unreleased
 
-- Archived release: Zenodo DOI [10.5281/zenodo.24494977](https://doi.org/10.5281/zenodo.24494977)
-  for tag `v0.1.7` (source tree, 24,983,717 bytes).
-- The WARDEN project merged our integration (`integrations/canari/`, upstream pull
-  request #15) so its firewall can consume a signed record directly.
-- `paper.md` and `paper.bib` in the repository root.
+- Nothing yet.
+
+## 0.1.8
+
+- A pre-commit hook (`canari-gate`) reads requirements*.txt, pyproject.toml and
+  package.json and fails only when the ledger blocks a declared package. A package
+  with no record is skipped - a hook that goes red on every unknown dependency is
+  uninstalled on the first commit.
+- Every scan now re-verifies all 44,642 bundles in the store, and the
+  sweep has a test that proves it fails when a bundle is tampered with.
+- A thin day counts as a missing day: 11-11 recorded 5 of ~1,430 records and used to
+  pass the coverage check. `scan_gap.py` grows a `--min-day` floor, and the watchdog
+  now fails on a day that is short instead of printing it.
+- A lost scan day fails the watchdog run instead of being printed and ignored, the
+  check step is non-fatal so the catch-up dispatch can actually run, and the scan
+  carries a second cron window so one missed slot does not lose the day.
+- The daily scan writes a drift record (verdict flips, silent changes, version
+  bumps, finding deltas) into `dataset/drift/`; 14 dated records so far.
+- `docs/research/msr2027-plan-20261205.md`: the MSR 2027 mining-challenge plan and
+  the measurement that stopped it (after 60 hand-audits, the "truly missing"
+  package rate came out at 10-13%, far under the 70% threshold).
 
 ## 0.1.7
 

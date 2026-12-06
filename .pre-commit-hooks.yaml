@@ -5,11 +5,16 @@
 # moment the dependency is added, not on the next push. The hook only fails when
 # the ledger has a record that BLOCKS the package - an unknown package is a
 # skip, because a gate that goes red for everything gets removed on day one.
+#
+# No additional_dependencies: pre-commit installs this repository itself, so the
+# module and its runtime deps (jsonschema, in-toto) come from the checkout at the
+# pinned rev. Adding "canari-mcp" here would pull the oldest PyPI release into the
+# hook environment and shadow the checkout - that combination shipped once and
+# broke the hook silently.
 - id: canari-gate
   name: Canari dependency gate
   description: Block dependencies whose signed attestation says fail (skips unknown packages)
   entry: python -m canari.precommit
   language: python
-  additional_dependencies: ["canari-mcp"]
   files: ^(requirements.*\.txt|pyproject\.toml|package\.json)$
   pass_filenames: true
