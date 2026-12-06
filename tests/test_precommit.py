@@ -49,7 +49,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest"]
 """
-    assert deps_from_pyproject(text) == [("pypi", "flask"), ("pypi", "httpx")]
+    # optional groups are dependencies a project declares, so they are read too
+    assert deps_from_pyproject(text) == [
+        ("pypi", "flask"), ("pypi", "httpx"), ("pypi", "pytest")]
 
 
 def _write(tmp_path, name, text):
@@ -93,3 +95,42 @@ def test_duplicate_dependencies_checked_once(tmp_path):
                                                "reasons": []}))
     assert rc == 0
     assert calls == ["flask"]
+
+def test_poetry_tables_are_read_not_silently_empty():
+    # A Poetry project used to parse to [] -- "0 declared", which looks exactly
+    # like a project with no dependencies. The hook reported a clean run having
+    # checked nothing.
+    text = """[tool.poetry]
+name = "x"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+flask = "^2.3"
+"requests" = ">=2.31"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8"
+"""
+    assert deps_from_pyproject(text) == [
+        ("pypi", "flask"), ("pypi", "requests"), ("pypi", "pytest")]
+
+
+def test_optional_dependencies_are_read():
+    text = """[project]
+dependencies = ["httpx"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff"]
+"""
+    assert deps_from_pyproject(text) == [
+        ("pypi", "httpx"), ("pypi", "pytest"), ("pypi", "ruff")]
+
+
+def test_pep621_multiline_still_works():
+    text = """[project]
+dependencies = [
+  "flask>=2",
+  "uvicorn[standard]",
+]
+"""
+    assert deps_from_pyproject(text) == [("pypi", "flask"), ("pypi", "uvicorn")]

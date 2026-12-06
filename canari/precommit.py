@@ -45,19 +45,50 @@ def deps_from_package_json(text):
     return out
 
 
+def _names_in_list(inner):
+    out = []
+    for item in inner.split(","):
+        m = re.match(r'\s*["\']([A-Za-z0-9][A-Za-z0-9._-]*)', item)
+        if m:
+            out.append(m.group(1))
+    return out
+
+
 def deps_from_pyproject(text):
+    """[project].dependencies, [project.optional-dependencies], and Poetry tables.
+
+    A Poetry project that returned "0 declared" looked exactly like a project with
+    no dependencies -- the hook would report a clean run having checked nothing.
+    Poetry is common enough that silently ignoring its manifest is a false pass,
+    so `[tool.poetry.dependencies]` and every `[tool.poetry...endependencies]`
+    group are read as well. The `python` key is not a package.
+    """
     out = []
     in_deps = False
+    section = ""
     for line in text.splitlines():
         s = line.strip()
+        if s.startswith("[") and s.endswith("]"):
+            section = s.strip("[]").strip()
+            in_deps = False
+            continue
+        if section.startswith("tool.poetry") and section.endswith("dependencies"):
+            m = re.match(r'["\']?([A-Za-z0-9][A-Za-z0-9._-]*)["\']?\s*=', s)
+            if m and m.group(1).lower() != "python":
+                out.append(("pypi", m.group(1)))
+            continue
+        if section == "project.optional-dependencies":
+            if "=" in s and "[" in s and "]" in s:
+                inner = s[s.index("[") + 1:s.rindex("]")]
+                for name in _names_in_list(inner):
+                    out.append(("pypi", name))
+            continue
         if s.startswith("dependencies") and "=" in s:
             in_deps = s.rstrip().endswith("[")
             if not in_deps and "[" in s and "]" in s:
                 inner = s[s.index("[") + 1:s.rindex("]")]
-                for item in inner.split(","):
-                    m = re.match(r'\s*["\']([A-Za-z0-9][A-Za-z0-9._-]*)', item)
-                    if m:
-                        out.append(("pypi", m.group(1)))
+                for name in _names_in_list(inner):
+                    out.append(("pypi", name))
             continue
         if in_deps:
             if s.startswith("]"):
