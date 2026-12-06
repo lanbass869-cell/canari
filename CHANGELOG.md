@@ -14,6 +14,11 @@ tags and to the GitHub releases; a tag is only cut after CI is green on it.
 - Interop is now tested against a real scanner: SkillSpector 2.13.8's own SARIF
   (8 results, 7 rules, YARA included) is a fixture and must still produce a
   failing attestation with the scanner's rule ids intact.
+- `canari-audit-store`: invariants over the newest bundle of every component,
+  including the one a schema cannot express -- a failing check whose evidence
+  says the upstream did not conclude. Runs in the daily scan before the commit
+  and over the shipped snapshot in the suite. Known-bad records are listed in
+  `dataset/audit-baseline.json` with an expiry date, so the allowance shrinks.
 
 ## 0.1.8
 

@@ -45,6 +45,7 @@ canari-log = "canari.log_cli:main"
 canari-monitor = "canari.monitor_cli:main"
 canari-toolset-digest = "canari.toolset_cli:main"
 canari-receipt = "canari.receipt_cli:main"
+canari-audit-store = "canari.store_audit:main"
 
 [project.urls]
 Homepage = "https://github.com/lanbass869-cell/canari"

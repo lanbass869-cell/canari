@@ -259,6 +259,29 @@ Rules it enforces, so the ledger cannot become a rubber stamp:
 - **Findings move the verdict.** Critical/high → `fail`; lower severity →
   `pass-with-findings`; no findings → `pass`.
 
+### A single bundle can be valid and still wrong
+
+Schema, signature and verdict/check agreement all passed on 14 records that said
+`fail` because the upstream install test answered `verdict=unknown`. Nothing
+wrong could be pointed at: every field was well formed. What was wrong was the
+*meaning* -- "no conclusion" had been recorded as "bad".
+
+`canari-audit-store` checks that layer, over the newest bundle of every
+component:
+
+```
+canari-audit-store --store dataset --latest-only
+```
+
+It fails on a failing check whose own evidence says the upstream did not
+conclude, on a `fail` verdict with no failing check, on a `pass` verdict hiding
+one, and on values outside the schema enums. Historical records are exempt on
+purpose (`--latest-only`): the ledger keeps what it once said, and a corrected
+record should not be re-reported forever. Known-bad records live in
+`audit-baseline.json` with an expiry date, so an excuse expires instead of
+becoming furniture. The daily scan runs this before it commits; a test runs it
+over the shipped snapshot.
+
 ### 2. Drift report (what changed since last week)
 
 ```

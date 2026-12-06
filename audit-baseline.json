@@ -1,0 +1,117 @@
+{
+ "note": "Known violations the shipped snapshot is allowed to carry until the date in expires_on. The audit fails on any violation not listed here, and fails once an entry expires, so this file can shrink but not rot.",
+ "entries": [
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "billion-context",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-archify",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-auto-approval-llm",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-knowledge",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-lark-bot",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-lark-link",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-novel-writer",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-reference-anything",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-setting-restart",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-vision-proxy",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-web-startup-auth",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "dsh-workbuddy-panel",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "opencode2dsh",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  },
+  {
+   "rule": "FAIL-ON-UNKNOWN",
+   "registry": "dsh-registry",
+   "component": "tizhuang-agent-skills",
+   "check": "L2.8_PLUGIN_INSTALL_REF",
+   "expires_on": "2026-12-09",
+   "why": "dsh.so answered installTest verdict=unknown; the >fail mapping was fixed in ad420e45, but the shipped snapshot is only re-derived by the next daily scan. Delete this entry once the store no longer contains it."
+  }
+ ]
+}

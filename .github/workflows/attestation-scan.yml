@@ -186,6 +186,14 @@ jobs:
         # publish cannot pass this.
         run: python scripts/write_store_head.py --store dataset --verify-only
 
+      - name: Audit the verdicts this scan just produced
+        # A signature proves who said it, not that it makes sense. On 2026-12-06
+        # the scan published 14 components whose evidence said "installTest
+        # verdict=unknown" under an overall verdict of fail -- structurally valid,
+        # semantically wrong, and nothing looked. This step is what looks: it
+        # fails the scan before the commit, not after a consumer trusts it.
+        run: python -m canari.store_audit --store dataset --latest-only --baseline audit-baseline.json
+
       - name: Rebuild the bundled snapshot (guarded)
         run: python scripts/build_snapshot.py
 
