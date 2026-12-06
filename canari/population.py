@@ -245,10 +245,23 @@ def fetch_evidence(base, row):
     payload, err = read_signed_payload(bundle)
     if payload is None:
         raise ValueError("evidence bundle has no signed payload: %s" % err)
-    again = receipt_from_payload(payload, bundle=bundle)["evidence_digest"]
-    if again != row["receipt"]["evidence_digest"]:
+    # Rows whose record binds to no content digest carry receipt=None: 890 of
+    # 4,630 in the 2026-12-06 index (all of mcp-registry, most of dsh). The
+    # receipt cross-check cannot run for them by design, and dereferencing
+    # row["receipt"] made fetch_evidence raise TypeError for every one -- which
+    # is why `receipt_lookup(evidence=true)` worked on a PyPI record and broke on
+    # most others. The bundle hash above still binds this exact file to that row.
+    want = (row.get("receipt") or {}).get("evidence_digest")
+    if not want:
+        return bundle
+    again = receipt_from_payload(payload, bundle=bundle)
+    if again is None:
+        raise ValueError("payload produced no receipt, so the row's receipt digest "
+                         "cannot be re-derived")
+    again = again["evidence_digest"]
+    if again != want:
         raise ValueError("evidence does not match the row: payload digest %s vs %s"
-                         % (again, row["receipt"]["evidence_digest"]))
+                         % (again, want))
     return bundle
 
 
