@@ -5,6 +5,10 @@
 docs/log/** -text
 docs/capsules/** -text
 dataset/** -text
+# The release signature covers SHA256SUMS byte for byte. With core.autocrlf=true
+# a Windows checkout rewrites it to CRLF and the signature stops verifying --
+# CI (Linux) passes while a Windows clone fails (measured 2026-12-06).
+release-assets/** -text
 docs/spec/merkle-vectors.json -text
 
 # Normal source files may be normalised as usual.
