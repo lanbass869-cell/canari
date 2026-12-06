@@ -196,22 +196,24 @@ the signature offline against
 (canari-verify reports `ALLOW`, 5/5 checks).
 
 `docs/population/all.jsonl.gz` is one compressed line per component in the
-registry #1404 receipt shape, plus the sha256 of the bundle behind it (231 KB
-for 1,477 components; a full dsh sweep of 16,256 records is 78.3 MB as bundles
+registry #1404 receipt shape, plus the sha256 of the bundle behind it (923 KB
+for 4,631 components; a full dsh sweep of 16,256 records is 78.3 MB as bundles
 and 2.29 MB as this index). The index carries a pointer, not the proof: a
 receipt served from it has `attestation_envelope_digest` instead of an inline
 `attestation_envelope`, and you fetch that one bundle when you want to verify.
 
 > **What this gate actually covers.** It is a verdict lookup, not a universal
 > installer check: a component we have never scanned is `not found`, and the
-> default policy turns that into BLOCK (fail-closed). The reference store holds
-> **1,504 components** -- 75 of the MCP Registry's 22,384 servers (0.34%), 249
-> npm and 659 PyPI packages (all 637 `mcp-server-*` projects, including the 9
-> that PyPI now answers 404 for), and 521 dsh plugins out of ecosystems orders
-> of magnitude larger.
-> In practice it behaves as a **1,504-entry allowlist**: anything outside it is
+> default policy turns that into BLOCK (fail-closed). The store shipped in the
+> wheel holds **4,590 components** (snapshot of 2026-12-06): 2,932 npm packages,
+> 663 PyPI projects (652 of them `mcp-server-*`), 474 servers from the MCP
+> Registry's 22,384, and 521 dsh plugins. Every one of those ecosystems is orders
+> of magnitude larger than what we cover.
+> In practice it behaves as a **4,590-entry allowlist**: anything outside it is
 > refused rather than cleared. Treat BLOCK on an uncovered package as "unknown",
 > not as "unsafe", and scan it yourself before concluding anything.
+> `tests/test_readme_store_counts.py` fails the build when these numbers drift
+> from the snapshot in the repository.
 
 ### 2. Record another scanner's result as a signed, timestamped attestation
 
