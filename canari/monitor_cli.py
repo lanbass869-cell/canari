@@ -177,6 +177,18 @@ def main(argv=None):
                   int(a.min_gap_hours * 3600))
 
 
+def cli(argv=None):
+    """Console entry point: main() returns the report dict, sys.exit() does not.
+
+    The generated console script ends with `sys.exit(main())`. Handing that a
+    dict prints the dict to stderr and exits 1, so every successful
+    `canari-monitor` run looked like a failure (measured 2026-12-06 against the
+    installed wheel: rc=1 with "confirmed findings: 0").
+    """
+    main(argv)
+    return 0
+
+
 def weekly_step(store_dir, limit=600, max_probe=40, timeout=12, delay=0.2,
                 resume_share=0.5):
     """The whole weekly endpoint-monitor step, as one callable.
