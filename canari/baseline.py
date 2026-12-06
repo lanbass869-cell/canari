@@ -1373,7 +1373,16 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
                            "tool": "dsh-so-ref/0.1",
                            "evidence_ref": "dsh-so:commit=" + src_commit})
         substantive = [c for c in checks if c["id"] != "L1.1_REGISTRY_PRESENT"]
-        evidence_checks = [c for c in substantive if c["id"] != "L2.0_ARTIFACT_UNVERIFIED"]
+        # L2.0 is a declared limitation of this registry (we never hash the
+        # bytes), and L0.2 is a pointer, not an evaluation: a commit hash tells
+        # us which tree was declared, not whether anything was checked. Neither
+        # may keep a record at pass-with-findings on its own. Measured
+        # 2026-12-06: 45 of 521 dsh records were pass-with-findings on the
+        # strength of a declared commit while the install test and the security
+        # record were both missing.
+        evidence_checks = [c for c in substantive
+                           if c["id"] not in ("L2.0_ARTIFACT_UNVERIFIED",
+                                              "L0.2_DECLARED_COMMIT")]
         if verdict != "fail" and evidence_checks and all(
                 c["verdict"] == "unsupported" for c in evidence_checks):
             verdict = "unsupported"

@@ -40,6 +40,21 @@ Every line names the method, so a reader can repeat it.
 | the append-only log detects rewriting | init -> append -> seal -> audit -> edit one record on disk -> audit | `REWRITTEN: prefix root at signed size 2 no longer matches`, exit 2; restore -> ok |
 | identity claims round-trip | `canari-identity clusters/sign/verify` over the shipped snapshot | 2,224 clusters signed, 2,224 verified, 0 failed |
 
+## Data semantics
+
+| claim | method | result |
+|---|---|---|
+| a record's verdict follows from its own checks | recompute every shipped record with `policy.recompute_verdict` and compare | 4,260 of 4,590 reproduce; **330 dsh records do not** (they say `pass-with-findings`, the published fold says `unsupported`) |
+| why they do not | read the two rules | `policy.recompute_verdict` treats any `unsupported` check as unresolved; `baseline`'s dsh branch excludes `L2.0_ARTIFACT_UNVERIFIED` because that registry never hashes bytes. Two rules, one corpus -- exactly what `policy.py` says must not happen |
+| is any of it inflation | split the 330 by their checks | 285 have a clean install test and a clean static scan (defensible: something was evaluated, bytes were not hashed); **45 had only a declared commit** -- nothing evaluated. Those 45 are `unsupported` as of this date |
+
+The 285 are a known difference between the fold and the dsh branch, not a
+silent one: `policy.attribution()` reports them as `different_build` (or
+`mismatch` once the build digest stops moving). Closing it means teaching the
+fold about declared limitations and bumping the policy version, which changes
+`policy_digest` for every existing record -- a decision for a release of its own,
+not a patch.
+
 ## Release mechanics
 
 | claim | method | result |

@@ -33,6 +33,12 @@ tags and to the GitHub releases; a tag is only cut after CI is green on it.
   (75 MCP Registry, 249 npm, 659 PyPI, 521 dsh). It held 4,590 (474 / 2,932 /
   663 / 521). The paragraph that exists to state our limits was itself wrong by
   a factor of three, and a test now pins all five numbers to the snapshot.
+- Fix: 45 dsh records were `pass-with-findings` on the strength of a declared
+  commit alone -- the install test and the security record were both missing, so
+  nothing about the plugin had been evaluated. A commit hash says which tree was
+  named, not whether anything was checked. They are `unsupported` now; the 285
+  records with a clean install test and a clean static scan keep
+  `pass-with-findings` and carry the artifact-unverified caveat in L2.0.
 - `canari-toolset-digest` and `python -m canari` had no tests at all; they have
   nine and one, and the first one is at 100% line coverage.
 - Fix: the README listed three MCP tools. The server has exposed four since
