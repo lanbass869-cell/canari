@@ -259,6 +259,12 @@ Rules it enforces, so the ledger cannot become a rubber stamp:
 - **Findings move the verdict.** Critical/high → `fail`; lower severity →
   `pass-with-findings`; no findings → `pass`.
 
+Everything in this section was checked against the thing itself on
+2026-12-06 -- the published index record by record, the installed wheel, a real
+`pre-commit` clone, a real scanner's output. `docs/research/verification-20261206.md`
+lists each claim with the method used and what came back, including the three
+things that were **not** run and why.
+
 ### A single bundle can be valid and still wrong
 
 Schema, signature and verdict/check agreement all passed on 14 records that said
