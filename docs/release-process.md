@@ -14,7 +14,20 @@ What it does:
   Ed25519) into `dist/SHA256SUMS.sig`, publishes `dist/release_public_key.json`
 - creates the GitHub release and uploads all five assets
 
-The release key is separate from the attestation signing key. Keep `out/` private.
+The release key is separate from the attestation signing key.
+
+**Where the release key lives.** `out/` is gitignored and it is not a backup: on
+2026-12-06 the whole working directory was deleted by something outside this
+repository and `out/release_key.pem` went with it, so the 0.1.9 release had to
+rotate to a new key. The durable copy is
+
+    E:\RUANJIAN\.secure\canari\release_key.pem
+
+and `release.py` reads `out/release_key.pem`. Restore that file from the secure
+directory before cutting a release; if the secure copy is also missing, the key
+is gone and the release has to rotate (publish the new `release_public_key.json`
+in the same release, and say so in the notes -- old releases keep verifying
+against the old key that is already published).
 
 ## 2. Publish to PyPI (scripted since 2026-11-10)
 

@@ -71,6 +71,18 @@ scanner's own rule ids (P1, RA1, YR4, PE3) intact in the evidence.
 paragraph that exists to state our limits cannot drift again without failing the
 build.
 
+### Release key rotation
+
+The Ed25519 key that signs `SHA256SUMS` was lost on 2026-12-06 with the machine's
+working directory, which was deleted by something outside this repository. This
+release therefore carries a **new** `release_public_key.json`. Releases up to and
+including 0.1.8 keep verifying against the old key, which stays published in this
+repository's history; if you pinned a key, pin this one from 0.1.9 onward.
+
+The durable copy of the new private key is kept outside the checkout
+(`docs/release-process.md` says where and why), because `out/` is gitignored and
+is not a backup.
+
 ### Not in this release
 
 No new digest format, no new claim about adoption. Stars, forks and watchers are
