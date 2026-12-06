@@ -1326,10 +1326,18 @@ def run_multi(npm_limit=200, pypi_limit=200, registry_limit=200, dsh_limit=100,
         if ic == "passed":
             checks.append({"id": "L2.8_PLUGIN_INSTALL_REF", "verdict": "pass",
                            "tool": "dsh-so-ref/0.1", "evidence_ref": ie})
-        elif ic:
+        elif ic in ("failed", "fail", "failed_to_install"):
+            # Only an affirmative failure is a failure. dsh.so also publishes
+            # verdict=unknown / state=unknown when its own test did not conclude;
+            # treating that as a failure is how 14 components were called failing
+            # (2026-12-06) on the strength of a record that says nothing happened.
             checks.append({"id": "L2.8_PLUGIN_INSTALL_REF", "verdict": "fail",
                            "tool": "dsh-so-ref/0.1", "evidence_ref": ie})
             verdict = "fail"
+        elif ic:
+            checks.append({"id": "L2.8_PLUGIN_INSTALL_REF", "verdict": "unsupported",
+                           "tool": "dsh-so-ref/0.1",
+                           "evidence_ref": ie + " (install test inconclusive, not a failure)"})
         else:
             checks.append({"id": "L2.8_PLUGIN_INSTALL_REF", "verdict": "unsupported",
                            "tool": "dsh-so-ref/0.1",
