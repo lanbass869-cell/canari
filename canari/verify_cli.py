@@ -152,6 +152,16 @@ def verify_bundle(bundle_path: str, key_path: str, verbose: bool = False,
         _fail("cannot read public key: %s" % e)
         return 3
 
+    # A JSON document can be valid and still not be a bundle. `[1,2,3]` reached
+    # bundle.get() and died with an AttributeError traceback (measured
+    # 2026-12-06 against the installed wheel); a CLI failure should be a sentence.
+    if not isinstance(bundle, dict):
+        _fail("bundle must be a JSON object, not %s" % type(bundle).__name__)
+        return 3
+    if not isinstance(pub, dict):
+        _fail("public key must be a JSON object, not %s" % type(pub).__name__)
+        return 3
+
     env = bundle.get("envelope")
     if not env:
         _fail("bundle has no 'envelope' object")
