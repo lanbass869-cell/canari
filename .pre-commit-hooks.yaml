@@ -1,0 +1,15 @@
+# Hooks offered by this repository to downstream projects.
+#
+# Why a pre-commit hook and not only the GitHub Action: a repo that installs
+# MCP servers from a requirements.txt or package.json wants the check at the
+# moment the dependency is added, not on the next push. The hook only fails when
+# the ledger has a record that BLOCKS the package - an unknown package is a
+# skip, because a gate that goes red for everything gets removed on day one.
+- id: canari-gate
+  name: Canari dependency gate
+  description: Block dependencies whose signed attestation says fail (skips unknown packages)
+  entry: python -m canari.precommit
+  language: python
+  additional_dependencies: ["canari-mcp"]
+  files: ^(requirements.*\.txt|pyproject\.toml|package\.json)$
+  pass_filenames: true

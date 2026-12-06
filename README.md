@@ -606,3 +606,20 @@ Canari fills that gap.
 ## License
 
 Apache-2.0. See LICENSE and SECURITY.md.
+
+## Pre-commit hook
+
+The same gate is available as a pre-commit hook, so the check happens when a
+dependency is added rather than on the next push:
+
+```yaml
+repos:
+  - repo: https://github.com/lanbass869-cell/canari
+    rev: v1
+    hooks:
+      - id: canari-gate        # requirements*.txt, pyproject.toml, package.json
+```
+
+The hook fails only when the ledger has a record that blocks a declared package.
+A package with no record is skipped, not blocked - a hook that goes red for every
+unknown dependency gets uninstalled on day one.
