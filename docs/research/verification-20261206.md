@@ -55,6 +55,23 @@ fold about declared limitations and bumping the policy version, which changes
 `policy_digest` for every existing record -- a decision for a release of its own,
 not a patch.
 
+## Two receipt paths, two answers
+
+`canari-receipt` can answer from the local store or from a published index, and
+the two say different things about the same record:
+
+| path | what it returns | for a record binding no bytes |
+|---|---|---|
+| `--registry X --name Y` (local store) | a registry #1404 receipt, which requires `scanned_artifact_digest` | refuses: `this record binds to no content digest`, exit 3 |
+| `--population <index>` | the index row's pointer (`attestation_envelope_digest` + `evidence_bundle`) | works, exit 0 |
+
+Neither is wrong: #1404 makes the artifact digest mandatory, and 890 of the 4,630
+rows (all of mcp-registry, most of dsh) have no digest to offer, so the store
+path can only refuse. The index path answers with a pointer to signed evidence
+instead of pretending to be a #1404 receipt. Worth knowing before concluding
+"the receipt tool is broken for dsh" -- it is not, it is answering a different
+question on a different path. Read the docs carefully; I did not, twice.
+
 ## Release mechanics
 
 | claim | method | result |
