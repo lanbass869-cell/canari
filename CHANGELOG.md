@@ -5,20 +5,36 @@ tags and to the GitHub releases; a tag is only cut after CI is green on it.
 
 ## Unreleased
 
+- Nothing yet.
+
+## 0.1.9
+
 - `canari-ingest-sarif --host-class`: record what the scanner actually scanned.
   Before this, every ingested report was written as `host.class = "mcp"`, so a
   SkillSpector skill scan and a bandit package scan both claimed to be an MCP
   server. Default is now `generic` (honest: the report does not say), with
   `mcp` / `agent-skill` / `dsh-plugin` / `dataset` available and validated
   against the schema enum.
-- Interop is now tested against a real scanner: SkillSpector 2.13.8's own SARIF
-  (8 results, 7 rules, YARA included) is a fixture and must still produce a
-  failing attestation with the scanner's rule ids intact.
+- Interop is tested against a real scanner, not a hand-written report:
+  SkillSpector 2.13.8's own SARIF (8 results, 7 rules, YARA included) is a
+  fixture and must still produce a failing attestation with the scanner's rule
+  ids intact.
 - `canari-audit-store`: invariants over the newest bundle of every component,
-  including the one a schema cannot express -- a failing check whose evidence
+  including one a schema cannot express -- a failing check whose own evidence
   says the upstream did not conclude. Runs in the daily scan before the commit
-  and over the shipped snapshot in the suite. Known-bad records are listed in
-  `dataset/audit-baseline.json` with an expiry date, so the allowance shrinks.
+  and over the shipped snapshot in the suite. Known-bad records live in
+  `audit-baseline.json` with an expiry date, so an allowance shrinks instead of
+  becoming permanent.
+- Fix: the dsh feed recorded `installTest verdict=unknown` as `fail`. Unknown is
+  the absence of evidence, not a negative one; those checks are `unsupported`
+  now. The 14 components affected in the 2026-12-06 snapshot are re-derived by
+  the next daily scan, which is what this wheel ships.
+- Fix: the README's coverage paragraph said the store held 1,504 components
+  (75 MCP Registry, 249 npm, 659 PyPI, 521 dsh). It held 4,590 (474 / 2,932 /
+  663 / 521). The paragraph that exists to state our limits was itself wrong by
+  a factor of three, and a test now pins all five numbers to the snapshot.
+- `canari-toolset-digest` and `python -m canari` had no tests at all; they have
+  nine and one, and the first one is at 100% line coverage.
 
 ## 0.1.8
 
