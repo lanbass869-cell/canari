@@ -126,3 +126,24 @@ def test_latest_only_ignores_superseded_records(tmp_path):
 
 def test_audit_of_an_empty_dir_is_an_error_not_a_pass(tmp_path):
     assert sa.main(["--store", str(tmp_path), "--baseline", ""]) == 2
+
+def test_stale_baseline_does_not_fail_the_run(tmp_path):
+    # This is the state the very next daily scan lands in: the fixed code stops
+    # producing the bad records, so every baseline line goes stale at once. That
+    # must be housekeeping, not a failed scan -- the scan is what fixes the data.
+    _bundle(tmp_path, name="clean")
+    base = tmp_path / "baseline.json"
+    base.write_text(json.dumps({"entries": [
+        {"rule": "FAIL-ON-UNKNOWN", "registry": "npm", "component": "gone",
+         "expires_on": "2099-01-01"}]}), encoding="utf-8")
+    assert sa.main(["--store", str(tmp_path), "--baseline", str(base)]) == 0
+
+
+def test_expired_baseline_fails_the_run(tmp_path):
+    _bundle(tmp_path, name="b", verdict="fail", checks=[
+        {"id": "L2.8", "verdict": "fail", "evidence_ref": "verdict=unknown"}])
+    base = tmp_path / "baseline.json"
+    base.write_text(json.dumps({"entries": [
+        {"rule": "FAIL-ON-UNKNOWN", "registry": "npm", "component": "b",
+         "expires_on": "2020-01-01"}]}), encoding="utf-8")
+    assert sa.main(["--store", str(tmp_path), "--baseline", str(base)]) == 1

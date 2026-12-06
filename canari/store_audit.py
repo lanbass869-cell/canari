@@ -200,7 +200,11 @@ def main(argv=None):
         for v in notes:
             print("  NOTE      %-24s %s - %s"
                   % (v["rule"], v.get("component"), v["reason"]))
-    return 1 if (uncovered or notes) else 0
+    # A stale entry is housekeeping: the record it excused is gone, delete the
+    # line. Only an expired or malformed excuse is a failure, because those stop
+    # covering and the violation behind them comes back anyway.
+    fatal = [n for n in notes if n["rule"] != "BASELINE-STALE"]
+    return 1 if (uncovered or fatal) else 0
 
 
 if __name__ == "__main__":
