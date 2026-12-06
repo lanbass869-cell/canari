@@ -22,6 +22,25 @@ uploads count as a burst, how close a name must be to count as typosquatting).
 Those decide what a check reports, not how the reports fold into a verdict; a
 record that needs them re-run is asking a different question, and this field
 does not pretend to answer it.
+
+Known gap, measured 2026-12-06 -- read this before "fixing" it. `baseline`'s dsh
+branch does not call this function: it applies its own rule, because this fold
+treats every `unsupported` check as unresolved, and a dsh record always carries
+one (`L2.0_ARTIFACT_UNVERIFIED` -- that registry never hands us the bytes). Folding
+with this function would turn a plugin whose install test passed and whose static
+scan was clean into `unsupported`.
+
+  * 285 dsh records: install passed, scan clean, bytes unhashed -> the branch
+    says `pass-with-findings`, this function says `unsupported`.
+  * 474 mcp-registry records: only presence/status checks resolved -> both say
+    `unsupported`, and that is right.
+
+So a shared fold needs a taxonomy it does not have yet: which check ids are
+substantive evidence, which are declared limitations, which are mere presence.
+Adding `declared_limitations` alone would fix dsh and break mcp (presence-only
+records would fold to `pass-with-findings`). That is a policy-version change with
+a corpus-wide `policy_digest` bump, not a patch. Until then, records produced by
+the two paths are not interchangeable under `attribution()`.
 """
 import hashlib
 import json
