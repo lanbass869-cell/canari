@@ -1,95 +1,95 @@
 {
- "as_of": "2026-11-30",
- "pages": 786,
+ "as_of": "2026-12-07",
+ "pages": 853,
  "summary": {
-  "checked": 26343,
-  "ok": 26281,
-  "package_gone": 9,
-  "version_absent": 53,
+  "checked": 27687,
+  "ok": 27654,
+  "package_gone": 2,
+  "version_absent": 31,
   "reserved_tag": 0,
   "unknown": 0,
-  "missing": 62,
-  "missing_rate": 0.002353566412329651,
-  "affected_servers": 61,
+  "missing": 33,
+  "missing_rate": 0.0011918951132300357,
+  "affected_servers": 33,
   "by_registry": {
-   "npm": 21,
-   "pypi": 41
+   "npm": 22,
+   "pypi": 11
   }
  },
  "excluded_reserved_tag": 0,
  "ranking": [
   {
-   "namespace": "io.github.huoshuiai42",
-   "entries": 3,
-   "refs": 3,
-   "share": 0.04918032786885246
-  },
-  {
-   "namespace": "io.github.ipezygj",
-   "entries": 3,
-   "refs": 3,
-   "share": 0.04918032786885246
-  },
-  {
-   "namespace": "io.github.wmarceau",
-   "entries": 3,
-   "refs": 3,
-   "share": 0.04918032786885246
-  },
-  {
    "namespace": "com.microsoft",
-   "entries": 2,
-   "refs": 2,
-   "share": 0.03278688524590164
-  },
-  {
-   "namespace": "ai.positif",
-   "entries": 1,
-   "refs": 2,
-   "share": 0.01639344262295082
-  },
-  {
-   "namespace": "io.github.Abhigyan-Shekhar",
    "entries": 1,
    "refs": 1,
-   "share": 0.01639344262295082
+   "share": 0.030303030303030304
   },
   {
    "namespace": "io.github.Combjellyshen",
    "entries": 1,
    "refs": 1,
-   "share": 0.01639344262295082
-  },
-  {
-   "namespace": "io.github.Contextual-Laboratories",
-   "entries": 1,
-   "refs": 1,
-   "share": 0.01639344262295082
+   "share": 0.030303030303030304
   },
   {
    "namespace": "io.github.DLJRealty",
    "entries": 1,
    "refs": 1,
-   "share": 0.01639344262295082
+   "share": 0.030303030303030304
   },
   {
    "namespace": "io.github.GoDavai01",
    "entries": 1,
    "refs": 1,
-   "share": 0.01639344262295082
+   "share": 0.030303030303030304
+  },
+  {
+   "namespace": "io.github.Koneisto",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.030303030303030304
+  },
+  {
+   "namespace": "io.github.MIt9",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.030303030303030304
+  },
+  {
+   "namespace": "io.github.MojoMo-io",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.030303030303030304
+  },
+  {
+   "namespace": "io.github.NOTTIBOY137",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.030303030303030304
+  },
+  {
+   "namespace": "io.github.PrefectHQ",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.030303030303030304
+  },
+  {
+   "namespace": "io.github.ZebpayRajesh",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.030303030303030304
   }
  ],
  "ranking_denominators": {
-  "io.github.huoshuiai42": 5,
-  "io.github.ipezygj": 3,
-  "io.github.wmarceau": 12,
   "com.microsoft": 20,
-  "ai.positif": 1,
-  "io.github.Abhigyan-Shekhar": 1,
   "io.github.Combjellyshen": 1,
-  "io.github.Contextual-Laboratories": 1,
   "io.github.DLJRealty": 1,
-  "io.github.GoDavai01": 1
+  "io.github.GoDavai01": 1,
+  "io.github.Koneisto": 2,
+  "io.github.MIt9": 2,
+  "io.github.MojoMo-io": 1,
+  "io.github.NOTTIBOY137": 3,
+  "io.github.PrefectHQ": 1,
+  "io.github.ZebpayRajesh": 1
  },
  "rows": [
   {
@@ -164,6 +164,16 @@
   },
   {
    "registry": "npm",
+   "identifier": "@uxuiprinciples/mcp-server",
+   "version": "1.3.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.joselhurtado/uxui-principles"
+   ]
+  },
+  {
+   "registry": "npm",
    "identifier": "@zebpay_rajesh/zebpay-mcp-server",
    "version": "1.0.1",
    "status": "version-absent",
@@ -190,6 +200,16 @@
    "http": 200,
    "servers": [
     "io.github.mrorigo/bash-command-mcp"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "emitter-mcp",
+   "version": "1.0.3",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "sh.emitter/emitter"
    ]
   },
   {
@@ -254,16 +274,6 @@
   },
   {
    "registry": "npm",
-   "identifier": "positif-ai",
-   "version": "0.2.2",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "ai.positif/positif"
-   ]
-  },
-  {
-   "registry": "npm",
    "identifier": "silpo-mcp",
    "version": "1.1.0",
    "status": "version-absent",
@@ -304,26 +314,6 @@
   },
   {
    "registry": "pypi",
-   "identifier": "agent-tripwire",
-   "version": "0.2.1",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.ipezygj/agent-guard"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "artefact-mcp",
-   "version": "0.3.3",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.alexboissAV/artefact-revenue-intelligence"
-   ]
-  },
-  {
-   "registry": "pypi",
    "identifier": "cg-agent-kit",
    "version": "0.2.1",
    "status": "version-absent",
@@ -344,16 +334,6 @@
   },
   {
    "registry": "pypi",
-   "identifier": "contextual-engine",
-   "version": "1.0.2",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.Contextual-Laboratories/contextual"
-   ]
-  },
-  {
-   "registry": "pypi",
    "identifier": "crosstabs-mcp",
    "version": "1.0.0",
    "status": "package-gone",
@@ -370,96 +350,6 @@
    "http": 200,
    "servers": [
     "io.github.yadu-tv/db-compare"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "edinet-mcp",
-   "version": "0.4.1",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.ajtgjmdjp/edinet-mcp"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "eval-integrity",
-   "version": "0.4.1",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.ipezygj/evalgate"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "fitness-influencer-mcp",
-   "version": "1.3.0",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.wmarceau/fitness-influencer"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "grandline-mcp",
-   "version": "0.2.1",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.dmsnavin/grandline-mcp"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "grandline-mcp",
-   "version": "0.2.2",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.luzomi/grandline-mcp"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "horus-flow-mcp",
-   "version": "1.0.2",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.horustechltd/horus-flow-mcp"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "huoshui-fetch",
-   "version": "1.0.0",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.huoshuiai42/huoshui-fetch"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "huoshui-file-converter",
-   "version": "1.0.0",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.huoshuiai42/huoshui-file-converter"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "huoshui-pdf-translator",
-   "version": "1.0.0",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.huoshuiai42/huoshui-pdf-translator"
    ]
   },
   {
@@ -494,132 +384,12 @@
   },
   {
    "registry": "pypi",
-   "identifier": "log-ai-compressor",
-   "version": "2.13.1",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.hu-chenyu/log-ai-compressor"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "mcp-edgar",
-   "version": "0.1.2",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.birthday-tools/edgarmcp"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "mcp-trace-inspector",
-   "version": "0.3.1",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.abhishekash/mcp-trace-inspector"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "mcp-weather-augee99",
-   "version": "0.1.0",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.augee99/mcp-weather"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "mnemex",
-   "version": "0.5.2",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.simplemindedbot/mnemex"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "msmcp-azure",
-   "version": "3.0.0b48",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "com.microsoft/azure"
-   ]
-  },
-  {
-   "registry": "pypi",
    "identifier": "msmcp-template",
    "version": "0.0.12-alpha.5932986",
    "status": "version-absent",
    "http": 200,
    "servers": [
     "com.microsoft/template-server-name"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "nanobanana-mcp-server",
-   "version": "1.0.0",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.zhongweili/nanobanana-mcp-server"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "neopat-mcp",
-   "version": "0.1.4",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.Udhay-Adithya/neopat-mcp"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "numguard",
-   "version": "0.1.1",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.ipezygj/numguard"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "omega-memory",
-   "version": "1.3.0",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.omega-memory/omega-memory"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "orionbelt-semantic-layer",
-   "version": "0.3.0",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.ralfbecher/orionbelt-semantic-layer"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "positif-ai",
-   "version": "0.2.1",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "ai.positif/positif"
    ]
   },
   {
@@ -634,16 +404,6 @@
   },
   {
    "registry": "pypi",
-   "identifier": "regula-ai",
-   "version": "1.9.0",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.kuzivaai/regula"
-   ]
-  },
-  {
-   "registry": "pypi",
    "identifier": "stockfish-mcp",
    "version": "v1.0.2",
    "status": "version-absent",
@@ -654,62 +414,12 @@
   },
   {
    "registry": "pypi",
-   "identifier": "stv",
-   "version": "0.4.1",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.Hybirdss/smartest-tv"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "tiktok-creator-mcp",
-   "version": "1.0.0",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.wmarceau/tiktok-creator"
-   ]
-  },
-  {
-   "registry": "pypi",
    "identifier": "toon-parse-mcp",
    "version": "1.0.4-beta",
    "status": "version-absent",
    "http": 200,
    "servers": [
     "io.github.ankitpal181/toon-parse-mcp"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "video-editor-mcp",
-   "version": "1.0.1",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.burningion/video-editing-mcp"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "waggle-mcp",
-   "version": "0.1.8",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.Abhigyan-Shekhar/Waggle-mcp"
-   ]
-  },
-  {
-   "registry": "pypi",
-   "identifier": "youtube-creator-mcp",
-   "version": "1.0.0",
-   "status": "version-absent",
-   "http": 200,
-   "servers": [
-    "io.github.wmarceau/youtube-creator"
    ]
   }
  ]
