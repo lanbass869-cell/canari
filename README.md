@@ -205,10 +205,10 @@ receipt served from it has `attestation_envelope_digest` instead of an inline
 > **What this gate actually covers.** It is a verdict lookup, not a universal
 > installer check: a component we have never scanned is `not found`, and the
 > default policy turns that into BLOCK (fail-closed). The store shipped in the
-> wheel holds **4,590 components** (snapshot of 2026-12-06): 2,932 npm packages,
-> 663 PyPI projects (652 of them `mcp-server-*`), 474 servers from the MCP
-> Registry's 22,384, and 521 dsh plugins. Every one of those ecosystems is orders
-> of magnitude larger than what we cover.
+> wheel holds **about 4,600 components** (snapshot of 2026-12-07, and it moves by
+> a few every day): roughly 2,900 npm packages, 660 PyPI projects, 470 servers
+> from the MCP Registry's 22,384, and 520 dsh plugins. Every one of those
+> ecosystems is orders of magnitude larger than what we cover.
 > In practice it behaves as a **4,590-entry allowlist**: anything outside it is
 > refused rather than cleared. Treat BLOCK on an uncovered package as "unknown",
 > not as "unsafe", and scan it yourself before concluding anything.

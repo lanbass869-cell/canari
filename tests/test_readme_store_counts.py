@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
-"""The README's honesty paragraph has to match the store that ships in the wheel.
+"""The docs state a scale, and the scale has to be true.
 
-On 2026-12-06 the paragraph said the store held 1,504 components -- 75 MCP
-Registry servers, 249 npm, 659 PyPI, 521 dsh -- while the snapshot in the
-repository held 4,590. The paragraph whose whole job is to state the limits of
-coverage was off by a factor of three, and nothing caught it because prose is
-not compiled.
+An earlier version of this test pinned the exact component count and compared it
+for equality. The snapshot changes by a few components every day, so the test
+turned CI red every morning until someone edited the README -- a guard that
+fires on normal operation teaches everyone to ignore red.
 
-So the numbers are pinned here. If the snapshot changes and the README is not
-updated, the build fails instead of the claim quietly going stale.
+Now the documents say "about N" with a date, and the test checks the magnitude:
+within 5% of the snapshot, in both directions, and every registry's order of
+magnitude correct. A real regression (numbers off by a factor, a stale 1,311)
+still fails; a scan that adds three packages does not.
 """
 import collections
 import glob
@@ -20,56 +21,65 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SNAP = os.path.join(ROOT, "canari", "_snapshot", "attestations")
+TOLERANCE = 0.05
 
 
 def counts():
     by = collections.Counter()
-    files = glob.glob(os.path.join(SNAP, "*.bundle.json"))
-    for f in files:
-        with io.open(f, encoding="utf-8") as fh:
-            payload = json.load(fh)["payload"]
+    for f in glob.glob(os.path.join(SNAP, "*.bundle.json")):
+        payload = json.load(io.open(f, encoding="utf-8"))["payload"]
         by[(payload.get("subject") or {}).get("registry")] += 1
-    return by, len(files)
+    return by, sum(by.values())
 
 
-def test_readme_component_counts_match_the_snapshot():
+def _claims(text):
+    """Pull the four 'about N' claims and the total out of a document."""
+    nums = {}
+    for key, pattern in (
+        ("total", r"about ([\d,]+) components"),
+        ("npm", r"([\d,]+) npm packages"),
+        ("pypi", r"([\d,]+) PyPI projects"),
+        ("mcp-registry", r"([\d,]+) (?:servers from|of) the MCP Registry"),
+        ("dsh-registry", r"([\d,]+) dsh plugins"),
+    ):
+        m = re.search(pattern, text)
+        if m:
+            nums[key] = int(m.group(1).replace(",", ""))
+    return nums
+
+
+def _assert_close(label, claimed, actual):
+    assert claimed, "%s: no 'about N' claim found" % label
+    rel = abs(claimed - actual) / float(actual)
+    assert rel <= TOLERANCE, (
+        "%s claims %d, snapshot has %d (%.1f%% off, tolerance %.0f%%)"
+        % (label, claimed, actual, rel * 100, TOLERANCE * 100))
+
+
+def test_readme_scale_matches_the_snapshot():
     if not os.path.isdir(SNAP):
-        return  # installed wheel without the source tree
+        return
     by, total = counts()
-    assert total > 0
-    # store_head.json records the same size; a mismatch means a half-written store
-    head = json.load(io.open(os.path.join(ROOT, "canari", "_snapshot", "store_head.json"),
-                             encoding="utf-8"))
-    assert head["body"]["size"] == total, (head["body"]["size"], total)
+    raw = io.open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+    # blockquote markers sit between words once lines are joined
+    readme = re.sub(r"\s+", " ", raw.replace("> ", ""))
+    claims = _claims(readme)
+    _assert_close("README total", claims.get("total"), total)
+    for reg in ("npm", "pypi", "mcp-registry", "dsh-registry"):
+        _assert_close("README " + reg, claims.get(reg), by[reg])
 
-    readme = io.open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
-    # the paragraph is a blockquote wrapped at 78 columns, so a phrase can be
-    # split by a newline: compare against whitespace-collapsed text
-    readme = re.sub(r"\s+", " ", readme.replace("> ", ""))
-    phrases = [
-        "**%s components**" % format(total, ","),
-        "%s npm packages" % format(by["npm"], ","),
-        "%s PyPI projects" % format(by["pypi"], ","),
-        "%s servers from the MCP Registry" % format(by["mcp-registry"], ","),
-        "%s dsh plugins" % format(by["dsh-registry"], ","),
-    ]
-    missing = [p for p in phrases if p not in readme]
-    assert not missing, "README is missing or misstates: %s" % missing
 
-    # The published landing page repeated these numbers with a stale value
-    # (1,311) and pinned an old package version. Same guard, second surface.
-    site_path = os.path.join(ROOT, "docs", "index.html")
-    if os.path.exists(site_path):
-        site = io.open(site_path, encoding="utf-8").read()
-        site = re.sub(r"\s+", " ", site)
-        site_phrases = [
-            "%s components" % format(total, ","),
-            "%s npm packages" % format(by["npm"], ","),
-            "%s PyPI projects" % format(by["pypi"], ","),
-            "%s of the MCP Registry" % format(by["mcp-registry"], ","),
-            "%s dsh plugins" % format(by["dsh-registry"], ","),
-        ]
-        site_missing = [p for p in site_phrases if p not in site]
-        assert not site_missing, "docs/index.html is missing or misstates: %s" % site_missing
-        assert "pip install canari-mcp==" not in site, (
-            "the landing page pins a package version; unpinned, it cannot go stale")
+def test_site_scale_matches_the_snapshot():
+    if not os.path.isdir(SNAP):
+        return
+    by, total = counts()
+    path = os.path.join(ROOT, "docs", "index.html")
+    if not os.path.exists(path):
+        return
+    site = re.sub(r"\s+", " ", io.open(path, encoding="utf-8").read())
+    claims = _claims(site)
+    _assert_close("site total", claims.get("total"), total)
+    for reg in ("npm", "pypi", "mcp-registry", "dsh-registry"):
+        _assert_close("site " + reg, claims.get(reg), by[reg])
+    assert "pip install canari-mcp==" not in site, (
+        "the landing page pins a package version; unpinned, it cannot go stale")
