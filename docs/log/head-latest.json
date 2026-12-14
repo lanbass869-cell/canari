@@ -6,36 +6,36 @@
   "last_head": {
    "body": {
     "log_id": "canari-snapshot-log",
-    "prev": "9e529d8d08cf7635cecbf1d389db4ac917c3226da2fd0617e69413bf60b8ae39",
-    "root": "d36713fb0e299ddadb59641f7761682f87b48a74f5f3772e1b0527c1e18ced82",
-    "size": 103,
+    "prev": "c1b7699d9f5f683f7df3943eaf9b671f6ac62d01233fc0580135028416ff9528",
+    "root": "672928e667897d8732c40d02cc59e3ff683a9edab1f931f6e17b259a687c23dc",
+    "size": 106,
     "spec": "canari-append-only-log/v1",
-    "timestamp": "2026-12-13T19:09:32Z"
+    "timestamp": "2026-12-14T20:58:12Z"
    },
    "signature": {
     "keyid": "81a26c41adc140bacd06c98472a2260a9d75fb18cdc39ccda903129fa78c922b",
     "scheme": "ed25519",
-    "sig": "5cc87e45bef8d8b56448e101d5e4f9286cc874ed16fc0f856ac34f048d33bd8f8060ebdddbad5ff44aa9d492c4b6fc62a1de641c20c04c00d1545ab367c2c808"
+    "sig": "a3d7d42606d2e489f38d1ee167bce0630dd09bdd01a2affa3e5a036239beefd0d19486944b42ecb5aecc62f936664cf79096d7cb5d2d1c1c1acd7774e283140f"
    }
   },
   "ok": true,
-  "root": "3f35cdb0f0fba67267dbd9f209e266785e44ba9f1f2b46fc4f23dbf9d65c9f50",
-  "size": 104,
+  "root": "9ae671e25eb7035bb6df89cc23135805bbf39309b70c2d71c66543380c4711c2",
+  "size": 107,
   "unchained_heads": 4
  },
  "head": {
   "body": {
    "log_id": "canari-snapshot-log",
-   "prev": "9e529d8d08cf7635cecbf1d389db4ac917c3226da2fd0617e69413bf60b8ae39",
-   "root": "d36713fb0e299ddadb59641f7761682f87b48a74f5f3772e1b0527c1e18ced82",
-   "size": 103,
+   "prev": "c1b7699d9f5f683f7df3943eaf9b671f6ac62d01233fc0580135028416ff9528",
+   "root": "672928e667897d8732c40d02cc59e3ff683a9edab1f931f6e17b259a687c23dc",
+   "size": 106,
    "spec": "canari-append-only-log/v1",
-   "timestamp": "2026-12-13T19:09:32Z"
+   "timestamp": "2026-12-14T20:58:12Z"
   },
   "signature": {
    "keyid": "81a26c41adc140bacd06c98472a2260a9d75fb18cdc39ccda903129fa78c922b",
    "scheme": "ed25519",
-   "sig": "5cc87e45bef8d8b56448e101d5e4f9286cc874ed16fc0f856ac34f048d33bd8f8060ebdddbad5ff44aa9d492c4b6fc62a1de641c20c04c00d1545ab367c2c808"
+   "sig": "a3d7d42606d2e489f38d1ee167bce0630dd09bdd01a2affa3e5a036239beefd0d19486944b42ecb5aecc62f936664cf79096d7cb5d2d1c1c1acd7774e283140f"
   }
  }
 }
