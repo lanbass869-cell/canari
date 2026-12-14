@@ -1,19 +1,19 @@
 {
- "as_of": "2026-12-07",
- "pages": 853,
+ "as_of": "2026-12-14",
+ "pages": 928,
  "summary": {
-  "checked": 27687,
-  "ok": 27654,
-  "package_gone": 2,
-  "version_absent": 31,
+  "checked": 29149,
+  "ok": 29112,
+  "package_gone": 5,
+  "version_absent": 32,
   "reserved_tag": 0,
   "unknown": 0,
-  "missing": 33,
-  "missing_rate": 0.0011918951132300357,
-  "affected_servers": 33,
+  "missing": 37,
+  "missing_rate": 0.0012693402861161619,
+  "affected_servers": 37,
   "by_registry": {
-   "npm": 22,
-   "pypi": 11
+   "npm": 25,
+   "pypi": 12
   }
  },
  "excluded_reserved_tag": 0,
@@ -22,65 +22,65 @@
    "namespace": "com.microsoft",
    "entries": 1,
    "refs": 1,
-   "share": 0.030303030303030304
+   "share": 0.02702702702702703
   },
   {
    "namespace": "io.github.Combjellyshen",
    "entries": 1,
    "refs": 1,
-   "share": 0.030303030303030304
+   "share": 0.02702702702702703
   },
   {
    "namespace": "io.github.DLJRealty",
    "entries": 1,
    "refs": 1,
-   "share": 0.030303030303030304
+   "share": 0.02702702702702703
   },
   {
    "namespace": "io.github.GoDavai01",
    "entries": 1,
    "refs": 1,
-   "share": 0.030303030303030304
+   "share": 0.02702702702702703
   },
   {
    "namespace": "io.github.Koneisto",
    "entries": 1,
    "refs": 1,
-   "share": 0.030303030303030304
+   "share": 0.02702702702702703
   },
   {
    "namespace": "io.github.MIt9",
    "entries": 1,
    "refs": 1,
-   "share": 0.030303030303030304
+   "share": 0.02702702702702703
   },
   {
    "namespace": "io.github.MojoMo-io",
    "entries": 1,
    "refs": 1,
-   "share": 0.030303030303030304
+   "share": 0.02702702702702703
   },
   {
    "namespace": "io.github.NOTTIBOY137",
    "entries": 1,
    "refs": 1,
-   "share": 0.030303030303030304
+   "share": 0.02702702702702703
   },
   {
    "namespace": "io.github.PrefectHQ",
    "entries": 1,
    "refs": 1,
-   "share": 0.030303030303030304
+   "share": 0.02702702702702703
   },
   {
-   "namespace": "io.github.ZebpayRajesh",
+   "namespace": "io.github.TollWire",
    "entries": 1,
    "refs": 1,
-   "share": 0.030303030303030304
+   "share": 0.02702702702702703
   }
  ],
  "ranking_denominators": {
-  "com.microsoft": 20,
+  "com.microsoft": 21,
   "io.github.Combjellyshen": 1,
   "io.github.DLJRealty": 1,
   "io.github.GoDavai01": 1,
@@ -89,7 +89,7 @@
   "io.github.MojoMo-io": 1,
   "io.github.NOTTIBOY137": 3,
   "io.github.PrefectHQ": 1,
-  "io.github.ZebpayRajesh": 1
+  "io.github.TollWire": 1
  },
  "rows": [
   {
@@ -164,6 +164,16 @@
   },
   {
    "registry": "npm",
+   "identifier": "@tollwire/evidence-mcp",
+   "version": "0.1.4",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.TollWire/evidence-mcp"
+   ]
+  },
+  {
+   "registry": "npm",
    "identifier": "@uxuiprinciples/mcp-server",
    "version": "1.3.0",
    "status": "version-absent",
@@ -194,12 +204,32 @@
   },
   {
    "registry": "npm",
+   "identifier": "adobe-commerce-docs-mcp",
+   "version": "2.0.3",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.jigarkkarangiya/adobe-commerce-docs-mcp"
+   ]
+  },
+  {
+   "registry": "npm",
    "identifier": "bash-command-mcp",
    "version": "0.1.0",
    "status": "version-absent",
    "http": 200,
    "servers": [
     "io.github.mrorigo/bash-command-mcp"
+   ]
+  },
+  {
+   "registry": "npm",
+   "identifier": "citelog",
+   "version": "0.1.0",
+   "status": "package-gone",
+   "http": 200,
+   "servers": [
+    "io.github.kunoluapps/citelog"
    ]
   },
   {
@@ -264,12 +294,12 @@
   },
   {
    "registry": "npm",
-   "identifier": "neural-memory-mcp",
-   "version": "4.27.2",
-   "status": "version-absent",
+   "identifier": "kryptheon-mcp",
+   "version": "0.1.1",
+   "status": "package-gone",
    "http": 200,
    "servers": [
-    "io.github.nhadaututtheky/neural-memory"
+    "io.github.jhashantanu987-beep/kryptheon"
    ]
   },
   {
@@ -400,6 +430,16 @@
    "http": 200,
    "servers": [
     "io.github.PrefectHQ/prefect-mcp-server"
+   ]
+  },
+  {
+   "registry": "pypi",
+   "identifier": "psquare-mcp",
+   "version": "0.3.0",
+   "status": "version-absent",
+   "http": 200,
+   "servers": [
+    "io.github.jasonko/psquare"
    ]
   },
   {
