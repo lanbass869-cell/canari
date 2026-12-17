@@ -2,13 +2,13 @@
  "body": {
   "spec": "canari-append-only-log/v1",
   "log_id": "canari-store",
-  "size": 90517,
-  "root": "bb70a8ce3ed8d1d34ad6494c51034e7579659a0e1d5881e6d162768a879fc2c9",
-  "timestamp": "2026-12-17T02:04:07Z"
+  "size": 91949,
+  "root": "771af4be03fe743db13b77f2746be6b17392f4e080500a765a16efe96f296208",
+  "timestamp": "2026-12-17T11:25:58Z"
  },
  "signature": {
   "scheme": "ed25519",
   "keyid": "d1fd0c7cc8f384afb4f57a38aa1c0ca6b9834a9f7f5af422ad23308bf39a9dfe",
-  "sig": "944070f5fe2d9646a6961ccac206e4e9323db344d3392e377919abb08c2c4cc5f4affccdeee6147cad0f6e24f7ea5d5bfb4cef0542722791a08d9515973c9e09"
+  "sig": "dec09ca9f9ed874182b45309c616bf2049c2846d045de2bf899a539861481092e752240d8eaabd67a3f9ca5abe31d813c6560feee122b6a5d3d8833f68636502"
  }
 }

@@ -1,6 +1,6 @@
 {
  "components": 4654,
- "compared": 3981,
+ "compared": 3984,
  "verdict_flips": [
   {
    "registry": "npm",
@@ -16,12 +16,23 @@
   {
    "registry": "npm",
    "name": "@agimon-ai/po-logsink",
-   "old_version": "0.0.1-alpha.250",
-   "new_version": "0.0.1-alpha.251",
-   "old_generated_at": "2026-12-16T15:38:20Z",
-   "new_generated_at": "2026-12-17T01:55:41Z",
-   "old_verdict": "pass-with-findings",
-   "new_verdict": "pass",
+   "old_version": "0.0.1-alpha.251",
+   "new_version": "0.0.1-alpha.256",
+   "old_generated_at": "2026-12-17T01:55:41Z",
+   "new_generated_at": "2026-12-17T11:14:57Z",
+   "old_verdict": "pass",
+   "new_verdict": "pass-with-findings",
+   "same_version": false
+  },
+  {
+   "registry": "npm",
+   "name": "@cachly-dev/mcp-server",
+   "old_version": "0.14.59",
+   "new_version": "0.14.63",
+   "old_generated_at": "2026-12-17T01:56:10Z",
+   "new_generated_at": "2026-12-17T11:15:23Z",
+   "old_verdict": "pass",
+   "new_verdict": "pass-with-findings",
    "same_version": false
   },
   {
@@ -37,33 +48,33 @@
   },
   {
    "registry": "npm",
-   "name": "@juspay/neurolink",
-   "old_version": "13.27.2",
-   "new_version": "13.29.0",
-   "old_generated_at": "2026-12-16T15:38:34Z",
-   "new_generated_at": "2026-12-17T01:55:53Z",
+   "name": "davinci-resolve-mcp",
+   "old_version": "11.2.0",
+   "new_version": "11.3.3",
+   "old_generated_at": "2026-12-17T01:55:56Z",
+   "new_generated_at": "2026-12-17T11:15:08Z",
    "old_verdict": "pass-with-findings",
    "new_verdict": "pass",
    "same_version": false
   },
   {
    "registry": "npm",
-   "name": "aiterm-mcp",
-   "old_version": "0.70.177",
-   "new_version": "0.70.178",
-   "old_generated_at": "2026-12-16T15:38:58Z",
-   "new_generated_at": "2026-12-17T01:56:18Z",
-   "old_verdict": "pass",
-   "new_verdict": "pass-with-findings",
+   "name": "ffmpeg-skill",
+   "old_version": "4.40.16",
+   "new_version": "4.40.18",
+   "old_generated_at": "2026-12-17T01:55:44Z",
+   "new_generated_at": "2026-12-17T11:14:59Z",
+   "old_verdict": "pass-with-findings",
+   "new_verdict": "pass",
    "same_version": false
   },
   {
    "registry": "npm",
-   "name": "dsh-free-search",
-   "old_version": "1.3.2",
-   "new_version": "1.3.3",
-   "old_generated_at": "2026-12-16T15:37:59Z",
-   "new_generated_at": "2026-12-17T01:55:26Z",
+   "name": "kordoc",
+   "old_version": "4.25.96",
+   "new_version": "4.25.97",
+   "old_generated_at": "2026-12-17T01:55:11Z",
+   "new_generated_at": "2026-12-17T11:14:32Z",
    "old_verdict": "pass",
    "new_verdict": "pass-with-findings",
    "same_version": false
@@ -73,20 +84,20 @@
  "instrument_changes": [
   {
    "registry": "dsh-registry",
-   "name": "open-sea-skin",
-   "old_version": "1.2.7",
-   "new_version": "1.2.7",
-   "old_generated_at": "2026-12-16T15:48:37Z",
-   "new_generated_at": "2026-12-17T02:02:54Z",
+   "name": "dsh-qq-plugin",
+   "old_version": "1.0.6",
+   "new_version": "1.0.6",
+   "old_generated_at": "2026-12-17T02:02:55Z",
+   "new_generated_at": "2026-12-17T11:24:08Z",
    "same_version": true,
    "checks_changed": {
-    "L2.7_PLUGIN_SECURITY_REF": [
-     "unsupported",
-     "pass"
+    "L2.8_PLUGIN_INSTALL_REF": [
+     "pass",
+     "unsupported"
     ]
    },
    "change_kinds": {
-    "L2.7_PLUGIN_SECURITY_REF": "evidence_appeared"
+    "L2.8_PLUGIN_INSTALL_REF": "evidence_appeared"
    }
   },
   {
@@ -816,6 +827,42 @@
    "new_version": "0.4.0",
    "old_generated_at": "2026-11-25T16:51:38Z",
    "new_generated_at": "2026-11-26T02:42:17Z",
+   "same_version": true,
+   "checks_changed": {
+    "L2.5_METADATA_ANOMALY": [
+     "not_applicable",
+     "pass"
+    ]
+   },
+   "change_kinds": {
+    "L2.5_METADATA_ANOMALY": "instrument_matured"
+   }
+  },
+  {
+   "registry": "npm",
+   "name": "@agentmemory/agentmemory",
+   "old_version": "0.9.37",
+   "new_version": "0.9.37",
+   "old_generated_at": "2026-12-17T01:55:40Z",
+   "new_generated_at": "2026-12-17T11:14:55Z",
+   "same_version": true,
+   "checks_changed": {
+    "L2.5_METADATA_ANOMALY": [
+     "not_applicable",
+     "pass"
+    ]
+   },
+   "change_kinds": {
+    "L2.5_METADATA_ANOMALY": "instrument_matured"
+   }
+  },
+  {
+   "registry": "npm",
+   "name": "@agentmemory/mcp",
+   "old_version": "0.9.37",
+   "new_version": "0.9.37",
+   "old_generated_at": "2026-12-17T01:55:58Z",
+   "new_generated_at": "2026-12-17T11:15:10Z",
    "same_version": true,
    "checks_changed": {
     "L2.5_METADATA_ANOMALY": [
@@ -3634,63 +3681,38 @@
    "change_kinds": {
     "L2.5_METADATA_ANOMALY": "instrument_matured"
    }
-  },
-  {
-   "registry": "npm",
-   "name": "@cogdepot/mcp-server",
-   "old_version": "0.8.7",
-   "new_version": "0.8.7",
-   "old_generated_at": "2026-11-25T16:06:00Z",
-   "new_generated_at": "2026-11-26T01:58:36Z",
-   "same_version": true,
-   "checks_changed": {
-    "L2.5_METADATA_ANOMALY": [
-     "not_applicable",
-     "pass"
-    ]
-   },
-   "change_kinds": {
-    "L2.5_METADATA_ANOMALY": "instrument_matured"
-   }
-  },
-  {
-   "registry": "npm",
-   "name": "@cognitiondesk/mcp",
-   "old_version": "0.12.1",
-   "new_version": "0.12.1",
-   "old_generated_at": "2026-11-25T16:06:28Z",
-   "new_generated_at": "2026-11-26T01:59:03Z",
-   "same_version": true,
-   "checks_changed": {
-    "L2.5_METADATA_ANOMALY": [
-     "not_applicable",
-     "pass"
-    ]
-   },
-   "change_kinds": {
-    "L2.5_METADATA_ANOMALY": "instrument_matured"
-   }
   }
  ],
  "findings_added": [
   {
    "registry": "npm",
-   "name": "aiterm-mcp",
-   "old_version": "0.70.177",
-   "new_version": "0.70.178",
-   "old_generated_at": "2026-12-16T15:38:58Z",
-   "new_generated_at": "2026-12-17T01:56:18Z",
+   "name": "@agimon-ai/po-logsink",
+   "old_version": "0.0.1-alpha.251",
+   "new_version": "0.0.1-alpha.256",
+   "old_generated_at": "2026-12-17T01:55:41Z",
+   "new_generated_at": "2026-12-17T11:14:57Z",
    "checks": [
     "L2.4_RELEASE_CADENCE"
    ]
   },
   {
    "registry": "npm",
-   "name": "dsh-free-search",
-   "old_version": "1.3.2",
-   "new_version": "1.3.3",
-   "old_generated_at": "2026-12-16T15:37:59Z",
-   "new_generated_at": "2026-12-17T01:55:26Z",
+   "name": "@cachly-dev/mcp-server",
+   "old_version": "0.14.59",
+   "new_version": "0.14.63",
+   "old_generated_at": "2026-12-17T01:56:10Z",
+   "new_generated_at": "2026-12-17T11:15:23Z",
+   "checks": [
+    "L2.4_RELEASE_CADENCE"
+   ]
+  },
+  {
+   "registry": "npm",
+   "name": "kordoc",
+   "old_version": "4.25.96",
+   "new_version": "4.25.97",
+   "old_generated_at": "2026-12-17T01:55:11Z",
+   "new_generated_at": "2026-12-17T11:14:32Z",
    "checks": [
     "L2.4_RELEASE_CADENCE"
    ]
@@ -3710,22 +3732,22 @@
   },
   {
    "registry": "npm",
-   "name": "@agimon-ai/po-logsink",
-   "old_version": "0.0.1-alpha.250",
-   "new_version": "0.0.1-alpha.251",
-   "old_generated_at": "2026-12-16T15:38:20Z",
-   "new_generated_at": "2026-12-17T01:55:41Z",
+   "name": "davinci-resolve-mcp",
+   "old_version": "11.2.0",
+   "new_version": "11.3.3",
+   "old_generated_at": "2026-12-17T01:55:56Z",
+   "new_generated_at": "2026-12-17T11:15:08Z",
    "checks": [
     "L2.4_RELEASE_CADENCE"
    ]
   },
   {
    "registry": "npm",
-   "name": "@juspay/neurolink",
-   "old_version": "13.27.2",
-   "new_version": "13.29.0",
-   "old_generated_at": "2026-12-16T15:38:34Z",
-   "new_generated_at": "2026-12-17T01:55:53Z",
+   "name": "ffmpeg-skill",
+   "old_version": "4.40.16",
+   "new_version": "4.40.18",
+   "old_generated_at": "2026-12-17T01:55:44Z",
+   "new_generated_at": "2026-12-17T11:14:59Z",
    "checks": [
     "L2.4_RELEASE_CADENCE"
    ]
@@ -3783,10 +3805,10 @@
   {
    "registry": "npm",
    "name": "@agimon-ai/po-logsink",
-   "old_version": "0.0.1-alpha.250",
-   "new_version": "0.0.1-alpha.251",
-   "old_generated_at": "2026-12-16T15:38:20Z",
-   "new_generated_at": "2026-12-17T01:55:41Z"
+   "old_version": "0.0.1-alpha.251",
+   "new_version": "0.0.1-alpha.256",
+   "old_generated_at": "2026-12-17T01:55:41Z",
+   "new_generated_at": "2026-12-17T11:14:57Z"
   },
   {
    "registry": "npm",
@@ -3806,19 +3828,43 @@
   },
   {
    "registry": "npm",
-   "name": "@anthropic-ai/claude-agent-sdk",
-   "old_version": "0.3.348",
-   "new_version": "0.3.351",
-   "old_generated_at": "2026-12-16T15:37:24Z",
-   "new_generated_at": "2026-12-17T01:54:56Z"
+   "name": "@azure/mcp",
+   "old_version": "3.0.3",
+   "new_version": "4.0.0-beta.14",
+   "old_generated_at": "2026-12-17T01:55:04Z",
+   "new_generated_at": "2026-12-17T11:14:26Z"
+  },
+  {
+   "registry": "npm",
+   "name": "@azure/mcp-darwin-arm64",
+   "old_version": "3.0.3",
+   "new_version": "4.0.0-beta.14",
+   "old_generated_at": "2026-12-17T01:55:25Z",
+   "new_generated_at": "2026-12-17T11:14:43Z"
+  },
+  {
+   "registry": "npm",
+   "name": "@azure/mcp-linux-x64",
+   "old_version": "3.0.3",
+   "new_version": "4.0.0-beta.14",
+   "old_generated_at": "2026-12-17T01:55:10Z",
+   "new_generated_at": "2026-12-17T11:14:31Z"
+  },
+  {
+   "registry": "npm",
+   "name": "@azure/mcp-win32-x64",
+   "old_version": "3.0.3",
+   "new_version": "4.0.0-beta.14",
+   "old_generated_at": "2026-12-17T01:55:11Z",
+   "new_generated_at": "2026-12-17T11:14:32Z"
   },
   {
    "registry": "npm",
    "name": "@cachly-dev/mcp-server",
-   "old_version": "0.14.56",
-   "new_version": "0.14.59",
-   "old_generated_at": "2026-12-16T15:38:50Z",
-   "new_generated_at": "2026-12-17T01:56:10Z"
+   "old_version": "0.14.59",
+   "new_version": "0.14.63",
+   "old_generated_at": "2026-12-17T01:56:10Z",
+   "new_generated_at": "2026-12-17T11:15:23Z"
   },
   {
    "registry": "npm",
@@ -3830,11 +3876,27 @@
   },
   {
    "registry": "npm",
+   "name": "@cloudbase/cloudbase-mcp",
+   "old_version": "2.39.0",
+   "new_version": "2.39.1",
+   "old_generated_at": "2026-12-17T01:55:49Z",
+   "new_generated_at": "2026-12-17T11:15:03Z"
+  },
+  {
+   "registry": "npm",
    "name": "@dangahagan/weather-mcp",
-   "old_version": "1.84.0",
-   "new_version": "1.86.0",
-   "old_generated_at": "2026-12-16T15:38:35Z",
-   "new_generated_at": "2026-12-17T01:55:57Z"
+   "old_version": "1.86.0",
+   "new_version": "1.87.0",
+   "old_generated_at": "2026-12-17T01:55:57Z",
+   "new_generated_at": "2026-12-17T11:15:09Z"
+  },
+  {
+   "registry": "npm",
+   "name": "@frontmcp/sdk",
+   "old_version": "1.15.7",
+   "new_version": "1.15.8",
+   "old_generated_at": "2026-12-17T01:56:21Z",
+   "new_generated_at": "2026-12-17T11:15:32Z"
   },
   {
    "registry": "npm",
@@ -3847,66 +3909,26 @@
   {
    "registry": "npm",
    "name": "@juspay/neurolink",
-   "old_version": "13.27.2",
-   "new_version": "13.29.0",
-   "old_generated_at": "2026-12-16T15:38:34Z",
-   "new_generated_at": "2026-12-17T01:55:53Z"
-  },
-  {
-   "registry": "npm",
-   "name": "@letoribo/mcp-graphql-enhanced",
-   "old_version": "5.4.0",
-   "new_version": "5.4.1",
-   "old_generated_at": "2026-12-16T15:37:50Z",
-   "new_generated_at": "2026-12-17T01:55:15Z"
+   "old_version": "13.29.0",
+   "new_version": "13.29.1",
+   "old_generated_at": "2026-12-17T01:55:53Z",
+   "new_generated_at": "2026-12-17T11:15:06Z"
   },
   {
    "registry": "npm",
    "name": "@maiaos/cli",
-   "old_version": "0.1.0-canary.406",
-   "new_version": "0.1.0-canary.416",
-   "old_generated_at": "2026-12-16T15:38:31Z",
-   "new_generated_at": "2026-12-17T01:55:54Z"
+   "old_version": "0.1.0-canary.416",
+   "new_version": "0.1.0-canary.431",
+   "old_generated_at": "2026-12-17T01:55:54Z",
+   "new_generated_at": "2026-12-17T11:15:07Z"
   },
   {
    "registry": "npm",
-   "name": "@mcpjam/cli",
-   "old_version": "7.2.0",
-   "new_version": "7.3.0",
-   "old_generated_at": "2026-12-16T15:38:28Z",
-   "new_generated_at": "2026-12-17T01:55:46Z"
-  },
-  {
-   "registry": "npm",
-   "name": "@mcpjam/sdk",
-   "old_version": "12.4.0",
-   "new_version": "12.5.0",
-   "old_generated_at": "2026-12-16T15:37:59Z",
-   "new_generated_at": "2026-12-17T01:55:24Z"
-  },
-  {
-   "registry": "npm",
-   "name": "@modelcontextprotocol/ext-apps",
-   "old_version": "2.0.4",
-   "new_version": "2.2.0",
-   "old_generated_at": "2026-12-16T15:37:24Z",
-   "new_generated_at": "2026-12-17T01:54:56Z"
-  },
-  {
-   "registry": "npm",
-   "name": "@modelcontextprotocol/server-pdf",
-   "old_version": "2.0.4",
-   "new_version": "2.2.0",
-   "old_generated_at": "2026-12-16T15:37:26Z",
-   "new_generated_at": "2026-12-17T01:54:57Z"
-  },
-  {
-   "registry": "npm",
-   "name": "@nanonets/graft",
-   "old_version": "0.30.1",
-   "new_version": "0.31.0",
-   "old_generated_at": "2026-12-16T15:38:13Z",
-   "new_generated_at": "2026-12-17T01:55:37Z"
+   "name": "@n8n/mcp-apps",
+   "old_version": "1.6.3",
+   "new_version": "1.6.4",
+   "old_generated_at": "2026-12-17T01:55:17Z",
+   "new_generated_at": "2026-12-17T11:14:38Z"
   },
   {
    "registry": "npm",
@@ -3926,19 +3948,19 @@
   },
   {
    "registry": "npm",
-   "name": "@posthog/mcp",
-   "old_version": "1.16.0",
-   "new_version": "1.16.1",
-   "old_generated_at": "2026-12-16T15:37:28Z",
-   "new_generated_at": "2026-12-17T01:54:59Z"
+   "name": "@piotr-agier/google-drive-mcp",
+   "old_version": "2.15.0",
+   "new_version": "2.16.0",
+   "old_generated_at": "2026-12-17T01:56:17Z",
+   "new_generated_at": "2026-12-17T11:15:27Z"
   },
   {
    "registry": "npm",
    "name": "@pushary/agent-hooks",
-   "old_version": "1.9.372",
-   "new_version": "1.9.377",
-   "old_generated_at": "2026-12-16T15:38:49Z",
-   "new_generated_at": "2026-12-17T01:56:10Z"
+   "old_version": "1.9.377",
+   "new_version": "1.9.379",
+   "old_generated_at": "2026-12-17T01:56:10Z",
+   "new_generated_at": "2026-12-17T11:15:22Z"
   },
   {
    "registry": "npm",
@@ -3958,14 +3980,6 @@
   },
   {
    "registry": "npm",
-   "name": "@trailhq/trail-code",
-   "old_version": "0.30.5",
-   "new_version": "0.31.0",
-   "old_generated_at": "2026-12-16T15:38:58Z",
-   "new_generated_at": "2026-12-17T01:56:14Z"
-  },
-  {
-   "registry": "npm",
    "name": "@visa/cli",
    "old_version": "5.0.0",
    "new_version": "5.0.1",
@@ -3974,27 +3988,27 @@
   },
   {
    "registry": "npm",
-   "name": "@yawlabs/ctxlint",
-   "old_version": "0.31.0",
-   "new_version": "0.31.1",
-   "old_generated_at": "2026-12-16T15:37:57Z",
-   "new_generated_at": "2026-12-17T01:55:24Z"
-  },
-  {
-   "registry": "npm",
-   "name": "ai-hist",
-   "old_version": "0.65.0",
-   "new_version": "0.66.0",
-   "old_generated_at": "2026-12-16T15:38:52Z",
-   "new_generated_at": "2026-12-17T01:56:12Z"
+   "name": "@vizejs/musea-mcp-server",
+   "old_version": "0.915.0",
+   "new_version": "0.916.0",
+   "old_generated_at": "2026-12-17T01:56:17Z",
+   "new_generated_at": "2026-12-17T11:15:26Z"
   },
   {
    "registry": "npm",
    "name": "aiterm-mcp",
-   "old_version": "0.70.177",
-   "new_version": "0.70.178",
-   "old_generated_at": "2026-12-16T15:38:58Z",
-   "new_generated_at": "2026-12-17T01:56:18Z"
+   "old_version": "0.70.178",
+   "new_version": "0.70.179",
+   "old_generated_at": "2026-12-17T01:56:18Z",
+   "new_generated_at": "2026-12-17T11:15:29Z"
+  },
+  {
+   "registry": "npm",
+   "name": "bla-agents",
+   "old_version": "3.10.12",
+   "new_version": "3.10.13",
+   "old_generated_at": "2026-12-17T01:56:06Z",
+   "new_generated_at": "2026-12-17T11:15:16Z"
   },
   {
    "registry": "npm",
@@ -4006,19 +4020,11 @@
   },
   {
    "registry": "npm",
-   "name": "decocms",
-   "old_version": "4.744.1",
-   "new_version": "4.747.1",
-   "old_generated_at": "2026-12-16T15:38:01Z",
-   "new_generated_at": "2026-12-17T01:55:27Z"
-  },
-  {
-   "registry": "npm",
-   "name": "dsh-free-search",
-   "old_version": "1.3.2",
-   "new_version": "1.3.3",
-   "old_generated_at": "2026-12-16T15:37:59Z",
-   "new_generated_at": "2026-12-17T01:55:26Z"
+   "name": "davinci-resolve-mcp",
+   "old_version": "11.2.0",
+   "new_version": "11.3.3",
+   "old_generated_at": "2026-12-17T01:55:56Z",
+   "new_generated_at": "2026-12-17T11:15:08Z"
   },
   {
    "registry": "npm",
@@ -4027,6 +4033,14 @@
    "new_version": "0.72.0",
    "old_generated_at": "2026-12-16T00:44:44Z",
    "new_generated_at": "2026-12-16T09:39:10Z"
+  },
+  {
+   "registry": "npm",
+   "name": "dsh-mcp-connector",
+   "old_version": "0.2.130",
+   "new_version": "0.2.131",
+   "old_generated_at": "2026-12-17T01:55:31Z",
+   "new_generated_at": "2026-12-17T11:14:48Z"
   },
   {
    "registry": "npm",
@@ -4039,34 +4053,50 @@
   {
    "registry": "npm",
    "name": "eve",
-   "old_version": "1.16.0",
-   "new_version": "1.17.0",
-   "old_generated_at": "2026-12-16T15:37:27Z",
-   "new_generated_at": "2026-12-17T01:54:57Z"
+   "old_version": "1.17.0",
+   "new_version": "1.18.0",
+   "old_generated_at": "2026-12-17T01:54:57Z",
+   "new_generated_at": "2026-12-17T11:14:20Z"
   },
   {
    "registry": "npm",
-   "name": "judgeval",
-   "old_version": "1.18.0",
-   "new_version": "1.19.0",
-   "old_generated_at": "2026-12-16T15:37:41Z",
-   "new_generated_at": "2026-12-17T01:55:10Z"
+   "name": "fettle-mcp",
+   "old_version": "2.3.0",
+   "new_version": "2.4.0",
+   "old_generated_at": "2026-12-17T01:55:53Z",
+   "new_generated_at": "2026-12-17T11:15:06Z"
+  },
+  {
+   "registry": "npm",
+   "name": "ffmpeg-skill",
+   "old_version": "4.40.16",
+   "new_version": "4.40.18",
+   "old_generated_at": "2026-12-17T01:55:44Z",
+   "new_generated_at": "2026-12-17T11:14:59Z"
+  },
+  {
+   "registry": "npm",
+   "name": "hermoso",
+   "old_version": "0.1.735",
+   "new_version": "0.1.737",
+   "old_generated_at": "2026-12-17T01:56:09Z",
+   "new_generated_at": "2026-12-17T11:15:21Z"
   },
   {
    "registry": "npm",
    "name": "kordoc",
-   "old_version": "4.25.93",
-   "new_version": "4.25.96",
-   "old_generated_at": "2026-12-16T15:37:43Z",
-   "new_generated_at": "2026-12-17T01:55:11Z"
+   "old_version": "4.25.96",
+   "new_version": "4.25.97",
+   "old_generated_at": "2026-12-17T01:55:11Z",
+   "new_generated_at": "2026-12-17T11:14:32Z"
   },
   {
    "registry": "npm",
-   "name": "mcp-handler",
-   "old_version": "2.5.0",
-   "new_version": "2.6.0",
-   "old_generated_at": "2026-12-16T15:37:26Z",
-   "new_generated_at": "2026-12-17T01:54:58Z"
+   "name": "korean-law-mcp",
+   "old_version": "4.15.51",
+   "new_version": "4.15.53",
+   "old_generated_at": "2026-12-17T01:56:09Z",
+   "new_generated_at": "2026-12-17T11:15:22Z"
   },
   {
    "registry": "npm",
@@ -4087,10 +4117,10 @@
   {
    "registry": "npm",
    "name": "pushary",
-   "old_version": "1.9.372",
-   "new_version": "1.9.377",
-   "old_generated_at": "2026-12-16T15:38:51Z",
-   "new_generated_at": "2026-12-17T01:56:11Z"
+   "old_version": "1.9.377",
+   "new_version": "1.9.379",
+   "old_generated_at": "2026-12-17T01:56:11Z",
+   "new_generated_at": "2026-12-17T11:15:24Z"
   },
   {
    "registry": "npm",
@@ -4099,14 +4129,6 @@
    "new_version": "1.89.2",
    "old_generated_at": "2026-11-25T16:04:58Z",
    "new_generated_at": "2026-11-26T01:57:55Z"
-  },
-  {
-   "registry": "npm",
-   "name": "rea-agents",
-   "old_version": "7.1.0",
-   "new_version": "7.2.0",
-   "old_generated_at": "2026-12-16T15:37:34Z",
-   "new_generated_at": "2026-12-17T01:55:02Z"
   },
   {
    "registry": "npm",
@@ -4126,89 +4148,41 @@
   },
   {
    "registry": "npm",
-   "name": "stitchkit",
-   "old_version": "0.145.1",
-   "new_version": "0.145.2",
-   "old_generated_at": "2026-12-16T15:38:18Z",
-   "new_generated_at": "2026-12-17T01:55:41Z"
-  },
-  {
-   "registry": "npm",
    "name": "tokensafe",
-   "old_version": "5.16.12",
-   "new_version": "5.16.13",
-   "old_generated_at": "2026-12-16T15:38:47Z",
-   "new_generated_at": "2026-12-17T01:56:07Z"
+   "old_version": "5.16.13",
+   "new_version": "5.16.15",
+   "old_generated_at": "2026-12-17T01:56:07Z",
+   "new_generated_at": "2026-12-17T11:15:19Z"
   },
   {
    "registry": "npm",
    "name": "vibes-diy",
-   "old_version": "14.3.575",
-   "new_version": "14.3.580",
-   "old_generated_at": "2026-12-16T15:38:37Z",
-   "new_generated_at": "2026-12-17T01:55:55Z"
-  },
-  {
-   "registry": "npm",
-   "name": "xmcp",
-   "old_version": "1.15.0",
-   "new_version": "1.16.0",
-   "old_generated_at": "2026-12-16T15:38:04Z",
-   "new_generated_at": "2026-12-17T01:55:29Z"
+   "old_version": "14.3.580",
+   "new_version": "14.3.581",
+   "old_generated_at": "2026-12-17T01:55:55Z",
+   "new_generated_at": "2026-12-17T11:15:07Z"
   },
   {
    "registry": "pypi",
    "name": "mcp-server-appwrite",
-   "old_version": "3.0.4",
-   "new_version": "3.2.1",
-   "old_generated_at": "2026-12-16T15:39:39Z",
-   "new_generated_at": "2026-12-17T01:56:47Z"
-  },
-  {
-   "registry": "pypi",
-   "name": "mcp-server-feraterra",
-   "old_version": "2.4.2",
-   "new_version": "3.3.0",
-   "old_generated_at": "2026-12-16T15:39:55Z",
-   "new_generated_at": "2026-12-17T01:57:01Z"
-  },
-  {
-   "registry": "pypi",
-   "name": "mcp-server-fine-print",
-   "old_version": "0.3.1",
-   "new_version": "0.3.2",
-   "old_generated_at": "2026-12-16T15:39:55Z",
-   "new_generated_at": "2026-12-17T01:57:02Z"
-  },
-  {
-   "registry": "pypi",
-   "name": "mcp-server-paperless",
-   "old_version": "0.6.0",
-   "new_version": "0.6.1",
-   "old_generated_at": "2026-12-16T15:40:14Z",
-   "new_generated_at": "2026-12-17T01:57:20Z"
-  },
-  {
-   "registry": "pypi",
-   "name": "mcp-server-wikipedia",
-   "old_version": "0.5.6",
-   "new_version": "0.5.7",
-   "old_generated_at": "2026-12-16T15:40:37Z",
-   "new_generated_at": "2026-12-17T01:57:39Z"
+   "old_version": "3.2.1",
+   "new_version": "3.2.3",
+   "old_generated_at": "2026-12-17T01:56:47Z",
+   "new_generated_at": "2026-12-17T11:15:57Z"
   }
  ],
  "check_changes": [
   {
    "registry": "dsh-registry",
-   "name": "open-sea-skin",
-   "old_version": "1.2.7",
-   "new_version": "1.2.7",
-   "old_generated_at": "2026-12-16T15:48:37Z",
-   "new_generated_at": "2026-12-17T02:02:54Z",
+   "name": "dsh-qq-plugin",
+   "old_version": "1.0.6",
+   "new_version": "1.0.6",
+   "old_generated_at": "2026-12-17T02:02:55Z",
+   "new_generated_at": "2026-12-17T11:24:08Z",
    "checks": {
-    "L2.7_PLUGIN_SECURITY_REF": [
-     "unsupported",
-     "pass"
+    "L2.8_PLUGIN_INSTALL_REF": [
+     "pass",
+     "unsupported"
     ]
    }
   },
@@ -4779,6 +4753,34 @@
    "new_version": "0.4.0",
    "old_generated_at": "2026-11-25T16:51:38Z",
    "new_generated_at": "2026-11-26T02:42:17Z",
+   "checks": {
+    "L2.5_METADATA_ANOMALY": [
+     "not_applicable",
+     "pass"
+    ]
+   }
+  },
+  {
+   "registry": "npm",
+   "name": "@agentmemory/agentmemory",
+   "old_version": "0.9.37",
+   "new_version": "0.9.37",
+   "old_generated_at": "2026-12-17T01:55:40Z",
+   "new_generated_at": "2026-12-17T11:14:55Z",
+   "checks": {
+    "L2.5_METADATA_ANOMALY": [
+     "not_applicable",
+     "pass"
+    ]
+   }
+  },
+  {
+   "registry": "npm",
+   "name": "@agentmemory/mcp",
+   "old_version": "0.9.37",
+   "new_version": "0.9.37",
+   "old_generated_at": "2026-12-17T01:55:58Z",
+   "new_generated_at": "2026-12-17T11:15:10Z",
    "checks": {
     "L2.5_METADATA_ANOMALY": [
      "not_applicable",
@@ -6963,34 +6965,6 @@
    "new_version": "2.12.3",
    "old_generated_at": "2026-11-25T16:04:29Z",
    "new_generated_at": "2026-11-26T01:56:58Z",
-   "checks": {
-    "L2.5_METADATA_ANOMALY": [
-     "not_applicable",
-     "pass"
-    ]
-   }
-  },
-  {
-   "registry": "npm",
-   "name": "@cogdepot/mcp-server",
-   "old_version": "0.8.7",
-   "new_version": "0.8.7",
-   "old_generated_at": "2026-11-25T16:06:00Z",
-   "new_generated_at": "2026-11-26T01:58:36Z",
-   "checks": {
-    "L2.5_METADATA_ANOMALY": [
-     "not_applicable",
-     "pass"
-    ]
-   }
-  },
-  {
-   "registry": "npm",
-   "name": "@cognitiondesk/mcp",
-   "old_version": "0.12.1",
-   "new_version": "0.12.1",
-   "old_generated_at": "2026-11-25T16:06:28Z",
-   "new_generated_at": "2026-11-26T01:59:03Z",
    "checks": {
     "L2.5_METADATA_ANOMALY": [
      "not_applicable",
