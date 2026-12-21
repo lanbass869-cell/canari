@@ -1,4 +1,5 @@
 registry,identifier,version,status,servers
+npm,@aifree/mcp,1.1.0,package-gone,io.github.minhtc/aifree
 npm,@asterpay/mcp-server,1.0.1,version-absent,io.github.timolein74/asterpay
 npm,@j0hanz/fetch-url-mcp,3.0.1,version-absent,io.github.j0hanz/fetch-url-mcp
 npm,@jamesrez/valoria,1.3.0,version-absent,io.github.jamesrez/valoria
@@ -6,20 +7,18 @@ npm,@meltingpixels/harvey-tools,1.1.0,version-absent,io.github.meltingpixelsai/h
 npm,@memoro/mcp-server,1.0.0,version-absent,io.github.circassian1977-byte/memoro
 npm,@mojomo/mcp-server,1.4.4,version-absent,io.github.MojoMo-io/mcp-server
 npm,@nottiboy1337/mcp-update-hijack-poc,1.0.1,version-absent,io.github.NOTTIBOY137/update-hijack-poc
-npm,@tollwire/evidence-mcp,0.1.4,package-gone,io.github.TollWire/evidence-mcp
 npm,@uxuiprinciples/mcp-server,1.3.0,version-absent,io.github.joselhurtado/uxui-principles
 npm,@zebpay_rajesh/zebpay-mcp-server,1.0.1,version-absent,io.github.ZebpayRajesh/zebpay-mcp-server
 npm,acf-mcp,1.0.3,version-absent,io.github.aiconsulting06000-tech/acf-mcp
 npm,adobe-commerce-docs-mcp,2.0.3,version-absent,io.github.jigarkkarangiya/adobe-commerce-docs-mcp
 npm,bash-command-mcp,0.1.0,version-absent,io.github.mrorigo/bash-command-mcp
-npm,citelog,0.1.0,package-gone,io.github.kunoluapps/citelog
 npm,emitter-mcp,1.0.3,version-absent,sh.emitter/emitter
 npm,godavaii-mcp-server,1.0.2,version-absent,io.github.GoDavai01/godavaii-mcp-server
 npm,guesty-mcp-server,0.11.2,version-absent,io.github.DLJRealty/guesty
 npm,ha-mcp-server,0.6.1,version-absent,io.github.Koneisto/HomeAssistant-Light-MCP
 npm,image-puma,1.0.0,version-absent,io.github.panth-net/Image-Puma
 npm,k8s-port-forward-mcp,0.0.8,version-absent,io.github.oijusti/k8s-port-forward-mcp
-npm,kryptheon-mcp,0.1.1,package-gone,io.github.jhashantanu987-beep/kryptheon
+npm,motogo24,1.0.1,package-gone,io.github.mnastrojarna-hub/motogo24
 npm,silpo-mcp,1.1.0,version-absent,io.github.MIt9/silpo-mcp
 npm,spendlog,1.0.4,version-absent,io.github.makz81/spendlog
 npm,universal-brute-workpack,0.1.4,version-absent,io.github.haoyun18881-beep/universal-brute-workpack
@@ -28,7 +27,7 @@ pypi,cg-agent-kit,0.2.1,version-absent,io.neosyn/cg-agent-kit
 pypi,contest-mcp,0.1.2,version-absent,io.github.sbrunner-atx/contest-mcp
 pypi,crosstabs-mcp,1.0.0,package-gone,io.github.barangaroo/crosstabs-mcp
 pypi,db-compare-mcp,v0.1.1,version-absent,io.github.yadu-tv/db-compare
-pypi,innoday,0.112.2-beta,version-absent,io.github.havilandsoftware/mcp-server-innoday
+pypi,kymoscope-mcp,0.3.17,version-absent,io.github.Javijur/kymoscope
 pypi,leangate,0.1.2,package-gone,io.github.lambdabypi/leangate
 pypi,local-faiss-mcp,0.2.0-rc.3,version-absent,io.github.nonatofabio/local-faiss-mcp
 pypi,msmcp-template,0.0.12-alpha.5932986,version-absent,com.microsoft/template-server-name

@@ -1,18 +1,18 @@
 {
- "as_of": "2026-12-14",
- "pages": 928,
+ "as_of": "2026-12-21",
+ "pages": 1011,
  "summary": {
-  "checked": 29149,
-  "ok": 29112,
-  "package_gone": 5,
+  "checked": 30219,
+  "ok": 30183,
+  "package_gone": 4,
   "version_absent": 32,
   "reserved_tag": 0,
   "unknown": 0,
-  "missing": 37,
-  "missing_rate": 0.0012693402861161619,
-  "affected_servers": 37,
+  "missing": 36,
+  "missing_rate": 0.0011913034845626924,
+  "affected_servers": 36,
   "by_registry": {
-   "npm": 25,
+   "npm": 24,
    "pypi": 12
   }
  },
@@ -22,76 +22,86 @@
    "namespace": "com.microsoft",
    "entries": 1,
    "refs": 1,
-   "share": 0.02702702702702703
+   "share": 0.027777777777777776
   },
   {
    "namespace": "io.github.Combjellyshen",
    "entries": 1,
    "refs": 1,
-   "share": 0.02702702702702703
+   "share": 0.027777777777777776
   },
   {
    "namespace": "io.github.DLJRealty",
    "entries": 1,
    "refs": 1,
-   "share": 0.02702702702702703
+   "share": 0.027777777777777776
   },
   {
    "namespace": "io.github.GoDavai01",
    "entries": 1,
    "refs": 1,
-   "share": 0.02702702702702703
+   "share": 0.027777777777777776
+  },
+  {
+   "namespace": "io.github.Javijur",
+   "entries": 1,
+   "refs": 1,
+   "share": 0.027777777777777776
   },
   {
    "namespace": "io.github.Koneisto",
    "entries": 1,
    "refs": 1,
-   "share": 0.02702702702702703
+   "share": 0.027777777777777776
   },
   {
    "namespace": "io.github.MIt9",
    "entries": 1,
    "refs": 1,
-   "share": 0.02702702702702703
+   "share": 0.027777777777777776
   },
   {
    "namespace": "io.github.MojoMo-io",
    "entries": 1,
    "refs": 1,
-   "share": 0.02702702702702703
+   "share": 0.027777777777777776
   },
   {
    "namespace": "io.github.NOTTIBOY137",
    "entries": 1,
    "refs": 1,
-   "share": 0.02702702702702703
+   "share": 0.027777777777777776
   },
   {
    "namespace": "io.github.PrefectHQ",
    "entries": 1,
    "refs": 1,
-   "share": 0.02702702702702703
-  },
-  {
-   "namespace": "io.github.TollWire",
-   "entries": 1,
-   "refs": 1,
-   "share": 0.02702702702702703
+   "share": 0.027777777777777776
   }
  ],
  "ranking_denominators": {
-  "com.microsoft": 21,
+  "com.microsoft": 22,
   "io.github.Combjellyshen": 1,
   "io.github.DLJRealty": 1,
   "io.github.GoDavai01": 1,
+  "io.github.Javijur": 1,
   "io.github.Koneisto": 2,
   "io.github.MIt9": 2,
   "io.github.MojoMo-io": 1,
   "io.github.NOTTIBOY137": 3,
-  "io.github.PrefectHQ": 1,
-  "io.github.TollWire": 1
+  "io.github.PrefectHQ": 1
  },
  "rows": [
+  {
+   "registry": "npm",
+   "identifier": "@aifree/mcp",
+   "version": "1.1.0",
+   "status": "package-gone",
+   "http": 404,
+   "servers": [
+    "io.github.minhtc/aifree"
+   ]
+  },
   {
    "registry": "npm",
    "identifier": "@asterpay/mcp-server",
@@ -164,16 +174,6 @@
   },
   {
    "registry": "npm",
-   "identifier": "@tollwire/evidence-mcp",
-   "version": "0.1.4",
-   "status": "package-gone",
-   "http": 404,
-   "servers": [
-    "io.github.TollWire/evidence-mcp"
-   ]
-  },
-  {
-   "registry": "npm",
    "identifier": "@uxuiprinciples/mcp-server",
    "version": "1.3.0",
    "status": "version-absent",
@@ -220,16 +220,6 @@
    "http": 200,
    "servers": [
     "io.github.mrorigo/bash-command-mcp"
-   ]
-  },
-  {
-   "registry": "npm",
-   "identifier": "citelog",
-   "version": "0.1.0",
-   "status": "package-gone",
-   "http": 200,
-   "servers": [
-    "io.github.kunoluapps/citelog"
    ]
   },
   {
@@ -294,12 +284,12 @@
   },
   {
    "registry": "npm",
-   "identifier": "kryptheon-mcp",
-   "version": "0.1.1",
+   "identifier": "motogo24",
+   "version": "1.0.1",
    "status": "package-gone",
    "http": 200,
    "servers": [
-    "io.github.jhashantanu987-beep/kryptheon"
+    "io.github.mnastrojarna-hub/motogo24"
    ]
   },
   {
@@ -384,12 +374,12 @@
   },
   {
    "registry": "pypi",
-   "identifier": "innoday",
-   "version": "0.112.2-beta",
+   "identifier": "kymoscope-mcp",
+   "version": "0.3.17",
    "status": "version-absent",
    "http": 200,
    "servers": [
-    "io.github.havilandsoftware/mcp-server-innoday"
+    "io.github.Javijur/kymoscope"
    ]
   },
   {
